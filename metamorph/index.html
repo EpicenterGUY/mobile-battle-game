@@ -1918,7 +1918,7 @@ function handRig(p,r,pose){
    if(active&&f==='shot'){
      const charge=pre?ease(v):1-ease(v),recoil=post?.18*Math.exp(-v*9):0;
      reach=.77-.10*charge-recoil;side=.61-.16*charge;theta=ang+.12*(1-charge)-.10*recoil;
-     draw=style==='arrow'?charge:0;
+     draw=style==='arrow'?(pre?ease(v):post?1-ease(v/.16):0):0;
    }else{reach=.29;side=.96;theta=ang+.16;draw=0;}
  }else if(style==='thrust'){
    reach=.22;side=.94;theta=ang+.10;
