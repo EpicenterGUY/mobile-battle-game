@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "METAMORPH — 생존 액션",
+  "short_name": "METAMORPH",
+  "description": "24인 실시간 생존 액션, 장비 강화와 스킬 변질.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1420",
+  "theme_color": "#101e29",
+  "lang": "ko",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
