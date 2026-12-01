@@ -731,7 +731,7 @@ function voltChain(p,at,r,n,extra){let seen=new Set(),from=at,q=players.filter(q
 function legacyNearby(p,r){return players.filter(q=>q!==p&&q.alive&&dist(p,q)<=r&&attackFactor(p,q)>0)}
 function ownTraps(p){return summons.filter(q=>q.trap&&q.owner===p&&q.alive)}
 function placeTrap(p,at,trigger,n,r){if(!p.alive||elapsed>=1140||dist(p,at)>9||!reachablePoint(at.x,at.y)||!lineClear(p,at)||dist(at,circle)>circle.r||ownTraps(p).some(q=>dist(q,at)<1.5))return false;let a=ownTraps(p);if(a.length>=3)a[0].alive=false;summons.push({x:at.x,y:at.y,id:'s'+(++summonUid),summon:true,trap:true,owner:p,type:9,hp:100,max:100,alive:true,until:elapsed+18,next:elapsed+1.2,power:n,trigger,r});p.trapsPlaced++;addFx(at.x,at.y,1,C[p.char].color,'ring');return true}
-function explodeTrap(q){if(!q.alive||!q.trap||q.next>elapsed||!q.owner.alive||q.until<=elapsed||(!labMode&&elapsed>=1140)||dist(q,circle)>circle.r)return false;q.alive=false;let p=q.owner,opts={trapHit:true,slow:2},old=labContext;if(labMode&&p===me)labContext='소환';try{area(p,q.x,q.y,q.r,q.power,opts)}finally{labContext=old}p.trapsFired++;if(opts.trapLanded){p.cd[1]=Math.max(elapsed,p.cd[1]-1.5);shield(p,30+stats(p).sp*.2)}return true}
+function explodeTrap(q){if(!q.alive||!q.trap||q.next>elapsed||!q.owner.alive||q.until<=elapsed||(!labMode&&elapsed>=1140)||dist(q,circle)>circle.r)return false;q.alive=false;let p=q.owner,opts={trapHit:true,slow:2,skillVisual:q.skillVisual},old=labContext;if(labMode&&p===me)labContext='소환';try{area(p,q.x,q.y,q.r,q.power,opts)}finally{labContext=old}p.trapsFired++;if(opts.trapLanded){p.cd[1]=Math.max(elapsed,p.cd[1]-1.5);shield(p,30+stats(p).sp*.2)}return true}
 function trapGrid(p,at,count,n,r){let ang=Math.atan2(at.y-p.y,at.x-p.x),offsets=count===2?[-1.6,1.6]:[0,-2.6,2.6];for(let off of offsets.slice(0,count))placeTrap(p,{x:at.x-Math.sin(ang)*off,y:at.y+Math.cos(ang)*off},count===3?1.8:1.6,n,r)}
 function remoteTrap(p,at,r,n,range){area(p,at.x,at.y,r,n,{slow:1});for(let q of ownTraps(p))if(dist(q,at)<=range&&attackFactor(at,q)>0)explodeTrap(q)}
 function recycleTrap(p,range,base,per){let a=ownTraps(p).filter(q=>dist(p,q)<=range&&attackFactor(p,q)>0);for(let q of a)q.alive=false;shield(p,base+stats(p).sp*.45+a.length*per)}
@@ -1305,7 +1305,7 @@ function sniperShot(p,at,range,mult,half,execute=false,slow=0){
  const candidates=players.filter(q=>q!==p&&q.alive&&sight(p,q)&&attackFactor(p,q)>0).map(q=>({q,t:(q.x-p.x)*ux+(q.y-p.y)*uy,off:Math.abs((q.x-p.x)*uy-(q.y-p.y)*ux)})).filter(v=>v.t>0&&v.t<=range&&v.off<=half).sort((a,b)=>a.t-b.t||a.q.id-b.q.id);
  const q=candidates[0]?.q,endpoint={x:p.x+ux*range,y:p.y+uy*range},wall=traceWalls(p,endpoint).find(({w})=>!['fence','low'].includes(w.cover)),distEnd=Math.min(q?candidates[0].t:range,wall?.t??range);
  shots.push(withMuzzle(p,{x:p.x,y:p.y,tx:p.x+ux*distEnd,ty:p.y+uy*distEnd,t:0,life:.42,c:C[p.char].color,style:'sniper',heavy:execute||p.releaseMotion?.k===3,visualBolt:true}));
- if(q&&candidates[0].t<=distEnd+.02){sniperImpact(p,q);direct(p,q,mult*attackFactor(p,q)*(execute&&q.hp/stats(q).max<=.3?1.25:1));if(slow&&q.alive)slowTarget(q,slow)}
+ if(q&&candidates[0].t<=distEnd+.02){sniperImpact(p,q);if(p.releaseMotion?.clip)addSkillCue(p,p.releaseMotion.clip,q.x,q.y,1.1,'hit');direct(p,q,mult*attackFactor(p,q)*(execute&&q.hp/stats(q).max<=.3?1.25:1));if(slow&&q.alive)slowTarget(q,slow)}
 }
 function skillPoint(p,k,pos){if(!Number.isFinite(pos?.x)||!Number.isFinite(pos?.y))return null;if(selfSkill(p,k))return {x:p.x,y:p.y};let d=dist(p,pos),v={x:clamp(p.x+(pos.x-p.x)*Math.min(1,skillReach(p,k)/(d||1)),.5,W-.5),y:clamp(p.y+(pos.y-p.y)*Math.min(1,skillReach(p,k)/(d||1)),.5,W-.5)};if(attackFactor(p,v)===0&&!traceWalls(p,v).every(({w})=>w.cover==='crate'||w.cover==='low'||w.cover==='fence'))return null;return v}
 function skill(p,k,pos){if(!p.alive||p.cast||p.action||p.guard>elapsed||p.lock>elapsed+1e-8||p.cd[k]>elapsed||p.mut[k]===4&&p.hp<stats(p).max*.35)return false;pos=skillPoint(p,k,pos);if(!pos){if(p===me)tell('장애물에 막힌 조준');return false}reveal(p);emitNoise(p,k===3?'ult':'skill');let delay=p.char===12&&k===3?1:p.char===12&&k===0?.42:k===3?.75:.27;if(!selfSkill(p,k))p.facing=Math.atan2(pos.y-p.y,pos.x-p.x);p.releaseMotion=null;p.swingAt=-100;p.cast={kind:'skill',k,x:pos.x,y:pos.y,end:elapsed+delay,start:elapsed};p.cd[k]=elapsed+C[p.char].cd[k]*(p.mut[k]===4?1.25:1)*100/(100+Math.min(150,stats(p).ah));p.lock=elapsed+delay+.12;p.goal=null;return true}
@@ -1337,14 +1337,14 @@ function execute(p,c){
  const ox=p.x,oy=p.y,oldShield=p.shield,oldHP=p.hp,oldFocus=p.sniperFocusUntil,oldVeil=p.shadowVeil,oldScan=p.scanUntil,oldWard=p.mirrorWard,oldHaste=p.hasteUntil,oldReady=p.shadowReady;
  executeCore(p,c);
  if(!clip)return;
- for(let i=start;i<fx.length;i++){const f=fx[i];if(f.owner===p&&['spell','delay','field','followField','slowField','healField','poisonField','targetBomb'].includes(f.type)){f.skillVisual=clip.id;if(f.type==='spell'){f.life=f.max=clip.life;f.k=clip.k}}}
- const moved=Math.hypot(p.x-ox,p.y-oy)>.05,changed=p.shield>oldShield||p.hp>oldHP||p.sniperFocusUntil>oldFocus||p.shadowVeil>oldVeil||p.scanUntil>oldScan||p.mirrorWard!==oldWard||p.hasteUntil>oldHaste||p.shadowReady>oldReady;
+ for(let i=start;i<fx.length;i++){const f=fx[i];if(f.owner===p&&['spell','delay','field','followField','slowField','healField','poisonField','targetBomb'].includes(f.type)&&!f.skillVisual){f.skillVisual=clip.id;if(f.type==='spell'){f.life=f.max=clip.life;f.k=clip.k}}}
+ const moved=Math.hypot(p.x-ox,p.y-oy)>.05,changed=p.shield>oldShield||p.hp>oldHP||(p.sniperFocusUntil||0)>(oldFocus||0)||(p.shadowVeil||0)>(oldVeil||0)||(p.scanUntil||0)>(oldScan||0)||p.mirrorWard!==oldWard||(p.hasteUntil||0)>(oldHaste||0)||(p.shadowReady||0)>(oldReady||0);
  if(moved){addSkillCue(p,clip,p.x,p.y,1.0,'move',{ox,oy})}
  if(changed&&p.alive&&!((p.char===7&&c.k===1)&&p!==me)){addSkillCue(p,clip,p.x,p.y,1.0,'state')}
  if((p.wallsBuilt||0)>wallStart)for(const w of bastionWalls(p)){const at=wallCenter(w);addSkillCue(p,clip,at.x,at.y,Math.max(w.w,w.h)*.5,'wall',{w:w.w,h:w.h})}
- if(summonUid>summonStart)for(const q of summons)if(q.owner===p&&q.alive&&q.trap&&Number(String(q.id).slice(1))>summonStart)addSkillCue(p,clip,q.x,q.y,.85,'install');
+ if(summonUid>summonStart)for(const q of summons)if(q.owner===p&&q.alive&&q.trap&&Number(String(q.id).slice(1))>summonStart){q.skillVisual=clip.id;addSkillCue(p,clip,q.x,q.y,.85,'install')}
 }
-function addSkillCue(p,clip,x,y,r,kind,extra={}){fx.push({type:'skillCue',x,y,r,c:C[p.char].color,owner:p,skillVisual:clip.id,kind,life:clip.life,max:clip.life,...extra})}
+function addSkillCue(p,clip,x,y,r,kind,extra={}){fx.push({type:'skillCue',x,y,r,c:C[p.char].color,owner:p,skillVisual:clip.id,kind,angle:p.facing||0,life:clip.life,max:clip.life,...extra})}
 function collect(p,preferred=null){if(!lootManualReady(p))return false;let q=preferred&&lootCanReach(p,preferred)&&!supplyBusy(preferred,p)?preferred:lootNearby(p);if(!q){if(p===me)tell('보급품 가까이 이동한 뒤 채집하세요');return false}p.autoSupply=null;p.goal=null;p.route=null;p.target=null;p.coverTarget=null;if(lootTime(q)===0)return awardLoot(p,q);reveal(p,3);emitNoise(p,'loot');p.action={kind:'loot',q,start:elapsed,end:elapsed+lootTime(q)};return true}
 function upgrade(p,k,slot){return startEquipment(p,'core',k,slot)}
 function engrave(p,k,slot){return startEquipment(p,'mark',k,slot)}
@@ -2278,7 +2278,7 @@ function signatureEffect(g,clip,R,v,col,kind='impact',angle=0){
  const radial=(fn)=>{for(let j=0;j<N;j++)fn(j,j*TAU/N+angle)};
  const bolt=(a,r0=.16,r1=.94)=>{let pts=[polar(R*r0,a),polar(R*(r0+r1)*.5,a+.18),polar(R*(r0+r1)*.66,a-.13),polar(R*r1,a)];line(pts,col,w*1.5);line(pts,hot,thin*.65)};
  const sweep=(a,span=.95)=>{g.save();g.rotate(a);g.beginPath();g.moveTo(R*.12,-R*.09);g.quadraticCurveTo(R*.65,-R*.7,R*.94,0);g.quadraticCurveTo(R*.60,-R*.24,R*.12,R*.09);g.closePath();g.fillStyle=col;g.globalAlpha*=.58*fade+.12;g.fill();g.restore();arc(.78,a-span*.5,a+span*.5,hot,thin)};
- g.save();g.globalAlpha*=kind==='field'?.62:Math.max(.12,fade);
+ g.save();g.globalAlpha*=kind==='field'?.35:Math.max(.12,fade);
  switch(clip.motif){
  case 'cross':sweep(angle-.65);sweep(angle+1.02);break;
  case 'plates':radial((j,a)=>{let p=polar(R*.65,a);g.save();g.translate(...p);g.rotate(a);poly([[-R*.11,-R*.21],[R*.12,-R*.18],[R*.17,R*.18],[-R*.11,R*.21]],col,.25);g.restore()});break;
@@ -2339,7 +2339,7 @@ function drawSkillCue(f,a,t){
  const clip=SKILL_BY_ID[f.skillVisual];if(!clip)return;
  if(f.kind==='state'&&f.owner!==me&&(!f.owner.alive||!sight(me,f.owner)))return;
  ctx.save();ctx.translate(a.x,a.y);
- signatureEffect(ctx,clip,Math.max(8,f.r*scale),1-t,f.c,'cue',f.owner.facing||0);
+ signatureEffect(ctx,clip,Math.max(8,f.r*scale),1-t,f.c,'cue',f.angle||0);
  if(f.kind==='wall'){ctx.strokeStyle=f.c;ctx.lineWidth=2;ctx.strokeRect(-f.w*scale/2,-f.h*scale/2,f.w*scale,f.h*scale)}
  ctx.restore();
 }
