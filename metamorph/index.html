@@ -495,8 +495,8 @@ body[data-touch="true"][data-layout="cover-portrait"][data-lab="true"] #labBar .
 @media(max-width:700px){body[data-touch="true"][data-layout="unfolded"]{--dock-base:calc(var(--edge-b) + 76px)}body[data-touch="true"][data-layout="unfolded"] #hint{bottom:calc(var(--dock-base) + var(--dock-height) + 8px)}}
 
  .qualityPick{display:flex;align-items:center;gap:8px;font-size:12px;color:#c9dbdc}.qualityPick select{padding:5px 8px;font-size:12px;touch-action:manipulation} #skills button small{font-weight:600} #skills button .skillGlyph svg{shape-rendering:geometricPrecision}
-</style></head><body data-hud="simple"><section id="titleScreen" aria-label="게임 메인 화면"><div class="titleGrid"></div><div class="titleOrbit" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#a5d7c6"><circle cx="200" cy="200" r="172" stroke-width="1" stroke-dasharray="3 8"/><circle cx="200" cy="200" r="147" stroke-width="2" stroke-dasharray="120 30 50 40"/><circle cx="200" cy="200" r="111" opacity=".5"/><path d="M200 20L356 110V290L200 380 44 290V110Z" opacity=".4"/><path d="M144 250V132l56 56 56-56v118M169 250v-61l31 31 31-31v61" stroke-width="7" stroke-linejoin="round"/></g></svg></div><div class="titleContent"><div class="titleEyebrow">REAL-TIME SURVIVAL ARENA</div><h1>METAMORPH</h1><p>진화하라. 적응하라. 마지막까지 살아남아라.</p><div class="titleActions"><button id="titlePlay">게임 시작 →</button><button id="titleLab">빌드 연구소</button><button id="installApp">앱 설치</button><a href="./guide.html">게임 가이드</a></div><p>24인 생존전 · 13명의 캐릭터 · 325가지 스킬 변질</p><label class="qualityPick">그래픽 품질 <select id="renderQuality" aria-label="그래픽 품질"><option value="low">낮음 · 성능</option><option value="standard">표준 · 균형</option><option value="high">높음 · 선명</option></select></label><label class="qualityPick">조이스틱 기준 <select id="joyOriginMode" aria-label="조이스틱 기준"><option value="fixed">고정 중심</option><option value="touch">터치 시작점</option></select></label><label class="qualityPick">이동 속도 <select id="joySpeedMode" aria-label="이동 속도"><option value="full">즉시 최대 (추천)</option><option value="analog">아날로그 미세 이동</option></select></label><label class="qualityPick">효과음 <input id="sfxVolume" type="range" min="0" max="100" step="5" aria-label="효과음 음량" style="width:100px;accent-color:#9accc3"><span id="sfxValue">40%</span></label><label class="qualityPick"><input id="impactMotion" type="checkbox" checked style="accent-color:#9accc3"> 강한 적중 시 미세 충격</label><p id="pwaStatus">설치형 웹앱</p></div><div class="titleVersion">ALPHA 0.10.6.5.7 / FIELD OPERATIONS</div></section><div id="installHelp" hidden><div><h2>홈 화면에 설치</h2><p id="installMessage">Chrome 또는 Samsung Internet의 메뉴에서 앱 설치 또는 홈 화면에 추가를 선택하세요.</p><button id="closeInstall">확인</button></div></div><div id="deploymentOverlay" hidden><div><div id="deploymentEmblem" hidden></div><h2 id="deploymentHeading">전장 진입</h2><p id="deploymentText">전장을 준비하고 있습니다</p><div class="deployBar"></div><div id="deploymentCount" hidden>3</div></div></div><div id="supplyReward" hidden><div><strong>희귀 핵 추가 보상</strong> <small id="rewardTimer"></small></div><div id="rewardChoices"></div></div><div id="battleCall" hidden>전투 시작</div><div id="killBanner" hidden><strong id="killTitle"></strong><small id="killDetail"></small></div><canvas id="world"></canvas><div id="top"><span class="liveMark">METAMORPH <small>FIELD OPS</small></span><b id="clock">00:00</b><span id="region">—</span><span id="alive">24/24</span><span id="phase">PHASE 1</span><span id="fps">— FPS</span></div><div id="regionTrait"></div><canvas id="mini" width="256" height="256"></canvas><div id="feed"></div><button id="hudMore" aria-expanded="false">상세 정보</button><button id="skillMode" aria-pressed="false">조준: 직접</button><div id="zoneAlert"></div><div id="evoNotice" hidden><b>스킬 강화 가능!</b><small>눌러서 새로운 효과 선택</small></div><div id="joy" aria-label="이동 조이스틱"><i id="joyKnob"></i></div><div id="zoomControls"><button id="zoomOut" title="카메라 축소 · 넓게 보기">−</button><button id="zoomIn" title="카메라 확대 · 가까이 보기">+</button><button id="stance" title="C · 일반 이동 / 은밀 이동 / 잠복">일반 C</button></div><button id="scan" title="G · 주변 정찰 스캔">정찰 G</button><button id="facility" title="H · 지역 시설 이용">시설 H</button><div id="facilityInfo" hidden></div><div id="intel" aria-live="off"></div><div id="hint">조이스틱으로 이동 · 공격 버튼으로 적 선택</div><div id="hud"><div id="status"><div id="charBadge"></div><div id="statusBody"><b id="name">METAMORPH</b><div id="hp"><i></i></div><span id="stats"></span></div><button id="passiveInfo" aria-label="패시브 설명">P</button></div><div id="combatDock" aria-label="전투 조작"><button id="tactic"><kbd>T</kbd>점멸</button><button id="stop"><kbd>S</kbd>취소</button><div id="skills"></div><div id="combatSide"><button id="guard"><kbd>D</kbd>방어</button><button id="attack"><kbd>A</kbd><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l4 4-13 13-5-5L24 4Z M7 13l12 12 M12 20l-6 6 M4 24l4 4"/></svg><span>공격</span></button></div></div><div id="actions" aria-label="장비와 채집"><button id="loot"><kbd>F</kbd>탐색</button><button id="gear"><kbd>B</kbd>장비</button></div></div>
-<div id="menu" data-stage="select" hidden><div class="lobbyHeader"><div class="lobbyHero"><div class="emblem"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31V9l15 13L35 9v22M12 31V23l8 7 8-7v8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/></svg></div><div><small>생존 액션 · ALPHA 0.10.6.5.7</small><h1>METAMORPH</h1><div class="eyebrow">최후의 생존자가 되세요 <span id="layoutMode"></span></div></div></div><div class="stageNav"><button id="stageBack">← 뒤로</button><span id="stageLabel">01 / 캐릭터 선택</span></div><div class="matchTags"><span>24인 개인전</span><span>16개 지역</span><span>최대 20분</span></div><p>자원을 모아 장비를 강화하고, 스킬을 바꾸며 살아남으세요.</p></div><div class="rosterPane"><div class="sectionLabel">1. 캐릭터 선택</div><div id="chars"></div></div><div class="loadoutPane"><div class="loadoutFields"><div class="sectionLabel">2. 준비하기</div><div id="selectedOverview"></div><label class="advancedPrepare" id="basicWeaponLabel" style="display:none" aria-hidden="true"><select id="weapon" tabindex="-1" disabled></select></label><div class="advancedPrepare" id="weaponPreview"><canvas id="weaponArt" width="120" height="76"></canvas><div><b id="weaponName"></b><p id="weaponDesc"></p></div></div><details class="advancedPrepare" id="advancedLoadout"><summary>고급 설정 (선택)</summary><p><label><input id="autoLootSetting" type="checkbox"> 일반 보급·전리품 자동 채집</label></p><p>전투 성향 <select id="doctrine"></select></p><p>보조 특성 <select id="minor1"></select> <select id="minor2"></select></p><p>전술 스킬 <select id="tacticSelect"></select></p><p id="loadoutDesc"></p><p>시작 지역 <select id="spawn"></select></p><button id="recommendedLoadout" type="button">캐릭터 추천 설정 적용</button></details></div><div class="lobbyFooter"><button id="nextDeploy">출전 준비 →</button><button id="start">전장 진입 <span>→</span></button><button id="prepareLab">빌드 연구소</button><p id="best"></p><p style="display:flex;gap:8px;flex-wrap:wrap"><a href="./guide.html" style="display:inline-block;padding:8px 12px;border:1px solid #56837f;border-radius:6px;color:#b4e9dc;text-decoration:none;background:#142c36">게임 매뉴얼 ↗</a><a href="./guide.html#characters" style="display:inline-block;padding:8px 12px;border:1px solid #796a99;border-radius:6px;color:#dec8fa;text-decoration:none;background:#26233b">캐릭터 도감 ↗</a></p></div></div></div><div id="labEditor" hidden role="dialog" aria-label="빌드 연구소"><div class="labShell"><header><div><small>BUILD LAB / TRAINING</small><h2>빌드 연구소</h2></div><button id="labCancel">닫기 ×</button></header><p>경기 기록에 반영되지 않는 무료 실험입니다. 선택한 빌드로 실제 전투 엔진을 사용합니다.</p><div id="labFields"></div><div class="labBottom"><button id="labPreset">추천 빌드</button><button id="labSave">저장</button><button id="labLoad">불러오기</button><button id="labLaunch">시험 시작 →</button></div><p id="labMessage" aria-live="polite"></p></div></div><div id="labBar" hidden><div id="labMetrics"></div><div id="labComboStatus" hidden></div><div class="labTools"><button id="labReset">초기화</button><button id="labCooldown">CD 초기화</button><button id="labTrial">20초 시험</button><button id="labAnalyze">분석</button><button id="labEdit">빌드</button><button id="labExit">나가기</button></div></div><div id="labReport" hidden role="dialog" aria-label="연습 분석"><div class="labShell"><header><div><small>BUILD LAB / ANALYSIS</small><h2>전투 분석</h2></div><button id="labReportClose">닫기 ×</button></header><div id="labReportBody"></div><div class="labBottom"><button id="labRecordA">A 결과 저장</button><button id="labRecordB">B 결과 저장</button><button id="labReportReset">새 실험</button></div><p id="labReportMessage" aria-live="polite"></p></div></div><div id="panel" hidden></div><div id="end" hidden></div><div id="mapOverlay" hidden><canvas id="largeMap" width="512" height="512"></canvas><button id="mapClose">닫기 ×</button></div>
+</style></head><body data-hud="simple"><section id="titleScreen" aria-label="게임 메인 화면"><div class="titleGrid"></div><div class="titleOrbit" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#a5d7c6"><circle cx="200" cy="200" r="172" stroke-width="1" stroke-dasharray="3 8"/><circle cx="200" cy="200" r="147" stroke-width="2" stroke-dasharray="120 30 50 40"/><circle cx="200" cy="200" r="111" opacity=".5"/><path d="M200 20L356 110V290L200 380 44 290V110Z" opacity=".4"/><path d="M144 250V132l56 56 56-56v118M169 250v-61l31 31 31-31v61" stroke-width="7" stroke-linejoin="round"/></g></svg></div><div class="titleContent"><div class="titleEyebrow">REAL-TIME SURVIVAL ARENA</div><h1>METAMORPH</h1><p>진화하라. 적응하라. 마지막까지 살아남아라.</p><div class="titleActions"><button id="titlePlay">게임 시작 →</button><button id="titleLab">빌드 연구소</button><button id="installApp">앱 설치</button><a href="./guide.html">게임 가이드</a></div><p>24인 생존전 · 13명의 캐릭터 · 325가지 스킬 변질</p><label class="qualityPick">그래픽 품질 <select id="renderQuality" aria-label="그래픽 품질"><option value="low">낮음 · 성능</option><option value="standard">표준 · 균형</option><option value="high">높음 · 선명</option></select></label><label class="qualityPick">조이스틱 기준 <select id="joyOriginMode" aria-label="조이스틱 기준"><option value="fixed">고정 중심</option><option value="touch">터치 시작점</option></select></label><label class="qualityPick">이동 속도 <select id="joySpeedMode" aria-label="이동 속도"><option value="full">즉시 최대 (추천)</option><option value="analog">아날로그 미세 이동</option></select></label><label class="qualityPick">효과음 <input id="sfxVolume" type="range" min="0" max="100" step="5" aria-label="효과음 음량" style="width:100px;accent-color:#9accc3"><span id="sfxValue">40%</span></label><label class="qualityPick"><input id="impactMotion" type="checkbox" checked style="accent-color:#9accc3"> 강한 적중 시 미세 충격</label><p id="pwaStatus">설치형 웹앱</p></div><div class="titleVersion">ALPHA 0.10.6.5.7.1 / FIELD OPERATIONS</div></section><div id="installHelp" hidden><div><h2>홈 화면에 설치</h2><p id="installMessage">Chrome 또는 Samsung Internet의 메뉴에서 앱 설치 또는 홈 화면에 추가를 선택하세요.</p><button id="closeInstall">확인</button></div></div><div id="deploymentOverlay" hidden><div><div id="deploymentEmblem" hidden></div><h2 id="deploymentHeading">전장 진입</h2><p id="deploymentText">전장을 준비하고 있습니다</p><div class="deployBar"></div><div id="deploymentCount" hidden>3</div></div></div><div id="supplyReward" hidden><div><strong>희귀 핵 추가 보상</strong> <small id="rewardTimer"></small></div><div id="rewardChoices"></div></div><div id="battleCall" hidden>전투 시작</div><div id="killBanner" hidden><strong id="killTitle"></strong><small id="killDetail"></small></div><canvas id="world"></canvas><div id="top"><span class="liveMark">METAMORPH <small>FIELD OPS</small></span><b id="clock">00:00</b><span id="region">—</span><span id="alive">24/24</span><span id="phase">PHASE 1</span><span id="fps">— FPS</span></div><div id="regionTrait"></div><canvas id="mini" width="256" height="256"></canvas><div id="feed"></div><button id="hudMore" aria-expanded="false">상세 정보</button><button id="skillMode" aria-pressed="false">조준: 직접</button><div id="zoneAlert"></div><div id="evoNotice" hidden><b>스킬 강화 가능!</b><small>눌러서 새로운 효과 선택</small></div><div id="joy" aria-label="이동 조이스틱"><i id="joyKnob"></i></div><div id="zoomControls"><button id="zoomOut" title="카메라 축소 · 넓게 보기">−</button><button id="zoomIn" title="카메라 확대 · 가까이 보기">+</button><button id="stance" title="C · 일반 이동 / 은밀 이동 / 잠복">일반 C</button></div><button id="scan" title="G · 주변 정찰 스캔">정찰 G</button><button id="facility" title="H · 지역 시설 이용">시설 H</button><div id="facilityInfo" hidden></div><div id="intel" aria-live="off"></div><div id="hint">조이스틱으로 이동 · 공격 버튼으로 적 선택</div><div id="hud"><div id="status"><div id="charBadge"></div><div id="statusBody"><b id="name">METAMORPH</b><div id="hp"><i></i></div><span id="stats"></span></div><button id="passiveInfo" aria-label="패시브 설명">P</button></div><div id="combatDock" aria-label="전투 조작"><button id="tactic"><kbd>T</kbd>점멸</button><button id="stop"><kbd>S</kbd>취소</button><div id="skills"></div><div id="combatSide"><button id="guard"><kbd>D</kbd>방어</button><button id="attack"><kbd>A</kbd><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l4 4-13 13-5-5L24 4Z M7 13l12 12 M12 20l-6 6 M4 24l4 4"/></svg><span>공격</span></button></div></div><div id="actions" aria-label="장비와 채집"><button id="loot"><kbd>F</kbd>탐색</button><button id="gear"><kbd>B</kbd>장비</button></div></div>
+<div id="menu" data-stage="select" hidden><div class="lobbyHeader"><div class="lobbyHero"><div class="emblem"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31V9l15 13L35 9v22M12 31V23l8 7 8-7v8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/></svg></div><div><small>생존 액션 · ALPHA 0.10.6.5.7.1</small><h1>METAMORPH</h1><div class="eyebrow">최후의 생존자가 되세요 <span id="layoutMode"></span></div></div></div><div class="stageNav"><button id="stageBack">← 뒤로</button><span id="stageLabel">01 / 캐릭터 선택</span></div><div class="matchTags"><span>24인 개인전</span><span>16개 지역</span><span>최대 20분</span></div><p>자원을 모아 장비를 강화하고, 스킬을 바꾸며 살아남으세요.</p></div><div class="rosterPane"><div class="sectionLabel">1. 캐릭터 선택</div><div id="chars"></div></div><div class="loadoutPane"><div class="loadoutFields"><div class="sectionLabel">2. 준비하기</div><div id="selectedOverview"></div><label class="advancedPrepare" id="basicWeaponLabel" style="display:none" aria-hidden="true"><select id="weapon" tabindex="-1" disabled></select></label><div class="advancedPrepare" id="weaponPreview"><canvas id="weaponArt" width="120" height="76"></canvas><div><b id="weaponName"></b><p id="weaponDesc"></p></div></div><details class="advancedPrepare" id="advancedLoadout"><summary>고급 설정 (선택)</summary><p><label><input id="autoLootSetting" type="checkbox"> 일반 보급·전리품 자동 채집</label></p><p>전투 성향 <select id="doctrine"></select></p><p>보조 특성 <select id="minor1"></select> <select id="minor2"></select></p><p>전술 스킬 <select id="tacticSelect"></select></p><p id="loadoutDesc"></p><p>시작 지역 <select id="spawn"></select></p><button id="recommendedLoadout" type="button">캐릭터 추천 설정 적용</button></details></div><div class="lobbyFooter"><button id="nextDeploy">출전 준비 →</button><button id="start">전장 진입 <span>→</span></button><button id="prepareLab">빌드 연구소</button><p id="best"></p><p style="display:flex;gap:8px;flex-wrap:wrap"><a href="./guide.html" style="display:inline-block;padding:8px 12px;border:1px solid #56837f;border-radius:6px;color:#b4e9dc;text-decoration:none;background:#142c36">게임 매뉴얼 ↗</a><a href="./guide.html#characters" style="display:inline-block;padding:8px 12px;border:1px solid #796a99;border-radius:6px;color:#dec8fa;text-decoration:none;background:#26233b">캐릭터 도감 ↗</a></p></div></div></div><div id="labEditor" hidden role="dialog" aria-label="빌드 연구소"><div class="labShell"><header><div><small>BUILD LAB / TRAINING</small><h2>빌드 연구소</h2></div><button id="labCancel">닫기 ×</button></header><p>경기 기록에 반영되지 않는 무료 실험입니다. 선택한 빌드로 실제 전투 엔진을 사용합니다.</p><div id="labFields"></div><div class="labBottom"><button id="labPreset">추천 빌드</button><button id="labSave">저장</button><button id="labLoad">불러오기</button><button id="labLaunch">시험 시작 →</button></div><p id="labMessage" aria-live="polite"></p></div></div><div id="labBar" hidden><div id="labMetrics"></div><div id="labComboStatus" hidden></div><div class="labTools"><button id="labReset">초기화</button><button id="labCooldown">CD 초기화</button><button id="labTrial">20초 시험</button><button id="labAnalyze">분석</button><button id="labEdit">빌드</button><button id="labExit">나가기</button></div></div><div id="labReport" hidden role="dialog" aria-label="연습 분석"><div class="labShell"><header><div><small>BUILD LAB / ANALYSIS</small><h2>전투 분석</h2></div><button id="labReportClose">닫기 ×</button></header><div id="labReportBody"></div><div class="labBottom"><button id="labRecordA">A 결과 저장</button><button id="labRecordB">B 결과 저장</button><button id="labReportReset">새 실험</button></div><p id="labReportMessage" aria-live="polite"></p></div></div><div id="panel" hidden></div><div id="end" hidden></div><div id="mapOverlay" hidden><canvas id="largeMap" width="512" height="512"></canvas><button id="mapClose">닫기 ×</button></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), W=640, REGION=W/4, NAV=W/2, BINS=W/16, VISION=18, FOG_CELL=8, FOG_N=W/8, N=24, LIMIT=1200, TAU=Math.PI*2;
@@ -2347,6 +2347,57 @@ const HALF_HEAD_LOOK=[
  ['#e6bbc7','#933d59','parted'],['#c4e4ee','#769bab','facet'],
  ['#dec9a6','#666d49','crop']
 ];
+// Hair is cosmetic only: the circular body, hurtbox and rigid weapon rig remain unchanged.
+const HAIR_STYLES=[
+ ['crest',0,0],['sidepart',0,0],['braid',1,.94],
+ ['sealed',0,0],['swept',0,0],['helmet',0,0],
+ ['shortspike',0,0],['lowtail',-1,.82],['shortlayer',0,0],
+ ['ponytail',1,1.03],['twintail',0,.82],['longwave',-1,1.05],['tied',-1,.58]
+];
+function hairSway(p,pose){
+ const a=Number.isFinite(pose.bodyAng)?pose.bodyAng:(pose.ang||0),t=clamp(pose.age||0,0,1);
+ const weight=clamp(p.handWalkWeight??(pose.walking?1:0),0,1),travel=Number.isFinite(p.handTravel)?p.handTravel:0;
+ const gait=Math.sin(travel*1.45)*weight*.075,action=/release/i.test(pose.phase||'')?Math.sin(Math.PI*t):0;
+ const dash=pose.family==='dash'?action:action*.28;
+ return {bend:clamp(-Math.cos(a)*(.06+weight*.11+dash*.22)+gait,-.35,.35),lift:weight*.045+dash*.10};
+}
+function drawRearHair(g,p,pose,accent){
+ const [mode,side,len]=HAIR_STYLES[p.char];if(!len)return;
+ const hair=HALF_HEAD_LOOK[p.char][1],dark=shadeHex(hair,.68),light=shadeHex(hair,1.28),edge='#15212c',m=hairSway(p,pose);
+ const line=(pts,c,w)=>emblemLine(g,pts,c,w);
+ const disk=(x,y,r,c)=>roundPart(g,x,y,r,r,c,edge,.03);
+ const sides=mode==='twintail'?[-1,1]:[side];
+ g.save();
+ for(const d of sides){
+  // Anchor near the back of the head; the tip flexes, never the attachment.
+  const root={x:d*.48,y:-.46},end={x:d*(mode==='braid'?.94:mode==='longwave'?.99:.91)+m.bend,y:-.40+len-m.lift};
+  const mid={x:d*.94+m.bend*.35,y:-.37+len*.45};
+  const at=t=>({x:(1-t)*(1-t)*root.x+2*(1-t)*t*mid.x+t*t*end.x,y:(1-t)*(1-t)*root.y+2*(1-t)*t*mid.y+t*t*end.y});
+  if(mode==='braid'){
+   // Interwoven alternating segments, tapered and tied at the end.
+   for(let j=0;j<7;j++){
+    const t=j/7+.055,q=at(t),a=at(Math.min(1,t+.035)),ang=Math.atan2(a.y-q.y,a.x-q.x);
+    const w=.135*(1-.36*t);
+    g.save();g.translate(q.x,q.y);g.rotate(ang+(j%2?.35:-.35));
+    roundPart(g,0,0,w*1.20,w,j%2?hair:shadeHex(hair,.91),edge,.033);
+    line([[-w*.58,-w*.28],[w*.18,-w*.50]],light,.028);g.restore();
+   }
+   disk(end.x,end.y,.075,accent);const tip=at(.96);
+   emblemPath(g,[[tip.x-.07,tip.y],[tip.x+.07,tip.y],[end.x+d*.04,end.y+.16]],hair,edge,.025);
+  }else{
+   const wide=mode==='longwave'?.23:mode==='twintail'?.15:mode==='tied'?.12:.18;
+   // Smooth layered locks, with darker outer silhouette and a thin strand highlight.
+   g.beginPath();g.moveTo(root.x-d*.06,root.y);
+   g.bezierCurveTo(mid.x-d*wide,mid.y-.20,end.x-d*wide,end.y-.13,end.x-d*.03,end.y+.13);
+   g.bezierCurveTo(end.x+d*wide,end.y-.03,mid.x+d*wide,mid.y+.12,root.x+d*.13,root.y-.09);
+   g.closePath();g.fillStyle=artGradient(g,hair,1.16,.77);g.fill();g.strokeStyle=edge;g.lineWidth=.045;g.stroke();
+   const a=at(.37),b=at(.68);g.beginPath();g.moveTo(a.x+d*.045,a.y-.08);g.quadraticCurveTo(b.x+d*.065,b.y,end.x+d*.055,end.y-.035);g.strokeStyle=light;g.lineWidth=.036;g.stroke();
+   if(mode==='longwave'){const a=at(.50),b=at(.84);g.beginPath();g.moveTo(a.x-d*.10,a.y);g.quadraticCurveTo(b.x-d*.12,b.y,end.x-d*.07,end.y+.07);g.strokeStyle=dark;g.lineWidth=.045;g.stroke()}
+   if(mode!=='longwave'){const knot=at(.26);disk(knot.x,knot.y,.076,accent)}
+  }
+ }
+ g.restore();
+}
 function circleHeadPattern(g,char,armor,accent,helmet,heading){
  const [base,hair,kind]=HALF_HEAD_LOOK[char],edge='#15212c',dark=shadeHex(hair,.69),light=shadeHex(hair,1.20);
  const P=(pts,c)=>emblemPath(g,pts,c,edge,.032),L=(pts,c,w=.047)=>emblemLine(g,pts,c,w);
@@ -2363,8 +2414,8 @@ function circleHeadPattern(g,char,armor,accent,helmet,heading){
   P([[-.86,-.85],[.86,-.85],[.77,-.43],[.39,-.43],[.11,-.58],[-.17,-.40],[-.57,-.33],[-.78,-.20]],hair);
   L([[-.55,-.47],[-.17,-.66],[.12,-.70]],light,.04);break;
  case 'veil':
-  P([[-.85,-.86],[.85,-.86],[.79,-.04],[.60,-.04],[.47,-.43],[0,-.59],[-.47,-.43],[-.60,-.04],[-.79,-.04]],hair);
-  L([[-.58,-.44],[0,-.66],[.58,-.44]],armor,.062);break;
+  P([[-.85,-.86],[.85,-.86],[.79,-.04],[.60,-.04],[.47,-.43],[.10,-.56],[-.12,-.43],[-.31,-.52],[-.47,-.32],[-.60,-.04],[-.79,-.04]],hair);
+  L([[-.58,-.44],[0,-.66],[.58,-.44]],armor,.062);L([[-.37,-.47],[-.15,-.61]],light,.043);break;
  case 'respirator':
   P([[-.85,-.85],[.85,-.85],[.85,-.32],[.57,-.15],[-.57,-.15],[-.85,-.32]],hair);
   P([[-.39,-.05],[-.48,-.24],[-.28,-.38],[.28,-.38],[.48,-.24],[.39,-.05]],dark);
@@ -2381,18 +2432,21 @@ function circleHeadPattern(g,char,armor,accent,helmet,heading){
   for(const d of [-1,1])L([[d*.52,-.50],[d*.44,-.32]],accent,.065);break;
  case 'hood':
   P([[-.85,-.85],[.85,-.85],[.85,-.02],[.55,-.02],[.43,-.43],[0,-.57],[-.43,-.43],[-.55,-.02],[-.85,-.02]],hair);
-  L([[-.48,-.39],[0,-.60],[.48,-.39]],dark,.075);break;
+  L([[-.48,-.39],[0,-.60],[.48,-.39]],dark,.075);
+  P([[-.43,-.42],[-.14,-.50],[-.25,-.19],[-.43,-.27]],shadeHex(hair,1.18));break;
  case 'electrode':
   P([[-.85,-.85],[.85,-.85],[.82,-.35],[.40,-.29],[.28,-.46],[-.28,-.46],[-.40,-.29],[-.82,-.35]],hair);
   L([[-.24,-.64],[.24,-.64]],light,.08);break;
  case 'fringe':
-  P([[-.85,-.85],[.85,-.85],[.78,-.32],[.50,-.44],[.18,-.27],[-.07,-.47],[-.38,-.29],[-.78,-.43]],hair);break;
+  P([[-.85,-.85],[.85,-.85],[.78,-.32],[.50,-.44],[.18,-.27],[-.07,-.47],[-.38,-.29],[-.78,-.43]],hair);
+  L([[-.45,-.55],[-.10,-.66]],light,.045);L([[.31,-.62],[.53,-.49]],dark,.04);break;
  case 'parted':
   P([[-.85,-.85],[.85,-.85],[.78,-.05],[.58,-.05],[.45,-.45],[.08,-.62],[-.27,-.41],[-.58,-.05],[-.78,-.05]],hair);
-  L([[.08,-.63],[.39,-.48]],light,.055);break;
+  L([[.08,-.63],[.39,-.48]],light,.055);L([[-.50,-.36],[-.26,-.53]],light,.045);break;
  case 'facet':
   P([[-.85,-.85],[.85,-.85],[.78,-.38],[.35,-.23],[.10,-.51],[-.24,-.26],[-.42,-.45],[-.78,-.23]],hair);
-  P([[.32,-.68],[.54,-.48],[.32,-.27],[.14,-.47]],helmet);break;
+  P([[.32,-.68],[.54,-.48],[.32,-.27],[.14,-.47]],helmet);
+  L([[-.53,-.51],[-.25,-.63],[-.04,-.58]],light,.05);break;
  case 'crop':
   P([[-.85,-.85],[.85,-.85],[.83,-.35],[.52,-.31],[.26,-.42],[-.28,-.38],[-.62,-.30],[-.83,-.35]],hair);break;
  }
@@ -2404,6 +2458,7 @@ function drawToken(g,p,a,r,pose,own){
  const edge='#111b26',light=shadeHex(armor,1.14);
  g.save();g.translate(a.x+pose.shiftX,a.y+pose.shiftY);g.scale(sz,sz);g.lineCap='round';g.lineJoin='round';
  circleCostume(g,p.char,armor,accent,coat,true);
+ drawRearHair(g,p,pose,accent);
  // A single arc-defined circle, with identical x/y scale in every stance.
  g.beginPath();g.arc(0,0,radius,0,TAU);g.fillStyle=artGradient(g,coat,1.23,.86);g.fill();g.strokeStyle=edge;g.lineWidth=.076;g.stroke();
  circleBodyPattern(g,p.char,coat,armor,accent);
@@ -3107,17 +3162,17 @@ function drawWeapon(p,a,r,pose=operativePose(p,r),rig=handRig(p,r,pose),layers=w
 // translation/scale. Visual-only: collision stays on the existing simulation ray.
 // Read-only art QA: same canvas renderers and rig solver as the live game.
 function artQaSample(g,char,angle,slot=-1,variant=-1,phase='idle',age=0,r=30){
- const p={char,weapon:ARMAMENTS[char].family,id:char,hit:0,alive:true,handTravel:0,handWalkWeight:0};
+ const p={char,weapon:ARMAMENTS[char].family,id:char,hit:0,alive:true,handTravel:phase==='walk'?age*8:0,handWalkWeight:phase==='walk'?1:0};
  const clip=slot>=0?(MUTATION_CLIPS[char]?.[slot]?.[variant]||SKILL_CLIPS[char][slot]):null;
  const style=weapons[p.weapon].style,family=clip?.family||(['slash','great','dagger'].includes(style)?'slash':['thrust','bash','fist'].includes(style)?'slam':'shot');
- const pose={ang:angle,bodyAng:angle,phase,family,age,ult:slot===3,skillClip:clip,side:1,energy:phase==='idle'?0:/windup/i.test(phase)?age:1-age,shiftX:0,shiftY:0,shrink:1,hit:0};
+ const pose={ang:angle,bodyAng:angle,phase:phase==='walk'?'idle':phase,walking:phase==='walk',family,age,ult:slot===3,skillClip:clip,side:1,energy:phase==='idle'||phase==='walk'?0:/windup/i.test(phase)?age:1-age,shiftX:0,shiftY:0,shrink:1,hit:0};
  const rig=handRig(p,r,pose),center={x:g.canvas.width/2,y:g.canvas.height/2};
  g.clearRect(0,0,g.canvas.width,g.canvas.height);drawToken(g,p,center,r,pose,true);
  drawWeapon(p,center,r,pose,rig,{main:'front',off:'front',held:rig.weapon?'front':null,cut:0},'all',g);
  if(clip&&phase==='release'){g.save();g.translate(center.x,center.y);signatureEffect(g,clip,r*1.7,age,C[char].color,'impact',angle);g.restore()}
  return {name:C[char].name,weapon:ARMAMENTS[char].name,clip:clip?.id||null,tip:muzzleLocal(rig,pose),rig};
 }
-if(new URLSearchParams(location.search).has('artqa'))window.metamorphArtQA={sample:artQaSample,version:'0.10.6.5.7',names:()=>C.map(c=>c.name),variants:(char,k)=>MUTATION_CLIPS[char][k].length};
+if(new URLSearchParams(location.search).has('artqa'))window.metamorphArtQA={sample:artQaSample,version:'0.10.6.5.7.1',names:()=>C.map(c=>c.name),variants:(char,k)=>MUTATION_CLIPS[char][k].length};
 function muzzleLocal(rig,pose){
  const tipX=rig.style==='arrow'?19-6*rig.draw:(WEAPON_TIP[rig.style]||0),tip=rig.weapon?weaponOffset(tipX*rig.sz/32,0,rig.theta,rig.mirror):{x:0,y:0},o=rig.weapon||rig.main;
  return {x:pose.shiftX+(o.x+tip.x)*pose.shrink,y:pose.shiftY+(o.y+tip.y)*pose.shrink};
