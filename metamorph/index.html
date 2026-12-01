@@ -625,7 +625,7 @@ OVER.push([['과잉 절개','nemiaCut',4.5,2.2,0],['무한 장막','nemiaVeil',1
 REVERSE.push([['그림자 외피','reverseWard',145,1.1,0],['장막 붕괴','reverseBurst',4.5,1.9,0],['잔영 복원','reverseHeal',160,145,0],['밤의 안식','reverseHaste',7,.28,0]]);
 // First legacy mutation pass: preserve names/slots for saved builds, replace effects.
 MUT[0][0][2]=['추격자','결투 표식으로 후속 검무 연계','cairnPursuit',3,1.15,8];
-MUT[1][2][0]=['평행 잔상','두 폭발 각각 역행 시간 단축','chronoEcho',3.5,.85,1.15];
+MUT[1][2][0]=['평행 잔상','두 폭발 중 첫 적중으로 역행 시간 단축','chronoEcho',3.5,.85,1.15];
 MUT[2][2][0]=['성흔','성광 표식과 추적을 함께 부여','elysiaSeal',3,1.05,8];
 MUT[3][2][1]=['급성 전염','기존 중독을 폭발시키고 갱신','vernokBurst',4,1.45,5];
 MUT[4][0][2]=['포착 탄환','두 관측 스택 및 추적','orbisCapture',3,.95,6];
@@ -849,7 +849,7 @@ if(mode==='bloodRite')lines=[radius(a),'혈정 전량 소비, 피해 '+pow(b)+' 
 if(mode==='bloodWard'||mode==='bloodClean')lines=['혈정 전량 소비, 기본 회복 '+sc(a,.4)+' + 혈정×'+d,'보호막 '+shield(b)+' + 혈정×0.5',...(mode==='bloodClean'?['중독·감속 해제']:[])];
 if(mode==='bloodCut')lines=[radius(a),'피해 '+pow(b),'혈인 소비 시 피해+35%, 혈정/HP 비용 및 고유 회복 없음'];
 if(mode==='cairnAdapt')lines=[radius(a),'피해 '+pow(b),'시전 중단·감속 '+d+'초, 결투 표식 소비 시 피해+30%'];
-if(mode==='chronoAdapt')lines=[radius(a),'즉발 및 '+d+'초 뒤 각각 '+pow(b),'각 폭발 적중 시 Q CD2초 감소, 두번째 감속3초'];
+if(mode==='chronoAdapt')lines=[radius(a),'즉발 및 '+d+'초 뒤 각각 '+pow(b),'두 폭발 중 첫 적중 시 Q CD 2초 감소(시전당 1회), 두번째 감속3초'];
 if(mode==='elysiaAdapt')lines=[radius(a),'피해 '+pow(b),'성광 표식4초, 추적 '+d+'초, 감속2초'];
 if(mode==='venomAdapt')lines=[radius(a),d+'초 뒤 피해 '+pow(b),'자신의 기존 중독 대상 피해+50%, 중독5초 갱신'];
 if(mode==='bastionAdapt')lines=[radius(a),'구조력 최대40 소비, 피해 '+pow(b)+' + 소비 구조력×1.5','시전 중단 및 감속 '+d+'초'];
@@ -876,7 +876,7 @@ if(mode==='voltWard')lines=['보호막 '+shield(b),'반경 '+a+' 공격 경로 �
 if(mode==='voltChain')lines=['지정점 반경 '+a+' 최근접 적 참가자 피해 '+pow(b),'최대 '+d+'명 추가 연쇄(이전 대상 반경4, 시야/공격 경로 필요, 매번 피해×0.8)','전하 전량 소비: 스택당 피해 +15%, 3스택 감속2초'];
 if(mode==='cairnOver')lines=[radius(a),'피해 '+pow(b),'결투 표식 소비 시 피해 +50% 및 감속2초'];
 if(mode==='cairnReverse')lines=['자기 반경 '+a+' 공격 경로 내 결투 표식 소비','보호막 '+shield(b)+', 소비 적당 기본 회복 '+d+'(최대3명)'];
-if(mode==='chronoOver')lines=[radius(a),'즉발 및 '+d+'초 뒤 각각 '+pow(b),'각 폭발 적중 시 Q CD 2초 감소(폭발당 1회)'];
+if(mode==='chronoOver')lines=[radius(a),'즉발 및 '+d+'초 뒤 각각 '+pow(b),'두 폭발 중 첫 적중 시 Q CD 2초 감소(시전당 1회)'];
 if(mode==='chronoReverse')lines=[a+'초 이동·공격 속도 +'+fmt(b*100)+'%p','W/E 남은 CD 3초 감소, 대신 Q CD '+d+'초 증가(준비 완료 상태도 포함)'];
 if(mode==='elysiaOver')lines=[radius(a),'피해 '+pow(b),'성광 표식 소비 시 피해 +30%, 시전당 1회 기본 회복 '+sc(45,.35)];
 if(mode==='elysiaReverse')lines=['자기 반경 '+a+' 피해 '+pow(b),'보호막 최대 '+d+' 소모, 소모량×0.8만큼 각 적 추가 기본 피해'];
@@ -896,7 +896,7 @@ if(mode==='nemiaVeil')lines=['현재 위치 잔영 '+a+'초, 은폐 '+b+'초, �
 if(mode==='nemiaStep'){aim='잔영이 9단위 이내면 자기 중심 귀환, 아니면 위치 지정';lines=['유효 잔영으로 귀환 시도 후 소모, 없으면 최대 '+a+'단위 이동(벽 통과 불가)','실제 이동 성공 시 암습 준비 및 도착점 반경 2.6 피해 '+pow(b),'그림자 표식 소비 시 피해 +35%, 시전당 1회 보호막 '+shield(65)]}
 if(mode==='nemiaNight')lines=[radius(a),'피해 '+pow(b),'그림자 표식 소비 시 피해 +35%, 시전당 1회 보호막 '+shield(65),'잔영 소모 후 해당 위치 반경 3에 0.8초 뒤 피해 '+pow(d)];
 if(mode==='cairnPursuit'||mode==='elysiaSeal')lines=[radius(a),'피해 '+pow(b),(mode==='cairnPursuit'?'결투':'성광')+' 표식 4초, 생존 적 추적 '+d+'초','해당 캐릭터 기본 소비 스킬과 연계'];
-if(mode==='chronoEcho')lines=[radius(a),'즉발 및 '+d+'초 뒤 폭발 각각 '+pow(b),'각 폭발 적중 시 Q 남은 CD 2초 감소(폭발당 1회)'];
+if(mode==='chronoEcho')lines=[radius(a),'즉발 및 '+d+'초 뒤 폭발 각각 '+pow(b),'두 폭발 중 첫 적중 시 Q 남은 CD 2초 감소(시전당 1회)'];
 if(mode==='vernokBurst')lines=[radius(a),'피해 '+pow(b),'기존 자신의 중독 대상 피해 +50%, 생존 적 중독 '+d+'초 갱신 및 감속 2초'];
 if(mode==='orbisCapture')lines=[radius(a),'피해 '+pow(b),'생존 적 관측 2스택으로 설정, 추적 '+d+'초'];
 if(mode==='bastionReclaim')lines=['길이 '+a+' / 두께 1.2 방벽 HP '+sc(b,.5)+' + 구조력×2, '+d+'초 유지','설치 성공 시 구조력 소비 및 보호막 '+shield(75),'기존 방벽 HP 50% 이상에서 교체 성공 시 구조력 40 회수','통로·시야·투사체 차단 및 기존 설치 제한 적용'];
