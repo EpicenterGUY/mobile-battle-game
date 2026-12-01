@@ -493,8 +493,8 @@ body[data-touch="true"][data-layout="cover-portrait"][data-lab="true"] #labBar .
 @media(max-height:340px){body[data-touch="true"][data-layout="cover-landscape"]{--dock-key:42px;--dock-attack:54px;--dock-gap:5px;--dock-util:29px;--dock-joy:78px}}
 @media(max-width:700px){body[data-touch="true"][data-layout="unfolded"]{--dock-base:calc(var(--edge-b) + 76px)}body[data-touch="true"][data-layout="unfolded"] #hint{bottom:calc(var(--dock-base) + var(--dock-height) + 8px)}}
 
-</style></head><body data-hud="simple"><section id="titleScreen" aria-label="게임 메인 화면"><div class="titleGrid"></div><div class="titleOrbit" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#a5d7c6"><circle cx="200" cy="200" r="172" stroke-width="1" stroke-dasharray="3 8"/><circle cx="200" cy="200" r="147" stroke-width="2" stroke-dasharray="120 30 50 40"/><circle cx="200" cy="200" r="111" opacity=".5"/><path d="M200 20L356 110V290L200 380 44 290V110Z" opacity=".4"/><path d="M144 250V132l56 56 56-56v118M169 250v-61l31 31 31-31v61" stroke-width="7" stroke-linejoin="round"/></g></svg></div><div class="titleContent"><div class="titleEyebrow">REAL-TIME SURVIVAL ARENA</div><h1>METAMORPH</h1><p>진화하라. 적응하라. 마지막까지 살아남아라.</p><div class="titleActions"><button id="titlePlay">게임 시작 →</button><button id="titleLab">빌드 연구소</button><button id="installApp">앱 설치</button><a href="./guide.html">게임 가이드</a></div><p>24인 생존전 · 13명의 캐릭터 · 325가지 스킬 변질</p><p id="pwaStatus">설치형 웹앱</p></div><div class="titleVersion">ALPHA 0.9.2 / FIELD OPERATIONS</div></section><div id="installHelp" hidden><div><h2>홈 화면에 설치</h2><p id="installMessage">Chrome 또는 Samsung Internet의 메뉴에서 앱 설치 또는 홈 화면에 추가를 선택하세요.</p><button id="closeInstall">확인</button></div></div><div id="deploymentOverlay" hidden><div><div id="deploymentEmblem" hidden></div><h2 id="deploymentHeading">전장 진입</h2><p id="deploymentText">전장을 준비하고 있습니다</p><div class="deployBar"></div><div id="deploymentCount" hidden>3</div></div></div><div id="supplyReward" hidden><div><strong>희귀 핵 추가 보상</strong> <small id="rewardTimer"></small></div><div id="rewardChoices"></div></div><div id="battleCall" hidden>전투 시작</div><div id="killBanner" hidden><strong id="killTitle"></strong><small id="killDetail"></small></div><canvas id="world"></canvas><div id="top"><span class="liveMark">METAMORPH <small>FIELD OPS</small></span><b id="clock">00:00</b><span id="region">—</span><span id="alive">24/24</span><span id="phase">PHASE 1</span><span id="fps">— FPS</span></div><div id="regionTrait"></div><canvas id="mini" width="256" height="256"></canvas><div id="feed"></div><button id="hudMore" aria-expanded="false">상세 정보</button><button id="skillMode" aria-pressed="false">조준: 직접</button><div id="zoneAlert"></div><div id="evoNotice" hidden><b>스킬 강화 가능!</b><small>눌러서 새로운 효과 선택</small></div><div id="joy" aria-label="이동 조이스틱"><i id="joyKnob"></i></div><div id="zoomControls"><button id="zoomOut" title="카메라 축소 · 넓게 보기">−</button><button id="zoomIn" title="카메라 확대 · 가까이 보기">+</button><button id="stance" title="C · 일반 이동 / 은밀 이동 / 잠복">일반 C</button></div><button id="scan" title="G · 주변 정찰 스캔">정찰 G</button><button id="facility" title="H · 지역 시설 이용">시설 H</button><div id="facilityInfo" hidden></div><div id="intel" aria-live="off"></div><div id="hint">조이스틱으로 이동 · 공격 버튼으로 적 선택</div><div id="hud"><div id="status"><div id="charBadge"></div><div id="statusBody"><b id="name">METAMORPH</b><div id="hp"><i></i></div><span id="stats"></span></div><button id="passiveInfo" aria-label="패시브 설명">P</button></div><div id="combatDock" aria-label="전투 조작"><button id="tactic"><kbd>T</kbd>점멸</button><button id="stop"><kbd>S</kbd>취소</button><div id="skills"></div><div id="combatSide"><button id="guard"><kbd>D</kbd>방어</button><button id="attack"><kbd>A</kbd><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l4 4-13 13-5-5L24 4Z M7 13l12 12 M12 20l-6 6 M4 24l4 4"/></svg><span>공격</span></button></div></div><div id="actions" aria-label="장비와 채집"><button id="loot"><kbd>F</kbd>탐색</button><button id="gear"><kbd>B</kbd>장비</button></div></div>
-<div id="menu" data-stage="select" hidden><div class="lobbyHeader"><div class="lobbyHero"><div class="emblem"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31V9l15 13L35 9v22M12 31V23l8 7 8-7v8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/></svg></div><div><small>생존 액션 · ALPHA 0.9.2</small><h1>METAMORPH</h1><div class="eyebrow">최후의 생존자가 되세요 <span id="layoutMode"></span></div></div></div><div class="stageNav"><button id="stageBack">← 뒤로</button><span id="stageLabel">01 / 캐릭터 선택</span></div><div class="matchTags"><span>24인 개인전</span><span>16개 지역</span><span>최대 20분</span></div><p>자원을 모아 장비를 강화하고, 스킬을 바꾸며 살아남으세요.</p></div><div class="rosterPane"><div class="sectionLabel">1. 캐릭터 선택</div><div id="chars"></div></div><div class="loadoutPane"><div class="loadoutFields"><div class="sectionLabel">2. 준비하기</div><div id="selectedOverview"></div><label class="advancedPrepare" id="basicWeaponLabel">무기 <select id="weapon"></select></label><div class="advancedPrepare" id="weaponPreview"><canvas id="weaponArt" width="120" height="76"></canvas><div><b id="weaponName"></b><p id="weaponDesc"></p></div></div><details class="advancedPrepare" id="advancedLoadout"><summary>고급 설정 (선택)</summary><p><label><input id="autoLootSetting" type="checkbox"> 일반 보급·전리품 자동 채집</label></p><p>전투 성향 <select id="doctrine"></select></p><p>보조 특성 <select id="minor1"></select> <select id="minor2"></select></p><p>전술 스킬 <select id="tacticSelect"></select></p><p id="loadoutDesc"></p><p>시작 지역 <select id="spawn"></select></p><button id="recommendedLoadout" type="button">캐릭터 추천 설정 적용</button></details></div><div class="lobbyFooter"><button id="nextDeploy">출전 준비 →</button><button id="start">전장 진입 <span>→</span></button><button id="prepareLab">빌드 연구소</button><p id="best"></p><p style="display:flex;gap:8px;flex-wrap:wrap"><a href="./guide.html" style="display:inline-block;padding:8px 12px;border:1px solid #56837f;border-radius:6px;color:#b4e9dc;text-decoration:none;background:#142c36">게임 매뉴얼 ↗</a><a href="./guide.html#characters" style="display:inline-block;padding:8px 12px;border:1px solid #796a99;border-radius:6px;color:#dec8fa;text-decoration:none;background:#26233b">캐릭터 도감 ↗</a></p></div></div></div><div id="labEditor" hidden role="dialog" aria-label="빌드 연구소"><div class="labShell"><header><div><small>BUILD LAB / TRAINING</small><h2>빌드 연구소</h2></div><button id="labCancel">닫기 ×</button></header><p>경기 기록에 반영되지 않는 무료 실험입니다. 선택한 빌드로 실제 전투 엔진을 사용합니다.</p><div id="labFields"></div><div class="labBottom"><button id="labPreset">추천 빌드</button><button id="labSave">저장</button><button id="labLoad">불러오기</button><button id="labLaunch">시험 시작 →</button></div><p id="labMessage" aria-live="polite"></p></div></div><div id="labBar" hidden><div id="labMetrics"></div><div class="labTools"><button id="labReset">초기화</button><button id="labCooldown">CD 초기화</button><button id="labTrial">20초 시험</button><button id="labAnalyze">분석</button><button id="labEdit">빌드</button><button id="labExit">나가기</button></div></div><div id="labReport" hidden role="dialog" aria-label="연습 분석"><div class="labShell"><header><div><small>BUILD LAB / ANALYSIS</small><h2>전투 분석</h2></div><button id="labReportClose">닫기 ×</button></header><div id="labReportBody"></div><div class="labBottom"><button id="labRecordA">A 결과 저장</button><button id="labRecordB">B 결과 저장</button><button id="labReportReset">새 실험</button></div><p id="labReportMessage" aria-live="polite"></p></div></div><div id="panel" hidden></div><div id="end" hidden></div><div id="mapOverlay" hidden><canvas id="largeMap" width="512" height="512"></canvas><button id="mapClose">닫기 ×</button></div>
+</style></head><body data-hud="simple"><section id="titleScreen" aria-label="게임 메인 화면"><div class="titleGrid"></div><div class="titleOrbit" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#a5d7c6"><circle cx="200" cy="200" r="172" stroke-width="1" stroke-dasharray="3 8"/><circle cx="200" cy="200" r="147" stroke-width="2" stroke-dasharray="120 30 50 40"/><circle cx="200" cy="200" r="111" opacity=".5"/><path d="M200 20L356 110V290L200 380 44 290V110Z" opacity=".4"/><path d="M144 250V132l56 56 56-56v118M169 250v-61l31 31 31-31v61" stroke-width="7" stroke-linejoin="round"/></g></svg></div><div class="titleContent"><div class="titleEyebrow">REAL-TIME SURVIVAL ARENA</div><h1>METAMORPH</h1><p>진화하라. 적응하라. 마지막까지 살아남아라.</p><div class="titleActions"><button id="titlePlay">게임 시작 →</button><button id="titleLab">빌드 연구소</button><button id="installApp">앱 설치</button><a href="./guide.html">게임 가이드</a></div><p>24인 생존전 · 13명의 캐릭터 · 325가지 스킬 변질</p><p id="pwaStatus">설치형 웹앱</p></div><div class="titleVersion">ALPHA 0.9.3 / FIELD OPERATIONS</div></section><div id="installHelp" hidden><div><h2>홈 화면에 설치</h2><p id="installMessage">Chrome 또는 Samsung Internet의 메뉴에서 앱 설치 또는 홈 화면에 추가를 선택하세요.</p><button id="closeInstall">확인</button></div></div><div id="deploymentOverlay" hidden><div><div id="deploymentEmblem" hidden></div><h2 id="deploymentHeading">전장 진입</h2><p id="deploymentText">전장을 준비하고 있습니다</p><div class="deployBar"></div><div id="deploymentCount" hidden>3</div></div></div><div id="supplyReward" hidden><div><strong>희귀 핵 추가 보상</strong> <small id="rewardTimer"></small></div><div id="rewardChoices"></div></div><div id="battleCall" hidden>전투 시작</div><div id="killBanner" hidden><strong id="killTitle"></strong><small id="killDetail"></small></div><canvas id="world"></canvas><div id="top"><span class="liveMark">METAMORPH <small>FIELD OPS</small></span><b id="clock">00:00</b><span id="region">—</span><span id="alive">24/24</span><span id="phase">PHASE 1</span><span id="fps">— FPS</span></div><div id="regionTrait"></div><canvas id="mini" width="256" height="256"></canvas><div id="feed"></div><button id="hudMore" aria-expanded="false">상세 정보</button><button id="skillMode" aria-pressed="false">조준: 직접</button><div id="zoneAlert"></div><div id="evoNotice" hidden><b>스킬 강화 가능!</b><small>눌러서 새로운 효과 선택</small></div><div id="joy" aria-label="이동 조이스틱"><i id="joyKnob"></i></div><div id="zoomControls"><button id="zoomOut" title="카메라 축소 · 넓게 보기">−</button><button id="zoomIn" title="카메라 확대 · 가까이 보기">+</button><button id="stance" title="C · 일반 이동 / 은밀 이동 / 잠복">일반 C</button></div><button id="scan" title="G · 주변 정찰 스캔">정찰 G</button><button id="facility" title="H · 지역 시설 이용">시설 H</button><div id="facilityInfo" hidden></div><div id="intel" aria-live="off"></div><div id="hint">조이스틱으로 이동 · 공격 버튼으로 적 선택</div><div id="hud"><div id="status"><div id="charBadge"></div><div id="statusBody"><b id="name">METAMORPH</b><div id="hp"><i></i></div><span id="stats"></span></div><button id="passiveInfo" aria-label="패시브 설명">P</button></div><div id="combatDock" aria-label="전투 조작"><button id="tactic"><kbd>T</kbd>점멸</button><button id="stop"><kbd>S</kbd>취소</button><div id="skills"></div><div id="combatSide"><button id="guard"><kbd>D</kbd>방어</button><button id="attack"><kbd>A</kbd><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l4 4-13 13-5-5L24 4Z M7 13l12 12 M12 20l-6 6 M4 24l4 4"/></svg><span>공격</span></button></div></div><div id="actions" aria-label="장비와 채집"><button id="loot"><kbd>F</kbd>탐색</button><button id="gear"><kbd>B</kbd>장비</button></div></div>
+<div id="menu" data-stage="select" hidden><div class="lobbyHeader"><div class="lobbyHero"><div class="emblem"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31V9l15 13L35 9v22M12 31V23l8 7 8-7v8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/></svg></div><div><small>생존 액션 · ALPHA 0.9.3</small><h1>METAMORPH</h1><div class="eyebrow">최후의 생존자가 되세요 <span id="layoutMode"></span></div></div></div><div class="stageNav"><button id="stageBack">← 뒤로</button><span id="stageLabel">01 / 캐릭터 선택</span></div><div class="matchTags"><span>24인 개인전</span><span>16개 지역</span><span>최대 20분</span></div><p>자원을 모아 장비를 강화하고, 스킬을 바꾸며 살아남으세요.</p></div><div class="rosterPane"><div class="sectionLabel">1. 캐릭터 선택</div><div id="chars"></div></div><div class="loadoutPane"><div class="loadoutFields"><div class="sectionLabel">2. 준비하기</div><div id="selectedOverview"></div><label class="advancedPrepare" id="basicWeaponLabel">무기 <select id="weapon"></select></label><div class="advancedPrepare" id="weaponPreview"><canvas id="weaponArt" width="120" height="76"></canvas><div><b id="weaponName"></b><p id="weaponDesc"></p></div></div><details class="advancedPrepare" id="advancedLoadout"><summary>고급 설정 (선택)</summary><p><label><input id="autoLootSetting" type="checkbox"> 일반 보급·전리품 자동 채집</label></p><p>전투 성향 <select id="doctrine"></select></p><p>보조 특성 <select id="minor1"></select> <select id="minor2"></select></p><p>전술 스킬 <select id="tacticSelect"></select></p><p id="loadoutDesc"></p><p>시작 지역 <select id="spawn"></select></p><button id="recommendedLoadout" type="button">캐릭터 추천 설정 적용</button></details></div><div class="lobbyFooter"><button id="nextDeploy">출전 준비 →</button><button id="start">전장 진입 <span>→</span></button><button id="prepareLab">빌드 연구소</button><p id="best"></p><p style="display:flex;gap:8px;flex-wrap:wrap"><a href="./guide.html" style="display:inline-block;padding:8px 12px;border:1px solid #56837f;border-radius:6px;color:#b4e9dc;text-decoration:none;background:#142c36">게임 매뉴얼 ↗</a><a href="./guide.html#characters" style="display:inline-block;padding:8px 12px;border:1px solid #796a99;border-radius:6px;color:#dec8fa;text-decoration:none;background:#26233b">캐릭터 도감 ↗</a></p></div></div></div><div id="labEditor" hidden role="dialog" aria-label="빌드 연구소"><div class="labShell"><header><div><small>BUILD LAB / TRAINING</small><h2>빌드 연구소</h2></div><button id="labCancel">닫기 ×</button></header><p>경기 기록에 반영되지 않는 무료 실험입니다. 선택한 빌드로 실제 전투 엔진을 사용합니다.</p><div id="labFields"></div><div class="labBottom"><button id="labPreset">추천 빌드</button><button id="labSave">저장</button><button id="labLoad">불러오기</button><button id="labLaunch">시험 시작 →</button></div><p id="labMessage" aria-live="polite"></p></div></div><div id="labBar" hidden><div id="labMetrics"></div><div class="labTools"><button id="labReset">초기화</button><button id="labCooldown">CD 초기화</button><button id="labTrial">20초 시험</button><button id="labAnalyze">분석</button><button id="labEdit">빌드</button><button id="labExit">나가기</button></div></div><div id="labReport" hidden role="dialog" aria-label="연습 분석"><div class="labShell"><header><div><small>BUILD LAB / ANALYSIS</small><h2>전투 분석</h2></div><button id="labReportClose">닫기 ×</button></header><div id="labReportBody"></div><div class="labBottom"><button id="labRecordA">A 결과 저장</button><button id="labRecordB">B 결과 저장</button><button id="labReportReset">새 실험</button></div><p id="labReportMessage" aria-live="polite"></p></div></div><div id="panel" hidden></div><div id="end" hidden></div><div id="mapOverlay" hidden><canvas id="largeMap" width="512" height="512"></canvas><button id="mapClose">닫기 ×</button></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), W=640, REGION=W/4, NAV=W/2, BINS=W/16, VISION=18, FOG_CELL=8, FOG_N=W/8, N=24, LIMIT=1200, TAU=Math.PI*2;
@@ -1606,8 +1606,8 @@ else{spin=energy*(ult?.65:.30);recoil=.08*post}
 }else if(p.guard>elapsed){phase='guard';family='guard';energy=.8;open=.16;attack=0}
 else if(p.action){phase='work';family='summon';energy=.45+.2*Math.sin(now*9);open=.07;attack=0}
 else if(p.alive&&(p.cast?.kind==='basic'||p.cast?.kind==='cover'||now<(p.basicReleaseAt??-100)+.23)){let pre=p.cast?.kind==='basic'||p.cast?.kind==='cover',style=weapons[p.weapon].style;phase=pre?'basicWindup':'basicRelease';age=pre?clamp((now-(p.swingAt??now))/Math.max(.001,p.cast.end-(p.swingAt??now)),0,1):clamp((now-p.basicReleaseAt)/.23,0,1);let strength=pre?easeMotion(age):1-easeMotion(age);attack=pre?age:strength;energy=strength;family=['slash','great','dagger'].includes(style)?'slash':style==='thrust'||style==='fist'||style==='bash'?'slam':'shot';if(family==='slash')theta=ang+(pre?-1.02:1.10)*strength;else if(family==='shot')recoil=pre?.07*strength:.29*strength;else open=(pre?.07:.27)*strength}
-let shrink=1-easeMotion(death)*.36,pre=phase==='windup'||phase==='basicWindup',post=phase==='release'||phase==='basicRelease',lunge=(pre?-.10:post?.13:0)*energy*(ult?1.3:1),walk=p.alive&&p.goal&&!p.cast&&!p.action&&dist(p,p.goal)>.15?Math.sin(now*13+p.id*.7):0,stretch=1+(post?.12:pre?-.09:0)*energy,wide=1+(pre?.08:post?-.06:0)*energy;
-return {ang,theta,phase,family,energy,age,ult,open,recoil,spin,attack,hit,death,shrink,stretch,wide,walk,shiftX:(Math.cos(ang)*lunge-(p.hitMotionDX||0)*hit*.13)*r,shiftY:(Math.sin(ang)*lunge-(p.hitMotionDY||0)*hit*.13+walk*.027)*r}}
+let shrink=1-easeMotion(death)*.36,pre=phase==='windup'||phase==='basicWindup',post=phase==='release'||phase==='basicRelease',lunge=(pre?-.10:post?.13:0)*energy*(ult?1.3:1),walking=!!(p.alive&&!p.cast&&!p.action&&Number.isFinite(p.px)&&Math.hypot(p.x-p.px,p.y-p.py)>.004&&Math.hypot(p.x-p.px,p.y-p.py)<1),walk=walking?Math.sin((p.moved||0)*1.9):0,stretch=1+(post?.12:pre?-.09:0)*energy,wide=1+(pre?.08:post?-.06:0)*energy;
+return {ang,theta,phase,family,energy,age,ult,open,recoil,spin,attack,hit,death,shrink,stretch,wide,walk,walking,shiftX:(Math.cos(ang)*lunge-(p.hitMotionDX||0)*hit*.13)*r,shiftY:(Math.sin(ang)*lunge-(p.hitMotionDY||0)*hit*.13+Math.abs(walk)*.012)*r}}
 function tokenPath(g,pts,fill,stroke,lw=.045){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
 function tokenArc(g,r,a,b,c,w){g.beginPath();g.arc(0,0,r,a,b);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
 function tokenCircle(g,r,fill,stroke,lw=.045){g.beginPath();g.arc(0,0,r,0,TAU);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
@@ -1686,24 +1686,45 @@ function drawToken(g,p,a,r,pose,own){
  g.save();g.translate(a.x+pose.shiftX,a.y+pose.shiftY);g.scale(sz,sz);g.lineJoin='round';g.lineCap='round';
  g.fillStyle='#080e1666';g.beginPath();g.ellipse(0,.06,.61,.20,0,0,TAU);g.fill();
  const hip=L(-.05,0,.96),neck=L(.04,0,1.50),head=L(.075,0,1.80);
- // Legs are continuous round-ended strokes, joined at one hip (no pelvis or shoes).
- // Fixed segment lengths in screen space keep the silhouette readable at every facing angle.
+ // Walk from actual travel distance: alternating forward/back steps, not sideways dancing.
  for(const d of [-1,1]){
-   const step=gait*d,lean=Math.cos(ang)*gait*.18;
-   const thigh=d*(.28+.17*step)+lean,shin=d*(.18-.15*step)+lean;
-   const knee={x:hip.x+Math.sin(thigh)*.51,y:hip.y+Math.cos(thigh)*.51};
+   const swing=gait*d,forward=Math.cos(ang),stride=pose.walking?.22*swing*forward:0;
+   const hipX=hip.x+d*.045,thigh=d*.23+stride,shin=d*.15+stride*.72;
+   const knee={x:hipX+Math.sin(thigh)*.51,y:hip.y+Math.cos(thigh)*.51};
    const foot={x:knee.x+Math.sin(shin)*.52,y:knee.y+Math.cos(shin)*.52};
-   stickStroke(g,[hip,knee,foot],.15,color);
+   stickStroke(g,[{x:hipX,y:hip.y},knee,foot],.15,color);
  }
+
  // One line from pelvis to neck; no armor, facial features, clothing, or torso panel.
  stickLine(g,hip,neck,.16,color);
  // The tiny shoulder connector disappears into the arm roots.
- stickLine(g,L(.04,-stickWidth(p),1.50),L(.04,stickWidth(p),1.50),.15,color);
+ stickLine(g,{x:neck.x-.09,y:neck.y},{x:neck.x+.09,y:neck.y},.15,color);
  stickLine(g,neck,head,.15,color);
  g.beginPath();g.arc(head.x,head.y,.235,0,TAU);g.fillStyle=color;g.fill();
  g.strokeStyle='#111922';g.lineWidth=.045;g.stroke();
+ drawClassAccent(g,p,head,neck,hip,pose);
  if(pose.hit>0){g.globalAlpha*=pose.hit*.45;g.fillStyle='#fff4e0';g.beginPath();g.arc(head.x,head.y,.215,0,TAU);g.fill()}
  g.restore();
+}
+// Sparse profession details, never a full armor or clothing silhouette.
+function drawClassAccent(g,p,h,n,hip,pose){
+ const dir=Math.cos(pose.ang)>=0?1:-1,light='#f2e8d6',ln=(pts,w,c)=>stickStroke(g,pts,w,c),pt=(x,y)=>({x:h.x+x*dir,y:h.y+y});
+ g.save();
+ switch(p.char){
+ case 0:ln([pt(-.19,-.04),pt(.19,-.04)],.075,'#e5c79b');ln([{x:n.x-dir*.12,y:n.y+.06},{x:hip.x-dir*.33,y:hip.y+.16}],.075,'#b99069');break;
+ case 1:g.strokeStyle='#e6d6ff';g.lineWidth=.055;g.beginPath();g.arc(h.x,h.y,.30,-2.65,-.5);g.stroke();break;
+ case 2:ln([pt(-.12,-.28),pt(.12,-.28)],.055,'#f7e8ad');ln([pt(0,-.34),pt(0,-.21)],.055,'#f7e8ad');break;
+ case 3:ln([pt(-.17,.07),pt(.18,.07)],.11,'#334a31');g.fillStyle='#c7f4a0';g.fillRect(hip.x-.10,hip.y-.16,.20,.16);break;
+ case 4:ln([pt(-.18,-.04),pt(.19,-.04)],.095,'#d6efff');break;
+ case 5:ln([{x:n.x-.25,y:n.y+.09},{x:n.x+.25,y:n.y+.09}],.13,'#b9c8ca');break;
+ case 6:ln([pt(-.18,-.09),pt(.16,-.09)],.065,'#ffe0a0');ln([{x:n.x-dir*.08,y:n.y},{x:n.x-dir*.43,y:n.y+.30}],.09,'#ed7f3f');break;
+ case 7:ln([{x:n.x-.15,y:n.y},{x:n.x+.15,y:n.y}],.10,'#423354');ln([{x:n.x-dir*.10,y:n.y},{x:n.x-dir*.45,y:n.y+.20}],.095,'#d0a9ff');break;
+ case 8:ln([pt(-.17,-.04),pt(.04,-.13),pt(-.02,.02),pt(.17,-.06)],.065,'#edffff');break;
+ case 9:ln([{x:n.x-dir*.22,y:n.y+.01},{x:hip.x-dir*.29,y:hip.y+.05}],.13,'#96734b');for(let i=0;i<3;i++)ln([{x:n.x-dir*(.16+i*.08),y:n.y-.14},{x:n.x-dir*(.20+i*.08),y:n.y+.10}],.045,light);break;
+ case 10:ln([{x:n.x-.15,y:n.y+.07},{x:n.x+.15,y:n.y+.07}],.08,'#ffc0d5');break;
+ case 11:g.strokeStyle='#f4ffff';g.lineWidth=.055;g.beginPath();g.moveTo(h.x,h.y-.13);g.lineTo(h.x+.11,h.y);g.lineTo(h.x,h.y+.13);g.lineTo(h.x-.11,h.y);g.closePath();g.stroke();break;
+ case 12:ln([pt(-.21,-.065),pt(.20,-.065)],.11,'#26313d');ln([pt(.02,-.065),pt(.17,-.065)],.075,'#fff1a5');ln([{x:n.x-dir*.08,y:n.y},{x:n.x-dir*.39,y:n.y+.28}],.09,'#b4bc89');break;
+ }g.restore();
 }
 function drawOperative(p,a,r,pose=operativePose(p,r)){drawToken(ctx,p,a,r,pose,p===me)}
 function drawDashVisual(p,r){let d=p.dashVisual,t=d?(visualTime()-d.at)/.31:2;if(!d||t<0||t>=1)return;let count=Math.min(5,Math.max(2,Math.ceil(Math.hypot(d.tx-d.x,d.ty-d.y))));for(let j=0;j<count;j++){let u=(j+.2)/count,q={x:d.x+(d.tx-d.x)*u,y:d.y+(d.ty-d.y)*u};if(!groundSight(me,q)||!onScreen(q.x,q.y,2))continue;let a=screen(q.x,q.y);ctx.save();ctx.translate(a.x,a.y);ctx.rotate(d.angle);ctx.globalAlpha=(1-t)*(.12+.15*u);ctx.fillStyle=C[p.char].color;ctx.beginPath();ctx.ellipse(-r*.2,0,r*.86,r*.55,0,0,TAU);ctx.fill();ctx.restore()}}
@@ -1845,68 +1866,57 @@ function gripInBoth(v,a,b,rad){
  let q1={x:mx-dy/d*h,y:my+dx/d*h},q2={x:mx+dy/d*h,y:my-dx/d*h};
  return Math.hypot(v.x-q1.x,v.y-q1.y)<Math.hypot(v.x-q2.x,v.y-q2.y)?q1:q2;
 }
+// Screen-space two-link IK: fixed segment lengths and elbows below the shoulder.
 function bendArm(s,h,r,d,ang){
- const upper=.43*r,lower=.47*r;let dx=h.x-s.x,dy=h.y-s.y,len=Math.hypot(dx,dy);
- if(len<.08*r){dx=Math.cos(ang)*.08*r;dy=Math.sin(ang)*.08*r;len=.08*r}
- let dist=Math.min(.88*r,Math.max(.08*r,len)),ux=dx/len,uy=dy/len;
- h.x=s.x+ux*dist;h.y=s.y+uy*dist;
- const mid=(upper*upper-lower*lower+dist*dist)/(2*dist),height=Math.sqrt(Math.max(0,upper*upper-mid*mid));
- const outward={x:-Math.sin(ang)*d,y:Math.cos(ang)*d};
- let nx=-uy,ny=ux;if(nx*outward.x+ny*outward.y<0){nx=-nx;ny=-ny}
+ const u=.43*r,l=.47*r,dx=h.x-s.x,dy=h.y-s.y,len=Math.hypot(dx,dy),D=clamp(len,.05*r,.899*r),ux=len>1e-8?dx/len:0,uy=len>1e-8?dy/len:1;
+ h.x=s.x+ux*D;h.y=s.y+uy*D;
+ const mid=(u*u-l*l+D*D)/(2*D),height=Math.sqrt(Math.max(0,u*u-mid*mid));
+ let nx=-uy,ny=ux;if(nx*d*.55+ny*.85<0){nx=-nx;ny=-ny}
  return {shoulder:s,elbow:{x:s.x+ux*mid+nx*height,y:s.y+uy*mid+ny*height}};
 }
 function handRig(p,r,pose){
- const style=weapons[p.weapon].style,e=pose.energy,ang=pose.ang,w=stickWidth(p);
- const pre=pose.phase==='windup'||pose.phase==='basicWindup'?e:0,post=pose.phase==='release'||pose.phase==='basicRelease'?e:0;
- const turn=(x,y,t=ang)=>armRotate(x*r,y*r,t);
- const shoulder=d=>turn(.04,d*w),s1=shoulder(1),s2=shoulder(-1),max=.88*r;
- let theta=pose.theta,side=w+.20,main=turn(.52+pose.walk*.07,side),off=turn(.52-pose.walk*.07,-side);
- let f=pose.family;
- if(f==='guard'||f==='heal'||f==='recall'){main=turn(.63,.43);off=turn(.63,-.43);theta=ang-.12*e}
- else if(['cast','ritual','scan','summon'].includes(f)){main=turn(.48+.12*post,side);off=turn(.52+.30*e,-side+.23*e)}
- else if(f==='slash'||f==='slam'){const swing=clamp(Math.atan2(Math.sin(theta-ang),Math.cos(theta-ang)),-1.25,1.25);theta=ang+swing;main=turn(.51+.22*post-.19*pre,side,ang+swing*.32);off=turn(.49-.12*pre,-side)}
- else if(f==='shot'){main=turn(.65-.18*post,.42);off=turn(.60,-.43);theta=ang}
- else if(f==='dash'){main=turn(.52+.22*post,side);off=turn(.52-.20*pre,-side)}
- if(pose.death>0){main=turn(.28,side);off=turn(.28,-side);theta=ang}
- let sz=0,weapon=null;
- if(style==='fist'){
-   const alt=(Math.floor((p.swingAt??0)/Math.max(.01,weapons[p.weapon].period))%2+2)%2===1;
-   if(f==='slam'||f==='slash'||f==='shot'){main=turn(.52+(alt?-.15:.30)*post-.12*pre,side);off=turn(.52+(alt?.30:-.15)*post-.12*pre,-side)}
-   main=armDisk(main,s1,max);off=armDisk(off,s2,max);
- }else{
+ const style=weapons[p.weapon].style,e=pose.energy||0,ang=pose.ang,dir=Math.cos(ang)>=0?1:-1,walk=pose.walk||0;
+ const pre=/windup/i.test(pose.phase)?e:0,post=/release/i.test(pose.phase)?e:0,active=pose.phase!=='idle'&&pose.phase!=='work';
+ const center=stickLocal(.04,0,1.50,ang),root={x:center.x*r,y:center.y*r},max=.895*r;
+ const pos=(x,y)=>({x:root.x+x*r,y:root.y+y*r});
+ const s1=pos(dir*.09,0),s2=pos(-dir*.09,0);
+ let main=pos(dir*(.30+.035*walk),.855),off=pos(-dir*(.31+.035*walk),.855);
+ const aimAng=Math.atan2(Math.sin(ang)*.65,Math.cos(ang));
+ let theta=dir>0?.65:Math.PI-.65,sz=0,weapon=null;
+ const two=['bullet','sniper','arrow','great','thrust'].includes(style),f=pose.family;
+ if(active&&(f==='slash'||f==='slam')){
+   const a=aimAng+dir*(-.9*pre+.60*post);theta=a;
+   main=pos(Math.cos(a)*(.60+.23*post),.37+Math.sin(a)*.35);off=pos(-dir*.31,.83);
+ }else if(active&&f==='shot'){theta=aimAng;main=pos(dir*(.50-.10*post),.51);off=pos(dir*.58,.53);}
+ else if(active&&['guard','heal','recall','cast','ritual','scan','summon'].includes(f)){main=pos(dir*.64,.49);off=pos(-dir*.65,.46);theta=dir>0?-.65:Math.PI+.65;}
+ else if(active&&f==='dash'){main=pos(dir*.40,.79);off=pos(-dir*.42,.80);}
+ if(style==='fist'){main=armDisk(main,s1,max);off=armDisk(off,s2,max);}
+ else{
    sz=r*(style==='arrow'?1.64:style==='great'?1.76:style==='thrust'?1.62:style==='sniper'?1.94:style==='bullet'?1.39:style==='dagger'?1.08:1.34);
    const unit=sz/32,grip=GRIP_POINTS[style]||[-8,0];
-   if(style==='arrow'||style==='bullet'||style==='sniper'){
-     theta=ang;const second=style==='arrow'?[-5-Math.sin(pose.attack*Math.PI)*5,0]:[6,-4];
+   if(two){
+     if(['arrow','bullet','sniper'].includes(style))theta=active&&f==='shot'?aimAng:dir>0?.30:Math.PI-.30;
+     else if(!active)theta=dir>0?.85:Math.PI-.85;
+     const second=style==='arrow'?[-5-Math.sin((pose.attack||0)*Math.PI)*5,0]:style==='sniper'||style==='bullet'?[6,-4]:style==='great'?[-14,0]:[-3,0];
      const delta=armRotate((second[0]-grip[0])*unit,(second[1]-grip[1])*unit,theta);
-     main=gripInBoth(turn(.63-.17*post,.30),s1,{x:s2.x-delta.x,y:s2.y-delta.y},max);
+     main=gripInBoth(pos(dir*(.32-.08*post),active?.58:.80),s1,{x:s2.x-delta.x,y:s2.y-delta.y},max);
      off={x:main.x+delta.x,y:main.y+delta.y};
-   }else main=armDisk(main,s1,max);
-   const delta=armRotate(grip[0]*unit,grip[1]*unit,theta);
-   weapon={x:main.x-delta.x,y:main.y-delta.y};
+   }else{main=armDisk(main,s1,max);off=armDisk(off,s2,max)}
+   const delta=armRotate(grip[0]*unit,grip[1]*unit,theta);weapon={x:main.x-delta.x,y:main.y-delta.y};
  }
- if(style!=='arrow'&&style!=='bullet'&&style!=='sniper')off=armDisk(off,s2,max);
- main={...main,angle:style==='fist'?ang:theta,scale:style==='fist'?1.08:1};
- off={...off,angle:style==='arrow'||style==='bullet'||style==='sniper'?theta:ang,scale:style==='fist'?1.08:1};
- const mainArm=bendArm(s1,main,r,1,ang),offArm=bendArm(s2,off,r,-1,ang);
- // Keep the weapon grip exactly attached after the joint solve.
- if(weapon){const grip=GRIP_POINTS[style]||[-8,0],d=armRotate(grip[0]*sz/32,grip[1]*sz/32,theta);weapon={x:main.x-d.x,y:main.y-d.y}}
- return {style,theta,sz,weapon,main,off,mainArm,offArm};
+ const mainArm=bendArm(s1,main,r,dir,ang),offArm=bendArm(s2,off,r,-dir,ang);
+ if(weapon){const grip=GRIP_POINTS[style]||[-8,0],delta=armRotate(grip[0]*sz/32,grip[1]*sz/32,theta);weapon={x:main.x-delta.x,y:main.y-delta.y}}
+ return {style,theta,sz,weapon,main,off,mainArm,offArm,two};
 }
 function drawWeapon(p,a,r,pose=operativePose(p,r)){
- const rig=handRig(p,r,pose),color=STICK_COLORS[p.char],height=1.18*r;
+ const rig=handRig(p,r,pose),color=STICK_COLORS[p.char];
  ctx.save();ctx.translate(a.x+pose.shiftX,a.y+pose.shiftY);ctx.scale(pose.shrink,pose.shrink);
- const P=(q,z)=>stickProject(q.x/r,q.y/r,z);
- // Identical colors and stroke widths for both arm segments; no joints, gloves, or floating nodes.
- const pair=[[rig.main,rig.mainArm],[rig.off,rig.offArm]].sort((a,b)=>a[1].shoulder.y-b[1].shoulder.y);
- for(const [h,arm] of pair){
-   ctx.save();ctx.scale(r,r);stickStroke(ctx,[P(arm.shoulder,1.50),P(arm.elbow,1.32),P(h,1.18)],.15,color);ctx.restore();
+ const P=q=>({x:q.x/r,y:q.y/r});
+ for(const [h,arm] of [[rig.off,rig.offArm],[rig.main,rig.mainArm]]){
+   ctx.save();ctx.scale(r,r);stickStroke(ctx,[P(arm.shoulder),P(arm.elbow),P(h)],.145,color);ctx.restore();
  }
- if(rig.weapon){ctx.save();ctx.translate(0,-height);ctx.scale(1,STICK_PERSPECTIVE);ctx.translate(rig.weapon.x,rig.weapon.y);ctx.rotate(rig.theta);weaponArt(ctx,rig.style,rig.sz,C[p.char].color,pose.attack);ctx.restore()}
- // Same-color small rounded ends only where a weapon is held, preserving the grip.
- if(rig.weapon){for(const h of (['arrow','bullet','sniper'].includes(rig.style)?[rig.main,rig.off]:[rig.main])){
-   const q=P(h,1.18);ctx.beginPath();ctx.arc(q.x*r,q.y*r,r*.073,0,TAU);ctx.fillStyle=color;ctx.fill();
- }}
+ if(rig.weapon){ctx.save();ctx.translate(rig.weapon.x,rig.weapon.y);ctx.rotate(rig.theta);weaponArt(ctx,rig.style,rig.sz,C[p.char].color,pose.attack);ctx.restore()}
+ if(rig.weapon)for(const h of rig.two?[rig.main,rig.off]:[rig.main]){ctx.beginPath();ctx.arc(h.x,h.y,r*.072,0,TAU);ctx.fillStyle=color;ctx.fill()}
  ctx.restore();
 }
 function drawShot(s){let a=screen(s.x,s.y),t=clamp(s.t/s.life,0,1);ctx.save();ctx.globalAlpha=s.projectile?1:1-t;ctx.translate(a.x,a.y);ctx.strokeStyle=s.c;ctx.fillStyle=s.c;let angle=s.projectile?Math.atan2(s.vy,s.vx):Math.atan2(s.ty-s.y,s.tx-s.x),d=s.projectile?0:Math.hypot(s.tx-s.x,s.ty-s.y)*scale;ctx.rotate(angle);if(s.projectile){let len=s.style==='sniper'?34:s.style==='bullet'?24:s.style==='arrow'?18:12;ctx.lineWidth=s.style==='bullet'||s.style==='sniper'?2:3;ctx.beginPath();ctx.moveTo(-len,0);ctx.lineTo(0,0);ctx.stroke();if(s.style==='orb'||s.style==='rune'){ring(0,0,s.style==='rune'?6:5,'#e7f9ff',s.c);if(s.style==='rune'){ctx.strokeRect(-7,-7,14,14)}}else{ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(-3,-3);ctx.lineTo(-3,3);ctx.closePath();ctx.fill()}}else if(['slash','great','dagger'].includes(s.style)){let r=Math.max(18,d),w=s.style==='great'?1.3:s.style==='dagger'?.4:.85;ctx.lineWidth=s.style==='great'?8:4;ctx.beginPath();ctx.arc(0,0,r,-w+t*.45,w+t*.45);ctx.stroke();ctx.strokeStyle='#f7f7e7';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(0,0,r+3,-w+t*.45,w+t*.45);ctx.stroke()}else if(s.style==='sniper'){ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(d,0);ctx.stroke();ctx.strokeStyle='#fff4d0';ctx.lineWidth=1;ctx.stroke()}else if(s.style==='thrust'){ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(d+8,0);ctx.stroke()}else{for(let i=0;i<(s.style==='fist'?2:1);i++)ring(d,i?5:-4,8+13*t,s.c,null)}ctx.restore()}
