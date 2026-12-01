@@ -1,4 +1,4 @@
-const VERSION='metamorph-v0.8.2.1', ROOT=new URL('./',self.location.href);
+const VERSION='metamorph-v0.8.3', ROOT=new URL('./',self.location.href);
 const ASSETS=['index.html','guide.html','manifest.webmanifest','icon.svg','icon-maskable.svg'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(VERSION);await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('metamorph-v')&&name!==VERSION)await caches.delete(name);await self.clients.claim();})()));
