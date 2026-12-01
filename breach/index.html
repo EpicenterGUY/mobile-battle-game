@@ -136,6 +136,10 @@ function weaponPose(a){const def=RIGS[a.hero],face=a.face||1,b=bodyPose(a),st=ST
  // Find a reachable vertical interval for both grip points with the same rigid transform.
  let best=null;for(let n=0;n<=8;n++){const sx=desiredX-n*1.5*down;let low=-Infinity,high=Infinity;for(const g of grips){const dx=(g.p.x-ex-b.lean)*face+sx-g.shoulder,dy=g.p.y-ey-sh;if(Math.abs(dx)>g.reach){low=1;high=0;break;}const ry=Math.sqrt(g.reach*g.reach-dx*dx);low=Math.max(low,-ry-dy);high=Math.min(high,ry-dy);}if(low>high)continue;const sy=clamp(desiredY,low,high),cost=Math.abs(sx-desiredX)*2+Math.abs(sy-desiredY)*3;if(!best||cost<best.cost)best={sx,sy,cost};}
  shiftX=face*(best?best.sx:desiredX);shiftY=best?best.sy:desiredY;}
+ // A hanging arm is the default for near-vertical shooting, rather than a forward thrust.
+ const hang=(!melee&&a.reload<=0)?clamp((uy-.70)/.28,0,1)*ready:0;
+ if(hang>0){const rearRaw=raw(...def.rear),frontRaw=def.front?raw(...def.front):rearRaw,tipRaw=raw(def.tip),anchor=def.front?frontRaw:rearRaw;const gx=def.front?12:10.5,gy=sh+(def.front?22:24);let sx=face*gx+b.lean-(anchor.x-ex),sy=gy-(anchor.y-ey);const points=[{p:rearRaw,shoulder:1.5,reach:25}];if(def.front)points.push({p:frontRaw,shoulder:-1.5,reach:27});let lo=-Infinity,hi=Infinity;for(const g of points){const dx=(g.p.x-ex+sx-b.lean)*face-g.shoulder,dy=g.p.y-ey-sh,limit=Math.sqrt(Math.max(0,g.reach*g.reach-dx*dx));lo=Math.max(lo,-limit-dy);hi=Math.min(hi,limit-dy);}if(a.ground)hi=Math.min(hi,-5-(tipRaw.y-ey));if(lo<=hi){sy=clamp(sy,lo,hi);shiftX=lerp(shiftX,sx,hang);shiftY=lerp(shiftY,sy,hang);}}
+
 
  const point=(x,y=0)=>{const v=raw(x,y);return{x:v.x-ex+shiftX,y:v.y-ey+shiftY};};const rear=point(...def.rear),swingArm=Math.sin(a.walk+Math.PI)*b.stride*(1-ready)*GAIT[a.hero][4],airReach=a.ground?0:Math.max(0,-b.air)*4+Math.max(0,b.air)*2,settle=a.landPose>0?Math.sin(Math.PI*a.landPose/.16):0;
  let front=def.front?point(def.front[0]-Math.sin(load*Math.PI)*6,def.front[1]+Math.sin(load*Math.PI)*5):a.hero===3?{x:b.lean+face*(lerp(7,15,ready)+(cast?cast[4]*castAmp*.65:0)),y:sh+lerp(17,9,ready)-(a.guard>0?6:0)}:a.hero===6?{x:b.lean+face*(lerp(-2,-7+12*Math.sin(t*Math.PI),ready)+swingArm*6),y:sh+17-(cast?cast[4]*castAmp:0)}:{x:b.lean+face*(4+swingArm*8+castAmp*5),y:sh+21-Math.abs(swingArm)*6-(cast?cast[4]*castAmp:0)};
@@ -143,8 +147,8 @@ function weaponPose(a){const def=RIGS[a.hero],face=a.face||1,b=bodyPose(a),st=ST
  if(!def.front&&![3,5,6].includes(a.hero)){const relax={x:b.lean+face*(3+swingArm*10+airReach+settle*2),y:sh+21-Math.abs(swingArm)*6-airReach-settle*4};const support=point(def.rear[0]+4,def.rear[1]+4);const assist=a.reload>0?Math.sin(load*Math.PI):ready*.42;front={x:lerp(relax.x,support.x,assist),y:lerp(relax.y,support.y,assist)-(cast?cast[4]*castAmp*.65:0)};}
  if(a.hero===3||a.hero===6){front.x+=face*airReach*.6;front.y-=airReach+settle*2;}
  if(a.reload>0&&a.flash<=0&&a.hero!==3){const loc={pump:[18-7*rp.out,5],core:[24,3+5*rp.out],bolt:[15+9*rp.out,-5],mag:[19,5+8*rp.out],pistol:[10,5+8*rp.out],tank:[15,5+6*rp.out],clock:[18,3+5*rp.out]}[rp.type];if(loc){const v=point(...loc);front={x:lerp(front.x,v.x,rp.env),y:lerp(front.y,v.y,rp.env)};}}
- if(!def.front&&down>.05&&![3,5,6].includes(a.hero)&&a.reload<=0){const balance={x:b.lean+face*2,y:sh+13};front={x:lerp(front.x,balance.x,down*.82),y:lerp(front.y,balance.y,down*.82)};}const ax=b.lean-face*1.5,ay=sh,fd=Math.hypot(front.x-ax,front.y-ay);if((!def.front||a.reload>0)&&fd>25){front.x=ax+(front.x-ax)*25/fd;front.y=ay+(front.y-ay)*25/fd;}
- return {angle,ux,uy,flip:face,sh,ox:ox-ex+shiftX,oy:oy-ey+shiftY,recoil,load,rp,point,rear,front,def,body:b,ready};}
+ if(!def.front&&down>.05&&![3,5,6].includes(a.hero)&&a.reload<=0){const balance={x:b.lean-face*3,y:sh+22};front={x:lerp(front.x,balance.x,down*.82),y:lerp(front.y,balance.y,down*.82)};}const ax=b.lean-face*1.5,ay=sh,fd=Math.hypot(front.x-ax,front.y-ay);if((!def.front||a.reload>0)&&fd>25){front.x=ax+(front.x-ax)*25/fd;front.y=ay+(front.y-ay)*25/fd;}
+ return {angle,ux,uy,flip:face,sh,ox:ox-ex+shiftX,oy:oy-ey+shiftY,recoil,load,rp,point,rear,front,def,body:b,ready,hang};}
 function muzzle(a){const p=weaponPose(a),v=p.point(p.def.tip);return{x:a.x+v.x,y:a.y+v.y};}
 function fire(a,angle,n,speed,life,color,explosive=false,extra={}){syncFacing(a);a.flash=.075;let m=muzzle(a);const x=a.x,y=a.y+bodyPose(a).sh;if(!clearLine(x,y,m.x,m.y))m={x,y};shots.push({a,x:m.x,y:m.y,px:m.x,py:m.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,n,life,color,explosive,...extra,evolution:a.visualCast,seen:new Set()});burst(m.x,m.y,color,2);}
 function startDashStrike(a,r,n,opt={},bleed=false){a.dashStrike={until:elapsed+a.dash+.025,r,n,opt,bleed,angle:a.angle,seen:new Set(),lastFX:elapsed};dashStrikeTick(a);}
@@ -436,7 +440,7 @@ function drawActor(a,alpha){
  stickStroke(lean,sh,lean,head+8,ink,4.1);drawSuitDetail(a,lean,sh,hipX,hip,ink);
  // Off-hand grips the fore-end; trigger hand remains on the grip.
  const rear=rig.rear,front=rig.front;
- drawArm(lean-rig.flip*1.5,sh,front.x,front.y,rig.flip,far,3.8,!rig.def.front&&a.hero!==3&&a.hero!==5&&a.hero!==6,rig.def.front?clamp((rig.uy-.5)/.5,0,1):0);
+ drawArm(lean-rig.flip*1.5,sh,front.x,front.y,rig.flip,far,3.8,!rig.def.front&&a.hero!==3&&a.hero!==5&&a.hero!==6,rig.def.front?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)?rig.hang:0));
  drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,clamp((rig.uy-.5)/.5,0,1));
  // Classic round head with a minimal direction cue, no robotic plates.
  circle(lean,head,9.3,ink,'#101923',1.8);ctx.save();ctx.globalAlpha=.38;arcLine(lean,head,7.3,-2.75,-.95,'#f2f9f5',1.1);ctx.restore();drawHeroAccent(a,lean,head,ink);
