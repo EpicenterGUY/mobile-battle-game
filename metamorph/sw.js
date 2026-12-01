@@ -1,6 +1,6 @@
-const VERSION='metamorph-v0.9.9', ROOT=new URL('./',self.location.href);
+const VERSION='metamorph-v0.10.0', ROOT=new URL('./',self.location.href);
 const ASSETS=['index.html','guide.html','manifest.webmanifest','icon.svg','icon-maskable.svg'].map(p=>new URL(p,ROOT).href);
-self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(VERSION);await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));})()));
+self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(VERSION);await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('metamorph-v')&&name!==VERSION)await caches.delete(name);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
 const page=req.mode==='navigate'&&(url.pathname===ROOT.pathname||url.pathname===new URL('index.html',ROOT).pathname||url.pathname===new URL('guide.html',ROOT).pathname);
