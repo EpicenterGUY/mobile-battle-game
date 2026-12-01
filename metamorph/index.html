@@ -617,7 +617,7 @@ function ignisFlare(p,x,y,r,n,d){area(p,x,y,r,n,{slow:p.heatCast>=60?d:0})}
 function ignisTrail(p,x,y,r,n,d){area(p,x,y,r,n*.65);fx.push({type:'field',x,y,r,c:C[p.char].color,life:d,max:d,owner:p,n:n*.38,tick:1})}
 function ignisNova(p,x,y,r,n,extra){area(p,x,y,r,n);if(p.overheated)fx.push({type:'delay',x,y,r,c:C[p.char].color,life:1,max:1,owner:p,n:extra})}
 function nemiaReady(p){p.shadowReady=elapsed+5}
-function nemiaVeil(p,life,veil,ward=0){p.shadowAnchor={x:p.x,y:p.y,until:elapsed+life};p.shadowVeil=elapsed+veil;p.revealedUntil=elapsed;nemiaReady(p);visAt=-99;if(ward)shield(p,ward+stats(p).sp*.45);addFx(p.x,p.y,1.2,C[p.char].color,'ring','',.7)}
+function nemiaVeil(p,life,veil,ward=0){p.shadowAnchor={x:p.x,y:p.y,until:elapsed+life};p.shadowVeil=elapsed+veil;p.revealedUntil=elapsed;nemiaReady(p);visAt=-99;if(ward)shield(p,ward+stats(p).sp*.45);void 0}
 function nemiaAnchor(p){let a=p.shadowAnchor;return a&&a.until>elapsed&&dist(p,a)<=9?a:null}
 function nemiaStep(p,at,max,n){let a=nemiaAnchor(p),d=dist(p,at),j=Math.min(max,d),v=a||{x:p.x+(at.x-p.x)/(d||1)*j,y:p.y+(at.y-p.y)/(d||1)*j};if(a)p.shadowAnchor=null;if(dist(p,v)<.05||!clearPoint(v.x,v.y)||!lineClear(p,v))return false;addFx(p.x,p.y,1.3,C[p.char].color,'burst');p.x=v.x;p.y=v.y;p.route=null;nemiaReady(p);area(p,p.x,p.y,2.6,n,{shadowConsume:true});return true}
 function nemiaNight(p,x,y,r,n,extra){area(p,x,y,r,n,{shadowConsume:true});let a=p.shadowAnchor;if(a&&a.until>elapsed){p.shadowAnchor=null;fx.push({type:'delay',x:a.x,y:a.y,r:3,c:C[p.char].color,life:.8,max:.8,owner:p,n:extra})}}
@@ -645,7 +645,7 @@ function mirrorRecord(p){let q=p.mirrorMemory;return q&&q.until>elapsed?q:null}
 function observeMirrorCast(source,k){if(!source.alive||source.char===11||k<0||k>3)return;for(let p of players){if(p===source||!p.alive||p.char!==11||dist(p,source)>12||!sight(p,source))continue;p.mirrorMemory={k,source:source.id,until:elapsed+10};p.mirrorObserved++;if(p===me)tell('기록 · '+C[source.char].name+' '+ 'QWER'[k])}}
 function consumeMirror(p){let q=mirrorRecord(p);p.mirrorMemory=null;if(q){p.mirrorCopied++;if(p===me)tell('반영 · '+'QWER'[q.k])}return q}
 function mirrorProbe(p,at,r,n,bonus){let q=mirrorRecord(p),source=q?players.find(v=>v.alive&&v.id===q.source):null,opts={track:4};if(source)opts.bonusTarget=new Map([[source,bonus]]);area(p,at.x,at.y,r,n,opts)}
-function mirrorGuard(p,base,ratio,life){shield(p,base+stats(p).sp*.45);p.mirrorWard={until:elapsed+life,ratio};addFx(p.x,p.y,1.4,C[p.char].color,'ring','',.45)}
+function mirrorGuard(p,base,ratio,life){shield(p,base+stats(p).sp*.45);p.mirrorWard={until:elapsed+life,ratio};void 0}
 function mirrorMitigate(a,p,v,tag,origin){let w=p.mirrorWard;if(p.char!==11||!w||w.until<=elapsed||!a?.alive||a===p||tag!=='direct'||origin!=='skill'||v<=0)return v;p.mirrorWard=null;p.mirrorCounters++;p.mirrorPrevented+=v*w.ratio;if(dist(a,p)<=12&&sight(p,a))slowTarget(a,2);addFx(p.x,p.y,1.8,C[p.char].color,'text','굴절',.65);return v*(1-w.ratio)}
 function mirrorEcho(p,at,r,n,coef,mult){let q=consumeMirror(p),opts={},base=n*coef;if(q?.k===0)base+=n*.45*mult;if(q?.k===1)shield(p,(90+stats(p).sp*.45)*mult);if(q?.k===2)opts.slow=2.5*mult;area(p,at.x,at.y,r,base,opts);if(q?.k===3&&p.alive)fx.push({type:'delay',x:at.x,y:at.y,r,c:C[p.char].color,life:.8,max:.8,owner:p,n:n*.6*mult})}
 function mirrorRestore(p,a,b,d){let q=consumeMirror(p);heal(p,a+stats(p).sp*.4+(q?d:0));shield(p,b+stats(p).sp*.45+(q?d*.5:0))}
