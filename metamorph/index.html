@@ -669,7 +669,7 @@ case 'hunt':lines=[radius(a),'영역 피해 '+pow(b),'생존 적 추적 8초'];b
 case 'empower':lines=['다음 직접 공격 추가 피해 '+sc(a,.35,'atk'),'기존 강화보다 높을 때 갱신','즉발 피해 없음'];break;
 case 'fortify':lines=['보호막 '+shield(a),'방어 자세 '+b+'초: 피해 35% 감소, 이동 55%, 공격 제한'];break;
 case 'breakShield':case 'shatter':lines=[radius(a),'범위 내 적 보호막 제거 후 피해 '+pow(b),mode==='shatter'?'방어 중이 아닌 적 시전 중단':'시전 중단 없음'];break;
-case 'sniperShot':lines=['사거리 '+a+' / 전체 폭 '+fmt(d*2),'첫 번째 보이는 적 피해 '+pow(b),'벽·엄폐 적용'];break;
+case 'sniperShot':lines=['사거리 '+a+' / 전체 폭 '+fmt(d*2),'첫 번째 보이는 적 피해 '+pow(b),'벽·엄폐 적용'];if(k===0&&v===1)lines.push('감속 1.5초');break;
 case 'line':lines=['길이 '+a+' / 전체 폭 약 2.3','관통 피해 '+pow(b),'벽·엄폐 피해 판정 적용'];break;
 case 'duel':lines=['지정점 반경 '+a+' 내 가장 가까운 적 1명','피해 '+pow(b),'감속 2초(이동 55%)'];break;
 case 'markBomb':lines=['지정점 반경 '+a+' 내 가장 가까운 적 1명','1.5초 후 대상 위치에서 반경 2.2 폭발','피해 '+pow(b)];break;
@@ -1245,7 +1245,7 @@ case 'dashShield':{let dis=dist(p,at)||1,j=Math.min(a,dis);jump(p.x+(x-p.x)/dis*
 case 'hunt':pulse(a,n*b);for(let q of players)if(q!==p&&q.alive&&dist(q,at)<=a&&attackFactor(at,q)>0)q.track=elapsed+8;break;
 case 'empower':boost(a+s.atk*.35);break;case 'fortify':ward(a);p.guard=elapsed+b;break;
 case 'breakShield':case 'shatter':for(let q of players)if(q!==p&&q.alive&&dist(q,at)<=a&&attackFactor(at,q)>0){q.shield=0;if(mode==='shatter'&&q.guard<=elapsed)interrupt(q)}pulse(a,n*b);break;
-case 'sniperShot':sniperShot(p,{x,y},a,n*b,d);break;
+case 'sniperShot':sniperShot(p,{x,y},a,n*b,d,false,c.k===0&&p.mut[0]===1?1.5:0);break;
 case 'line':{let dx=x-p.x,dy=y-p.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;shots.push({x:p.x,y:p.y,tx:p.x+ux*a,ty:p.y+uy*a,t:0,life:.32,c:C[p.char].color,style:'thrust'});for(let q of players){let vx=q.x-p.x,vy=q.y-p.y,t=vx*ux+vy*uy;if(q!==p&&q.alive&&t>=0&&t<=a&&Math.abs(vx*uy-vy*ux)<1.15&&attackFactor(p,q)>0)direct(p,q,n*b*attackFactor(p,q))}break}
 case 'duel':{let q=near(a);if(q){direct(p,q,n*b);slowTarget(q,2);addFx(q.x,q.y,1.5,C[p.char].color,'burst')}break}
 case 'markBomb':{let q=near(a);if(q)fx.push({type:'targetBomb',x:q.x,y:q.y,r:2.2,c:C[p.char].color,life:1.5,max:1.5,owner:p,target:q,n:n*b});break}
