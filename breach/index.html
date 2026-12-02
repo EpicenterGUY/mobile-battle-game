@@ -592,7 +592,7 @@ function heavyOverheadPose(a,override=null){
  return {angle,ux,uy,flip:face,sh:b.sh,ox,oy,recoil:0,load:0,rp:reloadPose(a),point,rear:point(...def.rear),front:point(...def.front),def,body:b,ready:1,hang:0,high:0,blade:true,offAngle:0,bladeQ:q,bladeActive:active,overhead:true,heavyStep:step,hammerContact:contact};
 }
 // Shoulder-relative IK: fixed segment lengths and a consistent mirrored elbow branch.
-function meleeElbow(ax,ay,bx,by,face){const d=Math.hypot(bx-ax,by-ay);if(d<1.1)return joint(ax,ay,ax+face*1.1,ay,12,13,face);return joint(ax,ay,bx,by,12,13,face);}
+function meleeElbow(ax,ay,bx,by,face){const d=Math.hypot(bx-ax,by-ay);if(d<.001)return {x:ax,y:ay-12};const l2=Math.min(13,12+d*.98);return joint(ax,ay,bx,by,12,l2,face);}
 // No angle-sign-dependent bend selection: the cross product always has the same local sign.
 function drawMeleeArm(ax,ay,bx,by,face,c,w){const j=meleeElbow(ax,ay,bx,by,face);stickStroke(ax,ay,j.x,j.y,c,w);stickStroke(j.x,j.y,bx,by,c,w);}
 function bladePose(a,visual=false,override=null){
