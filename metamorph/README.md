@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.18.7
+# METAMORPH — Alpha 0.10.18.8
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,13 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 6차 4인 구조 리워크 (0.10.18.8)
+
+- 6차 4인 구조 리워크: 실카 연결 이동 경로 참격·R 원격 단절, 리레아 아군 발원 교차 음파·마지막 합주 강화, 카시안 E 이동 후 단일 탄환 자동 반격, 세레니아 인형 이동 경로 절단·R 연결 실선과 지연 폭발. 같은 전용 모드 변질·조준·AI 일부 연동. 기존 전용 무기 및 Q/R 카시안 탄도 유지. 신규 독립 관절 모션, 실전 승률·모바일 FPS 미검증.
+- 모의 검사: {"base":16,"variants":100,"checks":345} / {"base":16,"variants":100,"checks":347} / {"trajectory":{"basics":144,"volleys":48,"rays":168},"team":{"ammo":true,"ally":true,"wall":true,"far":true,"enemy":true,"stronger":true,"solo":true}}. 인라인 JS 구문 통과.
+- `node metamorph/tests/roster-rework-batch6.cjs`.
+- 다음: 발테온·테르칸·루시엔·아델리아 4인 묶음 구조 리워크, 앞선 스킬셋 및 전용 모션 점검.
 
 ## 5차 4인 스킬 개편 (0.10.18.7)
 
