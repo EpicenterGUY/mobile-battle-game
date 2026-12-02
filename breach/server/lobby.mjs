@@ -6,7 +6,7 @@ export function createLobby({randomCode,now=Date.now,maxRooms=256}){
   const view=r=>({type:'room',code:r.code,host:r.host,mode:r.mode,arena:r.arena,revision:r.revision,capacity:r.capacity,phase:r.phase,players:[...r.players.values()].map(({id,name,hero,ready})=>({id,name,hero,ready}))});
   const publish=r=>{r.revision++;for(const p of r.players.values())clients.get(p.id)?.send(view(r));};
   const leave=c=>{const r=rooms.get(c.room);c.room=null;if(!r)return;r.players.delete(c.id);if(!r.players.size){rooms.delete(r.code);return;}if(r.host===c.id)r.host=r.players.keys().next().value;r.phase='lobby';for(const p of r.players.values())p.ready=false;publish(r);};
-  const validHero=h=>Number.isInteger(h)&&h>=0&&h<15;
+  const validHero=h=>Number.isInteger(h)&&h>=0&&h<18;
   const cleanName=n=>typeof n==='string'?n.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,20):'';
   const attach=(id,send)=>{const c={id,send,room:null};clients.set(id,c);send({type:'hello',protocol:1,id});return c;};
   const detach=c=>{leave(c);clients.delete(c.id);};
