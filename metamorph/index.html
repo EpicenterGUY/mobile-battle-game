@@ -4140,7 +4140,7 @@ function drawFlightSignature(g,s,v,len){
  case 'needle':L([[-back,0],[z*1.15,0]],hot,w*1.6);for(const d of [-1,1])L([[-back*.65,d*z*.48],[0,d*z*.18]],col);break;
  case 'rail':for(const d of [-1,1]){L([[-back,d*z*.65],[-back*.30,d*z*.65],[z,d*z*.30]],col,w*1.7);L([[-back*.35,d*z*.42],[z*.7,d*z*.23]],hot)}break;
  case 'orbit':E(0,0,z*1.55,z*.65,hot);g.save();g.rotate(age*9);E(0,0,z*1.5,z*.50);g.restore();break;
- case 'pellet':L([[-back,dummySign(id)*z*.2],[z*.45,0]],hot,w);break;
+ case 'pellet':L([[-back,(id%2?1:-1)*z*.2],[z*.45,0]],hot,w);break;
  case 'fork':for(const d of [-1,1])L([[-back,d*z*.6],[-back*.55,-d*z*.3],[0,d*z*.16]],hot);break;
  case 'plate':case 'fist':D(0,0,z*.9,z*.85,hot);break;
  case 'crescent':case 'edge':case 'chain':for(const d of [-1,1])L([[-back,d*z*.45],[0,d*z*.15],[z*.6,0]],hot);break;
@@ -4149,9 +4149,8 @@ function drawFlightSignature(g,s,v,len){
  if(clip&&clip.variant>=0&&back>2){g.globalAlpha*=.65;for(let j=0;j<Math.min(3,1+clip.variant%3);j++)D(-back*(j+1)/4,0,z*.28,z*.45,col)}
  g.restore();
 }
-function dummySign(id){return id%2?1:-1}
 function drawMuzzleShot(s,v){
- if(!v.visible||v.fade<=0||!onScreen(v.x,v.y,4)||!groundSight(me,v))return;if(s.muzzle?.blocked)return;
+ if(s.muzzle?.blocked){if(!s.projectile)return;const x=Number.isFinite(s.prevX)?s.prevX+(s.x-s.prevX)*renderAlpha:s.x,y=Number.isFinite(s.prevY)?s.prevY+(s.y-s.prevY)*renderAlpha:s.y;v={x,y,angle:Math.atan2(s.vy,s.vx),travel:Math.max(0,Math.hypot(x-s.muzzle.sx,y-s.muzzle.sy)),visible:true,fade:1}}if(!v.visible||v.fade<=0||!onScreen(v.x,v.y,4)||!groundSight(me,v))return;
  const a=screen(v.x,v.y),col=s.c,q=fxBudget(),hot=fxTheme(s.visualChar)[1],len=visibleShotTrail(s,v,s.style==='sniper'?Math.min(125,scale*7):s.style==='bullet'?34:s.style==='arrow'?30:26),heavy=!!s.heavy;
  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(v.angle);ctx.globalAlpha*=v.fade;
  if(len>.1&&s.style!=='arrow'){
