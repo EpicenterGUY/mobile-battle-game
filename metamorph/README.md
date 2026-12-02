@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.16.0
+# METAMORPH — Alpha 0.10.16.1
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,12 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 루시엔 신규 캐릭터 (0.10.16.1)
+
+- 신규 24번째 캐릭터 루시엔: 굴절륜 원거리 기동, W 출발점 기점 생성과 E 경로 기반 교차 추가 피해, Q 감속 및 R 지속 봉쇄. 외형·무기·QWER 아이콘·연출·전용 AI·빌드 3종·변질 25종·연구소 콤보. 기점 생성/소비/만료, 교차 피해와 장판 틱 수 검사 및 24인 모의 렌더 통과. 오르비스 W 팀 효과 설명 중복 정리. 모바일/전체 밸런스 미검증.
+- `node metamorph/tests/lucien-roster-audit.cjs`: {"anchor":true,"consumed":true,"expiry":true,"bonus":52,"fieldTicks":4}, 24인 렌더 통과.
+- 다음: 신규 마지막 1인 제작 및 25인 전체 밸런스·변질 검사.
 
 ## 테르칸 신규 캐릭터 (0.10.16.0)
 
