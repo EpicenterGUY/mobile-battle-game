@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.18.5
+# METAMORPH — Alpha 0.10.18.6
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,13 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 4차 4인 스킬 심화 (0.10.18.6)
+
+- 4차 4인 스킬 심화: 아라크네 R 선행 사냥 표식 파동과 가속 함정, 카르미아 혈정50 이상 R 계열 이중 폭발, 미라젠 Q/W/E 기록 R 계열 이중 반영, 세이블 직접 저격 Q/R 표식 연계. 4개 계열 변질·조준 범위·지연 예고·AI 일부 갱신. 기본기와 해당 변질 실행 검사 및 직전 회귀 검사. 전용 신규 리그 모션과 실기기 FPS·실전 밸런스 미검증.
+- 모의 검사: {"base":16,"variants":100,"checks":360} / {"base":16,"variants":100,"checks":348} / {"base":16,"variants":100,"checks":342}. 인라인 JS 구문 검사 통과.
+- `node metamorph/tests/roster-rework-batch4-deep.cjs`.
+- 다음: 베스퍼·라젠·노바·레비안 스킬셋, 4차 전용 모션 실기 검증 병행.
 
 ## 4차 4인 연계 개편 1단계 (0.10.18.5)
 
