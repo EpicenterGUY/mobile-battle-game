@@ -23,3 +23,7 @@
 | spire | survival | 9 | 3632 | 0 |
 
 Next B43.2: roster expansion and position-specific X review, plus real playtest of larger maps and subsequent pacing adjustments.
+
+## Navigation follow-up
+
+Initial frontline smoke tests found stationary jump/drop loops in foundry and spire. Replaced platform midpoint path cost with actual arrival position and goal-aligned transfer points, including destination walk cost. Follow-up 3 frontline simulations, 45 seconds each (16,200 ticks), seed 4311: first damage yard 7.5 s, foundry 5.8 s, spire 6.2 s; damage at 30 s respectively 1897, 2093, 1991. All three showed capture progress by 30 s. No finite-state errors. Small AI sample only; longer human play remains untested.
