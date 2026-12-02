@@ -398,7 +398,7 @@ function impactVisual(a,b,n,source){
  for(let i=0;i<count;i++){const spread=(i-(count-1)*.5)*.38,an=angle+spread+(i%2?Math.PI:0),v=55+tier*27+(i%3)*25;fx.push({kind:'spark',x:b.x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,life:.13+tier*.035,max:.13+tier*.035,color:HERO[a.hero].color});}
  fx.push({kind:'impact',hero:a.hero,x:b.x,y,r:12+Math.min(15,n*.35),tier,angle,life,max:life,color:HERO[a.hero].color,vx:0,vy:0,priority,received:b===me});
 }
-function hit(a,b,n,kx=0,ky=0,source=null){if(!a||a===b||a.team===b.team||b.dead>0||b.hp<=0||b.protect>0)return;n*=1+a.damageBonus;n*=1-b.armor;const dist=Math.hypot(a.x-b.x,a.y-b.y);if(a.hero===25&&dist<=150)n*=1.10;if(a.hero===4&&dist>=350)n*=1.08;if(a.hero===4||a.hero===12)n*=lerp(a.hero===12?.68:.78,1,clamp((dist-130)/200,0,1));if(a.hero===12&&b.vantageMark?.owner===a.id&&b.vantageMark.until>elapsed)n*=1.12;if(a.hero===14&&a.orb&&Math.hypot(a.orb.x-b.x,a.orb.y-(b.y-28))<=145)n*=1.08;if(b.hero===13&&actors.some(t=>t!==b&&t.team===b.team&&t.hp>0&&t.dead<=0&&Math.hypot(t.x-b.x,t.y-b.y)<=150))n*=.92;if(a.hero===5&&b.magOwner===a.id&&b.magMark>0)n*=1.06;if(a.hero===6&&b.hp/maxHP(b)<.30)n*=1.08;if(a.hero===7&&b.slow>0)n*=1.07;if(a.hero===10&&b.burns.some(v=>v.a===a))n*=1.06;if(b.frameBuff>0)n*=.8;if(b.hero===3&&b.guard>0&&((source?source.x:a.x)-b.x)*b.face>0){sfx(b,'guard');b.charge=Math.min(90,b.charge+n*.65);n*=.35;kx*=.4;ky*=.4;ring(b.x,b.y-30,28,HERO[3].color);} if(b.judgment&&b.judgment.until>=elapsed){const owner=b.judgment.owner===a.id?a:liveAllyOwner(b.judgment.owner,a);if(owner&&(owner===a||a.hp>0&&a.dead<=0)){b.judgment=null;n+=22;if(owner!==a){b.assistRecent[owner.id]=elapsed;earn(owner,2,1);}}}if(b.mark>0&&b.markBy===a.id&&elapsed>=b.markProc+.24){b.markProc=elapsed;n+=5;if(a.hp>0&&a.dead<=0)a.hp=Math.min(maxHP(a),a.hp+3);}if(b.mark>0&&b.markBy!==a.id&&a.hp>0&&a.dead<=0&&elapsed>=(b.teamMarkProc??-10)+.85){const owner=liveAllyOwner(b.markBy,a);if(owner){b.teamMarkProc=elapsed;n+=3;const heal=allyHealAmount(owner,a,4);if(heal>0){a.hp+=heal;supportCredit(owner,a,heal);}b.assistRecent[owner.id]=elapsed;earn(owner,1,1);ring(a.x,a.y-28,18,HERO[2].color);}}if(b.hero===3&&b.hp/maxHP(b)<.35)n*=.90;if(b.hero===9&&b.mobBuff>0)n*=.90;if(b.mobGuard>0)n*=.75;if(b.auxArmorT>0)n*=.78;n*=.56*(mode==='survival'&&elapsed<120?.85:1);b.lastDamage=elapsed;b.attackers=b.attackers||{};for(const id in b.attackers)if(b.attackers[id]<elapsed-FOCUS_WINDOW)delete b.attackers[id];b.attackers[a.id]=elapsed;n*=focusFactor(Object.keys(b.attackers).length);n=onyxParry(b,a,n);const unwarded=n;n=wardAdjustedDamage(n,b.wardT);const warded=n;n=rampartDamage(a,b,n);const effective=Math.min(b.hp,n);damageCredit(a,b,effective);if(b.wardT>0&&b.wardBy!==null&&b.wardBy!==b.id){const guardian=liveAllyOwner(b.wardBy,b);if(guardian){const prevented=wardPrevented(unwarded,warded,b.hp);if(prevented>0){supportCredit(guardian,b,prevented,'blocked');earn(guardian,prevented*.18,prevented*.12);if(guardian.hero===3)guardian.charge=Math.min(90,guardian.charge+prevented*2);if(guardian.hero===26&&elapsed>=(guardian.vesperRefundAt??-10)+1){guardian.vesperRefundAt=elapsed;gainNinth(guardian);guardian.cool[0]=Math.max(0,guardian.cool[0]-.5);}}}}b.hp-=n;if(a.hero===11&&a.hp>0&&a.dead<=0){const m=timeDebt(a,b);if(m)m.n=Math.min(m.cap,m.n+effective*.5);}if(a.hero===2&&a.hp>0&&a.dead<=0){a.hp=Math.min(maxHP(a),a.hp+effective*.04);if(effective>0&&elapsed>=(a.lightGainAt??-10)+.45){a.lightGainAt=elapsed;a.lightStacks=Math.min(3,seraphLight(a)+1);a.lightUntil=elapsed+8;}}b.hit=.12;if(a.hp>0&&a.dead<=0)earn(a,effective*.18,effective*.12);if(a===me)sfx(a,'impact',a.hero,effective);else if(b===me&&impactGate(elapsed,lastReceivedSound,effective)){lastReceivedSound=elapsed;impactSound(a.hero,effective,true);}if(b.hp>0)impulse(b,kx,ky);gainUlt(a,effective,'damage');gainUlt(b,effective,'taken');impactVisual(a,b,effective,source);fx.push(damageLabel(a,b,effective,n));if(a===me||b===me)shake=Math.max(shake,Math.min(4,n*.095));if(a===me&&[1,6,13,18].includes(a.hero)&&n>=15&&elapsed>=lastStop+.22&&!reduceMotion){hitStop=Math.max(hitStop,a.hero===13?.048:a.hero===1||a.hero===18?.043:.023);lastStop=elapsed;}if(b.hp<=0)defeatActor(b,a);}
+function hit(a,b,n,kx=0,ky=0,source=null){if(!a||a===b||a.team===b.team||b.dead>0||b.hp<=0||b.protect>0)return;n*=1+a.damageBonus;n*=1-b.armor;const dist=Math.hypot(a.x-b.x,a.y-b.y);if(a.hero===25&&dist<=150)n*=1.10;if(a.hero===4&&dist>=350)n*=1.08;if(a.hero===4||a.hero===12)n*=lerp(a.hero===12?.68:.78,1,clamp((dist-130)/200,0,1));if(a.hero===12&&b.vantageMark?.owner===a.id&&b.vantageMark.until>elapsed)n*=1.12;if(a.hero===14&&a.orb&&Math.hypot(a.orb.x-b.x,a.orb.y-(b.y-28))<=145)n*=1.08;if(b.hero===13&&actors.some(t=>t!==b&&t.team===b.team&&t.hp>0&&t.dead<=0&&Math.hypot(t.x-b.x,t.y-b.y)<=150))n*=.92;if(a.hero===5&&b.magOwner===a.id&&b.magMark>0)n*=1.06;if(a.hero===6&&b.hp/maxHP(b)<.30)n*=1.08;if(a.hero===7&&b.slow>0)n*=1.07;if(a.hero===10&&b.burns.some(v=>v.a===a))n*=1.06;if(b.frameBuff>0)n*=.8;if(b.hero===3&&b.guard>0&&((source?source.x:a.x)-b.x)*b.face>0){sfx(b,'guard');b.charge=Math.min(90,b.charge+n*.65);n*=.35;kx*=.4;ky*=.4;ring(b.x,b.y-30,28,HERO[3].color);} if(b.judgment&&b.judgment.until>=elapsed){const owner=b.judgment.owner===a.id?a:liveAllyOwner(b.judgment.owner,a);if(owner&&(owner===a||a.hp>0&&a.dead<=0)){b.judgment=null;n+=22;if(owner!==a){b.assistRecent[owner.id]=elapsed;earn(owner,2,1);}}}if(b.mark>0&&b.markBy===a.id&&elapsed>=b.markProc+.24){b.markProc=elapsed;n+=5;if(a.hp>0&&a.dead<=0)a.hp=Math.min(maxHP(a),a.hp+3);}if(b.mark>0&&b.markBy!==a.id&&a.hp>0&&a.dead<=0&&elapsed>=(b.teamMarkProc??-10)+.85){const owner=liveAllyOwner(b.markBy,a);if(owner){b.teamMarkProc=elapsed;n+=3;const heal=allyHealAmount(owner,a,4);if(heal>0){a.hp+=heal;supportCredit(owner,a,heal);}b.assistRecent[owner.id]=elapsed;earn(owner,1,1);ring(a.x,a.y-28,18,HERO[2].color);}}if(b.hero===3&&b.hp/maxHP(b)<.35)n*=.90;if(b.hero===9&&b.mobBuff>0)n*=.90;if(b.mobGuard>0)n*=.75;if(b.auxArmorT>0)n*=.78;n*=.56*(mode==='survival'&&elapsed<120?.85:1);b.lastDamage=elapsed;b.attackers=b.attackers||{};for(const id in b.attackers)if(b.attackers[id]<elapsed-FOCUS_WINDOW)delete b.attackers[id];b.attackers[a.id]=elapsed;n*=focusFactor(Object.keys(b.attackers).length);n=onyxParry(b,a,n);const unwarded=n;n=wardAdjustedDamage(n,b.wardT);const warded=n;n=rampartDamage(a,b,n);const effective=Math.min(b.hp,n);damageCredit(a,b,effective);if(b.wardT>0&&b.wardBy!==null&&b.wardBy!==b.id){const guardian=liveAllyOwner(b.wardBy,b);if(guardian){const prevented=wardPrevented(unwarded,warded,b.hp);if(prevented>0){supportCredit(guardian,b,prevented,'blocked');earn(guardian,prevented*.18,prevented*.12);if(guardian.hero===3)guardian.charge=Math.min(90,guardian.charge+prevented*2);if(guardian.hero===26&&elapsed>=(guardian.vesperRefundAt??-10)+1){guardian.vesperRefundAt=elapsed;gainNinth(guardian);guardian.cool[0]=Math.max(0,guardian.cool[0]-.5);}}}}b.hp-=n;if(a.hero===11&&a.hp>0&&a.dead<=0){const m=timeDebt(a,b);if(m)m.n=Math.min(m.cap,m.n+effective*.5);}if(a.hero===2&&a.hp>0&&a.dead<=0){a.hp=Math.min(maxHP(a),a.hp+effective*.04);if(effective>0&&elapsed>=(a.lightGainAt??-10)+.45){a.lightGainAt=elapsed;a.lightStacks=Math.min(3,seraphLight(a)+1);a.lightUntil=elapsed+8;}}b.hit=.12;b435RememberHit(a,b,effective,source,kx);if(a.hp>0&&a.dead<=0)earn(a,effective*.18,effective*.12);if(a===me)sfx(a,'impact',a.hero,effective);else if(b===me&&impactGate(elapsed,lastReceivedSound,effective)){lastReceivedSound=elapsed;impactSound(a.hero,effective,true);}if(b.hp>0)impulse(b,kx,ky);gainUlt(a,effective,'damage');gainUlt(b,effective,'taken');impactVisual(a,b,effective,source);fx.push(damageLabel(a,b,effective,n));if(a===me||b===me)shake=Math.max(shake,Math.min(4,n*.095));if(a===me&&[1,6,13,18].includes(a.hero)&&n>=15&&elapsed>=lastStop+.22&&!reduceMotion){hitStop=Math.max(hitStop,a.hero===13?.048:a.hero===1||a.hero===18?.043:.023);lastStop=elapsed;}if(b.hp<=0)defeatActor(b,a);}
 function defeatActor(b,a=null){if(b.dead>0||b.eliminated)return;resetIdentity(b);recordAssists(b,a);recordLife(b,elapsed);rememberFall(b,a);b.hp=0;if(b===me)clearInput();b.mirageEcho=null;b.orb=null;b.wardT=0;b.wardBy=null;b.onyxLinkUntil=0;b.focus=0;b.vantageMark=null;b.deaths++;b.judgment=null;b.actionLock=0;b.skillQueue=[];b.dashStrike=null;b.talonUlt=false;b.combo=0;b.field=null;b.turret=null;b.burns=[];b.bleeds={};b.wireMarks={};b.arrowMarks={};for(const other of actors)if(other.vectorLink)delete other.vectorLink[b.id];for(const other of actors)if(other.timeDebts)delete other.timeDebts[b.id];for(const other of actors)if(other.arrowMarks)delete other.arrowMarks[b.id];for(const other of actors)if(other.wireMarks)delete other.wireMarks[b.id];b.frameBuff=0;heroFields=heroFields.filter(f=>f.owner!==b);for(const other of actors)other.burns=other.burns.filter(v=>v.a!==b);gadgets=gadgets.filter(g=>g.owner!==b.id);if(mode==='survival'){if(elapsed>=660||(elapsed>=240&&b.energy<=0)){eliminateBR(b);}else{if(elapsed>=240)b.energy--;b.dead=elapsed<240?5:elapsed<480?7:9;}dropBR(b);}else b.dead=mode==='practice'&&b.dummy?2:mode==='frontline'?(elapsed<180?5:elapsed<420?8:12):5;if(a&&a!==b){a.kills++;score[a.team]++;earn(a,45,60);}feed.unshift({text:(a?HERO[a.hero].name+(mode==='survival'?' #'+(a.id+1):''):'ZONE')+'  ›  '+HERO[b.hero].name+(mode==='survival'?' #'+(b.id+1):''),color:a===me?'#8ecbff':'#f49291',until:elapsed+4});burst(b.x,b.y-24,b.team?'#e98a83':'#82baf2',16);if(b===me)announce(b.eliminated?'FINAL ELIMINATION':'SIGNAL LOST',1.5);if(a===me)announce('ELIMINATION',.85);}
 
 function burst(x,y,color,n=8){for(let i=0;i<n;i++){let angle=rand(0,TAU),v=rand(30,210);fx.push({kind:'spark',x,y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,life:rand(.15,.45),max:.45,color});}}
@@ -2217,7 +2217,7 @@ function momentGlyph(hero,x,y,q,opacity=1){const [c,d,l]=IDENTITIES[hero],kind=M
  }ctx.restore();}
 function drawArrival(a){const q=clamp((elapsed-a.arrivalAt)/.68,0,1);if(q>=1)return;const c=HERO[a.hero].color;ctx.save();ctx.globalAlpha=(1-q)*.6;ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,18+q*19,4+q*4,0,0,TAU);ctx.stroke();ctx.restore();if(!reduceMotion)momentGlyph(a.hero,0,0,q,(1-q)*.62);}
 function rememberFall(a,killer){const visible=a===me||a.team===me?.team||mode==='practice'||pointVisible(a.x,a.y-29);if(!visible)return;
- const pose={...a,hp:1,dead:0,hit:0,flash:0,attack:0,castTime:0,reload:0,dash:0,knock:0,guard:0,protect:0,readyPose:0,px:a.x,py:a.y,arrivalAt:-10};
+ const pose={...a,hp:1,dead:0,hit:0,flash:0,attack:0,basicArt:false,basicArtT:0,castTime:0,reload:0,dash:0,knock:0,guard:0,protect:0,readyPose:0,locomotion:null,px:a.x,py:a.y,arrivalAt:-10};
  fallenArt.push({pose,at:elapsed,dir:Math.sign(a.x-(killer?.x??a.x-a.face))||-a.face});if(fallenArt.length>24)fallenArt.shift();}
 function drawFallen(){fallenArt=fallenArt.filter(f=>elapsed-f.at+(finished?resultAge:0)<1.15);for(const f of fallenArt){const a=f.pose,q=clamp((elapsed-f.at+(finished?resultAge:0))/1.15,0,1);if(!onScreen(a.x,a.y-28,90)||a.team!==me?.team&&mode!=='practice'&&!visibleInFrame(a.x,a.y-29))continue;
  if(reduceMotion){momentGlyph(a.hero,a.x,a.y,q,(1-q)*.55);continue;}const t=bladeEase(clamp(q/.48,0,1)),fall={...a,vx:0,vy:0,gait:0,poseLean:0,retreatPose:0,retreatBrake:0,landPose:0,crouch:q<.18,ground:true,angle:a.face===1?.22:Math.PI-.22};drawActor(fall,1,{tilt:f.dir*t*(MOMENTS[a.hero][1]==='blade'?1.2:1.40),opacity:(1-q)*.85});momentGlyph(a.hero,a.x,a.y,q,(1-q)*.45);}}
@@ -2357,7 +2357,7 @@ const CLOTH_STYLE=[
  [17,.32,.32,.60],[18,.22,.26,.48],[16,.30,.40,.62],[9,.75,1.12,1.04],
  [13,.45,.53,1.18],[13,.48,.88,.86],[11,.54,.99,.96]
 ];
-function resetCloth(a){clothMotion.delete(a);}
+function resetCloth(a){clothMotion.delete(a);B435_HITS.delete(a);}
 function updateCloth(a,dt){
  if(reduceMotion||a.hp<=0||a.dead>0){resetCloth(a);return;}
  const p=CLOTH_STYLE[a.hero],v=clothMotion.get(a)||{x:0,y:0,tx:0,ty:0,hx:0,hy:0,lastVX:a.vx||0,lastVY:a.vy||0,px:a.x,py:a.y};
@@ -2573,13 +2573,78 @@ function combatArtPose(a){
  b.motionStep=Math.max(b.motionStep||0,d[2]*v);b.motionName=d[4];if(b.motionStep>.05)b.idle=false;
  return p;
 }
+// B43.5: independent render-only locomotion and hit response.
+// [stride, lift, jump tuck, landing compression, brake spread, hit displacement, air split]
+const B435_GAIT=[
+[1.02,.93,.82,1.03,1.08,.86,.90],[1.11,1.11,1.13,.87,1.08,1.02,1.12],[.96,1.04,1.06,.86,.91,1.08,.95],
+[.88,.74,.70,1.20,1.19,.62,.82],[.92,.83,.76,.93,1.12,.97,.84],[1.01,1.02,1.10,.91,.91,1.05,1.02],
+[1.13,1.18,1.30,.76,1.02,1.24,1.18],[1.04,1.03,.98,.91,1.02,1.05,1.08],[.88,.79,.72,1.12,1.15,.79,.83],
+[1.10,1.15,1.24,.79,.97,1.19,1.12],[.91,.86,.78,1.12,1.15,.84,.86],[1.02,1.04,1.05,.90,.94,1.07,.96],
+[.85,.77,.72,.98,1.14,1.00,.82],[.83,.73,.68,1.30,1.23,.64,.80],[.98,1.06,1.14,.80,.90,1.10,1.03],
+[1.06,1.09,1.12,.85,1.02,1.08,1.10],[1.12,1.10,1.12,.92,1.14,.94,1.19],[.98,1.02,1.08,.83,.91,1.09,.95],
+[1.08,.99,.96,1.08,1.15,.89,1.14],[1.14,1.18,1.23,.78,1.06,1.17,1.16],[.97,.94,.96,.91,1.01,1.00,.97],
+[.86,.78,.72,1.24,1.21,.76,.82],[1.06,1.09,1.15,1.00,1.15,.75,1.05],[.99,1.05,1.12,.82,.90,1.10,1.03],
+[1.16,1.19,1.37,.70,.95,1.15,1.18],[1.05,.97,1.05,1.01,1.12,.95,1.10],[.95,.92,.94,.92,1.00,.98,.91],
+[.84,.75,.72,1.29,1.23,.66,.84],[1.03,.99,.93,.94,1.07,.98,1.01],[1.08,1.12,1.20,.77,.94,1.13,1.07],
+[.86,.76,.74,1.01,1.17,.95,.81],[1.12,1.17,1.42,.72,.95,1.15,1.21],[.92,.86,.85,1.09,1.14,.80,.88],[.80,.69,.66,1.34,1.26,.55,.77]
+];
+const B435_HITS=new WeakMap();
+function b435RememberHit(a,b,n,source,kx){
+ if(!(n>0))return;
+ const x=Number.isFinite(source?.x)?source.x:a.x;
+ B435_HITS.set(b,{at:elapsed,dir:Math.sign(kx)||Math.sign(b.x-x)||-(b.face||1),power:clamp(n/Math.max(1,maxHP(b))*5,.18,1)});
+}
+function b435Active(a){return a.flash>0||a.reload>0||a.attack>0||a.castTime>0||a.basicArt&&a.basicArtT>0||a.dash>0||a.guard>0;}
+function b435ActorPose(a,p,presentation){
+ if(reduceMotion||presentation||b435Active(a))return p;
+ const d=B435_GAIT[a.hero],b=p.body,loc=b.loco,v=loc?.v,ground=a.ground,hit=B435_HITS.get(a),face=a.face||1;
+ const age=hit?elapsed-hit.at:Infinity,hq=clamp(age/.22,0,1),he=hit&&age>=0&&age<.22?hit.power*bladeEase(Math.min(1,age/.025))*bladeEase(1-hq):0;
+ const land=ground&&loc?loc.land:0,brake=ground&&v?v.brake:0,rise=ground?0:loc?.rise||0,fall=ground?0:loc?.fall||0,launch=ground?0:loc?.launch||0;
+ if(!loc&&!he)return p;
+ const dx=(hit?.dir||0)*he*4.3*d[5],hipDrop=land*2.1*d[3]+he*(ground?1.1:.3);
+ // Shift shoulders, head and weapon together. Only the presentation changes.
+ // Upward correction is safe for every grounded weapon outline.
+ const dy=-(rise*.9+launch*.7)*d[2];
+ if(dx||dy){translateArtRig(p,dx,dy);b.lean+=dx;b.headX+=dx;b.sh+=dy;b.head+=dy;p.sh+=dy;}
+ b.hip+=hipDrop;b.hipX+=dx*.32;
+ b.b435={d,land,brake,rise,fall,launch,he,dir:hit?.dir||0,face};
+ if(he>.01||land>.01||brake>.07)b.idle=false;
+ return p;
+}
+function b435Leg(a,b,offset){
+ const out=legPose(a,b,offset),m=b.b435;if(!m||reduceMotion)return out;
+ const {d,land,brake,rise,fall,launch,he,dir,face}=m,side=offset?-1:1,move=Math.abs(a.vx)>15?a.moveFace:face,phase=a.walk+offset*Math.PI;
+ let x=out.x,y=out.y;
+ if(a.ground){
+  const travel=b.stride*(1-Math.max(land,brake*.75))*(a.crouch?.40:1),plant=face*.82*(offset?-STANCES[a.hero][4]:STANCES[a.hero][3]);
+  x+=(x-plant)*(d[0]-1)*travel;y=-1+(y+1)*(1+(d[1]-1)*travel);
+  const settle=clamp(land*.64+brake*.33+he*.45,0,.85);
+  x=lerp(x,face*side*(8.5+5*d[4])+dir*he*2,settle);y=lerp(y,-1,settle);
+ }else{
+  const tuck=clamp(rise*.45+launch*.48,0,1),spread=clamp(fall*.36,0,1);
+  x=lerp(x,move*side*(8+7*d[6]),tuck*.65);y-=tuck*d[2]*(offset?3.8:2.6);
+  x=lerp(x,face*side*(10+3*d[6]),spread);y=lerp(y,offset?-5:-2,spread);
+ }
+ // Reach is evaluated against the visible hip. Never move a planted sole beneath ground.
+ const reach=25.8;y=clamp(y,b.hip-reach,b.hip+reach);if(a.ground)y=Math.min(-1,y);
+ const cap=Math.sqrt(Math.max(0,reach*reach-(y-b.hip)**2));x=clamp(x,b.hipX-cap,b.hipX+cap);
+ return {...out,x,y,toe:out.toe*(1-clamp(land*.38+brake*.24,0,.65))};
+}
+function b435LandingCue(a,b){
+ const m=b.b435;if(!m||!a.ground||visualDensity===2||reduceMotion||m.land<.04||!b.loco)return;
+ const v=b.loco.v;if(v.landPower<.30)return;
+ const q=1-v.land,power=v.landPower*m.d[3],r=8+q*19*power;
+ ctx.save();ctx.globalAlpha=(1-q)*m.land*power*.48;
+ for(const side of [-1,1]){line(side*5,-.6,side*r,-.6,IDENTITIES[a.hero][2],1.3);line(side*r*.65,-1,side*r,-2-q*2,IDENTITIES[a.hero][0],.8);}
+ ctx.restore();
+}
 function drawActor(a,alpha,presentation=null){
  if(a.dead>0||a.hp<=0)return;
- const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],rig=combatArtPose(a);
+ const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],rig=b435ActorPose(a,combatArtPose(a),presentation);
  const {stride,idle,hip,hipX,sh,head,headX,lean}=rig.body,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face;
  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';if(!presentation){drawArrival(a);if(!reduceMotion&&a.attack<=0&&a.castTime<=0&&a.flash<=0&&a.ground&&Math.abs(a.vx)<18){const q=clamp((elapsed-a.arrivalAt)/.42,0,1);ctx.translate(0,-Math.sin(Math.PI*q)*MOMENTS[a.hero][3]);}}else{ctx.globalAlpha=presentation.opacity??1;ctx.rotate(presentation.tilt||0);}
- ctx.fillStyle='#09111888';ctx.beginPath();ctx.ellipse(0,1,17,3,0,0,TAU);ctx.fill();
- function leg(offset,c){const sole=legPose(a,rig.body,offset),boot=bootPose(a,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);}
+ ctx.fillStyle='#09111888';ctx.beginPath();ctx.ellipse(0,1,17,3,0,0,TAU);ctx.fill();if(!presentation)b435LandingCue(a,rig.body);
+ function leg(offset,c){const sole=b435Leg(a,rig.body,offset),boot=bootPose(a,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);}
  drawWardrobeBack(a,rig);drawIdentityBack(a,rig);drawB38Kit(a,rig);drawWardrobeHairBack(a,headX,head,rig.flip);leg(1,far);leg(0,ink);const arms=armPresentation(a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];drawFarArm(a,rig,arms,armInk);if(rig.gauntlet){ctx.save();ctx.translate(front.x,front.y);ctx.rotate(rig.frontAngle??rig.angle);ctx.scale(1,rig.flip);drawOnyxGauntlet(ink);ctx.restore();}
  // Original skeleton; wardrobe overlays are presentation only.
  stickStroke(hipX,hip,lean,sh,ink,4.7);line(hipX-.7,hip-1,lean-.7,sh+1,'#edf7f522',1.1);
