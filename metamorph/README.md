@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.18.4
+# METAMORPH — Alpha 0.10.18.5
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,13 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 4차 4인 연계 개편 1단계 (0.10.18.5)
+
+- 4차 4인 연계 개편 1단계: 아라크네 함정 적중 E 환급 및 원격 준비 가속, 카르미아 혈인 회수·E 환급 및 혈정 W 팀 보호, 미라젠 실제 굴절 E 환급·기록 시전자 적중 Q 환급, 세이블 장거리 집중 적중 E 환급·기동과 실제 이탈 Q 환급. 기존 기본기 및 변질 형태 유지, 공통 효과와 일부 변질 정보 갱신. 신규 전용 모션·실전 승률·모바일 FPS는 미검증.
+- 모의 검사 결과: {"base":16,"variants":100,"checks":348} / {"base":16,"variants":100,"checks":342}. 인라인 JS 구문 검사 통과.
+- `node metamorph/tests/roster-rework-batch4.cjs`.
+- 다음: 4차 네 캐릭터의 QWER 및 개별 변질 전용 효과·AI·조준·모션 심화. 이후 나머지 캐릭터.
 
 ## 3차 4인 스킬셋 리워크 (0.10.18.4)
 
