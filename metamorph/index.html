@@ -2208,8 +2208,19 @@ function cassianFill(p,n){p.cassianAmmo=Math.min(6,cassianAmmo(p)+n);if(p.cassia
 function cassianReload(p,bar,speed,life){cassianFill(p,6);shield(p,bar+stats(p).sp*.45);mobilityBurst(p,speed,life);addFx(p.x,p.y,1.6,C[p.char].color,'text','RELOAD',.65)}
 function cassianDash(p,at,range,bar,ammo){const end=blinkDestination(p,{x:at.x-p.x,y:at.y-p.y},Math.min(range,dist(p,at)));if(end){p.x=end.x;p.y=end.y;p.route=null}cassianFill(p,ammo);shield(p,bar+stats(p).sp*.45)}
 function cassianShot(p,at,range,n,count,k){const dx=at.x-p.x,dy=at.y-p.y;if(Math.hypot(dx,dy)<.01)return;const angle=Math.atan2(dy,dx),used=cassianSpend(p,k===3?6:2),total=n*(1+used*(k===3?.05:.10)),spread=k===3?.105:.045;
-for(let j=0;j<count;j++){const a=angle+(j-(count-1)/2)*spread,ux=Math.cos(a),uy=Math.sin(a),end={x:p.x+ux*range,y:p.y+uy*range},wall=traceWalls(p,end).find(({w})=>!['fence','low'].includes(w.cover)),limit=Math.min(range,wall?.t??range),h=[...players,...enemySummons(p)].filter(q=>q.alive&&isEnemy(p,q)&&(q.summon?summonVisible(p,q):sight(p,q))&&attackFactor(p,q)>0).map(q=>sniperContact(p,q,ux,uy,limit,.32)).filter(Boolean).sort((a,b)=>a.entry-b.entry||String(a.q.id).localeCompare(String(b.q.id)))[0],L=h?Math.min(limit,h.t):limit;
-shots.push(withMuzzle(p,{x:p.x,y:p.y,tx:p.x+ux*L,ty:p.y+uy*L,t:0,life:.22+j*.025,c:C[p.char].color,style:'bullet',visualBolt:true,visualChar:19,cassianHand:j%2}));if(h&&h.q.alive){const hit=total/count*attackFactor(p,h.q);if(h.q.summon)hurtSummon(p,h.q,hit);else{direct(p,h.q,hit);addFx(h.q.x,h.q.y,.6,C[p.char].color,'burst')}}else if(wall?.w.cover==='crate')hurtCover(wall.w,total/count*coverDamageFactor(p),p)}}
+ // One release pose and two fixed muzzle origins for the whole volley.
+ const lanes=Array.from({length:count},(_,j)=>{const a=angle+((count-1)/2-j)*spread;return {a,hand:j<Math.ceil(count/2)?0:1,end:{x:p.x+Math.cos(a)*range,y:p.y+Math.sin(a)*range}}});
+ p.cassianSkillAim=[0,1].map(hand=>{const group=lanes.filter(l=>l.hand===hand);if(!group.length)return null;const a=group.reduce((v,l)=>v+angleDelta(angle,l.a),0)/group.length+angle;return {x:p.x+Math.cos(a)*range,y:p.y+Math.sin(a)*range}});
+ const r=characterRadius(),pose={...operativePose(p,r),ang:angle,theta:angle,phase:'release',family:'shot',age:0,energy:1},rig=handRig(p,r,pose),origins=[0,1].map(hand=>{const m=cassianMuzzleLocal(rig,pose,hand);return {x:p.x+m.x/scale,y:p.y+m.y/scale}}),flashed=new Set();
+ for(const lane of lanes){const origin=origins[lane.hand],cx=Math.cos(lane.a),cy=Math.sin(lane.a),advance=Math.max(0,(origin.x-p.x)*cx+(origin.y-p.y)*cy),targets=[...players,...enemySummons(p)].filter(q=>q.alive&&isEnemy(p,q)&&(q.summon?summonVisible(p,q):sight(p,q))&&attackFactor(p,q)>0);
+ const obstruction=traceWalls(p,origin).find(({w})=>!['fence','low'].includes(w.cover)),near=targets.map(q=>sniperContact(p,q,cx,cy,Math.min(range,advance),.32)).filter(Boolean).sort((a,b)=>a.entry-b.entry)[0];
+ const d=Math.hypot(lane.end.x-origin.x,lane.end.y-origin.y),ux=(lane.end.x-origin.x)/(d||1),uy=(lane.end.y-origin.y)/(d||1),wall=obstruction||traceWalls(origin,lane.end).find(({w})=>!['fence','low'].includes(w.cover)),limit=obstruction?0:Math.min(d,wall?.t??d);
+ const h=obstruction?null:near||targets.map(q=>sniperContact(origin,q,ux,uy,limit,.32)).filter(Boolean).sort((a,b)=>a.entry-b.entry||String(a.q.id).localeCompare(String(b.q.id)))[0],L=near||obstruction?0:h?Math.min(limit,h.t):limit;
+ const shot={x:origin.x,y:origin.y,tx:origin.x+ux*L,ty:origin.y+uy*L,t:0,life:.30,c:C[p.char].color,style:'bullet',visualBolt:true,visualChar:19,cassianHand:lane.hand,cassianVolley:true,skillVisual:impactContext?.owner===p?impactContext.id:undefined,muzzle:{x:origin.x,y:origin.y,sx:origin.x,sy:origin.y,ux,uy,advance:0,blocked:!!obstruction}};
+ shots.push(shot);
+ if(!obstruction&&!flashed.has(lane.hand)){const a=lane.hand?rig.offTheta:rig.theta;muzzleFlash({...shot,muzzle:{...shot.muzzle,ux:Math.cos(a),uy:Math.sin(a)}},p);flashed.add(lane.hand)}
+ if(h&&h.q.alive){const hit=total/count*attackFactor(p,h.q);if(h.q.summon)hurtSummon(p,h.q,hit);else{direct(p,h.q,hit);addFx(h.q.x,h.q.y,.6,C[p.char].color,'burst')}}else if(wall?.w.cover==='crate')hurtCover(wall.w,total/count*coverDamageFactor(p),p)
+ }}
 function sereniaPuppet(p){return summons.find(q=>q.type===20&&q.owner===p&&q.alive&&q.until>elapsed)||null}
 function sereniaValid(p,q){return !!q&&q.alive&&q.until>elapsed&&dist(p,q)<=14&&lineClear(p,q)}
 function sereniaPlace(p,at,hp,bar,life,protect=true){if(dist(p,at)>9.01||!reachablePoint(at.x,at.y)||!lineClear(p,at)||dist(at,circle)>circle.r)return false;const old=sereniaPuppet(p);if(old)old.alive=false;const q={x:at.x,y:at.y,id:'s'+(++summonUid),summon:true,owner:p,type:20,hp,max:hp,alive:true,until:elapsed+life,next:elapsed+1,power:0,skillVisual:p.releaseMotion?.clip?.id};summons.push(q);p.summonCreated++;p.sereniaHits=0;addFx(q.x,q.y,1.4,C[p.char].color,'burst');if(protect)shield(p,bar+stats(p).sp*.45);return true}
@@ -4507,7 +4518,9 @@ function handRig(p,r,pose){
  // gestures and the original prism/crystal weapon effects remain independent.
  if(signature&&style==='orb'&&f!=='shot'){const e=pre?ease(v):1-ease(v);off=polar(off,armRotate(r*1.05,0,ang+signature.gesture),e*.62)}
  sz=rigSize(style,r);
- main=outside(main);off=outside(off);const mirror=weaponSide(style,theta),grip=GRIP_POINTS[style]||[-8,0],unit=sz/32,delta=weaponOffset(grip[0]*unit,grip[1]*unit,theta,mirror);weapon={x:main.x-delta.x,y:main.y-delta.y};
+ main=outside(main);off=outside(off);
+  if(p.char===19&&active&&f==='shot'){const basic=/^basic/i.test(pose.phase),fire=pre?(p.cassianNextHand||0):(p.cassianBasicHand||0),aim=basic?(pre&&p.cast?.target?basicAimPoint(p,p.cast.target):p.cassianBasicAim):post?p.cassianSkillAim:null,t=pre?ease(v):v<clip.hold?1:1-ease((v-clip.hold)/(1-clip.hold));if(basic&&aim){if(fire===0)theta=angleMix(theta,cassianAimTheta(p,pose,main,sz,ang,aim),t);else offTheta=angleMix(offTheta??theta,cassianAimTheta(p,pose,off,sz,ang,aim),t)}else if(!basic&&aim){if(aim[0])theta=angleMix(theta,cassianAimTheta(p,pose,main,sz,ang,aim[0]),t);if(aim[1])offTheta=angleMix(offTheta??theta,cassianAimTheta(p,pose,off,sz,ang,aim[1]),t)}}
+  const mirror=weaponSide(style,theta),grip=GRIP_POINTS[style]||[-8,0],unit=sz/32,delta=weaponOffset(grip[0]*unit,grip[1]*unit,theta,mirror);weapon={x:main.x-delta.x,y:main.y-delta.y};
  if(two){second=secondaryGrip(style,draw);const d=weaponOffset(second[0]*unit,second[1]*unit,theta,mirror);off={x:weapon.x+d.x,y:weapon.y+d.y}}
  return solveRigClearance({style,theta,offTheta:offTheta??theta,sz,weapon,main,off,two,draw,second,mirror,offMirror:weaponSide(style,offTheta??theta),stage},r);
 }
@@ -4620,6 +4633,12 @@ function artQaSample(g,char,angle,slot=-1,variant=-1,phase='idle',age=0,r=30,lon
 }
 if(new URLSearchParams(location.search).has('artqa'))window.metamorphArtQA={sample:artQaSample,version:'0.10.12.8',names:()=>C.map(c=>c.name),variants:(char,k)=>MUTATION_CLIPS[char][k].length};
 // Same grip-space transform as drawWeapon, including mirrored grip and body scale.
+function cassianAimTheta(p,pose,hand,sz,ang,target){
+ const gp=GRIP_POINTS.bullet,u=sz/32,shrink=pose.shrink||1,dx=(target.x-p.x)*scale-(pose.shiftX||0)-hand.x*shrink,dy=(target.y-p.y)*scale-(pose.shiftY||0)-hand.y*shrink;
+ // Solve from the hand to the aim point, allowing for the mirrored grip-to-bore offset.
+ if(dx*Math.cos(ang)+dy*Math.sin(ang)<(14-gp[0])*u*shrink*.8)return ang;
+ let a=ang;for(let i=0;i<8;i++){const side=weaponSide('bullet',a),next=Math.atan2(dy,dx)+Math.asin(clamp(gp[1]*u*side*shrink/Math.max(1,Math.hypot(dx,dy)),-.8,.8));a=ang+clamp(angleDelta(ang,next),-.85,.85)}return a
+}
 function cassianMuzzleLocal(rig,pose,hand){const o=hand?rig.off:rig.main,gp=GRIP_POINTS.bullet,u=rig.sz/32,tip=weaponOffset((14-gp[0])*u,-gp[1]*u,hand?rig.offTheta??rig.theta:rig.theta,hand?rig.offMirror??rig.mirror:rig.mirror);return {x:pose.shiftX+(o.x+tip.x)*pose.shrink,y:pose.shiftY+(o.y+tip.y)*pose.shrink}}
 function muzzleLocal(rig,pose){
  const tipX=rig.style==='arrow'?19-6*rig.draw:(WEAPON_TIP[rig.style]||0),tip=rig.weapon?weaponOffset(tipX*rig.sz/32,0,rig.theta,rig.mirror):{x:0,y:0},o=rig.weapon||rig.main;
@@ -4634,11 +4653,13 @@ function withMuzzle(p,s){
  const ang=Math.atan2(dy,dx),r=characterRadius(),pose=operativePose(p,r);
  // Sample the same release frame, independent of residual heading interpolation.
  const firePose={...pose,ang,theta:ang,phase:s.projectile&&!s.skillKind?'basicRelease':'release',family:'shot',skillClip:s.projectile&&!s.skillKind?null:pose.skillClip,age:0,energy:1};
- if(p.char===19&&s.projectile&&!s.skillKind){p.cassianBasicHand=p.cassianNextHand||0;p.cassianNextHand=1-p.cassianBasicHand;s.cassianHand=p.cassianBasicHand;s.cassianSingle=true}
+ if(p.char===19&&s.projectile&&!s.skillKind){p.cassianBasicHand=p.cassianNextHand||0;p.cassianNextHand=1-p.cassianBasicHand;s.cassianHand=p.cassianBasicHand;s.cassianSingle=true;p.cassianBasicAim=s.aimPoint||null}
  const rig=handRig(p,r,firePose),tip=p.char===19?cassianMuzzleLocal(rig,firePose,s.cassianHand||0):muzzleLocal(rig,firePose);
  const mx=s.x+tip.x/scale,my=s.y+tip.y/scale,ux=dx/d,uy=dy/d;
  s.muzzle={x:mx,y:my,sx:s.x,sy:s.y,ux,uy,advance:Math.max(0,(mx-s.x)*ux+(my-s.y)*uy)};
- s.visualChar=p.char;s.skillVisual??=impactContext?.owner===p?impactContext.id:undefined;if(s.style==='arrow')s.arrowLength=25*rig.sz/32*pose.shrink/scale;if(p.char===9&&s.projectile&&alignArachneShot(s,mx,my,traceWalls(p,{x:mx,y:my}).length>0)){muzzleFlash(s,p);return s}const muzzleBlocked=traceWalls(p,{x:mx,y:my}).some(({w})=>!['low','fence'].includes(w.cover));s.muzzle.blocked=muzzleBlocked;if(!muzzleBlocked)muzzleFlash(s,p);return s;
+ s.visualChar=p.char;s.skillVisual??=impactContext?.owner===p?impactContext.id:undefined;if(s.style==='arrow')s.arrowLength=25*rig.sz/32*pose.shrink/scale;if(p.char===9&&s.projectile&&alignArachneShot(s,mx,my,traceWalls(p,{x:mx,y:my}).length>0)){muzzleFlash(s,p);return s}const muzzleBlocked=traceWalls(p,{x:mx,y:my}).some(({w})=>!['low','fence'].includes(w.cover));s.muzzle.blocked=muzzleBlocked;
+ if(p.char===19&&s.cassianSingle&&s.aimPoint&&!muzzleBlocked){const ax=s.aimPoint.x-mx,ay=s.aimPoint.y-my,ad=Math.hypot(ax,ay),advance=s.muzzle.advance;if(ad>.15&&ax*ux+ay*uy>.15){const speed=Math.hypot(s.vx,s.vy);s.x=mx;s.y=my;s.vx=ax/ad*speed;s.vy=ay/ad*speed;s.life=Math.max(.025,s.life-advance/speed);s.muzzle={x:mx,y:my,sx:mx,sy:my,ux:ax/ad,uy:ay/ad,advance:0,blocked:false};s.cassianStraight=true}else{s.cassianClose=true}}
+ if(!muzzleBlocked)muzzleFlash(s,p);return s;
 }
 function emitSkillBolt(p,at){
  const d=dist(p,at);if(d<.25)return;
@@ -4649,7 +4670,8 @@ function emitSkillBolt(p,at){
 function shotVisual(s){
  const m=s.muzzle;if(!m)return null;
  const ux=m.ux,uy=m.uy;
- if(s.straightArrow){const x=Number.isFinite(s.prevX)?s.prevX+(s.x-s.prevX)*renderAlpha:s.x,y=Number.isFinite(s.prevY)?s.prevY+(s.y-s.prevY)*renderAlpha:s.y;return {x,y,angle:Math.atan2(uy,ux),travel:Math.max(0,(x-m.sx)*ux+(y-m.sy)*uy),visible:true,fade:1}}
+ if(s.cassianClose)return {x:m.x,y:m.y,angle:Math.atan2(uy,ux),travel:0,visible:false,fade:0};
+  if(s.straightArrow||s.cassianStraight){const x=Number.isFinite(s.prevX)?s.prevX+(s.x-s.prevX)*renderAlpha:s.x,y=Number.isFinite(s.prevY)?s.prevY+(s.y-s.prevY)*renderAlpha:s.y;return {x,y,angle:Math.atan2(uy,ux),travel:Math.max(0,(x-m.sx)*ux+(y-m.sy)*uy),visible:true,fade:1}}
  if(s.projectile){
    const rx=Number.isFinite(s.prevX)?s.prevX+(s.x-s.prevX)*renderAlpha:s.x,ry=Number.isFinite(s.prevY)?s.prevY+(s.y-s.prevY)*renderAlpha:s.y,travelled=Math.max(0,(rx-m.sx)*ux+(ry-m.sy)*uy),along=Math.max(0,travelled-m.advance);
    const align=clamp(along/3,0,1),ease=align*align*(3-2*align),offset=(m.x-m.sx)*(-uy)+(m.y-m.sy)*ux,
@@ -4705,7 +4727,7 @@ function drawMuzzleShot(s,v){
  if(s.muzzle?.blocked){if(!s.projectile)return;const x=Number.isFinite(s.prevX)?s.prevX+(s.x-s.prevX)*renderAlpha:s.x,y=Number.isFinite(s.prevY)?s.prevY+(s.y-s.prevY)*renderAlpha:s.y;v={x,y,angle:Math.atan2(s.vy,s.vx),travel:Math.max(0,Math.hypot(x-s.muzzle.sx,y-s.muzzle.sy)),visible:true,fade:1}}if(!v.visible||v.fade<=0||!onScreen(v.x,v.y,4)||!groundSight(me,v))return;
  const a=screen(v.x,v.y),col=s.c,q=fxBudget(),hot=fxTheme(s.visualChar)[1],len=visibleShotTrail(s,v,s.style==='sniper'?Math.min(125,scale*7):s.style==='bullet'?34:s.style==='arrow'?30:26),heavy=!!s.heavy;
  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(v.angle);ctx.globalAlpha*=v.fade;
- if(s.cassianSingle){if(len>.1)angularLine(ctx,[[-Math.min(20,len),0],[0,0]],col,2.2);ctx.fillStyle=hot;ctx.beginPath();ctx.moveTo(5,0);ctx.lineTo(-2,-1.8);ctx.lineTo(-2,1.8);ctx.closePath();ctx.fill();ctx.restore();return}
+ if(s.cassianSingle||s.cassianVolley){if(len>.1)angularLine(ctx,[[-Math.min(20,len),0],[0,0]],col,2.2);ctx.fillStyle=hot;ctx.beginPath();ctx.moveTo(5,0);ctx.lineTo(-2,-1.8);ctx.lineTo(-2,1.8);ctx.closePath();ctx.fill();ctx.restore();return}
  if(len>.1&&s.style!=='arrow'){
   if(q.trail>=2){ctx.save();ctx.globalAlpha*=.25;vfxLine(ctx,[[-len,0],[0,0]],col,heavy?12:7);ctx.restore()}
   if(q.trail>=3){ctx.save();ctx.globalAlpha*=.35;vfxLine(ctx,[[-len*.82,-1.6],[-len*.25,-1],[0,0]],col,2);ctx.restore()}
