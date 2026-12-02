@@ -2517,9 +2517,65 @@ function drawWardrobeBoot(a,p,j,far){
  if(visualDensity<2&&!reduceMotion){if(style==='siege'||style==='work')line(H+1,D-.5,H+2,D-.5,l,.65);else if(style==='soft'||style==='dress')line(-H+.65,-.4,H*.3,-.4,l,.65);else line(H+.8,.5,H+1.7,1.1,l,.65);}
  ctx.restore();
 }
+// B43.4: visual-only weapon choreography, independent of projectile and hit geometry.
+const B434_MELEE={
+ 27:[
+ [[0,[0,0,0]],[.22,[-12,-19,-2.18]],[.39,[5,-23,-1.28]],[.57,[19,9,.72]],[.76,[17,12,.82]],[1,[0,0,0]]],
+ [[0,[0,0,0]],[.22,[-5,-18,-1.65]],[.47,[15,8,.60]],[.72,[16,12,.72]],[1,[0,0,0]]],
+ [[0,[0,0,0]],[.20,[-10,1,-.60]],[.46,[21,5,.04]],[.72,[15,8,.18]],[1,[0,0,0]]],
+ [[0,[0,0,0]],[.24,[-9,-18,-2.12]],[.52,[17,12,.83]],[.80,[15,13,.85]],[1,[0,0,0]]]],
+ 33:[
+ [[0,[0,0,0]],[.20,[2,8,-.12]],[.43,[20,5,-.08]],[.68,[18,7,.04]],[1,[0,0,0]]],
+ [[0,[0,0,0]],[.18,[3,7,-.18]],[.44,[20,5,.02]],[.76,[16,7,.06]],[1,[0,0,0]]],
+ [[0,[0,0,0]],[.25,[8,5,-.12]],[.49,[12,4,0]],[.79,[12,4,0]],[1,[0,0,0]]],
+ [[0,[0,0,0]],[.22,[5,3,-.28]],[.48,[18,5,0]],[.82,[15,5,0]],[1,[0,0,0]]]]
+};
+const B434_SHAPE={27:[[-4,-3],[29,-12],[36,-13],[43,-6],[43,6],[36,13],[29,12]],33:[[0,-4],[11,-19],[19,-23],[29,-14],[29,14],[19,23],[11,19]]};
+// Lean, vertical response, planted step, response peak, visual family.
+const B434_RECOIL={
+0:[-2.6,1.1,.62,.28,'burst'],2:[.9,-1.2,.30,.40,'wave'],3:[1.8,1.1,.62,.34,'guard'],4:[-3.4,1.2,.80,.25,'rail'],5:[.8,-.8,.24,.48,'wave'],
+7:[1.0,-.7,.34,.42,'pull'],8:[-1.5,1.4,.65,.34,'plant'],9:[-.9,.2,.25,.29,'burst'],10:[-1.4,1.0,.48,.33,'burst'],11:[.7,-.8,.25,.47,'focus'],12:[-4.2,1.6,.88,.24,'rail'],
+14:[1.2,-1.1,.30,.48,'command'],15:[-.8,-1.0,.42,.40,'focus'],17:[.8,-1.0,.28,.46,'wave'],19:[-1.2,.35,.32,.25,'burst'],20:[1.0,-.8,.32,.45,'command'],
+21:[-3.0,2.2,.85,.32,'drop'],23:[1.0,-1.5,.27,.46,'wave'],24:[-1.6,-1.2,.28,.30,'lift'],25:[1.4,.4,.42,.43,'sweep'],26:[1.0,-.9,.35,.46,'guard'],
+28:[-2.2,.8,.58,.29,'burst'],29:[1.6,-1.5,.32,.45,'command'],30:[-4.4,1.5,.90,.25,'rail'],31:[1.9,-1.8,.32,.37,'lift'],32:[1.3,-.7,.60,.46,'guard']};
+function b434Melee(a,p){
+ const cast=a.castTime>0&&a.castKind>=0&&a.castKind<=2&&!a.chainVisual,active=cast||a.basicArt&&a.basicArtT>0;
+ if(!active)return p;
+ const q=clamp(cast?1-a.castTime/a.castDur:1-a.basicArtT/BASIC_STYLE[a.hero][0],0,1),k=cast?a.castKind+1:0;
+ const f=sampleHeavy(B434_MELEE[a.hero][k],q),w=bladeEase(q/.16)*bladeEase((1-q)/.20);
+ if(w<=0)return p;
+ const face=p.flip,b=p.body,def=p.def,oldPitch=Math.atan2(p.uy,p.ux*face),aim=clamp(Math.atan2(Math.sin(cast?a.castAngle:(a.basicAngle??a.angle)),Math.cos(cast?a.castAngle:(a.basicAngle??a.angle))*face),-1.2,1.2);
+ let targetPitch=f[2]+aim*(a.hero===27?.28:.12);
+ if(a.hero===33&&cast&&a.castVariant===2&&k===1)targetPitch=-.1;
+ if(a.hero===27&&cast&&a.castVariant===2&&k===2)targetPitch=lerp(targetPitch,.45,.6);
+ // Keep two grips rigid, reduce displacement if reach or clearance would be violated.
+ for(let i=0;i<12;i++){
+  const m=w*(1-i/12),pitch=lerp(oldPitch,targetPitch,m),ux=Math.cos(pitch)*face,uy=Math.sin(pitch);
+  const rear={x:lerp(p.rear.x,b.lean+face*f[0],m),y:lerp(p.rear.y,b.sh+f[1],m)};
+  const ox=rear.x-ux*def.rear[0]+uy*def.rear[1]*face,oy=rear.y-uy*def.rear[0]-ux*def.rear[1]*face;
+  const point=(x,y=0)=>({x:ox+ux*x-uy*y*face,y:oy+uy*x+ux*y*face}),front=point(...def.front);
+  if(Math.hypot(rear.x-b.lean-face*1.5,rear.y-b.sh)>24.8||Math.hypot(front.x-b.lean+face*1.5,front.y-b.sh)>26.8)continue;
+  if(a.ground&&B434_SHAPE[a.hero].some(v=>point(...v).y>-.35))continue;
+  if(pointSegmentDistance(b.headX,b.head,ox,oy,ux*def.tip,uy*def.tip)<10.5)continue;
+  const body={...b,idle:false,motionStep:Math.max(b.motionStep||0,m*(a.hero===33?.9:.75)),motionName:a.hero===33?'guard':'drop'};
+  return {...p,body,angle:Math.atan2(uy,ux),ux,uy,ox,oy,point,rear,front,recoil:0,meleeIK:true,high:0,hang:0,b434Strike:m};
+ }
+ return p;
+}
+function combatArtPose(a){
+ const p=weaponPose(a,true);if(reduceMotion||a.flash>0||a.reload>0)return p;
+ if(B434_MELEE[a.hero])return b434Melee(a,p);
+ const d=B434_RECOIL[a.hero];
+ if(!d||!a.basicArt||a.basicArtT<=0||a.castTime>0)return p;
+ const q=clamp(1-a.basicArtT/BASIC_STYLE[a.hero][0],0,1),e=q<d[3]?bladeEase(q/d[3]):bladeEase((1-q)/(1-d[3]));
+ const v=e*bladeEase(q/.40)*(a.ground?1:.65),dx=p.flip*d[0]*v,dy=a.ground?Math.min(d[1]*v,Math.max(0,-2-p.point(p.def.tip).y)):d[1]*v;
+ translateArtRig(p,dx,dy);const b=p.body;b.lean+=dx;b.headX+=dx;b.sh+=dy;b.head+=dy;p.sh+=dy;b.hipX+=dx*.35;b.hip+=dy*.25;
+ b.motionStep=Math.max(b.motionStep||0,d[2]*v);b.motionName=d[4];if(b.motionStep>.05)b.idle=false;
+ return p;
+}
 function drawActor(a,alpha,presentation=null){
  if(a.dead>0||a.hp<=0)return;
- const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],rig=weaponPose(a,true);
+ const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],rig=combatArtPose(a);
  const {stride,idle,hip,hipX,sh,head,headX,lean}=rig.body,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face;
  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';if(!presentation){drawArrival(a);if(!reduceMotion&&a.attack<=0&&a.castTime<=0&&a.flash<=0&&a.ground&&Math.abs(a.vx)<18){const q=clamp((elapsed-a.arrivalAt)/.42,0,1);ctx.translate(0,-Math.sin(Math.PI*q)*MOMENTS[a.hero][3]);}}else{ctx.globalAlpha=presentation.opacity??1;ctx.rotate(presentation.tilt||0);}
  ctx.fillStyle='#09111888';ctx.beginPath();ctx.ellipse(0,1,17,3,0,0,TAU);ctx.fill();
