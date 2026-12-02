@@ -1,0 +1,6 @@
+# B43.2 · Altitude and zone operatives
+
+- Offline roster 33: Meridian (height-relative mark charge and long coil rifle), Updraft (vertical launch and airborne shot charge), Lattice (deployable non-solid grid and charge-based zone support). All 24 S1/E/Q basic/variant/transcend branches, distinctive armory, profile/FX/motion/AI and portraits. Existing rig foundations reused.
+- Anchor E B, Relaya S1 B, Updraft S1 B remove the intrinsic movement and switch X to a 10s escape dash. Other branches retain role-based X; HUD icon, info, cooldown and AI use same resolver. Existing 30 stats unchanged. Fixed roster filtering for Ricochet/Relaya and restricted legacy AI skill checks to old 27.
+- 4949 checks, 24 skill branches, 4320 targeted ticks, 144 poses, 9 portrait calls, 89874 mock Canvas operations; 10800 AI ticks across 3 expanded frontline maps.
+- New hero contribution sample: [{"ar":"yard","new":[["MERIDIAN",0,0,233,0],["UPDRAFT",1,0,211,0],["LATTICE",0,0,151,40]]},{"ar":"foundry","new":[["MERIDIAN",1,0,238,0],["UPDRAFT",0,0,146,8],["LATTICE",1,0,137,25]]},{"ar":"spire","new":[["MERIDIAN",0,0,158,0],["UPDRAFT",0,0,198,0],["LATTICE",0,0,179,11]]}]. Initial balance only, real mobile visuals/FPS and online not tested. Online remains 21; next integrated balance + X review.
