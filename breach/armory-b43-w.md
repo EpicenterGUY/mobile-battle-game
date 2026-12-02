@@ -1,0 +1,5 @@
+# B43.W · Armory quality pass
+
+- Rebuilt all seven new weapon vector silhouettes (Anchor, Ricochet, Relaya, Meridian, Updraft, Lattice, Rampart), distinct materials and cores/fins/brace details, reload motion and unique flash for 5 new ranged operatives. Updated equipment packs and portrait margins. Individual visual enhancements for all 27 older weapon sets including shared dagger, twin sidearm, gauntlet and shield paths. Low density retains core silhouettes; trim optional. No generated images; gameplay stats, damage, hitboxes, rig tip/grip positions and inputs unchanged.
+- 4284 pre/post physical pose and muzzle tuples identical; 364 flash alignment cases, 0 existing mismatches unchanged: []. 4760 actor render calls, 102 portrait calls, 34 distinct weapon command sequences, 4897 assertions, 2529487 mock Canvas operations. 10800 ticks before and after, final combat states identical. Mock Canvas is not pixel rendering or device/FPS testing; clipping and perceived quality still require playtesting. New margins are initial design choices.
+- Next B43.3: integrated 34-hero balance, X and visual issues.
