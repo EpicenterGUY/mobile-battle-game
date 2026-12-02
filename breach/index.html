@@ -489,7 +489,7 @@ function bodyPose(a,visual=false){
  b.idle=b.idle&&v.brake<.025&&v.land<=0&&Math.abs(crouchDelta)<.035&&v.turn<=0;b.loco={v,p,land,rise,fall,launch,turn,dash,move,crouchDelta};return b;
 }
 function legPose(a,b,offset){
- const out=legacyLegPose(a,b,offset);if(!b.loco)return out;
+ const out=legacyLegPose(a,b,offset);if(b.motionStep&&!reduceMotion){const face=a.face||1,w=b.motionStep*(1-b.stride*.8),spread=['rail','guard','drop'].includes(b.motionName)?13:10;out.x=lerp(out.x,face*(offset?-spread:spread+3),w);out.y=lerp(out.y,a.ground?-1:offset?-9:-4,w*.8);const dy=out.y-b.hip,cap=Math.sqrt(Math.max(0,26**2-dy**2));out.x=clamp(out.x,b.hipX-cap,b.hipX+cap);if(a.ground)out.y=Math.min(-1,out.y);}if(!b.loco)return out;
  const {v,p,land,rise,fall,launch,turn,dash,move}=b.loco,face=a.face||1,step=b.stride,phase=a.walk+offset*Math.PI,plant=face*.82*(offset?-STANCES[a.hero][4]:STANCES[a.hero][3]);
  let x=out.x,y=out.y;
  if(a.ground){const swing=Math.max(0,Math.cos(phase));x=lerp(x,plant+(x-plant)*p[0],step);x=lerp(x,plant+(x-plant)*p[7],b.retreat);y=-1+(y+1)*p[1];
@@ -594,30 +594,15 @@ const CAST_BODY=[
 [[2,-1,"drive"],[1,2,"brace"],[2,-3,"wave"]],
 [[1,-2,"wave"],[-1,-2,"pull"],[0,-4,"wave"]]
 ];
-function castAccent(a){
- if(reduceMotion||a.castTime<=0||!(a.castDur>0)||a.castKind<0||a.castKind>2||a.chainVisual||a.flash>0||a.reload>0)return null;
- const p=CAST_BODY[a.hero]?.[a.castKind];if(!p)return null;
- const q=clamp(1-a.castTime/a.castDur,0,1),e=Math.sin(Math.PI*q),rh=p[2],phase=rh==='kick'?e*Math.exp(-q*2.4):rh==='drive'?e*bladeEase(q/.28):rh==='pull'?e*(1-.35*q):rh==='wave'?e*(.72+.28*Math.cos(q*Math.PI*4)):e;
- const variant=a.castVariant===1?1.12:a.castVariant===2?.82:a.castVariant===3?1.15:1;
- return {x:a.face*p[0]*phase*variant,y:p[1]*phase*variant,q,e,kind:a.castKind};
-}
+function castAccent(a){return motionBeat(a);}
 function castBodyArt(a,p){
  const c=castAccent(a);if(!c)return p;
  // Translate upper-body and weapon together: grip geometry and head clearance remain intact.
  const tip=p.point(p.def.tip),dy=a.ground?Math.min(c.y,Math.max(0,-2-tip.y)):c.y,dx=c.x,b=p.body;
  translateArtRig(p,dx,dy);b.lean+=dx;b.headX+=dx;b.sh+=dy;b.head+=dy;p.sh+=dy;
- b.hipX+=dx*.25;b.hip+=dy*.24;return p;
+ b.hipX+=dx*.25;b.hip+=dy*.24;b.motionStep=c.step;b.motionName=c.name;if(c.step>.05)b.idle=false;return p;
 }
-function castFreeGesture(a){
- const c=castAccent(a);if(!c)return null;
- const p={
- 9:[[8,-4],[-7,-3],[7,-9]],
- 11:[[7,-6],[-8,-4],[3,-12]],
- 14:[[10,-7],[-8,-8],[5,-13]],
- 17:[[9,-8],[-5,-12],[4,-15]],
- 20:[[12,-6],[7,-9],[3,-13]],22:[[4,-4],[8,-8],[7,-10]],23:[[9,-7],[-6,-9],[5,-14]]
- }[a.hero]?.[c.kind];return p?{x:p[0]*c.e,y:p[1]*c.e}:null;
-}
+function castFreeGesture(a){return motionFreeGesture(a);}
 function castBladeLocal(a,q,guard,wind,follow,aim){
  if(reduceMotion||!bladePhase(a).cast)return null;
  const k=a.castKind,h=a.hero,sign=a.swingDir||1;
@@ -651,16 +636,16 @@ function shadeFrame(step,q){
  const f=SHADE_FRAMES[step];q=clamp(q,0,1);for(let i=1;i<f.length;i++)if(q<=f[i][0]){const [t,p]=f[i-1],[u,n]=f[i],v=bladeEase((q-t)/(u-t));return p.map((x,j)=>lerp(x,n[j],v));}return f.at(-1)[1].slice();
 }
 function shadePairPose(a,override=null){
- const pair=a.shadePair;if(!pair||a.castTime>0||a.chainVisual||reduceMotion)return null;
- const active=a.basicArt&&a.attack>0,face=a.face||1;if(!active&&(face!==pair.face||elapsed>pair.until+.18||!a.ground&&a.dash>0))return null;
- const q=active?(override===null?clamp(1-a.attack/a.attackDur,0,1):clamp(override,0,1)):1,fade=active?0:bladeEase(clamp((elapsed-pair.until)/.18,0,1));
- const f=shadeFrame(pair.step,q),base=bodyPose(a,true),def=SHADE_VISUAL_DEF,aim=lerp(pair.fromAim,pair.aim,bladeEase(q/.22)),localAim=lerp(aim,0,fade);
+ const casting=a.castTime>0&&a.castKind>=0&&!a.chainVisual,face=a.face||1,aimCast=clamp(Math.atan2(Math.sin(a.castAngle),Math.cos(a.castAngle)*face),-1.3,1.3),pair=casting?{step:0,face,aim:aimCast,fromAim:aimCast,until:elapsed}:a.shadePair;if(!pair||a.chainVisual||reduceMotion)return null;
+ const active=casting||a.basicArt&&a.attack>0;if(!active&&(face!==pair.face||elapsed>pair.until+.18||!a.ground&&a.dash>0))return null;
+ const q=active?(override===null?clamp(casting?1-a.castTime/a.castDur:1-a.attack/a.attackDur,0,1):clamp(override,0,1)):1,fade=active?0:bladeEase(clamp((elapsed-pair.until)/.18,0,1));
+ const f=casting?sampleHeavy(MOTION_SHADE[a.castKind],q):shadeFrame(pair.step,q),base=bodyPose(a,true),def=SHADE_VISUAL_DEF,aim=lerp(pair.fromAim,pair.aim,bladeEase(q/.22)),localAim=lerp(aim,0,fade);
  // The inactive recovery blends into the existing relaxed guard instead of snapping.
  if(!active&&fade>0){const idle=[10,20,-.8,-7,19,-2.85,0,0,0];for(let i=0;i<f.length;i++)f[i]=lerp(f[i],idle[i],fade);}
  const stride=base.stride;let lean=face*f[6]*(1-stride*.35);base.lean+=lean;base.headX+=lean*.82;base.hipX+=face*f[8];base.sh+=f[7];base.head+=f[7]*.8;base.hip+=f[7]*.6;base.bladeStep=active?Math.sin(Math.PI*q)*.9:0;base.bladeHeavy=false;if(active)base.idle=false;
  const hand=(i,side)=>{let dx=f[i],dy=f[i+1],pitch=clamp(f[i+2]+localAim*.66,-3.04,1.55);const rx=dx-side*1.5,len=Math.hypot(rx,dy);if(len>24){dx=side*1.5+rx*24/len;dy*=24/len;}const x=base.lean+face*dx,y=base.sh+dy;if(a.ground&&Math.sin(pitch)>0)pitch=Math.min(pitch,Math.asin(clamp((-3-y)/SHADE_TIP,0,1)));return {x,y,angle:Math.atan2(Math.sin(pitch),Math.cos(pitch)*face)};};
  const rear=hand(0,1),front=hand(3,-1),angle=rear.angle,ux=Math.cos(angle),uy=Math.sin(angle),ox=rear.x-ux*def.rear[0],oy=rear.y-uy*def.rear[0],point=(x,y=0)=>({x:ox+ux*x-uy*y*face,y:oy+uy*x+ux*y*face});
- return {angle,ux,uy,flip:face,sh:base.sh,ox,oy,recoil:0,load:0,rp:reloadPose(a),point,rear,front,def,body:base,ready:1,hang:0,high:0,blade:true,offAngle:front.angle,bladeQ:q,bladeActive:active,shadeStep:pair.step};
+ return {angle,ux,uy,flip:face,sh:base.sh,ox,oy,recoil:0,load:0,rp:reloadPose(a),point,rear,front,def,body:base,ready:1,hang:0,high:0,blade:true,offAngle:front.angle,bladeQ:q,bladeActive:active,shadeStep:casting?null:pair.step,meleeIK:casting};
 }
 // B35.1: rigid two-hand grip and body-led overhead choreography.
 // grip x/y relative to shoulder; local weapon pitch; torso lean, shoulder drop, hip drop, planted step
@@ -676,6 +661,31 @@ const HEAVY_FRAMES={
  [[0,HEAVY_GUARD],[.19,[-9,-12,-2.55,-4,-1,-1,.4]],[.35,[8,-15,-1.36,-1,0,0,.5]],[.52,[20,7,.40,8,3,2,1]],[.73,[18,12,.62,4,2,1,.7]],[1,HEAVY_REVERSE]],
  [[0,HEAVY_REVERSE],[.19,[-7,-14,-2.35,-4,-1,-1,.4]],[.34,[11,-13,-1.04,0,0,0,.55]],[.51,[21,5,.30,9,3,3,1]],[.73,[15,12,.08,4,2,1,.7]],[1,HEAVY_GUARD]]]
 };
+// B42.2 presentation-only motion profiles.
+const MOTION_BEATS={
+ burst:[.12,.29,.46,2.2,3.5,1.1,.50],plant:[.20,.43,.66,1.2,2.4,3,.72],thrust:[.12,.39,.57,2.5,5.1,1.5,.85],retreat:[.14,.37,.60,1,-3.8,1.4,.65],
+ guard:[.18,.40,.72,1,1.4,2.6,.78],rail:[.22,.40,.53,3.3,1.6,1.2,.62],lift:[.16,.38,.61,1.7,2,-2.9,.44],wave:[.20,.46,.65,1.1,3.1,-1.4,.44],
+ pull:[.19,.42,.65,1,-2.9,1.2,.58],command:[.21,.44,.73,.8,2,-.8,.38],drop:[.21,.54,.73,2.1,3.9,4,.85],spin:[.15,.45,.70,2,2.8,1.4,.60],focus:[.26,.48,.69,1.5,1.2,.8,.42],sweep:[.19,.43,.61,2,3.8,1.8,.70]};
+const MOTION_BY_HERO=[
+ ['plant','retreat','command'],['lift','thrust','spin'],['wave','command','lift'],['guard','thrust','plant'],['rail','retreat','rail'],['command','pull','lift'],['thrust','sweep','spin'],['command','pull','plant'],['plant','command','guard'],['command','retreat','spin'],['burst','thrust','drop'],['focus','retreat','command'],['rail','focus','rail'],['drop','guard','drop'],['command','pull','spin'],['focus','thrust','lift'],['thrust','sweep','thrust'],['command','wave','spin'],['sweep','pull','spin'],['burst','retreat','thrust'],['command','wave','command'],['plant','retreat','drop'],['thrust','guard','drop'],['wave','lift','spin'],['lift','drop','lift'],['sweep','pull','spin'],['command','guard','wave']];
+const MOTION_ALT=[['plant','retreat'],['sweep','thrust'],['thrust','command'],['guard','thrust'],['rail','retreat'],['command','pull'],['thrust','sweep'],['thrust','plant'],['plant','drop'],['burst','drop'],['rail','plant'],['wave','drop'],['burst','focus'],['sweep','pull'],['command','plant'],['focus','wave'],['guard','thrust'],['thrust','drop'],['spin','retreat'],['rail','thrust'],['guard','command'],['burst','guard'],['drop','thrust'],['guard','wave'],['thrust','retreat'],['thrust','plant'],['thrust','lift']];
+function motionBeat(a){
+ if(reduceMotion||a.castTime<=0||!(a.castDur>0)||a.castKind<0||a.castKind>2||a.chainVisual||a.flash>0||a.reload>0)return null;
+ const k=a.castKind,q=clamp(1-a.castTime/a.castDur,0,1),name=a.castVariant===2&&k<2?MOTION_ALT[a.hero][k]:MOTION_BY_HERO[a.hero][k],p=MOTION_BEATS[name],v=a.castVariant===1?1.08:a.castVariant===3?1.12:1;
+ const f=sampleHeavy([[0,[0,0,0,0]],[p[0],[-p[3],-p[4]*.12,p[6]*.35,0]],[p[1],[p[4],p[5],p[6],1]],[p[2],[p[4]*.55,p[5]*.65,p[6]*.70,.7]],[1,[0,0,0,0]]],q);
+ return {x:(a.face||1)*f[0]*v,y:f[1]*v,step:clamp(f[2],0,1),release:f[3],q,name,kind:k,e:Math.sin(Math.PI*q)};
+}
+const MOTION_HANDS={9:[[15,-10],[-12,-12],[10,-20]],11:[[13,-11],[-15,-10],[4,-23]],14:[[18,-15],[-15,-10],[8,-25]],17:[[15,-15],[19,-19],[7,-26]],20:[[17,-16],[10,-22],[4,-25]],23:[[17,-14],[-7,-19],[9,-26]],25:[[16,-13],[-18,-8],[12,-22]],26:[[16,-16],[18,-19],[7,-26]]};
+function motionFreeGesture(a){const c=motionBeat(a),p=MOTION_HANDS[a.hero]?.[a.castKind];return c&&p?{x:p[0]*c.release,y:p[1]*c.release}:null;}
+const MOTION_HEAVY={
+ 1:[[[0,HEAVY_GUARD],[.14,[17,18,.52,-2,1,1,.35]],[.36,[19,-15,-1.85,7,-2,0,.9]],[.63,[10,-19,-2.2,4,-1,0,.65]],[1,HEAVY_GUARD]],[[0,HEAVY_GUARD],[.16,[-5,1,-1.6,-4,-1,0,.2]],[.40,[20,8,.12,8,2,2,1]],[.70,[18,10,.22,5,2,1,.8]],[1,HEAVY_GUARD]],[[0,HEAVY_GUARD],[.13,[-7,-18,-2.4,-3,-1,0,.3]],[.34,[20,7,.5,7,3,2,.95]],[.52,[5,-20,-1.5,-2,0,0,.55]],[.70,[20,10,.5,8,3,2,1]],[1,HEAVY_GUARD]]],
+ 13:[[[0,HEAVY_GUARD],[.20,[-8,-18,-2.35,-4,-3,-1,.35]],[.36,[5,-21,-1.42,-1,-1,0,.5]],[.53,[19,12,.94,9,10,8,1]],[.78,[17,12,.94,5,8,6,.9]],[1,HEAVY_GUARD]],[[0,HEAVY_GUARD],[.21,[4,4,-1.6,-3,-2,0,.35]],[.43,[16,6,-.72,3,2,2,.85]],[.75,[14,8,-.72,2,2,2,.6]],[1,HEAVY_GUARD]],[[0,HEAVY_GUARD],[.21,[-8,-19,-2.4,-4,-3,-1,.4]],[.39,[8,-22,-1.38,0,-2,0,.6]],[.56,[18,12,.95,10,11,8,1]],[.81,[17,12,.95,6,8,6,.9]],[1,HEAVY_GUARD]]],
+ 18:[[[0,HEAVY_GUARD],[.20,[-7,-14,-2.42,-3,-1,0,.35]],[.42,[20,3,.30,8,2,2,.95]],[.65,[17,12,.52,5,1,1,.7]],[1,HEAVY_GUARD]],[[0,HEAVY_GUARD],[.18,[2,-17,-1.95,-3,-1,0,.4]],[.45,[21,7,.55,8,2,2,1]],[.67,[16,14,.15,2,2,1,.65]],[1,HEAVY_GUARD]],[[0,HEAVY_GUARD],[.15,[-7,-16,-2.5,-3,-1,0,.35]],[.34,[20,5,.46,7,2,2,.9]],[.52,[5,-18,-1.72,-2,0,0,.5]],[.74,[21,8,.48,8,3,3,1]],[1,HEAVY_GUARD]]]};
+const MOTION_SHADE=[
+ [[0,SHADE_A],[.16,[-7,-18,-2.5,-7,12,-2.4,-3,-1,0]],[.38,[20,6,.02,11,9,-.45,7,2,3]],[.68,[12,17,.55,15,7,-.25,4,2,2]],[1,SHADE_A]],
+ [[0,SHADE_A],[.19,[-8,-12,-2.7,-6,-15,-2.45,-3,-1,-1]],[.42,[20,7,.25,19,10,.55,7,3,3]],[.65,[14,16,.7,13,17,.65,4,2,2]],[1,SHADE_A]],
+ [[0,SHADE_A],[.12,[-7,-18,-2.4,10,9,-.6,-2,-1,0]],[.30,[20,8,.2,-7,-17,-2.4,5,2,3]],[.50,[6,-17,-1.8,20,6,.2,6,2,3]],[.72,[19,12,.6,17,10,.3,7,3,4]],[1,SHADE_A]]];
+
 const HEAVY_SHAPE={16:[[-5,-3],[-5,3],[30,-6],[30,6],[41,-7],[51,0],[41,7]],1:[[-5,0],[15,-7],[22,-7],[47,0],[22,7],[15,7]],13:[[-3,0],[35,-11],[46,-13],[49,-9],[49,9],[46,13],[35,11]],18:[[-4,0],[30,-3],[37,-6],[40,-20],[47,-23],[46,-13],[42,0],[34,5]]};
 function beginHeavyPair(a){const f=Math.abs(Math.cos(a.angle))>.12?Math.sign(Math.cos(a.angle)):a.face||1,old=a.heavyPair,chain=old&&old.face===f&&elapsed<=old.until,aim=clamp(Math.atan2(Math.sin(a.angle),Math.cos(a.angle)*f),-1.3,1.3);
  a.heavyPair={step:chain?1-old.step:0,face:f,aim,fromAim:chain?old.aim:aim,until:elapsed+Math.max(.65,HERO[a.hero].rate/(1+a.haste*.5+(a.frameBuff>0?.45:0)+(a.auxRateT>0?.20:0))+.14)};
@@ -713,9 +723,8 @@ function heavyOverheadPose(a,override=null){
  const phase=bladePhase(a),p=a.heavyPair,face=a.face||1,active=phase.active,cast=phase.cast;
  if(!active&&(!p||p.face!==face||elapsed>p.until+.18))return null;
  const q=override===null?(cast?phase.q:active?clamp(1-a.attack/a.attackDur,0,1):1):clamp(override,0,1),step=cast?(a.castKind===1?1:0):(p?.step||0);
- const f=sampleHeavy(HEAVY_FRAMES[a.hero][step],q),b=bodyPose(a,true),def=RIGS[a.hero],aim=cast?clamp(Math.atan2(Math.sin(a.castAngle),Math.cos(a.castAngle)*face),-1.3,1.3):p?lerp(p.fromAim,p.aim,bladeEase(q/.25)):clamp(Math.atan2(Math.sin(a.angle),Math.cos(a.angle)*face),-1.3,1.3);
- if(cast&&a.hero===1&&a.castKind===0&&a.castVariant!==2){f[2]=lerp(f[2],-2.15,Math.sin(Math.PI*q)*.75);f[1]-=5*Math.sin(Math.PI*q);}
- if(cast&&a.hero===13&&a.castKind===1){const e=Math.sin(Math.PI*q);f[0]=lerp(f[0],12,e*.8);f[1]=lerp(f[1],6,e*.8);f[2]=lerp(f[2],-.75,e*.85);}
+ const f=sampleHeavy(cast?MOTION_HEAVY[a.hero][a.castKind]:HEAVY_FRAMES[a.hero][step],q),b=bodyPose(a,true),def=RIGS[a.hero],aim=cast?clamp(Math.atan2(Math.sin(a.castAngle),Math.cos(a.castAngle)*face),-1.3,1.3):p?lerp(p.fromAim,p.aim,bladeEase(q/.25)):clamp(Math.atan2(Math.sin(a.angle),Math.cos(a.angle)*face),-1.3,1.3);
+ if(cast&&a.castVariant===2){const e=Math.sin(Math.PI*q);if(a.hero===1&&a.castKind===0){f[2]=lerp(f[2],.25,e*.75);f[1]+=7*e;}if(a.hero===13&&a.castKind===0)f[2]=lerp(f[2],.40,e*.45);if(a.hero===18&&a.castKind===1){f[3]-=8*e;f[6]*=.65;}}
  const fade=!active?bladeEase(clamp((elapsed-p.until)/.18,0,1)):0;for(let i=0;i<f.length;i++)f[i]=lerp(f[i],HEAVY_GUARD[i],fade);
  const lean=face*f[3]*(1-b.stride*.35);b.lean+=lean;b.headX+=lean*.84;b.sh+=f[4];b.head+=f[4]*.84;b.hip+=f[5];b.hipX+=face*f[6]*2.8;b.bladeStep=f[6];b.bladeHeavy=true;if(active)b.idle=false;
  const contact=a.hero===13&&a.ground&&active&&(!cast||a.castKind!==1)?bladeEase(clamp((q-.43)/.12,0,1))*bladeEase(clamp((.86-q)/.10,0,1))*clamp(1-Math.abs(aim)/.65,0,1):0;
@@ -756,7 +765,7 @@ function bladePose(a,visual=false,override=null){
  let off=lerp(offWind,clamp(aim-sign*.98,-1.65,1.22),strike);if(a.ground&&Math.sin(off)>0)off=Math.min(off,Math.asin(clamp((-4-front.y)/22,0,1)));offAngle=Math.atan2(Math.sin(off),Math.cos(off)*face);}
  return {angle,ux,uy,flip:face,sh,ox,oy,recoil:0,load:0,rp:reloadPose(a),point,rear,front,def,body:b,ready:active?1:0,hang:0,high:0,blade:true,offAngle,bladeQ:q,bladeActive:active};
 }
-function drawBladeRibbon(a,rig){if(!rig.bladeActive||reduceMotion||rig.bladeQ<(rig.overhead?.30:.17)||rig.bladeQ>.81)return;const heavy=a.hero!==6,c=IDENTITIES[a.hero],q=rig.bladeQ,count=heavy?7:rig.shadeStep===1?7:6,span=heavy?.19:rig.shadeStep===1?.24:.17;
+function drawBladeRibbon(a,rig){if(!rig.bladeActive||reduceMotion||rig.bladeQ<(rig.overhead?.30:.17)||rig.bladeQ>.81)return;const heavy=a.hero!==6,c=IDENTITIES[a.hero],q=rig.bladeQ,count=visualDensity===2?3:visualDensity===1?4:heavy?7:rig.shadeStep===1?7:6,span=heavy?.19:rig.shadeStep===1?.24:.17;
  const poses=Array.from({length:count},(_,i)=>bladePose(a,true,Math.max(.16,q-span*(1-i/(count-1)))));
  const ribbon=(ps,tip,root)=>{ctx.save();ctx.globalAlpha=(1-clamp((q-.55)/.26,0,1))*(rig.shadeStep===1?.68:.52);poly([...ps.map(tip),...ps.slice().reverse().map(root)].map(v=>[v.x,v.y]),c[0]);ctx.globalAlpha=.72;for(let k=1;k<ps.length;k++){const u=tip(ps[k-1]),v=tip(ps[k]);line(u.x,u.y,v.x,v.y,c[2],heavy?2.3:rig.shadeStep===1?2.1:1.45);}ctx.restore();};
  if(a.hero===13){ribbon(poses,p=>p.point(p.def.tip,7),p=>p.point(35,-7));}else ribbon(poses,p=>p.point(p.def.tip),p=>p.point(heavy?19:16));if(!heavy)ribbon(poses,p=>({x:p.front.x+Math.cos(p.offAngle)*22,y:p.front.y+Math.sin(p.offAngle)*22}),p=>({x:p.front.x+Math.cos(p.offAngle)*7,y:p.front.y+Math.sin(p.offAngle)*7}));
@@ -824,7 +833,7 @@ function talonArtPose(a){
 }
 function drawOnyxGauntlet(c){poly([[-7,-5],[1,-7],[8,-4],[8,4],[1,7],[-7,5]],'#524a81',c,1.2);poly([[-1,-4],[6,-3],[6,3],[-1,4]],'#c9c9f1',c,.8);line(-4,-5,-4,5,c,1.6);line(2,-3,2,3,'#514c82',1.2);line(5,-3,5,3,'#7776ae',1.1);poly([[-6,-3],[-3,-5],[-1,-3],[-1,3],[-3,5],[-6,3]],'#343554',c,.75);line(-5,-2,-5,2,'#deddf8',.8);circle(-3,0,1.1,c);}
 function drawHammerContact(a,rig){if(!rig.hammerContact||reduceMotion)return;const q=rig.bladeQ,alpha=rig.hammerContact*(1-clamp((q-.65)/.21,0,1));if(alpha<=0)return;const points=HEAVY_SHAPE[13].map(([x,y])=>rig.point(x,y)),p=points.reduce((u,v)=>v.y>u.y?v:u);if(p.y<-3)return;ctx.save();ctx.globalAlpha=alpha*.75;const r=lerp(8,30,clamp((q-.48)/.30,0,1));line(p.x-r,-.5,p.x+r,-.5,'#f0c49b',2.6);for(let k=0;k<5;k++){const d=(k-2)*r*.43;line(p.x+d,-1,p.x+d*1.5,-3-Math.abs(k-2)*2,'#e3b390',1.5);}ctx.restore();}
-function weaponPose(a,visual=false){if(visual===true&&a.hero===22)return onyxArtPose(a);if(visual===true&&a.hero===16)return talonArtPose(a);if(visual&&[1,6,13,18].includes(a.hero))return bladePose(a,true);if(visual===true)return basicBodyArt(a,castBodyArt(a,finishWeaponArt(a,weaponPose(a,'art'))));if([1,6,13,18].includes(a.hero))return bladePose(a,false);const def=RIGS[a.hero],face=a.face||1,b=bodyPose(a,visual==='art'),st=STANCES[a.hero],carry=CARRY[a.hero],t=clamp(a.attack/(a.attackDur||.17),0,1),rp=reloadPose(a),load=rp.q;
+function weaponPose(a,visual=false){if(visual===true&&a.hero===22)return onyxArtPose(a);if(visual===true&&a.hero===16)return talonArtPose(a);if(visual&&[1,6,13,18].includes(a.hero))return bladePose(a,true);if(visual===true){if(a.flash>0&&a.hero!==15)return weaponPose(a,false);return basicBodyArt(a,castBodyArt(a,finishWeaponArt(a,weaponPose(a,'art'))));}if([1,6,13,18].includes(a.hero))return bladePose(a,false);const def=RIGS[a.hero],face=a.face||1,b=bodyPose(a,visual==='art'),st=STANCES[a.hero],carry=CARRY[a.hero],t=clamp(a.attack/(a.attackDur||.17),0,1),rp=reloadPose(a),load=rp.q;
  const melee=a.hero===1||a.hero===6,localAim=Math.atan2(Math.sin(a.angle),Math.cos(a.angle)*face),active=a.attack>0||a.flash>0,cast=a.castTime>0&&a.castKind>=0?(evolutionArt(a.hero,a.castKind,a.castVariant)?.slice(2)||CHOREO[a.hero][a.castKind]):null,q=cast?clamp(1-a.castTime/a.castDur,0,1):0,envelope=cast?Math.sin(Math.PI*q):0;
  const ready=active||cast||a.reload>0||a.guard>0?1:clamp(a.readyPose||0,0,1),castAmp=a.flash>0||a.reload>0?0:envelope,tilt=a.flash>0?0:rp.env*({pump:.20,core:-.35,pistol:-.62,bolt:.12,mag:-.42,tank:.28,clock:-.5}[rp.type]||0);
  const carryAngle=lerp(lerp(carry[0],carry[1],b.stride),a.hero===12?.26:a.hero===14?.38:carry[1],a.hero>=12?b.retreat:0)+Math.sin(a.walk)*b.stride*.11+(a.ground?0:b.air*.12),rest=lerp(carryAngle,localAim,ready);
