@@ -1600,7 +1600,7 @@ function drawArmory(a,rig,c){const id=a.hero,t=rig.def.tip,r=rig.rp,edge='#111c2
  case 18:L(-4,0,37,0,dark,4);L(5,0,35,0,c,1.5);P([[30,-3],[37,-6],[40,-20],[47,-23],[46,-13],[42,0],[34,5]],'#634369',c,1.5);L(37,-5,43,-18,light,1.5);break;case 19:ctx.save();ctx.translate(9,0);drawVectorSidearm(c,r.out);ctx.restore();break;case 20:P([[3,-5],[13,-6],[26,-3],[26,3],[13,6],[3,5]],'#3c6a5b',c,1.4);C(18,0,4,light,c);grip(10);break;case 15:{const n=rig.bowNock??9;P([[18,-20],[25,-15],[28,-5],[24,0],[28,5],[25,15],[18,20],[21,11],[22,4],[19,0],[22,-4],[21,-11]],'#486749',c,1.4);L(19,-19,24,-13,light,1.5);L(24,13,19,19,light,1.5);L(18,-20,n,0,'#eaffc5',1.2);L(n,0,18,20,'#eaffc5',1.2);C(19,0,3.3,dark);if(a.flash<=0){L(n,0,29,0,light,1.5);P([[25,-2.6],[29,0],[25,2.6]],light,c,.8);}break;}case 16:L(-5,0,39,0,dark,4.5);L(3,0,35,0,c,2);P([[-5,-3],[2,-3],[2,3],[-5,3]],metal,c,.8);P([[33,-5],[41,-7],[51,0],[41,7],[33,5],[39,0]],light,c,1.2);P([[36,-2],[42,-3],[48,0],[42,3],[36,2]],'#633c64',c,.8);L(30,-6,30,6,c,2);if(a.mobBuff>0){L(33,-7,39,-10,light,1);L(33,7,39,10,light,1);}break;case 17:P([[4,-5],[15,-5],[20,-10],[30,0],[20,10],[15,5],[4,5]],'#326777',c,1.4);P([[16,0],[21,-5],[26,0],[21,5]],light,c);L(20,-10,24,-13,c,1.2);L(20,10,24,13,c,1.2);arcLine(21,0,10,-1.3,1.3,a.wardT>0?'#eaffff':c,1.2);grip(10);break;case 14:C(17,0,7,'#34587b');arcLine(17,0,10,(a.previewTime??elapsed)*3,(a.previewTime??elapsed)*3+Math.PI*1.55,c,2);C(17,0,3,'#d9fbff');L(10,0,4,0,c,2);break;
  case 11:P([[4,-5],[12,-5],[14,-7],[21,-7],[25,-5],[t-6,-2],[t,-2],[t,3],[23,4],[15,5],[5,2]],'#807d9f');grip();C(18,3*r.out,4,'#40385f');L(18,3*r.out-2,18,3*r.out,'#e9dfff',1);L(18,3*r.out,20,3*r.out+1,'#e9dfff',1);arcLine(18,0,6,-1.1,1.1,c,1);muzzle();break;
  }}
-function drawIdentityBack(a,rig){const [c,d,l,id]=IDENTITIES[a.hero],b=rig.body;ctx.save();ctx.translate(b.lean,b.sh);ctx.scale(a.face,1);
+function drawIdentityBack(a,rig){const [c,d,l,id]=IDENTITIES[a.hero],b=rig.body;ctx.save();ctx.translate(b.lean,b.sh);ctx.scale(rig.flip,1);
 switch(id){case 'wing':poly([[-3,-4],[-14,1],[-17,9],[-7,5]],d,l,1.1);line(-13,3,-8,1,c,2);break;case 'disc':circle(-8,5,5,d,c,1.2);arcLine(-8,5,3,0,TAU,l,1);break;case 'beacon':poly([[-9,-5],[-4,-5],[-4,12],[-10,12]],d,l,1);line(-8,-5,-8,-12,l,1.2);break;case 'mortar':poly([[-12,-5],[-4,-5],[-3,13],[-12,13]],d,c,1);line(-10,0,-5,0,l,1.4);line(-10,5,-5,5,l,1.4);break;case 'gauntlet':poly([[-8,-4],[-2,-5],[-1,5],[-7,7]],d,l,1);break;case 'tuning':poly([[-5,-4],[-11,1],[-10,13],[-4,8]],d,c,1);line(-9,2,-5,4,l,1.2);break;case 'crescent':poly([[-9,-3],[-4,-3],[-6,19],[-15,14]],d,c,1);break;case 'twin':poly([[-9,-2],[-3,-2],[-3,10],[-10,10]],d,c,1);break;case 'drone':poly([[-12,-7],[-3,-5],[-3,12],[-12,9]],d,c,1);line(-11,0,-5,0,l,1.5);break;case 'archer':poly([[-10,-4],[-5,-5],[-3,13],[-9,13]],d,c,1);for(let j=0;j<3;j++)line(-9+j*2,-7,-8+j*2,-12,l,1);break;case 'lancer':poly([[-6,-4],[-2,-3],[-8,18],[-14,16]],d,c,1);break;case 'prismatic':poly([[-8,1],[-3,-5],[1,1],[-3,8]],d,l,1.4);break;case 'breacher':poly([[-7,-1],[-3,-3],[-3,9],[-8,10]],d,c,.9);line(-7,3,-3,3,l,1);break;
 case 'crest':poly([[-6,-3],[-2,-3],[-2,13],[-7,16],[-8,4]],d,c,1);line(-6,0,-5,11,l,1.2);break;
 case 'halo':arcLine(-1,2,7,-2.7,-.6,l,1.5);circle(-5,9,2,c);break;
@@ -1890,13 +1890,34 @@ function drawWardrobeHead(a,x,y,face,ink){
  }}
  ctx.restore();
 }
-function drawWardrobeBoot(a,p,far){
- const w=WARDROBE[a.hero],heavy=w[3]==='heavy',f=p.toe<0?-1:1,[c,d,l]=IDENTITIES[a.hero];
- const sz=SILHOUETTES[a.hero][6];ctx.save();ctx.translate(p.x,p.y);ctx.scale(f*sz,Math.sqrt(sz));
- const base=far?w[5]:d;
- poly([[-2.4,-4.1],[2,-4.1],[3,-2.2],[heavy?6.5:5.5,-1.8],[heavy?6.5:5.5,.7],[-2.8,.7]],base,'#101923',.9);
- line(-1.5,-3.3,2,-3.3,far?d:c,1);
- if(heavy&&visualDensity<2&&!reduceMotion)line(3,-1.4,5,-1.4,l,.7);
+// B39.3a: foot sole is the contact anchor; cuff follows the shin, not the horizon.
+const FOOTWEAR=[
+ 'breach','sabre','soft','siege','runner','tech','stealth','runner','work','soft','work','dress','field','siege','dress','runner','sabre','soft','field','runner','tech','siege','fight','dress','flight','fight','tech'
+];
+function bootPose(a,p,offset){
+ const style=FOOTWEAR[a.hero],sz=SILHOUETTES[a.hero][6],heavy=['breach','siege','work','fight'].includes(style),f=Math.abs(p.toe)>.12?Math.sign(p.toe):(a.face||1);
+ const length=(heavy?6.4:5.9)*sz*clamp(.76+Math.abs(p.toe)*.06,.76,1.05),heel=(heavy?2.6:2.15)*sz,height=(heavy?3.4:2.7)*Math.sqrt(sz);
+ const swing=a.ground?clamp((-p.y-1)/8,0,1):1,phase=(a.walk||0)+offset*Math.PI;
+ const angle=reduceMotion?0:clamp(a.ground?Math.sin(phase)*.24*swing:(a.vy||0)/1300,-.30,.30)*f;
+ const co=Math.cos(angle),si=Math.sin(angle);
+ // Sole bottom is never below the intended foot contact plane, even when tilted.
+ const soleY=Math.min(a.ground?0:Infinity,p.y+1),drop=Math.max((-f*heel)*si+height*co,f*length*si+height*co);
+ return {x:p.x,y:soleY-drop,angle,f,length,heel,height,style,heavy,soleY};
+}
+function drawWardrobeBoot(a,p,j,far){
+ const [c,d,l]=IDENTITIES[a.hero],w=WARDROBE[a.hero],q=p.boot,{f,length:L,heel:H,height:D,style,heavy}=q,base=a.hit>0?'#dcd5d2':far?w[5]:d,edge='#111c27',trim=far?d:c;
+ const dx=j.x-p.x,dy=j.y-p.y,len=Math.max(.01,Math.hypot(dx,dy)),cuff=heavy?4.6:3.5;
+ line(p.x+dx/len*cuff,p.y+dy/len*cuff,p.x,p.y,edge,heavy?6.0:4.9);
+ line(p.x+dx/len*cuff,p.y+dy/len*cuff,p.x,p.y,base,heavy?4.4:3.4);
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(q.angle);ctx.scale(f,1);
+ const outline=[[-H,-.7],[-H*.55,-1.5],[H*.65,-1.4],[H+1,.0],[L-1.2,D-1.9],[L,D-.9],[L-.25,D],[-H,D],[-H-.35,D-1]];
+ poly(outline,base,edge,.85);
+ poly([[-H,D-1.05],[L,D-1.05],[L-.25,D],[-H,D]],'#19232d');
+ line(-H+.5,D-.25,L-.8,D-.25,far?d:l,.55);
+ if(heavy){poly([[H*.15,-.65],[H+1,.0],[L-1.3,D-1.9],[H+1,D-1.15],[H*.2,D-1.2]],'#58606b',trim,.65);line(-H+.4,-.3,H*.5,-.3,trim,.9);}
+ else if(style==='runner'||style==='flight'||style==='stealth'){line(-H+.3,D-1.5,L-1.1,D-1.5,trim,1);line(H*.6,.1,H+1,D-1.2,trim,.85);}
+ else {line(-H+.4,.15,H*.55,.15,trim,.8);line(H+.6,D-1.7,L-1.2,D-1.7,l,.75);}
+ if(visualDensity<2&&!reduceMotion){if(style==='siege'||style==='work')line(H+1,D-.5,H+2,D-.5,l,.65);else if(style==='soft'||style==='dress')line(-H+.65,-.4,H*.3,-.4,l,.65);else line(H+.8,.5,H+1.7,1.1,l,.65);}
  ctx.restore();
 }
 function drawActor(a,alpha,presentation=null){
@@ -1905,8 +1926,8 @@ function drawActor(a,alpha,presentation=null){
  const {stride,idle,hip,hipX,sh,head,headX,lean}=rig.body,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face;
  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';if(!presentation){drawArrival(a);if(!reduceMotion&&a.attack<=0&&a.castTime<=0&&a.flash<=0&&a.ground&&Math.abs(a.vx)<18){const q=clamp((elapsed-a.arrivalAt)/.42,0,1);ctx.translate(0,-Math.sin(Math.PI*q)*MOMENTS[a.hero][3]);}}else{ctx.globalAlpha=presentation.opacity??1;ctx.rotate(presentation.tilt||0);}
  ctx.fillStyle='#09111888';ctx.beginPath();ctx.ellipse(0,1,17,3,0,0,TAU);ctx.fill();
- function leg(offset,c){const p=legPose(a,rig.body,offset),ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);stickStroke(p.x,p.y,p.x+p.toe,p.y,c,idle?3.5:3.6);drawWardrobeBoot(a,p,offset===1);}
- drawWardrobeBack(a,rig);drawIdentityBack(a,rig);drawB38Kit(a,rig);leg(1,far);leg(0,ink);const arms=armPresentation(a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];drawFarArm(a,rig,arms,armInk);if(rig.gauntlet){ctx.save();ctx.translate(front.x,front.y);ctx.rotate(rig.frontAngle??rig.angle);ctx.scale(1,rig.flip);drawOnyxGauntlet(ink);ctx.restore();}
+ function leg(offset,c){const sole=legPose(a,rig.body,offset),boot=bootPose(a,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);}
+ drawWardrobeBack(a,rig);drawIdentityBack(a,rig);drawB38Kit(a,rig);drawWardrobeHairBack(a,headX,head,rig.flip);leg(1,far);leg(0,ink);const arms=armPresentation(a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];drawFarArm(a,rig,arms,armInk);if(rig.gauntlet){ctx.save();ctx.translate(front.x,front.y);ctx.rotate(rig.frontAngle??rig.angle);ctx.scale(1,rig.flip);drawOnyxGauntlet(ink);ctx.restore();}
  // Original skeleton; wardrobe overlays are presentation only.
  stickStroke(hipX,hip,lean,sh,ink,4.7);line(hipX-.7,hip-1,lean-.7,sh+1,'#edf7f522',1.1);
  stickStroke(lean,sh,headX,head+8,ink,4.1);drawWardrobeTorso(a,rig);
@@ -1914,7 +1935,7 @@ function drawActor(a,alpha,presentation=null){
  if(rig.blade)drawBladeRibbon(a,rig);if(a.hero===13)drawHammerContact(a,rig);
  if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);
  // Faceless head with role-specific hair and headgear.
- drawWardrobeHairBack(a,headX,head,rig.flip);drawWardrobeHead(a,headX,head,rig.flip,ink);
+ drawWardrobeHead(a,headX,head,rig.flip,ink);
  // Faceless head.
  // Actual weapon art stays in one local coordinate system for both facings.
  ctx.save();ctx.translate(rig.ox,rig.oy);ctx.rotate(rig.angle);ctx.scale(1,rig.flip);ctx.translate(-rig.recoil,0);
@@ -2063,8 +2084,10 @@ function heroPortrait(i,small=false){return '<canvas class="heroPortrait '+(smal
 function rosterActor(i,time,animated){let a=rosterActors.get(i);if(!a){a=make(i,0,0,false,true);Object.assign(a,{x:0,y:0,px:0,py:0,protect:0,arrivalAt:-10,readyPose:1});rosterActors.set(i,a);}
  const q=animated&&!reduceMotion?time:0;
  a.previewTime=q;a.readyPose=animated&&!reduceMotion?lerp(.12,1,bladeEase((1-Math.cos(q*1.35))*.5)):1;a.angle=animated&&!reduceMotion?-.08+.08*Math.sin(q*1.35):0;return a;}
-function drawRosterPortrait(canvas,i,time=0,animated=false){if(!canvas||!HERO[i])return false;const stage=canvas.getContext('2d');if(!stage)return false;const previous=ctx;ctx=stage;try{const w=canvas.width,hh=canvas.height,a=rosterActor(i,time,animated),rig=weaponPose(a,true),s=Math.min(w/146,hh/100),tip=rig.point(rig.def.tip),center=lerp(-18,Math.max(18,tip.x),.5);
- ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,hh);ctx.save();try{ctx.translate(w*.5-center*s,hh*.88);ctx.scale(s,s);line(-24,2,Math.max(30,tip.x+8),2,IDENTITIES[i][0]+'44',.75);drawActor(a,1,{opacity:1});}finally{ctx.restore();}return true;}finally{ctx=previous;}}
+// Full preview-cycle extents plus safety margins; stable framing independent of aim.
+const ROSTER_ENVELOPES=[[-17,-59,37,4],[-17,-65,30,4],[-17,-61,40,4],[-17,-61,30,4],[-17,-59,51,4],[-17,-58,27,4],[-29,-61,26,4],[-17,-61,36,4],[-17,-59,41,4],[-17,-60,33,4],[-17,-58,36,4],[-17,-61,36,4],[-17,-59,66,4],[-17,-70,39,4],[-17,-61,32,4],[-17,-61,34,4],[-18,-64,53,4],[-17,-61,36,4],[-17,-73,28,4],[-17,-58,32,4],[-17,-60,31,4],[-17,-59,43,4],[-17,-58,19,4],[-17,-61,36,4],[-17,-58,41,4],[-17,-61,38,4],[-17,-61,33,4]];
+function drawRosterPortrait(canvas,i,time=0,animated=false){if(!canvas||!HERO[i])return false;const stage=canvas.getContext('2d');if(!stage)return false;const previous=ctx;ctx=stage;try{const w=canvas.width,hh=canvas.height,a=rosterActor(i,time,animated),e=ROSTER_ENVELOPES[i],s=Math.min(w/(e[2]-e[0]+30),hh/88,hh/(e[3]-e[1]+20)),center=(e[0]+e[2])*.5,baseline=hh*.5-(e[1]+e[3])*.5*s;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,hh);ctx.save();try{ctx.translate(w*.5-center*s,baseline);ctx.scale(s,s);line(e[0]-3,3,e[2]+3,3,IDENTITIES[i][0]+'44',.75);drawActor(a,1,{opacity:1});}finally{ctx.restore();}return true;}finally{ctx=previous;}}
 function paintRosterCards(){for(const canvas of document.querySelectorAll('[data-portrait-mini]')){const i=Number(canvas.dataset.portraitMini);if(!HERO[i])continue;let tile=rosterCache.get(i);if(!tile){try{tile=document.createElement('canvas');tile.width=240;tile.height=160;if(drawRosterPortrait(tile,i))rosterCache.set(i,tile);else tile=null;}catch(e){tile=null;}}if(tile){const c=canvas.getContext('2d');if(c){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.drawImage(tile,0,0,canvas.width,canvas.height);}}else drawRosterPortrait(canvas,i);}}
 function paintLiveRoster(dt=0,force=false){if(!force&&($('menu').hidden||deckTab!=='operative'||!$('labPanel').hidden||!$('settingsPanel').hidden))return;const canvas=$('liveHeroPortrait');if(!canvas)return;rosterClock+=dt;if(!force&&(reduceMotion||rosterClock-rosterLastDraw<1/30))return;drawRosterPortrait(canvas,selected,rosterClock,true);rosterLastDraw=rosterClock;}
 
