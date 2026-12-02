@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.13.3
+# METAMORPH — Alpha 0.10.14.0
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,11 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 신규 발테온 (0.10.14.0)
+
+- 발테온(변형 도끼) 추가. 중량형 평타×1.13, 장병형 평타×0.90 및 공격 가능 거리 +1.6. W 형태 전환·보호막·가속, Q 전방 절단, E 벽 제한 돌진·도착 피해, R 형태별 원형 피해. 전용 벡터 무기·외형·AI·연구소·변질 25개. 레벨5 개방형 기존21인 상대 84전 70승 14패 0무, 변질 시전 시작 25/25, 비유한 값 0건, 외형 샘플 232개, 로비 및 전투 렌더 22/22. 모의 DOM/Canvas 검사이며 실기·팀전·전체 BR·모든 변질 효과 정밀 검증 미완료.
+- `node metamorph/tests/baltheon-audit.cjs` / `node metamorph/tests/render-roster-audit.cjs` 재현. 다음: 출시 밸런스 및 형태 전환·팀전 검증.
 
 ## 긴급 렌더링 복구 및 세레니아 출시 (0.10.13.3)
 
