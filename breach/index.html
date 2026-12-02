@@ -728,7 +728,7 @@ function heavyOverheadPose(a,override=null){
 // Shoulder-relative IK: fixed segment lengths and a consistent mirrored elbow branch.
 function meleeElbow(ax,ay,bx,by,face){const d=Math.hypot(bx-ax,by-ay);if(d<.001)return {x:ax,y:ay-12};const l2=Math.min(13,12+d*.98);return joint(ax,ay,bx,by,12,l2,face);}
 // No angle-sign-dependent bend selection: the cross product always has the same local sign.
-function drawMeleeArm(ax,ay,bx,by,face,c,w){const j=meleeElbow(ax,ay,bx,by,face);stickStroke(ax,ay,j.x,j.y,c,w);stickStroke(j.x,j.y,bx,by,c,w);}
+function drawMeleeArm(ax,ay,bx,by,face,c,w,a=null){const j=meleeElbow(ax,ay,bx,by,face);stickStroke(ax,ay,j.x,j.y,c,w);stickStroke(j.x,j.y,bx,by,c,w);drawWardrobeArm(a,ax,ay,j,bx,by,w);}
 function bladePose(a,visual=false,override=null){
  if(!visual)return legacyBladePose(a,false);
  if(a.hero===6){const p=shadePairPose(a,override);if(p)return p;}else{const p=heavyOverheadPose(a,override);if(p)return p;}
@@ -1632,7 +1632,7 @@ case 'scope':line(-7,-3,8,-3,d,4);line(4,-3,8,-3,l,1.7);break;case 'anvil':poly(
 function armElbow(ax,ay,bx,by,face,free=false){const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy);if(d<.001)return{x:ax+face*2,y:ay+8};const ux=dx/d,uy=dy/d;const l1=12,l2=13,stretch=Math.max(1,d/24.9),along=clamp((l1*l1*stretch*stretch-l2*l2*stretch*stretch+d*d)/(2*d),0,d),height=Math.sqrt(Math.max(0,l1*l1*stretch*stretch-along*along));const bend=clamp(ux*face*3,-1,1)*face;
 if(free){return{x:ax+dx*.46-face*uy*Math.min(3,height*.3)*clamp(d/8,0,1),y:ay+dy*.49+Math.abs(ux)*3};}
 const elbow={x:ax+ux*along-uy*height*bend,y:ay+uy*along+ux*height*bend};const down=clamp((uy-.12)/.58,0,1),lowered={x:ax+dx*.48+face*.35,y:ay+dy*.48};return{x:lerp(face*Math.max(face*elbow.x,Math.min(face*ax,face*bx)-4),lowered.x,down),y:lerp(elbow.y,lowered.y,down)};}
-function drawArm(ax,ay,bx,by,face,c,w,free=false,straight=0,high=0){const j=armElbow(ax,ay,bx,by,face,free);if(high>0&&!free){const dx=(bx-ax)*face,dy=by-ay;const elbowX=ax+face*Math.max(8,dx*.62+2),elbowY=ay+dy*.43+2;j.x=lerp(j.x,elbowX,high);j.y=lerp(j.y,elbowY,high);}j.x=lerp(j.x,ax+(bx-ax)*.48,straight);j.y=lerp(j.y,ay+(by-ay)*.48,straight);stickStroke(ax,ay,j.x,j.y,c,w);stickStroke(j.x,j.y,bx,by,c,w);}
+function drawArm(ax,ay,bx,by,face,c,w,free=false,straight=0,high=0,a=null){const j=armElbow(ax,ay,bx,by,face,free);if(high>0&&!free){const dx=(bx-ax)*face,dy=by-ay;const elbowX=ax+face*Math.max(8,dx*.62+2),elbowY=ay+dy*.43+2;j.x=lerp(j.x,elbowX,high);j.y=lerp(j.y,elbowY,high);}j.x=lerp(j.x,ax+(bx-ax)*.48,straight);j.y=lerp(j.y,ay+(by-ay)*.48,straight);stickStroke(ax,ay,j.x,j.y,c,w);stickStroke(j.x,j.y,bx,by,c,w);drawWardrobeArm(a,ax,ay,j,bx,by,w);}
 // Visual-only lifecycle poses. No timers, input locks, hitboxes or RNG are modified.
 const MOMENTS=[
  ['breach','impact',-.20,5],['blade','blade',-1.05,7],['halo','halo',-.72,6],['shield','shield',-.18,3],['scope','scope',-.15,3],
@@ -1674,7 +1674,7 @@ function drawResultStage(){if(!me||!resultKind)return;const canvas=$('resultArt'
 // B21: independent rear-arm presentation. Weapon grips and physics stay unchanged.
 const FREE_ARM_HEROES=[9,11,14,17,20,22,23,25,26];
 function armPresentation(a,rig){const b=rig.body,face=rig.flip,free=FREE_ARM_HEROES.includes(a.hero),ax=b.lean-face*1.5,ay=b.sh;if(rig.gauntlet)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};let front=rig.front,assist=0;if(free){const stride=b.stride,walk=Math.sin(a.walk+Math.PI)*stride,cast=a.castTime>0?Math.sin(Math.PI*clamp(1-a.castTime/a.castDur,0,1)):0,air=a.ground?0:Math.max(0,-b.air)*4;const reach=[14,17,20].includes(a.hero)?cast*.65:0;const gesture=castFreeGesture(a);const relaxed={x:ax+face*(-3+walk*7*(b.loco?b.loco.p[6]:1)*(1-rig.ready*.65)+b.retreat*2+(gesture?gesture.x:reach*13)),y:ay+19-Math.abs(walk)*4-air+(gesture?gesture.y:-reach*10)};assist=a.reload>0?rig.rp.env:0;front={x:lerp(relaxed.x,front.x,assist),y:lerp(relaxed.y,front.y,assist)};const d=Math.hypot(front.x-ax,front.y-ay);if(d>24){front={x:ax+(front.x-ax)*24/d,y:ay+(front.y-ay)*24/d};}}return {front,rear:rig.rear,ax,ay,free,assist};}
-function drawFarArm(a,rig,p,far){if(rig.overhead||rig.shadeStep!=null||rig.meleeIK){drawMeleeArm(p.ax,p.ay,p.front.x,p.front.y,rig.flip,far,3.8);return;}drawArm(p.ax,p.ay,p.front.x,p.front.y,rig.flip,far,3.8,p.free&&p.assist<.2,rig.def.front&&!rig.blade?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)&&!p.free?rig.hang:0),rig.def.front?rig.high:0);if(p.free)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);}
+function drawFarArm(a,rig,p,far){if(rig.overhead||rig.shadeStep!=null||rig.meleeIK){drawMeleeArm(p.ax,p.ay,p.front.x,p.front.y,rig.flip,far,3.8,a);return;}drawArm(p.ax,p.ay,p.front.x,p.front.y,rig.flip,far,3.8,p.free&&p.assist<.2,rig.def.front&&!rig.blade?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)&&!p.free?rig.hang:0),rig.def.front?rig.high:0,a);if(p.free)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);}
 function fireBufferDuration(a){return Math.min(.36,Math.max(.20,(a?.actionLock||0)+.08,(a?.shot||0)+.045,(a?.reload||0)+.045));}
 // B24: the far arm uses the main body hue with a shallow shadow, not the dark armor accent.
 function rearLimbColor(main,shadow){const a=Number.parseInt(main.slice(1),16),b=Number.parseInt(shadow.slice(1),16);return '#'+[16,8,0].map(n=>Math.round(((a>>n)&255)*.78+((b>>n)&255)*.22).toString(16).padStart(2,'0')).join('');}
@@ -1724,6 +1724,14 @@ const WARDROBE=[
  ['jacket','crest2','tail','heavy','disc','#4e6035'], // mantis
  ['coat','antenna','split','light','grid','#45466a'] // vesper
 ];
+function drawWardrobeArm(a,ax,ay,j,bx,by,w){
+ if(!a)return;const p=WARDROBE[a.hero],[c,d,l]=IDENTITIES[a.hero],plate=p[0]==='plate'||p[0]==='rig',cl=a.hit>0?'#e8d8ce':p[5];
+ line(lerp(ax,j.x,.14),lerp(ay,j.y,.14),lerp(ax,j.x,.68),lerp(ay,j.y,.68),'#111c27',w+(plate?2.8:1.6));
+ line(lerp(ax,j.x,.14),lerp(ay,j.y,.14),lerp(ax,j.x,.68),lerp(ay,j.y,.68),cl,w+(plate?.9:0));
+ line(lerp(j.x,bx,.68),lerp(j.y,by,.68),lerp(j.x,bx,.90),lerp(j.y,by,.90),'#16222e',w+1.6);
+ line(lerp(j.x,bx,.72),lerp(j.y,by,.72),lerp(j.x,bx,.87),lerp(j.y,by,.87),d,w+.1);
+ if(visualDensity<2&&!reduceMotion)line(lerp(j.x,bx,.75),lerp(j.y,by,.75),lerp(j.x,bx,.82),lerp(j.y,by,.82),l,w*.5);
+}
 function wardrobeFrame(b,face){
  const dx=b.hipX-b.lean,dy=b.hip-b.sh,len=Math.max(1,Math.hypot(dx,dy));
  ctx.translate(b.lean,b.sh);ctx.rotate(Math.atan2(-dx,dy));ctx.scale(face,len/18);
@@ -1852,7 +1860,7 @@ function drawActor(a,alpha,presentation=null){
  stickStroke(lean,sh,headX,head+8,ink,4.1);drawWardrobeTorso(a,rig);
  // Off-hand grips the fore-end; trigger hand remains on the grip.
  if(rig.blade)drawBladeRibbon(a,rig);if(a.hero===13)drawHammerContact(a,rig);
- if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high);
+ if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);
  // Faceless head with role-specific hair and headgear.
  drawWardrobeHairBack(a,headX,head,rig.flip);drawWardrobeHead(a,headX,head,rig.flip,ink);
  // Faceless head.
