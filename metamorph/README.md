@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.18.9
+# METAMORPH — Alpha 0.10.19.0
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,13 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 2차 리워크 1차 8인 전용 변질 (0.10.19.0)
+
+- 2차 리워크 1차 8인 전용 변질: 단죄의 잔검, 시간 채권, 빛의 서약, 숙주 포식, 다중 관측망, 전선 복구, 증기 차단, 잔영 교차. 전용 모션 파라미터·8종 시각 모티프, 실제 실행 및 일부 조준 표시 연동. 기존 무기 및 기본 스킬 유지. 실기기·실전 승률 미검증.
+- 모의 검사: {"base":384,"variants":8,"checks":416} / {"base":16,"variants":100,"checks":346} / {"base":16,"variants":100,"checks":345} / {"base":16,"variants":100,"checks":342} / {"checks":19}. 첫 결과 base는 기본기 수가 아닌 8방향×2단계×3시점×8변질 모션 샘플 수. 인라인 JS 구문 통과.
+- `node metamorph/tests/roster-rework-phase2-a.cjs`.
+- 다음: 볼테르~레비안 8인 전용 변질과 시각 효과, 기본기 모션도 별도 심화. 전장 개선 병행.
 
 ## 7차 최종 4인 구조 리워크 (0.10.18.9)
 
