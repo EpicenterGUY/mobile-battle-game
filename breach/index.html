@@ -1632,9 +1632,10 @@ function navEdge(i,j){let a=platforms[i],b=platforms[j],dy=b.y-a.y;let lo=Math.m
 }
 let navCache=null,navCacheMap=null;
 function cachedNavEdge(i,j){if(navCacheMap!==platforms){navCacheMap=platforms;navCache=platforms.map((_,u)=>platforms.map((__,v)=>u===v?null:navEdge(u,v)));}return navCache[i][j];}
-function navPlan(a,tx,ty){const from=platformAt(a.x,a.y),to=platformAt(tx,ty);if(from===to)return {x:tx,kind:'walk',land:tx};let d=platforms.map(()=>Infinity),prev=platforms.map(()=>null),used=new Set();d[from]=0;
- for(let k=0;k<platforms.length;k++){let u=-1;for(let i=0;i<d.length;i++)if(!used.has(i)&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]===Infinity)break;used.add(u);if(u===to)break;for(let v=0;v<d.length;v++){if(v===u)continue;let e=cachedNavEdge(u,v);if(!e)continue;let ref=u===from?a.x:platforms[u].x+platforms[u].w/2;let cost=d[u]+e.cost+Math.abs(ref-clamp(ref,e.lo,e.hi))*.7;if(cost<d[v]){d[v]=cost;prev[v]=e;}}}
- if(!prev[to])return {x:tx,kind:'walk',land:tx};let e=prev[to];while(e.i!==from&&prev[e.i])e=prev[e.i];let x=clamp(a.x,e.lo,e.hi);return {x,kind:e.kind,land:e.land??x};
+// B43.M follow-up: route costs use actual arrival position and goal-aligned transfer points.
+function navPlan(a,tx,ty){const from=platformAt(a.x,a.y),to=platformAt(tx,ty);if(from===to)return {x:tx,kind:'walk',land:tx};const n=platforms.length,dist=Array(n).fill(Infinity),arr=Array(n).fill(0),prev=Array(n).fill(null),used=new Set();dist[from]=0;arr[from]=a.x;
+ for(let k=0;k<n;k++){let u=-1;for(let v=0;v<n;v++)if(!used.has(v)&&(u<0||dist[v]<dist[u]))u=v;if(u<0||!Number.isFinite(dist[u]))break;if(u===to)break;used.add(u);for(let v=0;v<n;v++){if(v===u||used.has(v))continue;const e=cachedNavEdge(u,v);if(!e)continue;const x=e.kind==='gap'?e.lo:clamp(tx,e.lo,e.hi),land=e.land??x,walk=Math.abs(arr[u]-x),cost=dist[u]+walk+e.cost+(v===to?Math.abs(tx-land):0);if(cost<dist[v]){dist[v]=cost;arr[v]=land;prev[v]={...e,x,land};}}}
+ if(!prev[to])return {x:tx,kind:'walk',land:tx};let e=prev[to];while(e.i!==from&&prev[e.i])e=prev[e.i];return {x:e.x,kind:e.kind,land:e.land};
 }
 // B36: bounded tactical awareness, symmetric for every AI combatant.
 const BOT_MELEE=[1,6,13,18,22,27],BOT_SUPPORT=[2,13,17,20,23,26,29];
