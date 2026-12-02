@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.19.0
+# METAMORPH — Alpha 0.10.19.1
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,13 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 2차 리워크 2차 9인 전용 변질 (0.10.19.1)
+
+- 2차 리워크 2차 9인 전용 변질: 쌍극 방전, 회수 전선, 혈인 파열, 쌍면 거울, 처형 사선, 전류 가교, 연격 파진, 쌍성 분리, 탄흔 폭쇄. 정확한 슬롯별 모션·시각 모티프 분리, 일부 조준 표시 연동. 신규 기본기 리그·전장·실기기·승률 검증 별도.
+- 모의 검사: {"base":432,"variants":9,"checks":471} / {"base":384,"variants":8,"checks":416} / {"base":16,"variants":100,"checks":346} / {"base":16,"variants":100,"checks":347} / {"base":16,"variants":100,"checks":360} / {"motion":{"samples":3000,"styles":11},"levian":{"boosted":135.5,"base":44.5,"shots":15,"times":[1,1.35,1.7000000000000002]}}. 첫 결과 base는 모션 샘플 수. 인라인 JS 구문 통과.
+- `node metamorph/tests/roster-rework-phase2-b.cjs`.
+- 다음: 실카~아델리아 8인 전용 변질, 기본기 모션과 전장 개선 별도 병행.
 
 ## 2차 리워크 1차 8인 전용 변질 (0.10.19.0)
 
