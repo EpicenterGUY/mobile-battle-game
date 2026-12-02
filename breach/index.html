@@ -1119,7 +1119,7 @@ function gainRange(a){a.rangeStacks=Math.min(3,rangeStacks(a)+1);a.rangeUntil=el
 function spendRange(a){const n=rangeStacks(a);a.rangeStacks=0;a.rangeUntil=0;return n;}
 function barrageCoord(a){return heroFields.find(f=>f.owner===a&&f.type==='barrageCoord'&&f.t>0)||null;}
 function artilleryPoint(a,p,dx,dy){return clippedWire(p,Math.atan2(dy,dx),Math.hypot(dx,dy));}
-function artilleryBlast(f){const a=f.owner;breachBlast(a,f,f.r,f.n,f.wall,f.slow);}
+function artilleryBlast(f){const a=f.owner,c=HERO[21].color;pulseAt(a,f.x,f.y,f.r,f.n,f.slow);for(const w of walls)if(w.hp>0&&Math.hypot(clamp(f.x,w.x,w.x+w.w)-f.x,clamp(f.y,w.y,w.y+w.h)-f.y)<=f.r)wallDamage(w,f.wall*1.12);fx.push({kind:'blastWave',x:f.x,y:f.y,r:f.r,life:.38,max:.38,color:c,vx:0,vy:0});burst(f.x,f.y,c,visualDensity===2?6:16);}
 function onyxChain(a){return a.onyxChainUntil>elapsed?Math.min(3,a.onyxChain||0):0;}
 function gainOnyx(a){a.onyxChain=Math.min(3,onyxChain(a)+1);a.onyxChainUntil=elapsed+5;}
 function spendOnyx(a){const n=onyxChain(a);a.onyxChain=0;a.onyxChainUntil=0;return n;}
