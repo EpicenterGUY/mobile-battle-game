@@ -820,7 +820,7 @@ function talonArtPose(a){
  const ux=Math.cos(pitch)*face,uy=Math.sin(pitch),angle=Math.atan2(uy,ux),ox=b.lean+face*g.x-ux*def.rear[0],oy=b.sh+g.y-uy*def.rear[0],point=(x,y=0)=>({x:ox+ux*x-uy*y*face,y:oy+uy*x+ux*y*face});
  return {...p,body:b,sh:b.sh,ox,oy,ux,uy,angle,point,rear:point(...def.rear),front:point(...def.front),recoil:0,meleeIK:true,high:0,hang:0};
 }
-function drawOnyxGauntlet(c){poly([[-7,-5],[1,-7],[8,-4],[8,4],[1,7],[-7,5]],'#524a81',c,1.2);poly([[-1,-4],[6,-3],[6,3],[-1,4]],'#c9c9f1',c,.8);line(-4,-5,-4,5,c,1.6);line(2,-3,2,3,'#514c82',1.2);line(5,-3,5,3,'#7776ae',1.1);circle(-3,0,1.1,c);}
+function drawOnyxGauntlet(c){poly([[-7,-5],[1,-7],[8,-4],[8,4],[1,7],[-7,5]],'#524a81',c,1.2);poly([[-1,-4],[6,-3],[6,3],[-1,4]],'#c9c9f1',c,.8);line(-4,-5,-4,5,c,1.6);line(2,-3,2,3,'#514c82',1.2);line(5,-3,5,3,'#7776ae',1.1);poly([[-6,-3],[-3,-5],[-1,-3],[-1,3],[-3,5],[-6,3]],'#343554',c,.75);line(-5,-2,-5,2,'#deddf8',.8);circle(-3,0,1.1,c);}
 function drawHammerContact(a,rig){if(!rig.hammerContact||reduceMotion)return;const q=rig.bladeQ,alpha=rig.hammerContact*(1-clamp((q-.65)/.21,0,1));if(alpha<=0)return;const points=HEAVY_SHAPE[13].map(([x,y])=>rig.point(x,y)),p=points.reduce((u,v)=>v.y>u.y?v:u);if(p.y<-3)return;ctx.save();ctx.globalAlpha=alpha*.75;const r=lerp(8,30,clamp((q-.48)/.30,0,1));line(p.x-r,-.5,p.x+r,-.5,'#f0c49b',2.6);for(let k=0;k<5;k++){const d=(k-2)*r*.43;line(p.x+d,-1,p.x+d*1.5,-3-Math.abs(k-2)*2,'#e3b390',1.5);}ctx.restore();}
 function weaponPose(a,visual=false){if(visual===true&&a.hero===22)return onyxArtPose(a);if(visual===true&&a.hero===16)return talonArtPose(a);if(visual&&[1,6,13,18].includes(a.hero))return bladePose(a,true);if(visual===true)return basicBodyArt(a,castBodyArt(a,finishWeaponArt(a,weaponPose(a,'art'))));if([1,6,13,18].includes(a.hero))return bladePose(a,false);const def=RIGS[a.hero],face=a.face||1,b=bodyPose(a,visual==='art'),st=STANCES[a.hero],carry=CARRY[a.hero],t=clamp(a.attack/(a.attackDur||.17),0,1),rp=reloadPose(a),load=rp.q;
  const melee=a.hero===1||a.hero===6,localAim=Math.atan2(Math.sin(a.angle),Math.cos(a.angle)*face),active=a.attack>0||a.flash>0,cast=a.castTime>0&&a.castKind>=0?(evolutionArt(a.hero,a.castKind,a.castVariant)?.slice(2)||CHOREO[a.hero][a.castKind]):null,q=cast?clamp(1-a.castTime/a.castDur,0,1):0,envelope=cast?Math.sin(Math.PI*q):0;
@@ -1492,7 +1492,7 @@ function drawUltimateCrest(hero,x,y,angle,r,q,c,asc=false){const p=ULT_ART[hero]
 function drawMutationCast(f){const q=clamp(1-f.life/f.max,0,1),a=f.art;drawEvolutionMotif(a,f.x,f.y,f.angle,f.r,q,f.color);if(a.v===3){drawUltimateCrest(a.hero,f.x,f.y,f.angle,f.r,q,f.color,true);return;}if(visualDensity===2||reduceMotion)return;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.globalAlpha*=.65;const rr=f.r*(.8+q*.35);if(a.v===1){for(const sign of [-1,1]){line(rr*.45,sign*rr*.6,rr*.75,sign*rr*.6,f.color,1.5);line(rr*.75,sign*rr*.6,rr*.75,sign*rr*.32,'#fff2df',1.2);}}else{for(const sign of [-1,1]){line(-rr*.65,sign*rr*.45,-rr*.4,sign*rr*.7,f.color,1.5);line(-rr*.4,sign*rr*.7,0,sign*rr*.7,f.color,1.5);}}ctx.restore();}
 function drawSlashEffect(f){const q=clamp(1-f.life/f.max,0,1),a=f.arc||1.16,h=f.hero,lo=f.angle-a,hi=f.angle+a,r=f.r,c=f.color;arcLine(f.x,f.y,r,lo,hi,c,1.1);if(h===22){const rr=r*(.25+.75*q),dx=Math.cos(f.angle),dy=Math.sin(f.angle);for(const side of [-1,0,1]){const x=f.x-dy*side*10,y=f.y+dx*side*10;line(x+dx*rr*.46,y+dy*rr*.46,x+dx*rr,y+dy*rr,c,3*(1-q)+1);}arcLine(f.x,f.y,rr,f.angle-.50,f.angle+.50,'#e6e7ff',2);return;}if(h===6&&f.shadeStep!=null){const step=f.shadeStep,span=a*(.42+.58*q),mid=step?hi-(hi-lo)*q:lo+(hi-lo)*q,st=clamp(mid-span*.5,lo,hi),en=clamp(mid+span*.5,lo,hi);arcLine(f.x,f.y,r*.91,st,en,c,(step?6:4)*(1-q)+1.4);arcLine(f.x,f.y,r*.96,st,en,'#fff0f5',1.6);if(!reduceMotion&&visualDensity<2)arcLine(f.x,f.y,r*.76,Math.max(lo,st-.10),Math.min(hi,en+.10),c,1.8);return;}const heavy=h===13,thin=h===6,scythe=h===18;const sweep=Math.min(hi-lo,Math.max(.18,(hi-lo)*(.45+.55*q))),start=lo+(hi-lo-sweep)*q,end=start+sweep;arcLine(f.x,f.y,r*.91,start,end,c,(heavy?9:thin?4:6)*(1-q)+1.5);arcLine(f.x,f.y,r*.96,start,end,'#fff0e5',1.5);if(visualDensity===2||reduceMotion)return;if(scythe)arcLine(f.x,f.y,r*.78,start+.1,Math.max(start+.1,end-.1),c,2.4);else if(thin)arcLine(f.x,f.y,r*.79,lo,hi,c,1.5);else if(heavy){for(let j=0;j<4;j++){let an=lo+(hi-lo)*j/3;line(f.x+Math.cos(an)*r*.86,f.y+Math.sin(an)*r*.86,f.x+Math.cos(an)*r,f.y+Math.sin(an)*r,c,2);}}}
 // Identical dagger geometry in grip-centered coordinates for both hands.
-function drawShadeDagger(c){poly([[-6,-2],[-4,-3],[4,-2],[4,2],[-4,3],[-6,2]],'#52405c','#111c27',1);line(-4,0,4,0,'#a18aba',1.1);poly([[4,-5],[6,-4],[6,4],[4,5]],'#846a94',c,.9);poly([[6,-3],[11,-5],[16,-4],[22,0],[15,3],[10,2],[6,4]],'#e9ddec',c,1.1);line(8,-1,18,-1,'#a18aba',.9);line(12,-3,19,-1,'#fff4f9',.8);line(8,2,14,1,'#b490c9',.8);line(-3,-1,2,-1,'#d8badf',.7);circle(0,0,1.1,c);}
+function drawShadeDagger(c){poly([[-6,-2],[-4,-3],[4,-2],[4,2],[-4,3],[-6,2]],'#52405c','#111c27',1);line(-4,0,4,0,'#a18aba',1.1);poly([[4,-5],[6,-4],[6,4],[4,5]],'#846a94',c,.9);poly([[6,-3],[11,-5],[16,-4],[22,0],[15,3],[10,2],[6,4]],'#e9ddec',c,1.1);line(8,-1,18,-1,'#a18aba',.9);line(12,-3,19,-1,'#fff4f9',.8);line(8,2,14,1,'#b490c9',.8);line(-3,-1,2,-1,'#d8badf',.7);poly([[7,-2],[11,-4],[16,-3],[21,0],[14,1],[10,0]],'#b8a0c7','#846a94',.65);line(11,-3,19,-.5,'#fff4f9',.85);circle(0,0,1.1,c);}
 // B38: geometry-only identity details, shared by arena, lobby and result rendering.
 // All points use the existing local body/weapon transform. No actor or physics writes.
 const B38_KIT=[
@@ -1538,7 +1538,7 @@ function drawVectorSidearm(c,out=0){
  poly([[-2,2],[4,2],[2,10],[-3,10]],'#344657','#111c27',1);
  poly([[-3,6+out*5],[3,6+out*5],[2,10+out*5],[-4,10+out*5]],'#8d794f','#111c27',.8);
  line(4,-4,12,-4,c,1.5);line(9,-1,16,-1,'#fff0b5',1.1);
- line(17,-2,17,1,'#1e2830',1.2);
+ line(17,-2,17,1,'#1e2830',1.2);poly([[1,-4],[10,-4],[13,-2],[9,0],[1,0]],'#867851','#34323a',.65);line(2,-3,9,-3,'#fff0b5',.8);
  if(visualDensity<2&&!reduceMotion){line(1,-1,6,-1,'#fff0b5',.8);circle(3,1,1.2,c);}
 }
 function drawB38Weapon(a,rig,c){
@@ -1569,6 +1569,59 @@ function drawB38Weapon(a,rig,c){
  case 21:L(11,-5,15,-5);L(30,-3,36,-3);L(37,4,40,4);break;
  case 22:break; // shared gauntlet function
  case 23:L(7,-1,16,-1);L(23,-7,28,-7);L(23,7,28,7);break;case 24:L(15,-3,23,-3);L(29,1,35,1);break;case 25:arcLine(23,0,8,-.8,.8,l,1);break;case 26:L(6,-3,13,-3);C(20,0,1.4);break;
+ }
+}
+// B39.3b: weapon-specific material plates, bevels and cores in the existing weapon transform.
+const WEAPON_FINISH=[
+ // inset body, bevel or illuminated line, material
+ [[[9,-4],[13,-6],[23,-6],[25,-4],[23,-1],[10,-1]],[13,-5,22,-5],'#594d45'],
+ [[[17,-4],[22,-6],[35,-5],[43,0],[35,5],[22,6],[17,4],[23,0]],[23,-5,35,-4],'#a9bdd1'],
+ [[[9,-2],[21,-2],[25,-4],[25,-1],[20,1],[9,1]],[10,-1,20,-1],'#294f57'],
+ [[[5,-3],[11,-3],[12,0],[5,1]],[14,-2,21,-2],'#5b6b7b'],
+ [[[15,-3],[26,-3],[30,-1],[26,2],[15,2]],[17,-1,26,-1],'#354c60'],
+ [[[10,-3],[15,-5],[19,-2],[18,3],[13,4]],[12,-3,15,-4],'#253e49'],
+ null,
+ [[[8,-4],[13,-5],[16,-3],[13,1],[8,1]],[21,-2,26,-1],'#253c51'],
+ [[[10,-4],[15,-5],[25,-5],[27,-2],[23,2],[10,2]],[15,-4,24,-4],'#334e5c'],
+ [[[12,-4],[17,-5],[22,-4],[24,-1],[20,1],[13,0]],[13,-4,20,-4],'#463956'],
+ [[[8,-3],[15,-4],[21,-3],[21,2],[8,2]],[10,0,20,0],'#392d29'],
+ [[[7,-3],[12,-3],[14,-1],[12,2],[7,1]],[8,-2,12,-2],'#4b455f'],
+ [[[14,-8],[32,-8],[34,-6],[13,-6]],[45,-1,57,-1],'#364554'],
+ [[[36,-9],[45,-11],[49,-8],[49,8],[45,11],[36,9]],[38,-7,42,-8],'#4d4655'],
+ null,null,
+ [[[34,-4],[41,-6],[50,0],[41,6],[34,4],[40,0]],[41,-4,47,0],'#aebccc'],
+ [[[16,0],[21,-7],[27,0],[21,7]],[20,-4,24,0],'#69a5ad'],
+ [[[35,-5],[40,-19],[46,-22],[45,-14],[41,-3]],[40,-17,45,-21],'#a18ca6'],
+ null,
+ [[[7,-4],[13,-5],[17,-3],[14,2],[7,2]],[20,-2,25,-1],'#284b42'],
+ [[[9,-5],[15,-6],[27,-6],[31,-3],[27,0],[9,1]],[16,-5,27,-5],'#544947'],
+ null,null,
+ [[[12,-4],[19,-6],[25,-4],[29,-2],[22,1],[13,1]],[16,-4,23,-4],'#51445d'],
+ null,
+ [[[13,-3],[19,-6],[25,-3],[27,0],[25,3],[19,6],[13,3]],[24,-2,27,0],'#3a4166']
+];
+function drawWeaponFinish(a,rig,c){
+ const id=a.hero,[,d,l]=IDENTITIES[id],p=WEAPON_FINISH[id],r=rig.rp,low=visualDensity===2||reduceMotion;
+ if(p){poly(p[0],p[2],c,.7);line(...p[1],l,1.05);}
+ switch(id){
+ case 0:case 8:case 21:case 24:if(!low)for(let k=0;k<3;k++)line(15+k*3,-3,16+k*3,-1,'#13232e',.9);break;
+ case 1:poly([[23,-1],[32,-2],[43,0],[32,2],[23,1]],'#637da5',c,.65);break;
+ case 2:circle(26,0,2.3,'#d2fff1',d,.7);break;
+ case 4:if(!low)for(let x=32;x<rig.def.tip-5;x+=5)line(x,-1,x+2,1,c,1.1);break;
+ case 5:circle(16,0,2.5,'#c1fae6',d,.7);break;
+ case 7:arcLine(17,0,3.7,-2.5,-.3,l,1.2);break;
+ case 9:poly([[16,-2],[21,0],[16,2],[14,0]],'#f4d3f2',d,.7);break;
+ case 10:poly([[9,5+5*r.out],[18,5+5*r.out],[18,9+5*r.out],[9,9+5*r.out]],'#97634a',d,.75);circle(14,7+5*r.out,1.3,'#ffdd9e');break;
+ case 11:arcLine(18,3*r.out,3.1,-2.6,.8,l,1.1);break;
+ case 12:circle(17,-7,1.5,'#fff1bc',d,.65);break;
+ case 13:poly([[38,-8],[43,-9],[43,9],[38,8]],'#b8a9a0',d,.8);break;
+ case 14:arcLine(17,0,6.2,-2.6,-.3,l,1.6);circle(17,0,2.3,'#eefcff');break;
+ case 15:for(const y of [-1,1]){line(19,y*18,24,y*12,'#c6e0b5',1.2);line(24,y*12,25,y*6,c,1.4);}break;
+ case 17:poly([[18,0],[21,-4],[25,0],[21,4]],'#d5ffff',l,.7);break;
+ case 20:circle(18,0,2.8,'#c8ffdf',d,.65);break;
+ case 23:for(const y of [-1,1])poly([[20,y*3],[22,y*8],[29,y*8],[29,y*6],[23,y*6]],'#75968e',c,.7);circle(19,0,2.2,'#dbfff1');break;
+ case 25:arcLine(23,0,6.5,-2.8,.1,'#d8e3a2',1.3);circle(23,0,2.5,'#c8e091',d,.7);break;
+ case 26:circle(20,0,2.5,'#e5dbff',d,.7);break;
  }
 }
 function drawArmory(a,rig,c){const id=a.hero,t=rig.def.tip,r=rig.rp,edge='#111c27',metal='#718696',light='#c9d7df',dark='#344657';
@@ -1939,7 +1992,7 @@ function drawActor(a,alpha,presentation=null){
  // Faceless head.
  // Actual weapon art stays in one local coordinate system for both facings.
  ctx.save();ctx.translate(rig.ox,rig.oy);ctx.rotate(rig.angle);ctx.scale(1,rig.flip);ctx.translate(-rig.recoil,0);
- drawArmory(a,rig,ink);drawWeaponInlay(a,rig,ink);drawB38Weapon(a,rig,ink);
+ drawArmory(a,rig,ink);drawWeaponFinish(a,rig,ink);
  if(a.flash>0&&![1,6,13,18,22].includes(a.hero)&&(a.hero!==19||((a.flashHands||0)&1)))drawShotFlash(a,rig,ink);ctx.restore();
  if(a.hero===19){ctx.save();ctx.translate(front.x,front.y);ctx.rotate(rig.angle);ctx.scale(1,rig.flip);drawVectorSidearm(ink);if(a.flash>0&&((a.flashHands||0)&2))line(18,0,25,0,'#fff0b5',2);ctx.restore();}if(a.hero===6){ctx.save();ctx.translate(front.x,front.y);ctx.rotate(rig.offAngle);ctx.scale(1,rig.flip);drawShadeDagger(ink);ctx.restore();}if(a.hero===5){ctx.save();ctx.translate(front.x,front.y);ctx.scale(rig.flip,1);poly([[-4,-4],[5,-4],[7,0],[4,5],[-4,4]],'#345f65',ink,1);circle(1,0,2,'#d3fff1');ctx.restore();}if(!arms.free||arms.assist>.3)circle(front.x,front.y,2.2,armInk,'#14202a',.8);if(!rig.gauntlet)circle(rear.x,rear.y,2.4,ink,'#14202a',.8);if(a.hero===3){ctx.save();ctx.translate(front.x,front.y);ctx.scale(rig.flip,1);poly([[-6,-16],[7,-18],[12,-10],[12,11],[1,21],[-7,13]],a.guard>0?'#467dba':'#364f69',h.color,1.8);line(4,-12,4,13,'#bfe4ff',2);poly([[-4,-12],[4,-15],[9,-9],[9,9],[1,17],[-4,11]],'#567ea366','#a2c9eb',.8);line(-2,-1,8,-1,'#d9efff',1);if(a.guard>0){ctx.strokeStyle='#a5d9ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,25,-1.15,1.15);ctx.stroke();}ctx.restore();}
  if(presentation){ctx.restore();return;}if(a.wardT>0){ctx.save();ctx.globalAlpha=.55;arcLine(0,head/2,22,0,TAU,'#ffd4b0',1.5);ctx.restore();}if(a.hero===12){line(-15,head-25,-15+30*(a.focus||0),head-25,'#fff1b6',2);}if(a.auxArmorT>0){ctx.save();ctx.globalAlpha=.42;poly([[-13,sh-5],[0,sh-11],[13,sh-5],[12,hip+5],[0,hip+12],[-12,hip+5]],'#78b5ee18',h.color,1.2);ctx.restore();}if(a.auxSpeedT>0){ctx.save();ctx.globalAlpha=.65;for(let k=0;k<2;k++){const x=-moveDir*(8+k*5);line(x,-4-k*4,x-moveDir*8,-4-k*4,h.color,1.4);}ctx.restore();}if(a.auxRateT>0){const r=rig.point(rig.def.tip-8);circle(r.x,r.y-6,2.4,'#ffd39b','#3b3024',.7);}if(a.castTime>0){const q=clamp(a.castTime/a.castDur,0,1);ctx.save();ctx.globalAlpha=q*.65;ctx.strokeStyle=h.color;ctx.lineWidth=a.castKind===2?2.6:1.5;ctx.beginPath();ctx.ellipse(0,-2,17+(1-q)*22,4+(1-q)*5,0,0,TAU);if(a.castKind===2)ctx.stroke();ctx.restore();}if(a.protect>0){ctx.strokeStyle='#c2f3f270';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,head/2,20,-head/2+8,0,0,TAU);ctx.stroke();}
