@@ -19,4 +19,4 @@ joyId=14;joyVec={active:true};stop();check(joyId===null&&aimTouch===null&&me.cas
 return true;
 `)( (ok,label)=>{if(!ok)throw Error(label)} );
 }
-audit(fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')); console.log('Mobile pointer lifecycle: 16 assertions passed');
+audit(fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')); console.log('Mobile pointer lifecycle: 15 assertions passed');
