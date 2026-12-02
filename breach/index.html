@@ -584,7 +584,8 @@ function heavyOverheadPose(a,override=null){
  const fade=!active?bladeEase(clamp((elapsed-p.until)/.18,0,1)):0;for(let i=0;i<f.length;i++)f[i]=lerp(f[i],HEAVY_GUARD[i],fade);
  const lean=face*f[3]*(1-b.stride*.35);b.lean+=lean;b.headX+=lean*.84;b.sh+=f[4];b.head+=f[4]*.84;b.hip+=f[5];b.hipX+=face*f[6]*2.8;b.bladeStep=f[6];b.bladeHeavy=true;if(active)b.idle=false;
  const contact=a.hero===13&&a.ground&&active&&(!cast||a.castKind!==1)?bladeEase(clamp((q-.43)/.12,0,1))*bladeEase(clamp((.86-q)/.10,0,1))*clamp(1-Math.abs(aim)/.65,0,1):0;
- let pitch=clamp(f[2]+aim*.55*(1-fade),-2.85,1.38),g=heavyGrip(a,b,def,pitch,f[0],f[1],contact);
+ const aimWeight=a.ground?(a.hero===13?.30:.20):.40,maxPitch=a.ground&&a.hero!==13?.65:1.18;
+ let pitch=clamp(f[2]+aim*aimWeight*(1-fade),-2.85,maxPitch),g=heavyGrip(a,b,def,pitch,f[0],f[1],contact);
  // Steep floor strike: if the full weapon cannot fit, rotate up only as much as required.
  if(!g){for(let i=1;i<=12&&!g;i++){const v=lerp(pitch,-.65,i/12);g=heavyGrip(a,b,def,v,f[0],f[1],contact);if(g)pitch=v;}}
  if(!g)return null;
@@ -662,7 +663,7 @@ function onyxArtPose(a){
   let f;
   if(slam)f=sampleHeavy([[0,guardPose],[.25,[-5,-20,-1.8]],[.40,[8,-20,-.8]],[.62,[17,17,1.15]],[.78,[14,15,.7]],[1,guardPose]],q);
   else if(guard)f=sampleHeavy([[0,rest],[.35,[14,-3,-.2]],[.70,[13,-3,-.2]],[1,guardPose]],q);
-  else if(side===lead)f=sampleHeavy([[0,guardPose],[.17,[-6,5,-.35]],[.37,[23*Math.cos(aim),23*Math.sin(aim),aim]],[.51,[22*Math.cos(aim),22*Math.sin(aim),aim]],[.72,[12,9,.12]],[1,guardPose]],q);
+  else if(side===lead)f=sampleHeavy([[0,guardPose],[.17,[-6,10,-.35]],[.37,[23*Math.cos(aim),23*Math.sin(aim),aim]],[.51,[22*Math.cos(aim),22*Math.sin(aim),aim]],[.72,[12,9,.12]],[1,guardPose]],q);
   else f=sampleHeavy([[0,guardPose],[.2,[9,2,-.18]],[.48,[5,8,-.25]],[1,guardPose]],q);
   const len=Math.hypot(f[0],f[1]),k=Math.min(1,24/Math.max(.001,len)),x=b.lean+face*(side*1.5+f[0]*k),y=b.sh+f[1]*k;
   const pitch=f[2];return {x,y:a.ground?Math.min(y,-11):y,angle:Math.atan2(Math.sin(pitch),Math.cos(pitch)*face)};
@@ -678,7 +679,7 @@ function talonArtPose(a){
  const shield=cast&&a.castKind===0&&a.castVariant===2,charge=cast&&(a.castKind===0||a.castKind===2)&&!shield;
  const frames=shield?[[0,[1,8,-.25,0,0,0]],[.3,[0,-5,-.85,-2,0,.3]],[.65,[5,-2,-.65,2,1,.5]],[1,[1,8,-.25,0,0,0]]]:charge?[[0,[0,7,-.25,0,0,0]],[.17,[-13,4,-.22,-3,-1,.2]],[.38,[8,3,0,8,2,1]],[.72,[9,4,0,6,2,.7]],[1,[1,8,-.25,0,0,0]]]:[[0,[4,6,0,4,1,.6]],[.22,[8,5,0,6,1,1]],[.65,[-10,6,-.18,-2,0,.2]],[1,[1,8,-.25,0,0,0]]];
  const f=sampleHeavy(frames,q),lean=face*f[3];b.lean+=lean;b.headX+=lean*.8;b.sh+=f[4];b.head+=f[4]*.8;b.hip+=f[4]*.7;b.hipX+=face*f[5]*3;b.bladeStep=f[5];b.bladeHeavy=false;b.idle=false;
- let pitch=clamp(aim+f[2],-1.6,1.3),g=heavyGrip(a,b,def,pitch,f[0],f[1]);if(!g)for(let i=1;i<=12&&!g;i++){const v=lerp(pitch,-.45,i/12);g=heavyGrip(a,b,def,v,f[0],f[1]);if(g)pitch=v;}if(!g)return physical;
+ let pitch=clamp(aim+f[2],-1.6,a.ground?.75:1.3),g=heavyGrip(a,b,def,pitch,f[0],Math.max(8,f[1]));if(!g)for(let i=1;i<=12&&!g;i++){const v=lerp(pitch,-.45,i/12);g=heavyGrip(a,b,def,v,f[0],Math.max(8,f[1]));if(g)pitch=v;}if(!g)return physical;
  const ux=Math.cos(pitch)*face,uy=Math.sin(pitch),angle=Math.atan2(uy,ux),ox=b.lean+face*g.x-ux*def.rear[0],oy=b.sh+g.y-uy*def.rear[0],point=(x,y=0)=>({x:ox+ux*x-uy*y*face,y:oy+uy*x+ux*y*face});
  return {...p,body:b,sh:b.sh,ox,oy,ux,uy,angle,point,rear:point(...def.rear),front:point(...def.front),recoil:0,meleeIK:true,high:0,hang:0};
 }
