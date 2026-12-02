@@ -571,6 +571,8 @@ function heavyGrip(a,b,def,pitch,gx,gy,contact=0){
  if(!best)return null;
  let l=lerp(lo,hi,Math.max(0,idx-1)/N),h=lerp(lo,hi,Math.min(N,idx+1)/N);
  for(let k=0;k<16;k++){const x=l+(h-l)/3,y=h-(h-l)/3,p=at(x),q=at(y);if(p&&p.cost<best.cost)best=p;if(q&&q.cost<best.cost)best=q;if((p?.cost??Infinity)<(q?.cost??Infinity))h=y;else l=x;}
+ const headDistance=p=>pointSegmentDistance(hx,hy,p.x-u*def.rear[0],p.y-v*def.rear[0],u*def.tip,v*def.tip);
+ if(headDistance(best)<9.5){let fallback=null;for(let k=0;k<=36;k++){const x=lerp(lo,hi,k/36),rr=Math.sqrt(Math.max(0,R*R-(x-1.5)**2)),ff=Math.sqrt(Math.max(0,R*R-(x+fx+1.5)**2)),mn=Math.max(-rr,-fy-ff),mx=Math.min(rr,-fy+ff,cap);if(mn>mx)continue;for(const y of [clamp(gy,mn,mx),mn,mx,clamp(hy-12,mn,mx),clamp(hy+12,mn,mx),clamp(hy-16,mn,mx),clamp(hy+16,mn,mx)]){const p={x,y},hd=headDistance(p);p.cost=(x-best.x)**2+(y-best.y)**2+Math.max(0,9.5-hd)**2*100+(hd<9.5?10000:0)+(cw?cw*(cap-y)**2:0);if(!fallback||p.cost<fallback.cost)fallback=p;}}if(fallback&&headDistance(fallback)>headDistance(best))best=fallback;}
  return best;
 }
 function heavyOverheadPose(a,override=null){
@@ -663,7 +665,7 @@ function onyxArtPose(a){
   let f;
   if(slam)f=sampleHeavy([[0,guardPose],[.25,[-5,-20,-1.8]],[.40,[8,-20,-.8]],[.62,[17,17,1.15]],[.78,[14,15,.7]],[1,guardPose]],q);
   else if(guard)f=sampleHeavy([[0,rest],[.35,[14,-3,-.2]],[.70,[13,-3,-.2]],[1,guardPose]],q);
-  else if(side===lead)f=sampleHeavy([[0,guardPose],[.17,[-6,10,-.35]],[.37,[23*Math.cos(aim),23*Math.sin(aim),aim]],[.51,[22*Math.cos(aim),22*Math.sin(aim),aim]],[.72,[12,9,.12]],[1,guardPose]],q);
+  else if(side===lead)f=sampleHeavy([[0,guardPose],[.17,[4,12,-.35]],[.37,[23*Math.cos(aim),23*Math.sin(aim),aim]],[.51,[22*Math.cos(aim),22*Math.sin(aim),aim]],[.72,[12,9,.12]],[1,guardPose]],q);
   else f=sampleHeavy([[0,guardPose],[.2,[9,2,-.18]],[.48,[5,8,-.25]],[1,guardPose]],q);
   const len=Math.hypot(f[0],f[1]),k=Math.min(1,24/Math.max(.001,len)),x=b.lean+face*(side*1.5+f[0]*k),y=b.sh+f[1]*k;
   const pitch=f[2];return {x,y:a.ground?Math.min(y,-11):y,angle:Math.atan2(Math.sin(pitch),Math.cos(pitch)*face)};
