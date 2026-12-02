@@ -1092,9 +1092,9 @@ function syncEquipment(p){p.cores=p.equipment.map(e=>e.core).filter(Boolean);p.m
 function activeSynergies(p){return SYNERGIES.filter(s=>s.test(p))}
 function equipmentCost(p,type,k){return type==='frame'?(k===0?0:4):voucherCost(p,type,k)}
 function equipmentSlot(p,type,k,slot){if(Number.isInteger(slot))return slot;return p.equipment.findIndex(e=>type==='frame'?e.frame===0:!e[type])}
-function startEquipment(p,type,k,slot,remove=false){if(!p.alive||p.action||p.cast||elapsed-p.lastHit<3||!['frame','core','mark'].includes(type))return false;slot=equipmentSlot(p,type,k,slot);let e=p.equipment[slot];if(!e)return false;let old=e[type],paid=e[type+'Paid'];if(remove){if(type==='frame'?old===0:!old)return false;k=type==='frame'?0:null}else{if(type==='frame'?(!Number.isInteger(k)||!FRAMES[slot][k]):!(type==='core'?cores:marks)[k])return false;if(k===old)return false;if(type==='mark'&&(p.marks.includes(k)||!old&&p.marks.length>=3))return false}let cost=remove?0:equipmentCost(p,type,k),refund=Math.floor(paid*.5);if(p.parts<cost)return false;p.parts-=cost;p.action={kind:'equipment',type,k,slot,cost,refund,end:elapsed+(remove?1:1.5),remove};p.goal=null;p.route=null;p.target=null;p.coverTarget=null;return true}
+function startEquipment(p,type,k,slot,remove=false){if(!p.alive||p.action||p.cast||elapsed-p.lastHit<3||!['frame','core','mark'].includes(type))return false;slot=equipmentSlot(p,type,k,slot);let e=p.equipment[slot];if(!e)return false;let old=e[type],paid=e[type+'Paid'];if(remove){if(type==='frame'?old===0:!old)return false;k=type==='frame'?0:null}else{if(type==='frame'?(!Number.isInteger(k)||!FRAMES[slot][k]):!(type==='core'?cores:marks)[k])return false;if(k===old)return false;if(type==='mark'&&(p.marks.includes(k)||!old&&p.marks.length>=3))return false}let cost=remove?0:equipmentCost(p,type,k),refund=Math.floor(paid*.5);if(p.parts<cost)return false;p.parts-=cost;p.action={kind:'equipment',type,k,slot,cost,refund,usedVoucher:!remove&&type!=='frame'&&cost<equipmentBaseCost(p,type),end:elapsed+(remove?1:1.5),remove};p.goal=null;p.route=null;p.target=null;p.coverTarget=null;return true}
 function cancelAction(p){if(p.action?.kind==='equipment')p.parts+=p.action.cost;p.action=null;if(p===me)dirty=true}
-function finishEquipment(p,a){let old=stats(p).max,e=p.equipment[a.slot];e[a.type]=a.k;e[a.type+'Paid']=a.cost;p.parts+=a.refund;if(!a.remove&&a.type!=='frame'&&a.cost<(a.type==='core'?8:12))delete p.vouchers[a.type];syncEquipment(p);let max=stats(p).max;p.hp=Math.min(max,p.hp*max/Math.max(1,old));p.shield=Math.min(p.shield,max*.4);if(p===me){systemFx(p,a.remove?'disassemble':'upgrade');tell(SLOT_NAMES[a.slot]+' · '+(a.remove?'해체 완료':String(a.type==='frame'?FRAMES[a.slot][a.k][0]:a.k)+' 장착 완료'));dirty=true}}
+function finishEquipment(p,a){let old=stats(p).max,e=p.equipment[a.slot];e[a.type]=a.k;e[a.type+'Paid']=a.cost;p.parts+=a.refund;if(a.usedVoucher)delete p.vouchers[a.type];syncEquipment(p);let max=stats(p).max;p.hp=Math.min(max,p.hp*max/Math.max(1,old));p.shield=Math.min(p.shield,max*.4);if(p===me){systemFx(p,a.remove?'disassemble':'upgrade');tell(SLOT_NAMES[a.slot]+' · '+(a.remove?'해체 완료':String(a.type==='frame'?FRAMES[a.slot][a.k][0]:a.k)+' 장착 완료'));dirty=true}}
 const doctrines=['광전','과부하','불굴','혈투','순환','개척자'];
 const MINORS=[
 {name:'강인',desc:'감속 지속 시간 20% 감소'},
@@ -1441,7 +1441,8 @@ function facilityBusy(f){return players.some(p=>p.alive&&p.action?.kind==='facil
 function nearFacility(p,r=3.2){return facilities.find(f=>dist(p,f)<=r&&lineClear(p,f))}
 function facilityReady(p,f){return f&&p.alive&&!p.action&&!p.cast&&p.lock<=elapsed&&elapsed-p.lastHit>=.3&&f.ready<=elapsed&&!facilityBusy(f)&&!p.usedFacilities.includes(f.z)&&dist(p,f)<=3.2&&lineClear(p,f)&&dist(f,circle)<=circle.r&&(f.mode!=='risk'||p.hp>stats(p).max*.1)&&transitSafe(f)}
 function grantVoucher(p,type,a,b){if(p.vouchers[type])return false;p.vouchers[type]={keys:[a,...String(b).split(',')],discount:type==='core'?2:3};return true}
-function voucherCost(p,type,k){let v=p.vouchers[type],base=type==='core'?8:12;return base-(v&&(v.keys.includes('*')||v.keys.includes(k))?v.discount:0)}
+function equipmentBaseCost(p,type){return type==='core'?8+3*Math.min(4,p.cores.length):12}
+function voucherCost(p,type,k){let v=p.vouchers[type],base=equipmentBaseCost(p,type);return base-(v&&(v.keys.includes('*')||v.keys.includes(k))?v.discount:0)}
 function voucherLabel(p,type){let v=p.vouchers[type];return v?' · 할인 '+v.discount+' ('+(v.keys.includes('*')?'전체':v.keys.join('/'))+')':''}
 function startFacility(p=me){let f=nearFacility(p);if(!facilityReady(p,f)){if(p===me)tell(!f?'시설에 3.2단위 이내 접근':p.usedFacilities.includes(f.z)?'이 시설은 이번 경기 이용 완료':f.ready>elapsed?'시설 대기 '+Math.ceil(f.ready-elapsed)+'초':facilityBusy(f)?'다른 개체가 사용 중':!transitSafe(f)?'목적지가 위험구역 또는 접근 불가':'시설 사용 조건 확인');return false}reveal(p,4);emitNoise(p,'facility');p.action={kind:'facility',f,start:elapsed,end:elapsed+3};p.goal=null;p.route=null;p.target=null;p.coverTarget=null;if(p===me)tell(f.name+' 작동 중 · 3초');return true}
 function finishFacility(p,f){if(p.usedFacilities.includes(f.z)||f.ready>elapsed||dist(p,f)>3.2||!lineClear(p,f)||dist(f,circle)>circle.r||(f.mode==='risk'&&p.hp<=stats(p).max*.1)||!transitSafe(f)){if(p===me)tell('시설 이용 취소 · 조건 변경');return false}p.usedFacilities.push(f.z);if(f.z===5){let k=[0,1,2,3].filter(k=>p.mut[k]===undefined&&!adaptationProgress(p,k).ready&&ADAPT[p.char][k][7]>1).sort((a,b)=>adaptationProgress(p,b).value/adaptationProgress(p,b).need-adaptationProgress(p,a).value/adaptationProgress(p,a).need)[0];if(k!==undefined){let a=ADAPT[p.char][k];p.adaptResearch[k]=(p.adaptResearch[k]||0)+Math.floor(a[7]*.25);checkAdapt(p);if(p===me)dirty=true}}f.ready=elapsed+f.cool;let a=f.a,b=f.b;
@@ -2311,12 +2312,12 @@ const FIELD_EVENTS={
  recon:{name:'관측 핵',color:'#82d7f1',bonus:'정찰 6초 · 주변 신호'},
  refuge:{name:'회복 핵',color:'#9fdfad',bonus:'추가 회복 100 · 인근 아군 65'},
  fortress:{name:'방호 핵',color:'#e3c58a',bonus:'보호막 130 · 인근 아군 75'},
- surge:{name:'가속 핵',color:'#c6a8f6',bonus:'이동속도 +15%p · 8초'}
+ surge:{name:'가속 핵',color:'#c6a8f6',bonus:'이속 +15%p · 아군 +10%p · 8초'}
 };
 const REGION_EVENT=['recon','recon','fortress','fortress','refuge','surge','fortress','surge','refuge','refuge','fortress','surge','recon','surge','surge','refuge'];
 let fieldEvent=null,fieldEventHistory=[];
 function fieldEventLabel(e=fieldEvent){if(!e)return '';return zones[e.z]+' '+FIELD_EVENTS[e.type].name+' · '+(e.state==='warning'?'예고 '+Math.max(0,Math.ceil(e.opens-elapsed))+'초':'남은 '+Math.max(0,Math.ceil(e.expires-elapsed))+'초')}
-function eventSiteSafe(q,opens,expires){
+function eventSiteSafe(q){
  if(!reachablePoint(q.x,q.y)||buildingAt(q)||environmentFields.some(f=>dist(q,f)<f.r+5)||facilities.some(f=>dist(q,f)<8)||gates.some(g=>dist(q,g)<8))return false;
  // Ensure the site remains inside the publicly announced next circle, or current circle if no next one.
  const b=nextCircle||circle;return dist(q,circle)<circle.r-8&&dist(q,b)<b.r-8;
@@ -2328,7 +2329,7 @@ function announceFieldEvent(){
 function closeFieldEvent(e,state){if(e.resource)e.resource.ready=Infinity;e.state=state;e.closed=elapsed;fieldEvent=null;mapAt=-99}
 function tickFieldEvent(){
  if(labMode)return;let e=fieldEvent;if(e){if(elapsed>=e.expires||dist(e,circle)>circle.r-2){closeFieldEvent(e,'expired');e=null}else if(e.state==='warning'&&elapsed>=e.opens){if(!eventSiteSafe(e,e.opens,e.expires)){closeFieldEvent(e,'cancelled');e=null}else{e.state='active';e.resource={x:e.x,y:e.y,id:uid++,kind:'obj',eventType:e.type,ready:elapsed,expires:e.expires};resources.push(e.resource);mapAt=-99;log('전장 이벤트 활성 · '+FIELD_EVENTS[e.type].name);if(me?.alive)tell(fieldEventLabel(e))}}}
- if(elapsed>=nextObj&&elapsed<780&&!fieldEvent){nextObj+=150;announceFieldEvent()}
+ if(elapsed>=nextObj&&elapsed<780&&!fieldEvent){if(announceFieldEvent())nextObj=elapsed+150;else nextObj=elapsed+15}
 }
 function claimFieldEvent(p,q){
  const e=fieldEvent;if(!e||e.state!=='active'||e.resource!==q)return false;const type=e.type;
@@ -2341,7 +2342,7 @@ function claimFieldEvent(p,q){
 function aiFieldEvent(p){
  const e=fieldEvent;if(!e||p.hp/stats(p).max<.60||dist(e,circle)>circle.r-8)return false;const d=dist(p,e),remaining=e.expires-elapsed,range=p.ai.build.risk>.65?95:60;
  if(d>range||remaining<d/(BASE_MOVE_SPEED*.65)+5||hazardNear(e,2))return false;
- if(e.state==='warning'&&(e.opens-elapsed>12+d/BASE_MOVE_SPEED||d<7))return false;
+ if(e.state==='warning'&&e.opens-elapsed>12+d/BASE_MOVE_SPEED)return false;if(e.state==='warning'&&d<7){p.goal=null;p.route=null;aiMode(p,'지역 핵 대기');return true}
  if(e.state==='active'&&d<3&&lineClear(p,e)){if(collect(p,e.resource)){aiMode(p,'지역 핵 확보');return true}return false}
  if(e.resource&&supplyBusy(e.resource,p)){const op=players.find(a=>a.action?.q===e.resource);if(op&&sameTeam(p,op))return false}
  aiGoal(p,e,'지역 이벤트 이동');return true;
