@@ -1,4 +1,4 @@
-const VERSION='metamorph-v0.10.14.4', ROOT=new URL('./',self.location.href);
+const VERSION='metamorph-v0.10.14.5', ROOT=new URL('./',self.location.href);
 const ASSETS=['index.html','guide.html','art-qa.html','manifest.webmanifest','icon.svg','icon-maskable.svg'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(VERSION);await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('metamorph-v')&&name!==VERSION)await caches.delete(name);await self.clients.claim();})()));
@@ -6,5 +6,5 @@ self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.ur
 const page=req.mode==='navigate'&&(url.pathname===ROOT.pathname||url.pathname===new URL('index.html',ROOT).pathname||url.pathname===new URL('guide.html',ROOT).pathname);
 const key=page?new URL(url.pathname.endsWith('guide.html')?'guide.html':'index.html',ROOT).href:url.href;
 if(!page&&!ASSETS.includes(key))return;
-event.respondWith((async()=>{const cache=await caches.open(VERSION);try{const res=await fetch(req);if(res.ok){await cache.put(key,res.clone());return res}const old=await cache.match(key);return old||res}catch(e){return await cache.match(key)||new Response('오프라인에서 처음 실행하려면 인터넷 연결이 필요합니다.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}})());
+event.respondWith((async()=>{const cache=await caches.open(VERSION);try{const res=await fetch(req,{cache:page?'no-cache':'default'});if(res.ok){await cache.put(key,res.clone());return res}const old=await cache.match(key);return old||res}catch(e){return await cache.match(key)||new Response('오프라인에서 처음 실행하려면 인터넷 연결이 필요합니다.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}})());
 });
