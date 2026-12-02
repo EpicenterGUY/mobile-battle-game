@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.16.1
+# METAMORPH — Alpha 0.10.16.2
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,12 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 아델리아 신규 캐릭터 (0.10.16.2)
+
+- 신규 25번째 캐릭터 아델리아: 신호등장 전술 지원, 평타 3회 지휘 신호(최대2), W 보호막/신호 소비 가속, E 적 감속과 아군 가속, R 4회 피해 및 회복. 전용 외형·무기·아이콘·연출·AI/빌드 3종·변질 25종·연구소 콤보. 지휘 상한/빈 W 미소비/아군과 적 구분/벽/개인전/회복 및 기본+변질 29개 시전 모의 검사, 25인 로비/전투 렌더 통과. 제한 팀전 32전 9승 23패 0무, 비유한 값 0건. 모바일·전체 밸런스 및 모든 변질 실전 미검증.
+- `node metamorph/tests/adelia-roster-audit.cjs`: {"orders":true,"emptyW":true,"teamW":true,"teamE":true,"relayHeal":true,"wall":true,"solo":true,"variants":29}, 25인 렌더 통과. 제한 팀전: {"matches":32,"invalid":0,"w":9,"l":23,"d":0,"heal":2348,"shield":2376,"boost":29}.
+- 다음: 25인 전체 개인전/팀전 밸런스, 변질 및 모바일 시각 검사.
 
 ## 루시엔 신규 캐릭터 (0.10.16.1)
 
