@@ -1,4 +1,4 @@
-# METAMORPH — Alpha 0.10.18.8
+# METAMORPH — Alpha 0.10.18.9
 
 실시간 진화형 전략 액션 배틀로얄. 기존 mobile-battle-game 프로젝트와 분리된 독립 웹 게임이다.
 
@@ -9,6 +9,13 @@
 ## 실행
 
 별도 빌드 또는 패키지 설치 없이 index.html을 웹 브라우저에서 연다. 저장소 루트에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000/metamorph/`로 접근할 수 있다. GitHub Pages가 main 브랜치 루트에서 배포되면 /metamorph/ 경로를 사용한다.
+
+## 7차 최종 4인 구조 리워크 (0.10.18.9)
+
+- 7차 최종 4인 1차 구조 개편: 발테온 형태별 Q/R 및 철편 파동 변질 미실행 수정, 테르칸 균열 기점 Q/R, 루시엔 기점 관통 E와 이중 R 장판, 아델리아 팀 표적 Q와 지원 회랑 E. 전용 모드 변질·조준·AI 일부 연동. 신규 관절 모션·실기기·실전 승률 별도.
+- 모의 검사: {"base":16,"variants":100,"checks":346} / {"base":16,"variants":100,"checks":345} / {"base":16,"variants":100,"checks":347} / {"base":16,"variants":100,"checks":360} / {"base":16,"variants":100,"checks":342} / {"base":16,"variants":100,"checks":345} / {"checks":19}. 인라인 JS 구문 통과.
+- `node metamorph/tests/roster-rework-batch7.cjs`.
+- 다음: 25인 개성·전용 변질·모션 및 이펙트 심화, 실제 밸런스 및 모바일 검증, 전장 개선 병행.
 
 ## 6차 4인 구조 리워크 (0.10.18.8)
 
