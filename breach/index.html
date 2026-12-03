@@ -3399,6 +3399,26 @@ const B435_GAIT=[
 [.84,.75,.72,1.29,1.23,.66,.84],[1.03,.99,.93,.94,1.07,.98,1.01],[1.08,1.12,1.20,.77,.94,1.13,1.07],
 [.86,.76,.74,1.01,1.17,.95,.81],[1.12,1.17,1.42,.72,.95,1.15,1.21],[.92,.86,.85,1.09,1.14,.80,.88],[.80,.69,.66,1.34,1.26,.55,.77]
 ];
+// B47.6: reaction profiles, independent of actual movement and damage.
+// [hit duration, upper-body hit, landing compression, rising tuck, falling spread, landing spread, cue]
+const B476_CLASSES={
+ agile:[.17,1.22,1.7,6.1,4.5,2.5,'swift'],
+ heavy:[.29,.70,5.0,2.4,2.2,6.5,'heavy'],
+ air:[.20,.94,1.4,7.0,6.8,3.4,'air'],
+ marksman:[.24,1.02,2.8,3.3,3.0,4.7,'brace'],
+ support:[.22,1.04,2.3,4.5,4.0,3.2,'soft'],
+ fighter:[.23,.92,3.5,4.6,4.2,4.8,'brace']
+};
+const B476_ROLES=['fighter','fighter','support','heavy','marksman','support','agile','support','fighter','agile','heavy','support','marksman','heavy','support','agile','agile','support','fighter','agile','support','heavy','fighter','support','air','fighter','support','heavy','marksman','agile','marksman','air','fighter','heavy','marksman','heavy','support','marksman','fighter','marksman','heavy','support'];
+function b476Profile(a){return B476_CLASSES[B476_ROLES[a.hero]]||B476_CLASSES.fighter;}
+function b476Impact(a,b,hit){
+ const p=b476Profile(a),v=a.locomotion,age=hit?elapsed-hit.at:Infinity;
+ const q=clamp(age/p[0],0,1),he=hit&&age>=0&&age<p[0]?hit.power*bladeEase(Math.min(1,age/.032))*bladeEase(1-q):0;
+ const lp=a.ground?(v?.land>0?v.land:clamp((a.landPose||0)/.16,0,1)):0;
+ const power=v?.land>0?v.landPower:lp>0?.55:0;
+ const land=Math.sin(Math.PI*lp)*power,rise=a.ground?0:Math.max(0,-(v?.air||b.air||0)),fall=a.ground?0:Math.max(0,v?.air||b.air||0);
+ return {p,he,q,lp,power,land,rise,fall,dir:hit?.dir||0};
+}
 const B435_HITS=new WeakMap();
 function b435RememberHit(a,b,n,source,kx){
  if(!(n>0))return;
@@ -3409,17 +3429,21 @@ function b435Active(a){return a.flash>0||a.reload>0||a.attack>0||a.castTime>0||a
 function b435ActorPose(a,p,presentation){
  if(reduceMotion||presentation||b435Active(a)||p.b437b||p.b437c||p.b437d)return p;
  const d=B435_GAIT[a.hero],b=p.body,loc=b.loco,v=loc?.v,ground=a.ground,hit=B435_HITS.get(a),face=a.face||1;
- const age=hit?elapsed-hit.at:Infinity,hq=clamp(age/.22,0,1),he=hit&&age>=0&&age<.22?hit.power*bladeEase(Math.min(1,age/.025))*bladeEase(1-hq):0;
+ const reaction=b476Impact(a,b,hit),he=reaction.he;
  const land=ground&&loc?loc.land:0,brake=ground&&v?v.brake:0,rise=ground?0:loc?.rise||0,fall=ground?0:loc?.fall||0,launch=ground?0:loc?.launch||0;
- if(!loc&&!he)return p;
- const dx=(hit?.dir||0)*he*4.3*d[5],hipDrop=land*2.1*d[3]+he*(ground?1.1:.3);
+ if(!loc&&!he&&!reaction.land&&!reaction.rise&&!reaction.fall)return p;
+ const [duration,weight,compress,tuck]=reaction.p;
+ const dx=reaction.dir*he*4.3*d[5]*weight,hipDrop=land*2.1*d[3]+he*(ground?1.1:.3)+reaction.land*compress*.58;
  // Shift shoulders, head and weapon together. Only the presentation changes.
  // Upward correction is safe for every grounded weapon outline.
- const dy=-(rise*.9+launch*.7)*d[2];
+ const wantedY=-(rise*.9+launch*.7)*d[2]-reaction.rise*tuck*.20+reaction.land*compress*.42+he*(ground?.65:.25)*weight;
+ const shape=HEAVY_SHAPE[a.hero]||B434_SHAPE[a.hero]||[[0,-7],[0,7],[p.def.tip,-7],[p.def.tip,7]];
+ const floor=a.ground?Math.max(0,-.3-Math.max(...shape.map(z=>p.point(...z).y))):Infinity;
+ const dy=Math.min(wantedY,floor);
  if(dx||dy){translateArtRig(p,dx,dy);b.lean+=dx;b.headX+=dx;b.sh+=dy;b.head+=dy;p.sh+=dy;}
  b.hip+=hipDrop;b.hipX+=dx*.32;
- b.b435={d,land,brake,rise,fall,launch,he,dir:hit?.dir||0,face};
- if(he>.01||land>.01||brake>.07)b.idle=false;
+ b.b435={d,land,brake,rise,fall,launch,he,dir:hit?.dir||0,face,reaction};
+ if(he>.01||land>.01||reaction.land>.01||brake>.07)b.idle=false;
  return p;
 }
 function b435Leg(a,b,offset){
@@ -3436,17 +3460,20 @@ function b435Leg(a,b,offset){
   x=lerp(x,move*side*(8+7*d[6]),tuck*.65);y-=tuck*d[2]*(offset?3.8:2.6);
   x=lerp(x,face*side*(10+3*d[6]),spread);y=lerp(y,offset?-5:-2,spread);
  }
+ const r=m.reaction;if(r){const [,weight,compress,tuck,fallSpread,landSpread]=r.p;
+  if(a.ground){const settle=clamp(r.land*.85+r.he*.23,0,.8);x=lerp(x,face*side*(8+landSpread)+r.dir*r.he*2.5,settle);y=lerp(y,-1,settle);}
+  else{const up=r.rise,down=r.fall;x=lerp(x,face*side*(8+fallSpread),down*.55);y-=up*tuck*(offset?.85:1.1);y=lerp(y,offset?-6:-2,down*.42);}
+ }
  // Reach is evaluated against the visible hip. Never move a planted sole beneath ground.
  const reach=25.8;y=clamp(y,b.hip-reach,b.hip+reach);if(a.ground)y=Math.min(-1,y);
  const cap=Math.sqrt(Math.max(0,reach*reach-(y-b.hip)**2));x=clamp(x,b.hipX-cap,b.hipX+cap);
  return {...out,x,y,toe:out.toe*(1-clamp(land*.38+brake*.24,0,.65))};
 }
 function b435LandingCue(a,b){
- const m=b.b435;if(!m||!a.ground||visualDensity===2||reduceMotion||m.land<.04||!b.loco)return;
- const v=b.loco.v;if(v.landPower<.30)return;
- const q=1-v.land,power=v.landPower*m.d[3],r=8+q*19*power;
- ctx.save();ctx.globalAlpha=(1-q)*m.land*power*.48;
- for(const side of [-1,1]){line(side*5,-.6,side*r,-.6,IDENTITIES[a.hero][2],1.3);line(side*r*.65,-1,side*r,-2-q*2,IDENTITIES[a.hero][0],.8);}
+ const m=b.b435,rn=m?.reaction;if(!rn||!a.ground||visualDensity===2||reduceMotion||rn.lp<=0||rn.power<.30)return;
+ const q=1-rn.lp,power=rn.power*m.d[3],kind=rn.p[6],r=8+q*(kind==='heavy'?28:kind==='air'?23:17)*power,[ink,,light]=IDENTITIES[a.hero];
+ ctx.save();ctx.globalAlpha=rn.lp*power*.48;
+ for(const side of [-1,1]){line(side*5,-.6,side*r,-.6,light,kind==='heavy'?2:1.1);line(side*r*.65,-1,side*r,-2-q*2,ink,.8);if(kind==='heavy')line(side*r*.55,-1,side*r*.7,-5-q*3,ink,1.2);else if(kind==='air')line(side*r*.35,-2,side*r,-5-q*2,light,.8);}
  ctx.restore();
 }
 // B43.7R-1: continuous neutral aim and opaque directional bridge.
