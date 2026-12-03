@@ -182,7 +182,7 @@
 <div id="hud" class="hud" hidden><div class="top"><div class="brand">METAMORPH / BREACH<br><span id="modeLabel" class="sub"></span></div><div class="score"><div class="scoreSide"><small id="blueLabel">BLUE</small><b id="blue" class="blue">00</b></div><span id="clock" class="clock">04:00</span><div class="scoreSide"><small id="redLabel">RED</small><b id="red" class="red">00</b></div></div><div class="right"><span id="fps">— FPS</span><button id="intelOpen" aria-label="스킬 설명 열기">? 스킬</button><button id="buildOpen" aria-label="빌드 열기">B / 빌드</button><button id="pause" aria-label="일시정지 메뉴">ESC / 메뉴</button></div></div><div id="objectiveHUD" hidden style="position:absolute;top:48px;left:50%;transform:translateX(-50%);display:flex;gap:5px;white-space:nowrap;font-size:11px"></div><div id="feed" class="feed"></div><div id="toast" class="toast"></div><div class="hint" id="hint">A/D 이동 · SPACE 점프 · LMB 공격 · SHIFT/E 스킬 · Q 궁극기 · I 기술 정보</div>
 <div class="status"><div class="statmain"><div class="statusHeading"><b id="heroName"></b><span id="mobileMode"></span></div><div class="bar"><i id="hp"></i><span class="readout" id="hpReadout"></span></div><div class="bar ult"><i id="ult"></i><span class="readout" id="ultReadout"></span></div><div class="hudResource"><div class="statsmall" id="stats"></div><div id="ammoMeter" class="ammoMeter" hidden></div></div><div id="growthLine" class="b511Growth" aria-label="성장 진행"><i id="growthFill"></i><span id="growthText"></span></div><div id="statusChips" class="statusChips"></div><div class="b442Rack"><div id="b442Slots" class="b442Slots" aria-label="장착 장비"></div><div id="b442Notice" class="b442Notice"></div></div></div><div class="skills"><button data-action="shift" id="desktopSkill1"><span class="deskGlyph" id="deskIcon1"></span><strong>SHIFT</strong><span id="s1"></span><i id="c1" class="cool"></i><small class="deskState" id="desktopSkill1State"></small></button><button data-action="e" id="desktopSkill2"><span class="deskGlyph" id="deskIcon2"></span><strong>E</strong><span id="s2"></span><i id="c2" class="cool"></i><small class="deskState" id="desktopSkill2State"></small></button><button class="ultimate" data-action="q" id="desktopUlt"><span class="deskGlyph" id="deskIconUlt"></span><strong>Q</strong><span id="desktopUltName">궁극기</span><small class="deskState" id="desktopUltState"></small></button><button data-action="x" id="desktopMob"><span class="deskGlyph" id="deskAuxIcon"></span><strong>X</strong><span id="desktopMobName">이동기</span><small class="deskState" id="desktopMobState"></small></button><button id="deskExtra4" data-action="z" class="b54Extra" hidden><span class="deskGlyph"></span><strong>Z</strong><span class="extraName"></span><small class="deskState"></small></button><button id="deskExtra5" data-action="c" class="b54Extra" hidden><span class="deskGlyph"></span><strong>C</strong><span class="extraName"></span><small class="deskState"></small></button><button id="deskExtra6" data-action="v" class="b54Extra" hidden><span class="deskGlyph"></span><strong>V</strong><span class="extraName"></span><small class="deskState"></small></button><button data-action="g" id="desktopGear"><strong>G</strong><span id="gearHUD">장비</span></button><button data-action="f" id="desktopSupplyBtn"><strong>F</strong><span id="desktopSupply">보급</span></button></div></div>
 <div class="touch"><div class="move"><button data-layout="gear" data-action="g" class="abilityBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 7-7"/></svg><span id="touchGear">장비</span></button><button data-layout="supply" data-action="f" class="abilityBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span id="touchSupply">보급</span></button><button data-layout="s1" data-action="shift" class="abilityBtn" id="touchSkill1"><span class="skillGlyph" id="iconS1"></span><span id="ts1">SHIFT</span><small id="tc1"></small></button><button data-layout="mobility" data-action="x" class="abilityBtn" id="touchMob"><span class="skillGlyph" id="auxIcon"></span><span id="mobName">이동기</span><small id="mobCD"></small></button><button data-layout="left" data-hold="a">◀</button><button data-layout="right" data-hold="d">▶</button></div><div class="combat"><button data-layout="s2" data-action="e" class="abilityBtn" id="touchSkill2"><span class="skillGlyph" id="iconS2"></span><span id="ts2">E</span><small id="tc2"></small></button><button data-layout="ult" data-action="q" id="touchUlt" class="ultkey abilityBtn"><span class="skillGlyph" id="iconUlt"></span><span id="touchUltName">궁극기</span><small id="tcUlt"></small></button><button id="touchReload" data-layout="reload" data-action="r" class="abilityBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8a8 8 0 1 0 1 7M19 3v5h-5"/></svg><span>장전</span></button><button id="touchExtra4" data-layout="reload" data-action="z" class="abilityBtn b54Extra" hidden><span class="skillGlyph"></span><span class="extraName"></span><small></small></button><button data-layout="fire" class="fire abilityBtn" id="fire"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="2"/></svg><span>공격</span><small class="aimHint">드래그 조준</small></button><button data-layout="jump" data-action="space">점프</button><button data-layout="drop" data-action="s">하강</button></div><div id="extraRack" hidden><button id="rackExtra4" data-action="z" class="abilityBtn b54Extra" hidden><span class="skillGlyph"></span><span class="extraName"></span><small></small></button><button id="rackExtra5" data-action="c" class="abilityBtn b54Extra" hidden><span class="skillGlyph"></span><span class="extraName"></span><small></small></button><button id="rackExtra6" data-action="v" class="abilityBtn b54Extra" hidden><span class="skillGlyph"></span><span class="extraName"></span><small></small></button></div></div></div>
-<section class="overlay" id="menu"><div class="shell"><div class="logo"><div class="mark"><svg viewBox="0 0 50 50" fill="none" stroke="#a6ddd2" stroke-width="2"><path d="M25 3 45 15 45 35 25 47 5 35 5 15Z M12 33 25 10 38 33 M16 26H34 M25 10V41" /><path d="M22 24h6v7h-6Z" fill="#a6ddd2"/></svg></div><div><div class="eyebrow">METAMORPH UNIVERSE / FIELD TEST 035</div><h1>METAMORPH <span>: BREACH</span></h1><div class="sub">TACTICAL HERO ACTION · B66.H · 54 OPERATIVES</div></div></div><div class="deckNav" aria-label="로비 화면"><button data-deck="operative" aria-controls="deckOperative" class="on" aria-pressed="true"><span>01</span> 캐릭터</button><button data-deck="deploy" aria-controls="deckDeploy" aria-pressed="false"><span>02</span> 전장 설정</button><button data-deck="online" aria-controls="deckOnline" aria-pressed="false"><span>03</span> 온라인</button><button data-deck="utility" aria-controls="deckUtility" aria-pressed="false"><span>04</span> 연구소 · 설정</button></div>
+<section class="overlay" id="menu"><div class="shell"><div class="logo"><div class="mark"><svg viewBox="0 0 50 50" fill="none" stroke="#a6ddd2" stroke-width="2"><path d="M25 3 45 15 45 35 25 47 5 35 5 15Z M12 33 25 10 38 33 M16 26H34 M25 10V41" /><path d="M22 24h6v7h-6Z" fill="#a6ddd2"/></svg></div><div><div class="eyebrow">METAMORPH UNIVERSE / FIELD TEST 035</div><h1>METAMORPH <span>: BREACH</span></h1><div class="sub">TACTICAL HERO ACTION · B66.D · 54 OPERATIVES</div></div></div><div class="deckNav" aria-label="로비 화면"><button data-deck="operative" aria-controls="deckOperative" class="on" aria-pressed="true"><span>01</span> 캐릭터</button><button data-deck="deploy" aria-controls="deckDeploy" aria-pressed="false"><span>02</span> 전장 설정</button><button data-deck="online" aria-controls="deckOnline" aria-pressed="false"><span>03</span> 온라인</button><button data-deck="utility" aria-controls="deckUtility" aria-pressed="false"><span>04</span> 연구소 · 설정</button></div>
 <div class="deckBody" id="deckBody">
 <section id="deckOperative" class="deckPane" aria-label="캐릭터 선택"><div class="deckHeading"><div><div class="eyebrow">OPERATIVE ROSTER</div><h2>전투원 선택</h2></div><span id="rosterCount" class="deckMeta"></span></div><div class="deckFilter" id="roleFilter" aria-label="무기군 필터"><button data-filter="all" aria-pressed="true" class="on">전체</button><button data-filter="ranged" aria-pressed="false">원거리 딜러</button><button data-filter="blade" aria-pressed="false">근접</button><button data-filter="support" aria-pressed="false">지원 · 제어</button></div><div class="rosterLayout"><div id="heroes" class="choices"></div><div id="detail" class="detail"></div></div><button id="toDeployment" class="deckNext">전장 설정으로 <span>→</span></button></section>
 <section id="deckDeploy" class="deckPane" hidden aria-label="전장 설정"><div class="deckHeading"><div><div class="eyebrow">MISSION CONFIGURATION</div><h2>전투 방식</h2></div><span class="deckMeta">LOCAL / AI</span></div><div class="modes deckModes"><button class="mode" data-mode="survival"><span class="modeTag">SOLO / 16</span><b>개인전</b><small>단계별 부활 · 최후 생존</small></button><button class="mode" data-mode="frontline"><span class="modeTag">5 VS 5</span><b>거점전</b><small>3개 거점 · 코어 경쟁</small></button><button class="mode on" data-mode="team"><span class="modeTag">3 VS 3</span><b>소규모 교전</b><small>20점 선승 · 무한 부활</small></button><button class="mode" data-mode="mass"><span class="modeTag">5 VS 5</span><b>대규모 교전</b><small>35점 선승 · 무한 부활</small></button><button class="mode" data-mode="practice"><span class="modeTag">PRACTICE</span><b>전투 훈련</b><small>개인 연습 · 재등장 표적</small></button></div><div id="missionInfo" class="missionInfo"></div><p id="pauseDraftNote" class="sub" hidden>변경한 전장 설정은 새 경기 시작에만 적용됩니다. 계속하기는 현재 경기를 그대로 재개합니다.</p><div class="deckLoadout"><div class="deckField"><label for="arena">전장</label><select id="arena"><option value="yard">환승기지 · TRANSIT YARD</option><option value="foundry">제철소 · IRON FOUNDRY</option><option value="spire">고층 연구시설 · SKY SPIRE</option><option value="vault">지하 격리시설 · NULL VAULT</option></select><div id="arenaPreview" class="arenaPreview"></div></div><div class="deckField"><label for="gear">전술 장비 (G)</label><select id="gear"><option value="sensor">정찰 센서</option><option value="smoke">연막</option></select><div id="gearInfo" class="missionInfo"></div><p class="sub">장비는 전투 중 G 또는 장비 버튼으로 사용합니다.</p></div></div></section>
@@ -4210,7 +4210,7 @@ function b533WeaponTrim(a,p){
 function b437r4Main(a,rig,ink,preview=false){
  b437r4Behind(a,rig,'main',()=>{
   b437r4Core(a,rig,ink);ctx.save();ctx.translate(rig.ox,rig.oy);ctx.rotate(rig.angle);ctx.scale(1,b437r4Projection(rig));ctx.translate(-rig.recoil,0);
-  drawArmory(a,rig,ink);b66Weapon(a,rig);b655Weapon(a,rig);b655bWeapon(a,rig);if(b653Frame(a)&&!preview)b653Weapon(a,rig);b533WeaponTrim(a,rig);b437Weapon(a,rig,ink);if(a.hero<27){drawWeaponFinish(a,rig,ink);drawB43Legacy(a,rig,ink);}b437bWeapon(a,rig,ink);b437cWeapon(a,rig,ink);b437dWeapon(a,rig,ink);b473ReloadArt(a,rig,ink);
+  drawArmory(a,rig,ink);b66dWeapon(a,rig);b66Weapon(a,rig);b655Weapon(a,rig);b655bWeapon(a,rig);if(b653Frame(a)&&!preview)b653Weapon(a,rig);b533WeaponTrim(a,rig);b437Weapon(a,rig,ink);if(a.hero<27){drawWeaponFinish(a,rig,ink);drawB43Legacy(a,rig,ink);}b437bWeapon(a,rig,ink);b437cWeapon(a,rig,ink);b437dWeapon(a,rig,ink);b473ReloadArt(a,rig,ink);
   if(preview&&a.hero!==41&&a.flash>0&&!B437QA_MELEE.has(a.hero)&&(a.hero!==19||((a.flashHands||0)&1)))drawShotFlash(a,rig,ink);
   ctx.restore();
  });
@@ -4287,17 +4287,17 @@ function b473ReloadArt(a,p,c,side=false){
 }
 function drawActor(a,alpha,presentation=null,previewRig=null){
  if(a.dead>0||a.hp<=0)return;
- const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],bike=!presentation&&!previewRig&&b652Mounted(a),baseRig=b473ReloadRig(a,previewRig||b437rPose(a,b435ActorPose(a,combatArtPose(a),presentation),presentation)),rig=bike?b652rSeatRig(a,baseRig):baseRig,forge=!presentation&&!previewRig&&b653Frame(a);
+ const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],bike=!presentation&&!previewRig&&b652Mounted(a),baseRig=b473ReloadRig(a,previewRig||b437rPose(a,b435ActorPose(a,combatArtPose(a),presentation),presentation)),rig=bike?b652rSeatRig(a,baseRig):b66dBodyRig(a,baseRig),forge=!presentation&&!previewRig&&b653Frame(a);
  if(a.hero===50)rig.b650Chains=(!presentation&&!previewRig)?b643wGeometry(a,rig,x,y):[];
  const {stride,idle,hip,hipX,sh,head,headX,lean}=rig.body,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face;
  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';if(!presentation&&!previewRig){drawArrival(a);if(!reduceMotion&&a.attack<=0&&a.castTime<=0&&a.flash<=0&&a.ground&&Math.abs(a.vx)<18){const q=clamp((elapsed-a.arrivalAt)/.42,0,1);ctx.translate(0,-Math.sin(Math.PI*q)*MOMENTS[a.hero][3]);}}else if(presentation){ctx.globalAlpha=presentation.opacity??1;ctx.rotate(presentation.tilt||0);}
  ctx.fillStyle='#09111888';ctx.beginPath();ctx.ellipse(0,1,17,3,0,0,TAU);ctx.fill();if(!presentation&&!previewRig)b435LandingCue(a,rig.body);
  function leg(offset,c){const va=rig.b437r?.actor||a,sole=bike?b652Foot(a,rig,offset):rig.b437r?.legs?.[offset]||b435Leg(va,rig.body,offset),boot=bootPose(va,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);if(forge)b653Leg(a,rig,{x:ax,y:hip},j,p,offset===1);}
- if(bike){b652rRider(a,rig,ink,far);}else if(b66Form(a.hero)){b66DrawForm(a,rig,ink,x,y,!!previewRig||!!presentation);}else{drawWardrobeBack(a,rig);drawIdentityBack(a,rig);drawB38Kit(a,rig);if(forge)b653Back(a,rig);drawWardrobeHairBack(a,headX,head,rig.flip,rig.b437r?.side??rig.flip);leg(1,far);leg(0,ink);const arms=armPresentation(rig.b437r?.actor||a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];const paired=B472_OFF.has(a.hero),offDepth=paired?b472OffDepth(a,rig):0,farPair=paired&&offDepth>=.999,freeNear=!paired&&!!B474_FREE[a.hero]&&arms.free&&b474FreeDepth(a,rig,arms)<.999;
+ if(bike){b652rRider(a,rig,ink,far);}else{drawWardrobeBack(a,rig);drawIdentityBack(a,rig);b66dBack(a,rig);drawB38Kit(a,rig);if(forge)b653Back(a,rig);drawWardrobeHairBack(a,headX,head,rig.flip,rig.b437r?.side??rig.flip);leg(1,far);leg(0,ink);const arms=armPresentation(rig.b437r?.actor||a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];const paired=B472_OFF.has(a.hero),offDepth=paired?b472OffDepth(a,rig):0,farPair=paired&&offDepth>=.999,freeNear=!paired&&!!B474_FREE[a.hero]&&arms.free&&b474FreeDepth(a,rig,arms)<.999;
  if(farPair)b473OffUnit(a,rig,arms,ink,armInk,!!previewRig);else if(!paired){if(!freeNear)drawFarArm(a,rig,arms,armInk,!rig.b473Reload);if(rig.gauntlet&&!rig.b437r)b437r4Off(a,rig,ink,front);}
  // Original skeleton; wardrobe overlays are presentation only.
  stickStroke(hipX,hip,lean,sh,ink,4.7);line(hipX-.7,hip-1,lean-.7,sh+1,'#edf7f522',1.1);
- stickStroke(lean,sh,headX,head+8,ink,4.1);drawWardrobeTorso(a,rig);if(forge)b651DrawFrame(a,rig);
+ stickStroke(lean,sh,headX,head+8,ink,4.1);drawWardrobeTorso(a,rig);b66dTorso(a,rig);if(forge)b651DrawFrame(a,rig);
  // Off-hand grips the fore-end; trigger hand remains on the grip.
  if(rig.blade&&!rig.b61Turn)drawBladeRibbon(a,rig);if(rig.b61Turn)b61Edge(a,rig);if(a.hero===13)drawHammerContact(a,rig);if(a.hero===45)b484Contact(a,rig);
  if(rig.b437r?.legs)b437r4Behind(a,rig,'main',()=>b437r2Arm(a,rig,lean+rig.b437r.yaw*1.5,sh,rear,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high));else if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);
@@ -5501,80 +5501,13 @@ function b655bBoundary(f){
  arcLine(f.x,f.y,r,lo,hi,c,1.1);if(a<Math.PI-.01)for(const n of [lo,hi])line(f.x,f.y,f.x+Math.cos(n)*r,f.y+Math.sin(n)*r,c,.75);
 }
 // B66.A — independent visual skeletons, shared existing simulation and aim rig.
+// Legacy equipment motif IDs; all four now use the shared humanoid renderer.
 const B66_FORMS=Object.freeze({14:'orb',20:'command',41:'prism',52:'rescue'});
 function b66Form(h){return B66_FORMS[h]||null;}
 function b66Phase(a){
  const cast=a.castTime>0&&a.castKind>=0&&a.castKind<=2,active=cast||a.basicArt&&a.basicArtT>0;
  const q=active?clamp(cast?1-a.castTime/Math.max(.01,a.castDur):1-a.basicArtT/Math.max(.01,BASIC_STYLE[a.hero][0]),0,1):0;
  return {cast,active,q,k:cast?a.castKind:-1,e:active&&!reduceMotion?Math.sin(Math.PI*q):0};
-}
-function b66Joint(p,q,w,c,l){line(p.x,p.y,q.x,q.y,'#233540',w+2);line(p.x,p.y,q.x,q.y,c,w);circle(p.x,p.y,w*.65,'#293943',l,.8);circle(q.x,q.y,w*.5,l,'#233540',.7);}
-function b66Emitter(a,r,ink,preview,form){
- // Exact existing muzzle transform. No extra projectiles or displaced launch socket.
- ctx.save();ctx.translate(r.ox,r.oy);ctx.rotate(r.angle);ctx.scale(1,b437r4Projection(r));ctx.translate(-r.recoil,0);
- const t=r.def.tip,[c,d,l]=IDENTITIES[a.hero],z=b66Phase(a),e=z.e;
- if(form==='prism'){
-  poly([[-5,-5],[7,-7],[14,-3],[14,3],[7,7],[-5,5]],'#365e67',l,1);
-  for(const f of [-1,1]){const y=f*(7+5*e);poly([[9,f*3],[20,y],[25,y],[18,f*3]],d,c,1);line(14,f*4,22,y,l,1.15);}
-  const charge=b462Regen(a);if(charge>0)b462Shard(t,0,6,0,charge);else for(const f of [-1,1])line(t-5,f*3,t-1,f, c,1);
- }else if(form==='orb'){
-  poly([[-5,-5],[9,-6],[17,-3],[17,3],[9,6],[-5,5]],d,l,1.1);
-  for(const f of [-1,1]){line(12,f*4,t-6,f*(7+3*e),c,2);arcLine(t,0,8+e*3,f>0?.05:Math.PI+.05,f>0?1.42:Math.PI+1.42,l,1.4);}
-  circle(t,0,5.2,'#365c72',l,1.2);circle(t,0,2.9,'#dbf9ff');
- }else{
-  drawArmory(a,r,ink);
-  for(const f of [-1,1])line(8,f*4,t-4,f*3,l,.8);
- }
- if(preview&&a.flash>0&&a.hero!==41)drawShotFlash(a,r,ink);
- ctx.restore();
-}
-function b66DrawForm(a,r,ink,x,y,preview){
- const form=b66Form(a.hero),[c,d,l]=IDENTITIES[a.hero],z=b66Phase(a),f=r.flip||1,b=r.body,e=z.e;
- // Keep a solid center occupying the normal combat silhouette; only modules articulate.
- const cy=clamp((b.sh+b.hip)*.5,-40,-30),cx=clamp(b.lean,-6,6),idle=reduceMotion?0:Math.sin(elapsed*3+(a.id||0))*.9;
- ctx.save();
- if(form==='orb'){
-  // Three rings and an enclosed central gravity engine; no human limbs.
-  const R=12+e*2,turn=reduceMotion?0:elapsed*.9;
-  for(let i=0;i<3;i++){const an=turn+i*TAU/3,px=cx+Math.cos(an)*(18+e*5),py=cy+Math.sin(an)*(15+e*4);line(cx,cy,px,py,d,2);poly([[px,py-4],[px+5,py],[px,py+4],[px-5,py]],d,c,1);}
-  poly([[cx-8,cy-12],[cx,cy-20],[cx+8,cy-12],[cx+9,cy+14],[cx,cy+25],[cx-9,cy+14]],'#355163',l,1.25);
-  circle(cx,cy,R,'#254453',c,1.5);circle(cx,cy,R*.65,'#9cd9ed',l,1);circle(cx,cy,4,'#e4fbff');
-  arcLine(cx,cy,R+3,-1.15+turn,1.15+turn,l,1.6);arcLine(cx,cy,R+3,Math.PI-1.15+turn,Math.PI+1.15+turn,c,1.6);
-  line(cx,cy+20,cx,cy+26,c,1.5);
-  // Retain a human-like upper silhouette above the mechanical gravity engine.
-  const hx=clamp(b.headX,-6,6),hy=clamp(b.head,-55,-46);poly([[cx-12,cy-9],[cx-7,hy+8],[hx+7,hy+8],[cx+12,cy-9],[cx+6,cy+2],[cx-6,cy+2]],d,c,1.1);drawWardrobeHead(a,hx,hy,f,ink,f,0,f);
-  const hand=armPresentation(a,r).front,root={x:cx-f*8,y:cy-10},j={x:lerp(root.x,hand.x,.5)-f*4,y:lerp(root.y,hand.y,.5)+3};b66Joint(root,j,2.8,d,l);b66Joint(j,hand,2.3,c,l);
- }else if(form==='prism'){
-  // Angular autonomous prism core, opening petals according to the actual cast phase.
-  const yy=cy-2,spread=14+e*(z.k===2?12:7);
-  poly([[cx,yy-23],[cx-11,yy-4],[cx-9,yy+14],[cx,yy+28],[cx+9,yy+14],[cx+11,yy-4]],'#2c5058',l,1.3);
-  b462Shard(cx,yy,13,-Math.PI/2,1);
-  for(const side of [-1,1]){
-   const px=cx+side*spread,py=yy+(z.k===1?4*e:idle);
-   poly([[px,py-13],[px+side*5,py+3],[px,py+12],[px-side*5,py+1]],'#4b7b7c',c,1.25);
-   line(px,py-8,px,py+7,l,1.3);line(cx+side*8,yy,px-side*4,py,c,.9);
-  }
-  circle(cx,yy+17,2.5,'#e4fff6');line(cx,yy+22,cx,yy+27,c,1.4);
- }else{
-  // Hybrid command/rescue chassis: head retained, legs replaced by powered lower shell.
-  const rescue=form==='rescue',hy=clamp(b.head,-54,-43),hx=clamp(b.headX,-7,7),y0=cy+7;
-  for(const side of [-1,1]){const sx=cx+side*(10+e*4);poly([[sx-4,y0-5],[sx+4,y0-5],[sx+5,y0+13],[sx,y0+21],[sx-5,y0+13]],d,c,1.1);line(sx,y0+9,sx,y0+17,l,1.7);}
-  poly([[cx-8,y0-12],[cx+8,y0-12],[cx+13,y0+3],[cx+7,y0+17],[cx,y0+22],[cx-7,y0+17],[cx-13,y0+3]],'#354d50',l,1.3);
-  if(!reduceMotion){const w=3+e*2;for(const side of [-1,1])line(cx+side*5,y0+18,cx+side*5,y0+18+w,c,1.5);}
-  b66Joint({x:cx,y:cy-5},{x:hx,y:hy+6},4,d,l);
-  poly([[hx-8,hy-7],[hx+5,hy-9],[hx+10,hy-3],[hx+8,hy+6],[hx-7,hy+7],[hx-10,hy]],d,l,1.1);
-  line(hx-f*3,hy-1,hx+f*7,hy-1,rescue?'#eeffb8':'#d7ffee',2);
-  if(rescue){circle(cx,cy,7,'#25433e',l,1.2);line(cx-4,cy,cx+4,cy,l,2);line(cx,cy-4,cx,cy+4,l,2);}
-  else{poly([[cx-7,cy-4],[cx+7,cy-4],[cx+7,cy+5],[cx-7,cy+5]],'#263e3c',c,1);for(let i=0;i<3;i++)circle(cx-4+4*i,cy,.9,l);}
-  const arm=armPresentation(a,r),free=arm.front,shoulder={x:cx-f*6,y:cy-8},elbow={x:lerp(shoulder.x,free.x,.45)-f*3,y:lerp(shoulder.y,free.y,.45)+5};
-  b66Joint(shoulder,elbow,3,d,l);b66Joint(elbow,free,2.6,c,l);
- }
- const root={x:cx+f*7,y:cy-8},socket=r.rear;
- // Mechanical support linkage follows the actual weapon pose instead of a stick-person arm.
- const j={x:lerp(root.x,socket.x,.5)-f*4,y:lerp(root.y,socket.y,.5)+5};
- b66Joint(root,j,3.3,d,l);b66Joint(j,socket,2.8,c,l);
- b66Emitter(a,r,ink,preview,form);if(a.hero!==41)b437qaFlash(a,r,ink,x,y,preview);
- ctx.restore();
 }
 function b66RangedPose(a,p){
  if(a.hero!==51||reduceMotion||a.flash>0||a.reload>0||a.castTime>0)return p;
@@ -5592,7 +5525,7 @@ function b66PrismBand(f){
  for(const side of [-1,1])line(f.x+side*nx,f.y+side*ny,f.x2+side*nx,f.y2+side*ny,f.color,1.2);
  arcLine(f.x,f.y,r,an+Math.PI/2,an+Math.PI*1.5,f.color,1.2);arcLine(f.x2,f.y2,r,an-Math.PI/2,an+Math.PI/2,f.color,1.2);ctx.restore();
 }
-HERO[14].role='공간 제어 / 중력기관 융합체';HERO[20].role='전술 지원 / 기계화 지휘체';HERO[41].role='공간 통제 / 자율 프리즘';HERO[52].role='지원가 / 구난 기계체';
+HERO[14].role='공간 제어 / 중력기관 장착 전투원';HERO[20].role='전술 지원 / 드론 지휘관';HERO[41].role='공간 통제 / 프리즘 조율사';HERO[52].role='지원가 / 구난 의료 전투원';
 // B66.H — survivability, mobile movement, unique siege skill and ultimate readability.
 const B66H_BASE_HP=Object.freeze(HERO.map(h=>h.hp));
 for(const h of HERO)h.hp=Math.round(h.hp*1.25);
@@ -5633,5 +5566,72 @@ function b66UltimateArt(f){
  ctx.restore();
 }
 function darker66(c){return '#253842';}
+// B66.D — individual humanoid proportions; weapon and physics coordinates remain authoritative.
+// Head elevation, hip elevation (draw-only), shoulder multiplier, limb multiplier.
+const B66D_PROFILES=Object.freeze([
+ [0,0,1.08,1.05],[2,1,1.03,1.00],[-2,-1,.92,.92],[2,0,1.13,1.12],[1,1,.93,.95],[0,0,1.04,1.01],[-3,-2,.90,.92],[2,1,.95,.95],[0,0,1.10,1.05],[-2,-1,.94,.93],[1,0,1.12,1.10],[3,2,.94,.95],[4,2,.91,.94],[3,1,1.16,1.11],[2,1,1.00,.98],[0,0,.93,.94],[4,2,1.02,1.00],[1,1,.95,.96],[4,2,1.05,1.02],[-2,-1,.96,.94],[2,0,1.12,1.05],[0,-1,1.13,1.10],[1,-1,1.14,1.12],[-1,-1,.97,.95],[-3,-2,.94,.93],[0,0,1.06,1.04],[2,1,1.00,.98],
+ [3,1,1.14,1.10],[-1,0,.96,.96],[-3,-2,.92,.92],[3,2,.96,.97],[1,1,1.02,1.00],[1,0,1.09,1.05],[3,0,1.17,1.13],[1,1,1.02,1.00],[0,-1,1.16,1.12],[-2,-1,.94,.94],[1,0,1.08,1.05],[2,1,1.04,1.00],[0,0,1.06,1.02],[3,0,1.18,1.15],[4,2,.93,.95],[3,2,1.04,1.01],[-1,0,.97,.96],[-2,-1,.94,.93],[2,-1,1.17,1.13],[2,0,1.15,1.12],[0,0,1.08,1.06],[-1,0,.95,.95],[3,2,1.01,1.00],[1,1,1.02,1.00],[4,2,.91,.95],[-2,-1,.91,.93],[1,-1,1.17,1.14]
+].map(Object.freeze));
+for(let i=0;i<HERO.length;i++){const z=B66D_PROFILES[i],v=SILHOUETTES[i];v[2]*=z[2];v[5]*=z[3];}
+WARDROBE[14]=['robe','slick','split','light','coil','#344b65'];
+WARDROBE[20]=['rig','comm','none','heavy','bars','#263d55'];
+WARDROBE[41]=['coat','crest2','tail','light','prism','#25484e'];
+WARDROBE[52]=['coat','long','split','light','cross','#c6d9ce'];
+SILHOUETTES[14]=[.98,1.04,1.04,.88,1.16,.94,1,'coil'];
+SILHOUETTES[20]=[1.05,.99,1.34,1.10,.98,1.15,1.15,'shell'];
+SILHOUETTES[41]=[.91,1.12,.91,.79,1.27,.86,.96,'lapel'];
+SILHOUETTES[52]=[.97,1.02,.91,.84,1.48,.88,.91,'mantle'];
+function b66dBodyRig(a,p){
+ if(b652Mounted(a)||b653Frame(a))return p;
+ const d=B66D_PROFILES[a.hero],b=p.body,weight=a.crouch?.45:1,head=b.head-d[0]*weight,hip=b.hip-d[1]*weight;
+ // Avoid introducing a new weapon/head intersection in active poses.
+ const dist=y=>pointSegmentDistance(b.headX,y,p.ox,p.oy,p.ux*p.def.tip,p.uy*p.def.tip);
+ const safe=dist(head)>=Math.min(11,dist(b.head))-.01;
+ return {...p,body:{...b,head:safe?head:b.head,hip}};
+}
+function b66dBack(a,p){
+ if(!b66Form(a.hero))return;
+ const b=p.body,f=p.b437r?.side??p.flip,[c,d,l]=IDENTITIES[a.hero],e=b66Phase(a).e;
+ ctx.save();wardrobeFrame(b,f);
+ if(a.hero===14){
+  circle(-10,6,8,'#263f54',c,1.3);circle(-10,6,5,'#426981',l,1);const an=reduceMotion?0:elapsed*1.5;
+  arcLine(-10,6,10+e*3,an,an+2.5,l,1.5);arcLine(-10,6,10+e*3,an+Math.PI,an+Math.PI+2.5,c,1.4);
+ }else if(a.hero===20){
+  poly([[-13,-4],[-5,-6],[-3,13],[-13,15]],'#243748','#8eacc5',1.2);line(-11,-4,-12,-13,'#b5d4e5',1.3);line(-9,-7,-9,-16,'#b5d4e5',1.2);
+  for(let j=0;j<3;j++)line(-11,2+j*4,-6,2+j*4,j===0?c:'#80a7c5',1.5);
+ }else if(a.hero===41){
+  for(let i=0;i<2;i++){const x=-10-i*5-e*3,y=2+i*8; b462Shard(x,y,4.5,-Math.PI/2);}
+ }else{
+  poly([[-11,2],[-4,3],[-4,15],[-12,15]],'#718f80','#e3f0df',1.2);line(-8,6,-8,11,l,1.6);line(-10.5,8.5,-5.5,8.5,l,1.6);
+  for(const y of [4,12])line(-12,y,-5,y,'#b6d4bd',.9);
+ }
+ ctx.restore();
+}
+function b66dTorso(a,p){
+ if(!b66Form(a.hero))return;
+ const b=p.body,f=p.b437r?.side??p.flip,[c,d,l]=IDENTITIES[a.hero];
+ ctx.save();wardrobeFrame(b,f);
+ if(a.hero===52){
+  // Split medical coat with white lapels, green belt and badge; real legs remain visible.
+  const m=clothPose(a,p.flip),x=m.x*.27;
+  poly([[-5,12],[-1,12],[-1+x,25],[-6+x,27],[-7,19]],'#c6d9ce','#668778',.9);
+  poly([[1,12],[5,12],[7,19],[6+x,27],[1+x,25]],'#d8e6dc','#668778',.9);
+  poly([[-5,1],[-1,5],[-3,10],[-5,7]],'#e8f4e8','#95ad9c',.65);line(2,4,2,9,'#497b60',1.6);line(0,6.5,4,6.5,'#497b60',1.6);
+ }else if(a.hero===20){
+  poly([[-6,0],[-1,-1],[-1,5],[-5,7]],'#607e99','#b7d1df',1);poly([[1,-1],[7,0],[6,6],[1,5]],'#405e79','#9fb8cc',1);
+  poly([[0,6],[5,6],[5,10],[0,10]],'#182b40','#7fa9bc',.8);line(1,8,2,7,c,.8);line(2,7,4,8,c,.8);
+ }else if(a.hero===14){
+  circle(1,6,3.6,'#294b61',l,1);arcLine(1,6,2,-.8,2.7,c,1.1);
+ }else{
+  poly([[0,2],[4,8],[-4,8]],'#4b7b7c',l,.85);line(0,4,0,7,c,.8);
+ }
+ ctx.restore();
+}
+function b66dWeapon(a,p){
+ const t=p.def.tip,[c,d,l]=IDENTITIES[a.hero];
+ if(a.hero===20){poly([[6,-6],[19,-6],[22,-3],[6,-3]],'#35506b','#9abbd1',.9);for(let i=0;i<3;i++)circle(9+i*4,-4.5,.8,i===0?c:'#b9d7e5');}
+ else if(a.hero===52){poly([[t-12,-4],[t-6,-6],[t,-3],[t,3],[t-6,6],[t-12,4]],'#577969','#dcead7',1);line(t-9,0,t-3,0,l,1.5);line(t-6,-3,t-6,3,l,1.5);}
+ else if(a.hero===14){arcLine(t-5,0,5,-1.2,1.2,l,1.2);}
+}
 b47Profiles();b501Profiles();b471Profiles();b62Profiles();setupControls();setupLab();setupPWA();syncSound();mapInit();restoreLobby();setupOnline();requestAnimationFrame(frame);
 </script></body></html>
