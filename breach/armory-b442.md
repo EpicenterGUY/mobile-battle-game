@@ -1,0 +1,3 @@
+# B44.2 gear presentation
+
+42 independently drawn SVG outer paths and details, shared between armory, lab, manual and HUD. Player-only conditional proc feedback: attack, guard, heal, reload, refund, ultimate. Heal and ultimate feedback require extra applied value; damage feedback requires positive effective damage. State is WeakMap-backed and cleared on respawn. Two world motifs max, 0.28s per-kind throttle, reduced motion support. No balance changes intended. JavaScript parse and 145 isolated checks/canvas-stub calls passed. Actual browser and mobile layout, FPS, long matches still unverified.
