@@ -2381,7 +2381,7 @@ function botPriorityCombo(a,b,d){
 }
 function bot(a,dt){
  a.autoTargetId=null;if(a.dummy){physics(a,dt,0,false,false);return;}
- const h=HERO[a.hero],s=BOT_STYLE[a.hero],br=a.brain,recover=botRecovery(a);let m=0,jump=false,drop=false;a.botTimer-=dt;
+ const h=HERO[a.hero],s=a.hero===39?{...BOT_STYLE[39],range:a.b46Burst?260:560,fire:actionReach(a,-1)}:BOT_STYLE[a.hero],br=a.brain,recover=botRecovery(a);let m=0,jump=false,drop=false;a.botTimer-=dt;
  if(a.botTimer<=0){a.botTimer=.17+((a.id%4)*.031);let found=chooseBotTarget(a);if(found)br.memory=found;else if(br.memory&&br.memory.until<elapsed)br.memory=null;
  if(!br.memory&&elapsed>br.nextPatrol){br.nextPatrol=elapsed+5+rand(0,2);br.patrol=(br.patrol+1)%5;}
  let b=br.memory&&actors.find(t=>t.id===br.memory.id&&t.hp>0&&t.dead<=0),visible=b&&sight(a,b);if(!recover||BOT_SUPPORT.includes(a.hero)&&a.hp/maxHP(a)>.28)botSupport(a,visible?b:null);
