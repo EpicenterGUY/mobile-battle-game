@@ -5511,7 +5511,7 @@ function b66Phase(a){
 function b66Joint(p,q,w,c,l){line(p.x,p.y,q.x,q.y,'#233540',w+2);line(p.x,p.y,q.x,q.y,c,w);circle(p.x,p.y,w*.65,'#293943',l,.8);circle(q.x,q.y,w*.5,l,'#233540',.7);}
 function b66Emitter(a,r,ink,preview,form){
  // Exact existing muzzle transform. No extra projectiles or displaced launch socket.
- ctx.save();ctx.translate(r.ox,r.oy);ctx.rotate(r.angle);ctx.scale(1,r.flip||1);ctx.translate(-r.recoil,0);
+ ctx.save();ctx.translate(r.ox,r.oy);ctx.rotate(r.angle);ctx.scale(1,b437r4Projection(r));ctx.translate(-r.recoil,0);
  const t=r.def.tip,[c,d,l]=IDENTITIES[a.hero],z=b66Phase(a),e=z.e;
  if(form==='prism'){
   poly([[-5,-5],[7,-7],[14,-3],[14,3],[7,7],[-5,5]],'#365e67',l,1);
@@ -5531,7 +5531,7 @@ function b66Emitter(a,r,ink,preview,form){
 function b66DrawForm(a,r,ink,x,y,preview){
  const form=b66Form(a.hero),[c,d,l]=IDENTITIES[a.hero],z=b66Phase(a),f=r.flip||1,b=r.body,e=z.e;
  // Keep a solid center occupying the normal combat silhouette; only modules articulate.
- const cy=clamp((b.sh+b.hip)*.5,-40,-22),cx=clamp(b.lean,-6,6),idle=reduceMotion?0:Math.sin(elapsed*3+(a.id||0))*.9;
+ const cy=clamp((b.sh+b.hip)*.5,-40,-30),cx=clamp(b.lean,-6,6),idle=reduceMotion?0:Math.sin(elapsed*3+(a.id||0))*.9;
  ctx.save();
  if(form==='orb'){
   // Three rings and an enclosed central gravity engine; no human limbs.
