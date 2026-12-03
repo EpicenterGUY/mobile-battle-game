@@ -398,6 +398,7 @@ function b437bqaCompact(f){
  if(k===2)return false; // keep full ultimate silhouettes and telegraph.
  const q=clamp(1-f.life/f.max,0,1),r=Math.min(24,f.r)*(.68+.32*q);
  if(f.kind==='auxArt'){
+  if(visualDensity<2&&!reduceMotion)return false;
   const type=f.auxType||'이동',c=f.color;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.globalAlpha*=.72;
   if(type==='지원'){for(const s of [-1,1]){line(s*r*.6-3,0,s*r*.6+3,0,c,1.8);line(s*r*.6,-3,s*r*.6,3,c,1.8);}}
   else if(type==='방어'){fxShape('guard',r,q,c,h,true);}
