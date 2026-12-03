@@ -3100,7 +3100,7 @@ const B437C={
 };
 const B437C_SHOTS=new WeakMap(),B437C_X=new WeakMap();
 function b437cShot(a,extra){
- if(!B437C[a.hero])return;
+ if(!B437C[a.hero]&&!B463_GUNS[a.hero])return;
  const prior=B437C_SHOTS.get(a),mask=extra.offhand?2:1;
  B437C_SHOTS.set(a,{at:elapsed,mask:prior?.at===elapsed?prior.mask|mask:mask});
 }
@@ -3245,7 +3245,7 @@ function b437dSlash(f){
  else{for(const side of [-1,1]){const n=ang+side*a*.48;line(f.x+Math.cos(n)*r*.60,f.y+Math.sin(n)*r*.60,f.x+Math.cos(n)*r*.87,f.y+Math.sin(n)*r*.87,c,2.2);}}
  ctx.restore();
 }
-function combatArtPose(a){
+function b463LegacyPose(a){
  const p=b461Pose(a,weaponPose(a,true));if(B437D[a.hero]){if(!p.blade){const r=b437dPose(a,p);if(r.b437d)r.body.b437d=r.b437d;return r;}if(p.b437d)p.body.b437d=p.b437d;return p;}if(B437C[a.hero])return b437cPose(a,p);if(reduceMotion||a.flash>0||a.reload>0)return p;
  if(B434_MELEE[a.hero])return b437TankPose(a,p);if(B437B[a.hero])return b437bPose(a,p);
  const d=B434_RECOIL[a.hero];
@@ -3256,6 +3256,73 @@ function combatArtPose(a){
  b.motionStep=Math.max(b.motionStep||0,d[2]*v);b.motionName=d[4];if(b.motionStep>.05)b.idle=false;
  return p;
 }
+
+// B46.3: gesture tracks are render-only. No projectile, cooldown, movement or damage changes.
+// [preparation x/y, release x/y, follow-through x/y] relative to the free shoulder.
+const B463_GESTURES={
+ 2:[[5,-15,19,-2,12,6],[5,-20,20,-7,16,3],[9,6,18,-12,7,-10]],
+ 5:[[-7,-10,21,0,13,6],[15,-7,-9,-10,-6,9],[17,-12,3,-17,-8,5]],
+ 7:[[-9,-15,20,-2,12,7],[19,-5,-12,4,-7,10],[-8,-18,17,-12,12,5]],
+ 9:[[1,-15,17,-4,9,8],[-9,-10,16,-6,6,5],[-7,-17,20,-8,14,7]],
+ 11:[[8,-17,18,-3,10,7],[14,-13,-11,-6,-7,9],[12,-16,-12,-12,9,-9]],
+ 14:[[-5,-17,20,-5,14,5],[19,-8,-10,-6,-5,12],[14,-14,1,-21,-12,-4]],
+ 17:[[-6,-15,20,-6,14,5],[5,-19,18,-8,12,2],[-8,-17,14,-17,8,-8]],
+ 20:[[2,-16,21,-4,12,3],[18,-9,-10,-9,-5,8],[-8,-18,18,-10,10,-4]],
+ 23:[[-6,-16,17,3,10,7],[13,-17,-6,-7,15,3],[-9,-17,18,-9,-6,-15]],
+ 25:[[-8,-14,18,-4,12,8],[18,-6,-10,0,-5,10],[-8,-19,17,-10,11,4]],
+ 26:[[2,-18,19,-7,12,3],[-5,-18,18,-6,14,2],[-9,-16,16,-14,4,-19]],
+ 29:[[-4,-18,19,-6,13,4],[18,-11,-10,-4,-5,11],[-8,-17,17,-14,7,-6]],
+ 31:[[-6,-18,17,-12,9,-3],[-7,-10,21,2,13,8],[17,-13,0,-21,-10,-6]],
+ 32:[[-6,-14,20,-5,14,3],[19,-4,-10,-6,-7,8],[-7,-18,18,-12,5,-19]],
+ 36:[[-5,-16,18,-8,12,4],[7,-17,17,-2,13,7],[-6,-18,16,-13,9,-7]],
+ 41:[[-7,-17,20,-8,14,3],[18,-11,-10,-8,13,-4],[-9,-18,17,-16,6,-20]]
+};
+// Short, long, scatter and heavy weapons recover differently after the real launch.
+const B463_GUNS={0:[4,2,.18],4:[5,2,.10],8:[2,1,.07],9:[2,1,.12],10:[2,1,.06],11:[2,1,.14],12:[6,2,.09],15:[1.8,1,.05],19:[1.7,.8,.04],21:[5,3,.21],24:[2,1,.10],28:[3,1,.10],30:[5.5,2,.09],34:[3,1,.16],37:[3,2,.13],39:[3,1,.11]};
+function b463Phase(a){if(a.castTime>0&&a.castKind>=0&&a.castKind<3&&a.castDur>0&&!a.chainVisual)return {k:a.castKind,q:clamp(1-a.castTime/a.castDur,0,1)};return null;}
+function b463Gesture(a,p){
+ const phase=b463Phase(a),tracks=B463_GESTURES[a.hero];if(!phase||!tracks||p.def.front||a.flash>0||a.reload>0)return p;
+ const {k,q}=phase,d=tracks[k],b=p.body,f=p.flip,ax=b.lean-f*1.5,ay=b.sh,rest=[(p.front.x-ax)*f,p.front.y-ay],alt=a.castVariant===2;
+ const key=sampleHeavy([[0,rest],[.23,[d[0],d[1]]],[.47,[d[2],d[3]]],[.73,[d[4],d[5]]],[1,rest]],q);
+ let x=key[0],y=key[1];if(alt){const e=Math.sin(Math.PI*q);x=lerp(x,-x*.55,e*.45);y-=3*e;}
+ const dist=Math.hypot(x,y);if(dist>23.8){x*=23.8/dist;y*=23.8/dist;}
+ const front={x:ax+f*x,y:ay+y};if(a.ground)front.y=Math.min(-4,front.y);
+ return {...p,front,b437bFree:true,b463Gesture:{k,q}};
+}
+function b463Recovery(a,p){
+ const d=B463_GUNS[a.hero];if(!d||a.flash>0||a.reload>0||a.castTime>0||p.blade||p.gauntlet)return p;
+ const shot=B437C_SHOTS.get(a),age=shot?elapsed-shot.at:Infinity;if(age<.075||age>=.25)return p;
+ const q=(age-.075)/.175,e=Math.sin(Math.PI*q),b=p.body,f=p.flip,amp=d[0]*e,dx=-p.ux*amp,dy=-p.uy*amp-d[1]*e;
+ // Upper body and weapon move as one rigid group; the launch frame itself never changes.
+ const bb={...b,lean:b.lean+dx,headX:b.headX+dx,sh:b.sh+dy,head:b.head+dy,hipX:b.hipX+dx*.32,hip:b.hip+d[1]*e*.45,idle:false};
+ const T=z=>({x:z.x+dx,y:z.y+dy}),point=(x,y=0)=>T(p.point(x,y));
+ if(a.ground&&[point(0),point(p.def.tip,-5),point(p.def.tip,5)].some((z,j)=>z.y>Math.max(-.3,[p.point(0),p.point(p.def.tip,-5),p.point(p.def.tip,5)][j].y)+.001))return p;
+ bb.motionStep=Math.max(b.motionStep||0,e*.65);bb.motionName='burst';
+ return {...p,body:bb,sh:bb.sh,ox:p.ox+dx,oy:p.oy+dy,rear:T(p.rear),front:T(p.front),point,b463Recovery:{q,e}};
+}
+function b463Piston(a,p){
+ if(a.hero!==35||a.flash>0||a.reload>0)return p;const phase=b463Phase(a),basic=!phase&&a.basicArt&&a.basicArtT>0;
+ if(!phase&&!basic)return p;
+ const q=phase?phase.q:clamp(1-a.basicArtT/BASIC_STYLE[a.hero][0],0,1),k=phase?phase.k+1:0,def=p.def,b=p.body,f=p.flip,old=Math.atan2(p.uy,p.ux*f);
+ const track=k===2?[[0,[0,0,old]],[.25,[-5,-8,-.75]],[.52,[8,5,.05]],[1,[0,0,old]]]:[[0,[0,0,old]],[.23,[-9,-18,-1.9]],[.40,[4,-20,-1.05]],[.57,[15,8,.62]],[.79,[11,8,.48]],[1,[0,0,old]]];
+ const v=sampleHeavy(track,q),w=Math.sin(Math.PI*q);
+ for(let j=0;j<=10;j++){const t=1-j/10,pitch=lerp(old,v[2],w*t),ux=Math.cos(pitch)*f,uy=Math.sin(pitch),rear={x:p.rear.x+f*v[0]*w*t*.55,y:p.rear.y+v[1]*w*t},ox=rear.x-ux*def.rear[0]+uy*def.rear[1]*f,oy=rear.y-uy*def.rear[0]-ux*def.rear[1]*f,point=(x,y=0)=>({x:ox+ux*x-uy*y*f,y:oy+uy*x+ux*y*f}),front=def.front?point(...def.front):p.front;
+ if(Math.hypot(rear.x-b.lean-f*1.5,rear.y-b.sh)>Math.max(24.8,Math.hypot(p.rear.x-b.lean-f*1.5,p.rear.y-b.sh))+.001||Math.hypot(front.x-b.lean+f*1.5,front.y-b.sh)>Math.max(26.8,Math.hypot(p.front.x-b.lean+f*1.5,p.front.y-b.sh))+.001)continue;
+ if(a.ground&&[point(0),point(def.tip,-8),point(def.tip,8)].some((z,j)=>z.y>Math.max(-.3,[p.point(0),p.point(def.tip,-8),p.point(def.tip,8)][j].y)+.001))continue;
+ if(pointSegmentDistance(b.headX,b.head,ox,oy,ux*def.tip,uy*def.tip)<Math.min(10,pointSegmentDistance(b.headX,b.head,p.ox,p.oy,p.ux*def.tip,p.uy*def.tip))-.001)continue;
+ return {...p,angle:Math.atan2(uy,ux),ux,uy,ox,oy,point,rear,front,recoil:0,meleeIK:true,b463Piston:{q,k,w:w*t}};
+ }return p;
+}
+function combatArtPose(a){const p=b463LegacyPose(a);if(reduceMotion)return p;return b463Piston(a,b463Gesture(a,b463Recovery(a,p)));}
+function b463Init(){
+ // Large preparatory windup followed by a planted, weighted hit for Anchor.
+ B437_TANK[27].basic=[[0,[5,8,-.55,0,0,0]],[.20,[-8,-19,-2.25,-4,-2,.45]],[.36,[6,-20,-1.35,-1,-1,.65]],[.53,[20,9,.68,8,5,1]],[.75,[16,11,.70,5,4,.85]],[1,[0,0,0,0,0,0]]];
+ B437_TANK[27].plant=[[0,[5,8,-.55,0,0,0]],[.22,[-4,-17,-1.75,-3,-1,.45]],[.45,[12,-4,.22,5,2,1]],[.63,[13,10,.68,4,4,.85]],[1,[0,0,0,0,0,0]]];
+ B437_TANK[33].basic=[[0,[4,9,-.30,-1,1,.2]],[.21,[-2,5,-.45,-3,2,.45]],[.45,[21,4,0,8,3,1]],[.68,[18,6,.07,4,2,.8]],[1,[0,0,0,0,0,0]]];
+ for(const h of [27,33,35])BASIC_STYLE[h][0]=Math.max(BASIC_STYLE[h][0],.36);
+ for(const h of Object.keys(B463_GESTURES).map(Number)){if(!RIGS[h].front&&![3,5,19,22].includes(h)&&!FREE_ARM_HEROES.includes(h))FREE_ARM_HEROES.push(h);}
+}
+
 // B43.5: independent render-only locomotion and hit response.
 // [stride, lift, jump tuck, landing compression, brake spread, hit displacement, air split]
 const B435_GAIT=[
@@ -3332,7 +3399,7 @@ function b437rStep(s,target,dt){
 }
 function b437rLocked(a){return reduceMotion||b435Active(a)||a.knock>0||a.basicArtT>0||a.castTime>0||
  (a.hero===6&&a.shadePair&&elapsed<=a.shadePair.until+.18)||
- ([1,13,18].includes(a.hero)&&a.heavyPair&&elapsed<=a.heavyPair.until+.18);}
+ ([1,13,18,38].includes(a.hero)&&a.heavyPair&&elapsed<=a.heavyPair.until+.18);}
 function b437rUpdate(a,dt){
  b437r2Clock(a,dt);if(a.hp<=0||a.dead>0){B437R_TURNS.delete(a);B437R2_HISTORY.delete(a);return;}
  const old=B437R_TURNS.get(a),locked=b437rLocked(a),target=a.angle;
@@ -4092,7 +4159,7 @@ function b441Init(){
  const refund=B44E_BY_ID.get('hourglass');refund.desc=refund.desc.replace('공통 4초','공통 5초');refund.passive=refund.passive.replace('공통 4초','공통 5초');
 }
 
-b462HeavyInit();b44eProfiles();b441Init();
+b462HeavyInit();b463Init();b44eProfiles();b441Init();
 for(let h=38;h<42;h++){const p=HERO_BUILDS[h];p[0].items=[['breaker','grapple','power','citadel'],['crossfire','swiftbolt','power','plate'],['citadel','basalt','plate','hourglass'],['chronolock','stalker','cycle','plate']][h-38];p[1].items=[['finisher','lowstep','basalt','cycle'],['redline','echochip','ghostrail','plate'],['breaker','basalt','grapple','cycle'],['pulseclock','rhythm','runner','hybrid']][h-38];}
 setupControls();setupLab();setupPWA();syncSound();mapInit();restoreLobby();setupOnline();requestAnimationFrame(frame);
 </script></body></html>
