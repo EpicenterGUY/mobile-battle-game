@@ -4287,12 +4287,12 @@ function b473ReloadArt(a,p,c,side=false){
 }
 function drawActor(a,alpha,presentation=null,previewRig=null){
  if(a.dead>0||a.hp<=0)return;
- const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],bike=!presentation&&!previewRig&&b652Mounted(a),baseRig=b473ReloadRig(a,previewRig||b437rPose(a,b435ActorPose(a,combatArtPose(a),presentation),presentation)),rig=bike?b652rSeatRig(a,baseRig):b66dBodyRig(a,baseRig),forge=!presentation&&!previewRig&&b653Frame(a);
+ const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],bike=!presentation&&!previewRig&&b652Mounted(a),baseRig=b473ReloadRig(a,previewRig||b437rPose(a,b435ActorPose(a,combatArtPose(a),presentation),presentation)),rig=bike?b652rSeatRig(a,baseRig):b66d1Stance(a,b66dBodyRig(a,baseRig)),forge=!presentation&&!previewRig&&b653Frame(a);
  if(a.hero===50)rig.b650Chains=(!presentation&&!previewRig)?b643wGeometry(a,rig,x,y):[];
  const {stride,idle,hip,hipX,sh,head,headX,lean}=rig.body,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face;
  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';if(!presentation&&!previewRig){drawArrival(a);if(!reduceMotion&&a.attack<=0&&a.castTime<=0&&a.flash<=0&&a.ground&&Math.abs(a.vx)<18){const q=clamp((elapsed-a.arrivalAt)/.42,0,1);ctx.translate(0,-Math.sin(Math.PI*q)*MOMENTS[a.hero][3]);}}else if(presentation){ctx.globalAlpha=presentation.opacity??1;ctx.rotate(presentation.tilt||0);}
  ctx.fillStyle='#09111888';ctx.beginPath();ctx.ellipse(0,1,17,3,0,0,TAU);ctx.fill();if(!presentation&&!previewRig)b435LandingCue(a,rig.body);
- function leg(offset,c){const va=rig.b437r?.actor||a,sole=bike?b652Foot(a,rig,offset):rig.b437r?.legs?.[offset]||b435Leg(va,rig.body,offset),boot=bootPose(va,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);if(forge)b653Leg(a,rig,{x:ax,y:hip},j,p,offset===1);}
+ function leg(offset,c){const va=rig.b437r?.actor||a,sole=bike?b652Foot(a,rig,offset):b66d1Sole(va,rig,offset),boot=bootPose(va,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=rig.b66d1?b66d1Knee(ax,hip,p,len,stretch,rig.b66d1.weight):idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);if(forge)b653Leg(a,rig,{x:ax,y:hip},j,p,offset===1);}
  if(bike){b652rRider(a,rig,ink,far);}else{drawWardrobeBack(a,rig);drawIdentityBack(a,rig);b66dBack(a,rig);drawB38Kit(a,rig);if(forge)b653Back(a,rig);drawWardrobeHairBack(a,headX,head,rig.flip,rig.b437r?.side??rig.flip);leg(1,far);leg(0,ink);const arms=armPresentation(rig.b437r?.actor||a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];const paired=B472_OFF.has(a.hero),offDepth=paired?b472OffDepth(a,rig):0,farPair=paired&&offDepth>=.999,freeNear=!paired&&!!B474_FREE[a.hero]&&arms.free&&b474FreeDepth(a,rig,arms)<.999;
  if(farPair)b473OffUnit(a,rig,arms,ink,armInk,!!previewRig);else if(!paired){if(!freeNear)drawFarArm(a,rig,arms,armInk,!rig.b473Reload);if(rig.gauntlet&&!rig.b437r)b437r4Off(a,rig,ink,front);}
  // Original skeleton; wardrobe overlays are presentation only.
@@ -5588,6 +5588,53 @@ function b66dBodyRig(a,p){
  const dist=y=>pointSegmentDistance(b.headX,y,p.ox,p.oy,p.ux*p.def.tip,p.uy*p.def.tip);
  const safe=dist(head)>=Math.min(11,dist(b.head))-.01;
  return {...p,body:{...b,head:safe?head:b.head,hip}};
+}
+// B66.D1 — render-only asymmetric grounded ready stances.
+// [hip compression, shoulder forward, front foot, rear foot, weight bias, torso drop]
+const B66D1_STANCES=Object.freeze([
+[4.2,2.8,10,12,-1,2.2],[6.5,4.6,12,11,-1.5,3.4],[2.8,1.5,8,9,1,1.3],[6.0,3.4,13,12,-1,3.0],[3.8,1.8,9,13,-2,1.5],[4.2,2.8,10,10,0,2.0],
+[6.0,5.2,11,12,-1.5,3.0],[3.9,2.4,10,9,0,1.8],[4.4,2.6,10,12,-1,2.1],[3.4,2.2,8,11,-1,1.5],[5.0,3.5,12,12,-1,2.5],[2.9,1.2,9,8,1,1.2],
+[3.6,1.5,10,13,-2,1.5],[6.5,4.0,14,12,-1,3.3],[3.8,2.1,9,10,0,1.8],[3.9,1.4,10,12,-1,1.7],[5.9,4.2,13,10,-1,3.0],[2.6,1.3,8,9,0,1.0],[6.2,3.8,13,12,-2,3.0],[4.8,3.1,11,9,0,2.2],
+[3.3,1.6,9,11,-1,1.6],[4.6,2.5,12,13,-1,2.0],[6.1,4.4,11,13,-1,3.0],[2.8,1.1,8,10,1,1.2],[4.4,3.1,10,10,0,2.1],[5.0,3.6,12,10,-1,2.4],[3.1,1.6,8,10,0,1.4],
+[6.7,4.2,14,13,-1,3.4],[4.2,2.7,10,11,-1,1.8],[3.0,2.0,9,9,0,1.5],[4.0,1.6,10,14,-2,1.8],[4.6,3.0,11,10,0,2.2],[3.4,1.5,9,11,-1,1.5],[6.5,3.2,14,13,-1,3.0],
+[4.4,2.7,10,12,-1,2.0],[6.6,4.6,14,12,-1,3.2],[2.9,1.5,8,10,1,1.3],[4.1,2.6,11,12,-1,2.0],[5.8,4.3,12,11,-1,2.8],[4.7,3.1,11,12,-1,2.3],[7.0,4.8,14,13,-1,3.5],[3.5,1.6,9,10,0,1.5],
+[6.4,3.6,14,11,-2,3.0],[4.6,2.8,10,12,-1,2.1],[2.7,1.0,8,9,1,1.2],[6.6,3.6,14,13,-1,3.2],[7.0,5.2,12,13,-1,3.8],[5.1,3.2,12,12,-1,2.4],[3.0,1.7,9,10,0,1.4],[7.2,5.4,13,12,-1.5,3.7],[6.1,4.0,12,11,-1,3.0],[3.7,1.4,10,14,-2,1.6],[2.7,1.2,8,9,1,1.2],[6.8,3.7,14,13,-1,3.2]
+].map(Object.freeze));
+function b66d1Weight(a,p){
+ if(!a.ground||a.crouch||a.flash>0||a.reload>0||a.attack>0||a.castTime>0||a.basicArt&&a.basicArtT>0||a.dash>0||a.knock>0||a.guard>0||a.landPose>0||b61Active(a)||b652Mounted(a)||b653Frame(a))return 0;
+ return clamp(1-Math.abs(a.vx||0)/100,0,1)*clamp(1-(p.body.stride||0)*2,0,1);
+}
+function b66d1Stance(a,p){
+ const w=b66d1Weight(a,p);if(w<=.001)return p;
+ const d=B66D1_STANCES[a.hero],b=p.body,f=clamp(p.b437r?.yaw??p.flip??a.face,-1,1);
+ const breath=reduceMotion?0:Math.sin(elapsed*2.1+a.hero*.67),sway=reduceMotion?0:Math.sin(elapsed*1.25+a.hero*.41);
+ const dx=f*(d[1]+sway*.55)*w,shape=HEAVY_SHAPE[a.hero]||B434_SHAPE[a.hero]||[[0,-8],[0,8],[p.def.tip,-8],[p.def.tip,8]];
+ let maxY=Math.max(...shape.map(z=>p.point(...z).y));if(a.hero===3)maxY=Math.max(maxY,p.front.y+21);if(B472_OFF.has(a.hero))maxY=Math.max(maxY,p.front.y+22);
+ const dy=Math.min((d[5]+breath*.42)*w,Math.max(0,-.5-maxY));
+ const T=v=>({x:v.x+dx,y:v.y+dy}),point=(x,y=0)=>T(p.point(x,y));
+ const body={...b,idle:false,hip:b.hip+(d[0]+breath*.35)*w,hipX:b.hipX+f*(d[4]+sway*.65)*w,lean:b.lean+dx,sh:b.sh+dy,headX:b.headX+dx+f*.7*w,head:b.head+dy};
+ const r={...p,body,sh:body.sh,ox:p.ox+dx,oy:p.oy+dy,rear:T(p.rear),front:T(p.front),point,b66d1:{weight:w,f,front:d[2],back:d[3]}};
+ // Pendulum: hold the actual two-handed poleaxe diagonally up, not trailing toward the floor.
+ // During projected turns keep the continuous existing projected weapon instead.
+ if(a.hero===49&&!p.b437r&&Math.abs(f)>.99){
+  const old=Math.atan2(p.uy,p.ux*f),pitch=lerp(old,-.62,w),u=Math.cos(pitch)*f,v=Math.sin(pitch),[rx,ry]=p.def.rear;
+  const hand={x:body.lean+f*9,y:body.sh+7},ox=hand.x-u*rx+v*f*ry,oy=hand.y-v*rx-u*f*ry,P=(x,y=0)=>({x:ox+u*x-v*f*y,y:oy+v*x+u*f*y}),front=P(...p.def.front);
+  if(Math.hypot(front.x-body.lean+f*1.5,front.y-body.sh)<=25.8&&pointSegmentDistance(body.headX,body.head,ox,oy,u*p.def.tip,v*p.def.tip)>=10&&shape.every(z=>P(...z).y<=-.5)){
+   Object.assign(r,{ox,oy,point:P,rear:P(rx,ry),front,ux:u,uy:v,angle:Math.atan2(v,u),recoil:0,meleeIK:true,b66d1Guard:true});
+  }
+ }
+ return r;
+}
+function b66d1Sole(a,rig,i){
+ const p=rig.b437r?.legs?.[i]||b435Leg(a,rig.body,i),z=rig.b66d1;if(!z)return p;
+ const f=z.f,depth=Math.sqrt(Math.max(0,1-f*f)),side=i?-1:1,desired=f*(i?-z.back:z.front)+side*depth*7;
+ const x=lerp(p.x,desired,z.weight);
+ const cap=Math.sqrt(Math.max(0,24.8**2-(-3.5-rig.body.hip)**2));
+ return {...p,x:clamp(x,rig.body.hipX-cap,rig.body.hipX+cap),y:lerp(p.y,-1,z.weight),bend:Math.abs(f)>.15?-Math.sign(f):side};
+}
+function b66d1Knee(ax,hip,p,len,stretch,w){
+ const j=joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);
+ return {x:lerp((ax+p.x)*.5,j.x,w),y:lerp((hip+p.y)*.5,j.y,w)};
 }
 function b66dBack(a,p){
  if(!b66Form(a.hero))return;
