@@ -5359,7 +5359,7 @@ function weaponEdgeCore(g,style,side,c,char=-1,motion=null){
 }
 // Origin firearm operation layer. Purely visual; never changes fire cadence or hit geometry.
 const ORIGIN_GUN_CYCLES=Object.freeze({3:'injector',4:'sensor',12:'bolt',13:'capacitor',16:'pump',19:'sidearm',28:'coolant',32:'rotary',37:'biocell',38:'polarcoil'});
-function waveGunReloadPose(p,pose){return p.char===32&&pose.skillClip&&((pose.skillClip.k===1&&pose.skillClip.variant!==5&&pose.skillClip.variant!==6)||(pose.skillClip.k===0&&pose.skillClip.variant===5))&&/windup|release/i.test(pose.phase)}
+function waveGunReloadPose(p,pose){const c=pose.skillClip;if(!c||!/windup|release/i.test(pose.phase))return false;return p.char===32&&((c.k===1&&c.variant!==5&&c.variant!==6)||(c.k===0&&c.variant===5))||p.char===37&&c.k===1&&c.variant!==5&&c.variant!==6}
 function originGunCycle(char,pose,enabled=true,reload=false){
  const kind=ORIGIN_GUN_CYCLES[char];if(!kind||!enabled)return null;
  const v=clamp(pose.age||0,0,1),rising=(x,a,b)=>easeMotion(clamp((x-a)/(b-a),0,1));
@@ -5884,7 +5884,7 @@ function drawWeapon(p,a,r,pose=operativePose(p,r),rig=handRig(p,r,pose),layers=w
  const hand=(h,holding)=>{g.save();g.translate(h.x,h.y);g.rotate(holding?(p.char===19&&h===rig.off?rig.offTheta??rig.theta:rig.theta):Math.atan2(h.y,h.x)+Math.PI/2);
  roundPart(g,0,0,r*.18,r*.18,READABLE_OPERATIVES[p.char][1],'#101923',Math.max(1.2,r*.06));
  g.beginPath();g.moveTo(-r*.09,-r*.065);g.lineTo(r*.08,-r*.065);g.strokeStyle=trim;g.lineWidth=Math.max(1,r*.035);g.stroke();g.restore();
- if(rig.style==='fist'){g.save();g.translate(h.x,h.y);g.rotate(pose.ang);weaponArt(g,'fist',r*(p.char===14?(h===rig.main?1.18:.99):.77),trim,0,p.char,true,1,{...operativeChoreography(p,pose),passive:pose.passive,special:pose.phase==='guard'||(h===rig.main)===(p.hit%2===0)?originSpecialPose(p.char,rig.style,pose):null});g.restore()}};
+ if(rig.style==='fist'){g.save();g.translate(h.x,h.y);g.rotate(pose.ang);weaponArt(g,'fist',r*(p.char===14?(h===rig.main?1.18:.99):.77),trim,0,p.char,true,1,{...operativeChoreography(p,pose),passive:pose.passive,special:pose.phase==='guard'||p.char===36&&pose.family==='guard'||(h===rig.main)===(p.hit%2===0)?originSpecialPose(p.char,rig.style,pose):null});g.restore()}};
  if(!rig.two&&has(layers.off)){if(p.char===19){g.save();g.translate(rig.off.x,rig.off.y);g.rotate(rig.offTheta??rig.theta);const gp=GRIP_POINTS.bullet,unit=rig.sz/32,mirror=rig.offMirror??rig.mirror;g.translate(-gp[0]*unit,-gp[1]*unit*mirror);weaponArt(g,'bullet',rig.sz,trim,rig.draw,p.char,true,mirror,gunMotion(1));g.restore()}hand(rig.off,p.char===19)}
  if(rig.weapon&&has(layers.held)){g.save();g.translate(rig.weapon.x,rig.weapon.y);g.rotate(rig.theta);weaponArt(g,rig.style,rig.sz,trim,rig.draw,p.char,rig.style!=='arrow'||(/windup/i.test(pose.phase)&&pose.family==='shot'),rig.mirror,gunMotion(0));g.restore()}
  if(rig.two&&has(layers.off))hand(rig.off,true);
