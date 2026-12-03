@@ -3122,7 +3122,7 @@ const B437R2_HISTORY=new WeakMap(),B437R2_TIME=.080;
 function b437r2Clock(a,dt){const h=B437R2_HISTORY.get(a);if(h)h.clock+=Math.max(0,dt);}
 function b437r2Protected(a,p){return reduceMotion||a.flash>0||a.reload>0||a.dash>0||a.knock>0||p.hammerContact>.01||a.chainVisual&&a.attack>0;}
 function b437r2Snapshot(a,p){
- const arms=armPresentation(a,p),side=p.b437r?.side??p.flip;
+ const arms=armPresentation(p.b437r?.actor||a,p),side=p.b437r?.side??p.flip;
  return {p,body:p.body,angle:p.angle,side,view:p.b437r?.view??a.angle,depth:b437r3Depth(p),face:p.flip,rear:{...p.rear},front:{...arms.front},off:p.offAngle,frontAngle:p.frontAngle,free:arms.free,assist:arms.assist,
  legs:p.b437r?.legs||[0,1].map(i=>b435Leg(p.b437r?.actor||a,p.body,i)),nock:p.bowNock??p.def.rear[0]};
 }
@@ -3282,9 +3282,90 @@ function b437rTorsoBase(a,rig,base){
  const [type,,,,,cloth]=WARDROBE[a.hero],sil=SILHOUETTES[a.hero],w=(type==='plate'?6.9:type==='rig'?6.3:type==='robe'?5.5:5.8)*sil[2],waist=3.8*sil[3],loose=type==='coat'||type==='robe',hem=(loose?18:16)*sil[4],k=.88+.12*Math.abs(t.yaw);
  ctx.save();wardrobeFrame(rig.body,1);poly([[-w*k,1],[-w*k+1,-1],[w*k-1,-1],[w*k,2],[w*k*.82,8],[waist*k,12],[waist*k*(loose?1.22:1.04),hem],[-waist*k*(loose?1.22:1.04),hem],[-waist*k,12],[-w*k*.82,8]],base,'#101923',1.25);ctx.restore();
 }
-function b437rWeaponEdge(a,rig,ink){
- const t=rig.b437r;if(!t||Math.abs(t.yaw)>.25)return;
- const u=rig.point(0),v=rig.point(rig.def.tip);line(u.x,u.y,v.x,v.y,IDENTITIES[a.hero][1],1.1+1.8*(1-Math.abs(t.yaw)/.25));line(u.x,u.y,v.x,v.y,ink,.7);
+// B43.7R-4: local, opaque weapon volume and progressive actor-only occlusion.
+// The original rig is never changed: the grip and real launch coordinates remain authoritative.
+const B437R4_CORE=[
+ [0,34,3.6,'gun'],[0,47,2.8,'blade'],[4,35,2.6,'staff'],[0,27,2.8,'gun'],[0,49,3.2,'gun'],[5,21,3.1,'core'],
+ [4,28,2.3,'blade'],[3,32,2.8,'gun'],[0,38,3.1,'gun'],[3,28,2.4,'gun'],[0,34,3.4,'gun'],[3,31,2.5,'gun'],
+ [0,64,3.2,'gun'],[0,49,3.4,'hammer'],[5,24,3.5,'core'],[18,29,2.4,'bow'],[0,51,2.6,'blade'],[3,30,2.6,'staff'],
+ [0,47,2.7,'blade'],[4,27,2.5,'gun'],[3,26,2.9,'core'],[0,42,3.8,'gun'],[4,19,3.2,'fist'],[4,31,2.7,'staff'],
+ [0,39,2.8,'gun'],[3,32,3.5,'core'],[3,29,3.0,'core'],[0,43,3.6,'hammer'],[0,47,3.0,'gun'],[3,33,2.8,'staff'],
+ [0,56,3.2,'gun'],[3,29,2.8,'staff'],[3,35,2.9,'core'],[0,29,3.8,'shield']
+];
+function b437r4Projection(rig){return rig.b437r?.side??rig.flip;}
+function b437r4Volume(rig){const q=Math.abs(b437r4Projection(rig));return bladeEase(clamp((.72-q)/.72,0,1));}
+function b437r4Occlusion(a,rig,part){
+ if(!rig.b437r||reduceMotion||a.flash>0||a.reload>0||a.dash>0||a.knock>0||rig.hammerContact>.01)return 0;
+ const d=b437r3Depth(rig);
+ // Foreground aiming retains the entire weapon. A back-facing weapon is behind the torso.
+ // Offhand can be behind it more than the main hand, except a forward guard.
+ return bladeEase(clamp(-d,0,1))*(part==='off'&&a.hero===3&&a.guard>0?.42:part==='main'?.78:1);
+}
+function b437r4Occluders(a,rig,part){
+ const q=b437r4Occlusion(a,rig,part);if(q<.008)return null;
+ const b=rig.body,sil=SILHOUETTES[a.hero],type=WARDROBE[a.hero][0],w=(type==='plate'?6.9:type==='rig'?6.3:type==='robe'?5.5:5.8)*sil[2],waist=3.8*sil[3];
+ const dx=b.hipX-b.lean,dy=b.hip-b.sh,len=Math.max(1,Math.hypot(dx,dy)),ang=Math.atan2(-dx,dy),co=Math.cos(ang),si=Math.sin(ang),sx=Math.sqrt(q),sy=Math.sqrt(q),center=7;
+ const T=(x,y)=>({x:b.lean+x*sx*co-(center+(y-center)*sy)*len/18*si,y:b.sh+x*sx*si+(center+(y-center)*sy)*len/18*co});
+ // The mask is deliberately inset to avoid cutting outside the drawn opaque garment.
+ const torso=[[-w*.78,1],[w*.78,1],[w*.65,7],[waist*.78,12],[waist*.78,15],[-waist*.78,15],[-waist*.78,12],[-w*.65,7]].map(z=>T(...z));
+ return {q,torso,head:{x:b.headX,y:b.head,rx:8.1*sil[0]*sx,ry:8.1*sil[1]*sy}};
+}
+function b437r4Behind(a,rig,part,draw){
+ const m=b437r4Occluders(a,rig,part);if(!m){draw();return;}
+ // Two complement clips, rather than an even-odd union with overlapping holes.
+ // Each weapon is drawn exactly once. The clipping is local to this actor.
+ ctx.save();try{
+  ctx.beginPath();ctx.rect(-300,-300,600,600);const p=m.torso;ctx.moveTo(p[0].x,p[0].y);for(let i=1;i<p.length;i++)ctx.lineTo(p[i].x,p[i].y);ctx.closePath();ctx.clip('evenodd');
+  ctx.beginPath();ctx.rect(-300,-300,600,600);const h=m.head;ctx.moveTo(h.x+h.rx,h.y);ctx.ellipse(h.x,h.y,h.rx,h.ry,0,0,TAU);ctx.closePath();ctx.clip('evenodd');
+  draw();
+ }finally{ctx.restore();}
+}
+function b437r4Core(a,rig,ink,part='main',hand=null){
+ const v=b437r4Volume(rig);if(v<.001)return;
+ const [c,d,l]=IDENTITIES[a.hero],def=B437R4_CORE[a.hero],side=b437r4Projection(rig);
+ let x0,x1,r,kind,origin,angle;
+ if(part==='main'){[x0,x1,r,kind]=def;origin=rig.point(0);angle=rig.angle;}
+ else{origin=hand;angle=a.hero===6?rig.offAngle:a.hero===22?(rig.frontAngle??rig.angle):a.hero===19?rig.angle:0;[x0,x1,r,kind]=a.hero===19?[-5,18,2.5,'gun']:a.hero===6?[-6,22,2.2,'blade']:a.hero===22?[-7,8,3.1,'fist']:a.hero===3?[-7,12,2.7,'offshield']:[-4,7,2.4,'device'];}
+ if(!Number.isFinite(angle))angle=rig.angle;
+ const t=r*v;
+ ctx.save();ctx.translate(origin.x,origin.y);ctx.rotate(angle);
+ // Add a real opaque edge/volume, not a faded duplicate of the side sprite.
+ if(kind==='offshield'){
+  poly([[-t,-16],[t,-16],[t*1.1,10],[0,19],[-t*1.1,10]],d,'#18232e',.8);line(0,-13,0,15,l,.85);
+ }else if(kind==='shield'){
+  poly([[x0,-t],[x1*.42,-t],[x1,-t*.75],[x1,t*.75],[x1*.42,t],[x0,t]],d,'#18232e',.8);line(x0+2,0,x1-1,0,l,.8);
+ }else if(kind==='bow'){
+  // The bow stave lies across its local axis; do not invent a barrel along the string.
+  poly([[18,-t],[24,-t*1.15],[29,0],[24,t*1.15],[18,t]],d,c,.7);
+ }else if(kind==='blade'){
+  poly([[x0,-t*.72],[x1*.70,-t],[x1,0],[x1*.70,t],[x0,t*.72]],'#b5b9cb',d,.75);line(x0+2,0,x1-2,0,l,.8);
+ }else if(kind==='hammer'){
+  poly([[x0,-t*.5],[x1-15,-t*.5],[x1-15,-t*1.2],[x1,-t],[x1,t],[x1-15,t*1.2],[x1-15,t*.5],[x0,t*.5]],d,'#18232e',.9);line(x1-13,0,x1-2,0,l,1);
+ }else{
+  poly([[x0,-t*.72],[x0+4,-t],[x1-3,-t*.78],[x1,-t*.52],[x1,t*.52],[x1-3,t*.78],[x0+4,t],[x0,t*.72]],d,'#18232e',.8);
+  line(x0+3,0,x1-2,0,l,.85);if(kind==='gun')line(x1-1,-t*.48,x1-1,t*.48,ink,1);
+ }
+ ctx.restore();
+}
+function b437r4Main(a,rig,ink){
+ b437r4Behind(a,rig,'main',()=>{
+  b437r4Core(a,rig,ink);ctx.save();ctx.translate(rig.ox,rig.oy);ctx.rotate(rig.angle);ctx.scale(1,b437r4Projection(rig));ctx.translate(-rig.recoil,0);
+  drawArmory(a,rig,ink);b437Weapon(a,rig,ink);if(a.hero<27){drawWeaponFinish(a,rig,ink);drawB43Legacy(a,rig,ink);}b437bWeapon(a,rig,ink);b437cWeapon(a,rig,ink);b437dWeapon(a,rig,ink);
+  if(a.flash>0&&![1,6,13,18,22,27,33].includes(a.hero)&&(a.hero!==19||((a.flashHands||0)&1)))drawShotFlash(a,rig,ink);
+  ctx.restore();
+ });
+}
+function b437r4Off(a,rig,ink,front){
+ if(![3,5,6,19,22].includes(a.hero))return;
+ b437r4Behind(a,rig,'off',()=>{
+  b437r4Core(a,rig,ink,'off',front);ctx.save();ctx.translate(front.x,front.y);const side=b437r4Projection(rig),h=HERO[a.hero];
+  if(a.hero===19){ctx.rotate(rig.angle);ctx.scale(1,side);drawVectorSidearm(ink);b437cWeapon(a,rig,ink,true);if(a.flash>0&&((a.flashHands||0)&2))line(18,0,25,0,'#fff0b5',2);}
+  else if(a.hero===6){ctx.rotate(rig.offAngle);ctx.scale(1,side);drawShadeDagger(ink);b437dWeapon(a,rig,ink,true);}
+  else if(a.hero===22){ctx.rotate(rig.frontAngle??rig.angle);ctx.scale(1,side);drawOnyxGauntlet(ink);b437dWeapon(a,rig,ink,true);}
+  else if(a.hero===5){ctx.scale(side,1);poly([[-4,-4],[5,-4],[7,0],[4,5],[-4,4]],'#345f65',ink,1);circle(1,0,2,'#d3fff1');}
+  else{ctx.scale(side,1);poly([[-6,-16],[7,-18],[12,-10],[12,11],[1,21],[-7,13]],a.guard>0?'#467dba':'#364f69',h.color,1.8);line(4,-12,4,13,'#bfe4ff',2);poly([[-4,-12],[4,-15],[9,-9],[9,9],[1,17],[-4,11]],'#567ea366','#a2c9eb',.8);line(-2,-1,8,-1,'#d9efff',1);poly([[-5,-14],[-1,-16],[3,-12],[0,-9]],'#9bb7d3',h.color,.7);poly([[-5,10],[0,13],[3,10],[1,17]],'#9bb7d3',h.color,.7);b437dShield(a,rig,h.color);if(a.guard>0){ctx.strokeStyle='#a5d9ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,25,-1.15,1.15);ctx.stroke();}}
+  ctx.restore();
+ });
 }
 function drawActor(a,alpha,presentation=null){
  if(a.dead>0||a.hp<=0)return;
@@ -3293,21 +3374,21 @@ function drawActor(a,alpha,presentation=null){
  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';if(!presentation){drawArrival(a);if(!reduceMotion&&a.attack<=0&&a.castTime<=0&&a.flash<=0&&a.ground&&Math.abs(a.vx)<18){const q=clamp((elapsed-a.arrivalAt)/.42,0,1);ctx.translate(0,-Math.sin(Math.PI*q)*MOMENTS[a.hero][3]);}}else{ctx.globalAlpha=presentation.opacity??1;ctx.rotate(presentation.tilt||0);}
  ctx.fillStyle='#09111888';ctx.beginPath();ctx.ellipse(0,1,17,3,0,0,TAU);ctx.fill();if(!presentation)b435LandingCue(a,rig.body);
  function leg(offset,c){const va=rig.b437r?.actor||a,sole=rig.b437r?.legs?.[offset]||b435Leg(va,rig.body,offset),boot=bootPose(va,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);}
- drawWardrobeBack(a,rig);drawIdentityBack(a,rig);drawB38Kit(a,rig);drawWardrobeHairBack(a,headX,head,rig.flip,rig.b437r?.side??rig.flip);leg(1,far);leg(0,ink);const arms=armPresentation(rig.b437r?.actor||a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];drawFarArm(a,rig,arms,armInk);if(rig.gauntlet){ctx.save();ctx.translate(front.x,front.y);ctx.rotate(rig.frontAngle??rig.angle);ctx.scale(1,rig.b437r?.side??rig.flip);drawOnyxGauntlet(ink);b437dWeapon(a,rig,ink,true);ctx.restore();}
+ drawWardrobeBack(a,rig);drawIdentityBack(a,rig);drawB38Kit(a,rig);drawWardrobeHairBack(a,headX,head,rig.flip,rig.b437r?.side??rig.flip);leg(1,far);leg(0,ink);const arms=armPresentation(rig.b437r?.actor||a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];drawFarArm(a,rig,arms,armInk);if(rig.gauntlet&&!rig.b437r)b437r4Off(a,rig,ink,front);
  // Original skeleton; wardrobe overlays are presentation only.
  stickStroke(hipX,hip,lean,sh,ink,4.7);line(hipX-.7,hip-1,lean-.7,sh+1,'#edf7f522',1.1);
  stickStroke(lean,sh,headX,head+8,ink,4.1);drawWardrobeTorso(a,rig);
  // Off-hand grips the fore-end; trigger hand remains on the grip.
  if(rig.blade)drawBladeRibbon(a,rig);if(a.hero===13)drawHammerContact(a,rig);
- if(rig.b437r?.legs)b437r2Arm(a,rig,lean+rig.b437r.yaw*1.5,sh,rear,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high);else if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);
+ if(rig.b437r?.legs)b437r4Behind(a,rig,'main',()=>b437r2Arm(a,rig,lean+rig.b437r.yaw*1.5,sh,rear,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high));else if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);
  // Faceless head with role-specific hair and headgear.
  drawWardrobeHead(a,headX,head,rig.flip,ink,rig.b437r?.side??rig.flip,b437r3Depth(rig),rig.b437r?.yaw??rig.flip);
  // Faceless head.
- // Actual weapon art stays in one local coordinate system for both facings.
- ctx.save();ctx.translate(rig.ox,rig.oy);ctx.rotate(rig.angle);ctx.scale(1,rig.b437r?.side??rig.flip);ctx.translate(-rig.recoil,0);
- drawArmory(a,rig,ink);b437Weapon(a,rig,ink);if(a.hero<27){drawWeaponFinish(a,rig,ink);drawB43Legacy(a,rig,ink);}b437bWeapon(a,rig,ink);b437cWeapon(a,rig,ink);b437dWeapon(a,rig,ink);
- if(a.flash>0&&![1,6,13,18,22,27,33].includes(a.hero)&&(a.hero!==19||((a.flashHands||0)&1)))drawShotFlash(a,rig,ink);ctx.restore();b437rWeaponEdge(a,rig,ink);
- if(a.hero===19){ctx.save();ctx.translate(front.x,front.y);ctx.rotate(rig.angle);ctx.scale(1,rig.b437r?.side??rig.flip);drawVectorSidearm(ink);b437cWeapon(a,rig,ink,true);if(a.flash>0&&((a.flashHands||0)&2))line(18,0,25,0,'#fff0b5',2);ctx.restore();}if(a.hero===6){ctx.save();ctx.translate(front.x,front.y);ctx.rotate(rig.offAngle);ctx.scale(1,rig.b437r?.side??rig.flip);drawShadeDagger(ink);b437dWeapon(a,rig,ink,true);ctx.restore();}if(a.hero===5){ctx.save();ctx.translate(front.x,front.y);ctx.scale(rig.b437r?.side??rig.flip,1);poly([[-4,-4],[5,-4],[7,0],[4,5],[-4,4]],'#345f65',ink,1);circle(1,0,2,'#d3fff1');ctx.restore();}if(!arms.free||arms.assist>.3)circle(front.x,front.y,2.2,armInk,'#14202a',.8);if(!rig.gauntlet)circle(rear.x,rear.y,2.4,ink,'#14202a',.8);if(a.hero===3){ctx.save();ctx.translate(front.x,front.y);ctx.scale(rig.b437r?.side??rig.flip,1);poly([[-6,-16],[7,-18],[12,-10],[12,11],[1,21],[-7,13]],a.guard>0?'#467dba':'#364f69',h.color,1.8);line(4,-12,4,13,'#bfe4ff',2);poly([[-4,-12],[4,-15],[9,-9],[9,9],[1,17],[-4,11]],'#567ea366','#a2c9eb',.8);line(-2,-1,8,-1,'#d9efff',1);poly([[-5,-14],[-1,-16],[3,-12],[0,-9]],'#9bb7d3',h.color,.7);poly([[-5,10],[0,13],[3,10],[1,17]],'#9bb7d3',h.color,.7);b437dShield(a,rig,h.color);if(a.guard>0){ctx.strokeStyle='#a5d9ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,25,-1.15,1.15);ctx.stroke();}ctx.restore();}
+ // The actual weapons and their attached hands use matching depth masks.
+ b437r4Main(a,rig,ink);
+ if(!rig.gauntlet||rig.b437r)b437r4Off(a,rig,ink,front);
+ if(!arms.free||arms.assist>.3)b437r4Behind(a,rig,'off',()=>circle(front.x,front.y,2.2,armInk,'#14202a',.8));
+ if(!rig.gauntlet)b437r4Behind(a,rig,'main',()=>circle(rear.x,rear.y,2.4,ink,'#14202a',.8));
  if(presentation){ctx.restore();return;}if(a.wardT>0){ctx.save();ctx.globalAlpha=.55;arcLine(0,head/2,22,0,TAU,'#ffd4b0',1.5);ctx.restore();}if(a.hero===12){line(-15,head-25,-15+30*(a.focus||0),head-25,'#fff1b6',2);}if(a.auxArmorT>0){ctx.save();ctx.globalAlpha=.42;poly([[-13,sh-5],[0,sh-11],[13,sh-5],[12,hip+5],[0,hip+12],[-12,hip+5]],'#78b5ee18',h.color,1.2);ctx.restore();}if(a.auxSpeedT>0){ctx.save();ctx.globalAlpha=.65;for(let k=0;k<2;k++){const x=-moveDir*(8+k*5);line(x,-4-k*4,x-moveDir*8,-4-k*4,h.color,1.4);}ctx.restore();}if(a.auxRateT>0){const r=rig.point(rig.def.tip-8);circle(r.x,r.y-6,2.4,'#ffd39b','#3b3024',.7);}if(a.castTime>0){const q=clamp(a.castTime/a.castDur,0,1);ctx.save();ctx.globalAlpha=q*.65;ctx.strokeStyle=h.color;ctx.lineWidth=a.castKind===2?2.6:1.5;ctx.beginPath();ctx.ellipse(0,-2,17+(1-q)*22,4+(1-q)*5,0,0,TAU);if(a.castKind===2)ctx.stroke();ctx.restore();}if(a.protect>0){ctx.strokeStyle='#c2f3f270';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,head/2,20,-head/2+8,0,0,TAU);ctx.stroke();}
  drawAimCue(a,head);drawSignatureCue(a,head);ctx.fillStyle='#10202b';ctx.fillRect(-18,head-19,36,3.5);ctx.fillStyle=team;ctx.fillRect(-18,head-19,36*clamp(a.hp/maxHP(a),0,1),3.5);ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillStyle=team;ctx.fillText((a===me?'YOU':h.name+(mode==='survival'?' #'+(a.id+1):''))+' · '+a.level,0,head-23);if(me?.hero===6&&a.team!==me.team){const n=shadeStacks(me,a);for(let k=0;k<n;k++)poly([[-7+k*7,head-30],[-4+k*7,head-35],[-1+k*7,head-30]],'#ffd5f0');}if(me?.hero===15&&a.team!==me.team){for(let i=0;i<arrowStacks(me,a);i++)poly([[-5+i*8,head-30],[-1+i*8,head-36],[3+i*8,head-30]],'#b7db80');}if(me?.hero===7&&a.team!==me.team&&wireMarked(me,a)){poly([[-5,head-30],[0,head-36],[5,head-30],[0,head-27]],'#8ad6eb','#d5f6ff',1);}if(me?.hero===11&&a.team!==me.team&&timeDebt(me,a)){const m=timeDebt(me,a);arcLine(0,head-34,6,-Math.PI/2,-Math.PI/2+TAU*m.n/m.cap,'#e0ccff',2);line(0,head-34,0,head-38,'#e0ccff',1);}if(me?.hero===8&&a.team!==me.team&&me.forgeTargetId===a.id&&me.forgeTargetUntil>elapsed){const y=head-32;line(-8,y-4,-8,y+4,'#ffe3a6',1.4);line(8,y-4,8,y+4,'#ffe3a6',1.4);line(-8,y, -4,y,'#ffe3a6',1.4);line(4,y,8,y,'#ffe3a6',1.4);circle(0,y,2,'#ffe3a6');}if(a.burns.length>0)circle(-15,head-3,3,'#ff9e61');if(a.slow>0)circle(-15,head+5,3,'#a7bdff');if(a.frameBuff>0)circle(15,head+5,4,'#e7b883');if(a.judgment&&a.judgment.until>=elapsed)circle(15,head+5,3.5,'#e7b5ff');if(a.mark>0)circle(15,head-5,3.5,'#d9aafa','#f6e1ff',1);if(a.magMark>0){ctx.fillStyle=a.magSign>0?'#ef9f9b':'#8ccaff';ctx.font='bold 13px system-ui';ctx.fillText(a.magSign>0?'+':'−',15,head-2);}ctx.restore();
 }
