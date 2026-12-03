@@ -2517,7 +2517,7 @@ function razenRush(p,at,range,n,r,slow=0){
   fx.push({type:'originPunch',x:p.x,y:p.y,r,angle,half,c:C[p.char].color,owner:p,life:.30,max:.30});
   razenImpact(p,r,n,0,targets);return
  }
- const L=dist(from,end),path=L>.05?novaSegmentContacts(p,from,(end.x-from.x)/L,(end.y-from.y)/L,L,.75).filter(({q})=>dist(q,end)>r+sniperBodyRadius(q)&&attackFactor(from,q,false)>0):[];
+ const L=dist(from,end),path=L>.05?novaSegmentContacts(p,from,(end.x-from.x)/L,(end.y-from.y)/L,L,.75).filter(({q})=>(dist(q,end)>r+sniperBodyRadius(q)||attackFactor(end,q)<=0)&&attackFactor(from,q,false)>0):[];
  for(const {q} of path){if(q.summon)hurtSummon(p,q,n*.55);else{direct(p,q,n*.55);if(q.alive)slowTarget(q,slow)}}
  const targets=bastionContacts(p,p,r);area(p,p.x,p.y,r,n,{slow});
  if(L>.05)fx.push({type:'originRushPath',x:from.x,y:from.y,tx:end.x,ty:end.y,r:.75,c:C[p.char].color,owner:p,life:.30,max:.30});
@@ -6036,7 +6036,7 @@ function alignedDepthCut(a,r,pose,dprY){
 }
 function weaponLayers(rig,r,cut=-.055*r){
  const layer=(lo,hi)=>hi<cut?'rear':lo>cut?'front':'split',
- hand=h=>{const extent=r*(rig.style==='fist'?.38:.21)+2;return layer(h.y-extent,h.y+extent)};
+ hand=h=>{const extent=r*(rig.style==='fist'?.58:.21)+2;return layer(h.y-extent,h.y+extent)};
  if(!rig.weapon)return {main:hand(rig.main),off:hand(rig.off),held:null,cut};
  const unit=rig.sz/32,[ex,ey]=WEAPON_ART_EXTENTS[rig.style]||[32,20],span=(Math.abs(Math.sin(rig.theta))*ex+Math.abs(Math.cos(rig.theta))*ey)*unit+2;
  return {held:layer(rig.weapon.y-span,rig.weapon.y+span),main:hand(rig.main),off:hand(rig.off),cut};
