@@ -2489,7 +2489,7 @@ function drawWardrobeTorso(a,rig){
  default:line(x-2,y-1,x,y+1,l,1);line(x,y+1,x+2,y-1,l,1);break;
  }
  }
- ctx.restore();
+ ctx.restore();b437r3Surface(a,rig,base);
 }
 function drawWardrobeHairBack(a,x,y,face,projection=face){
  const p=WARDROBE[a.hero],type=p[1],[c,d,l]=IDENTITIES[a.hero],sil=SILHOUETTES[a.hero];
@@ -2508,11 +2508,11 @@ function drawWardrobeHairBack(a,x,y,face,projection=face){
  else{poly([[-8,-6],[-10,0],[-8+hx*.22,9+hy*.2],[-2+hx*.22,11+hy*.2],[-1,4]],p[5],d,1);}
  ctx.restore();
 }
-function drawWardrobeHead(a,x,y,face,ink,projection=face){
+function drawWardrobeHead(a,x,y,face,ink,projection=face,depth=0,yaw=face){
  const p=WARDROBE[a.hero],type=p[1],[c,d,l]=IDENTITIES[a.hero],hair=p[5],sil=SILHOUETTES[a.hero];
  ctx.save();ctx.translate(x,y);ctx.scale(sil[0],sil[1]);
  // Face stays blank. A dark lower plane and top rim create depth without gradients.
- circle(0,0,9.3,ink,'#101923',1.8);ctx.scale(projection,1);
+ circle(0,0,9.3,ink,'#101923',1.8);ctx.save();ctx.scale(projection,1);
  ctx.save();ctx.globalAlpha*=.26;arcLine(0,0,8.0,.35,2.5,d,2.2);ctx.restore();
  const P=(pts,fill=hair,edge=d,w=1)=>poly(pts,fill,edge,w),L=(x,y,X,Y,col=l,w=1)=>line(x,y,X,Y,col,w);
  switch(type){
@@ -2549,7 +2549,7 @@ function drawWardrobeHead(a,x,y,face,ink,projection=face){
  [[-9,-3],[-8,-8],[-2,-12],[5,-11],[10,-6],[5,-5],[1,-7],[-3,-3],[-6,0]];
  P(pts,hair,d,1);L(-5,-8,2,-9,c,1.2);if(visualDensity<2&&!reduceMotion)L(0,-8,5,-6,l,.75);break;
  }}
- ctx.restore();
+ ctx.restore();b437r3Head(a,depth,yaw,ink);ctx.restore();
 }
 // B39.3a: foot sole is the contact anchor; cuff follows the shin, not the horizon.
 const FOOTWEAR=[
@@ -3110,10 +3110,10 @@ function b437rFinish(p,b,ox,oy,angle,ux,uy,point,rear,front,f,yaw,side,offAngle,
 function b437rNeutralPose(a,p,presentation){
  const s=B437R_TURNS.get(a);if(presentation||!s||s.locked||b437rLocked(a)||p.b437||p.b437b||p.b437c||p.b437d)return p;
  const angle=s.angle,c=Math.cos(angle),yaw=clamp(c/B437R_SEAM,-1,1);
- if(Math.abs(yaw)<1){const w=bladeEase((yaw+1)/2);return b437rMix(a,angle,w);}
+ if(Math.abs(yaw)<1){const w=bladeEase((yaw+1)/2),r=b437rMix(a,angle,w);r.b437r.view=angle;r.b437r.depth=b437r3NeutralDepth(angle,r.b437r.yaw);return r;}
  const f=c<0?-1:1;if(f===a.face&&Math.abs(b437rDelta(angle,a.angle))<.001)return p;
  const v={...a,angle,face:f},r=b435ActorPose(a,combatArtPose(v),null);
- return {...r,b437r:{yaw:f,side:f,actor:v}};
+ return {...r,b437r:{yaw:f,side:f,actor:v,view:angle,depth:0}};
 }
 // Full-width opaque head/torso underlay; only asymmetric art is foreshortened.
 // B43.7R-2: bridge actual consecutive render poses at action boundaries.
@@ -3123,7 +3123,7 @@ function b437r2Clock(a,dt){const h=B437R2_HISTORY.get(a);if(h)h.clock+=Math.max(
 function b437r2Protected(a,p){return reduceMotion||a.flash>0||a.reload>0||a.dash>0||a.knock>0||p.hammerContact>.01||a.chainVisual&&a.attack>0;}
 function b437r2Snapshot(a,p){
  const arms=armPresentation(a,p),side=p.b437r?.side??p.flip;
- return {p,body:p.body,angle:p.angle,side,face:p.flip,rear:{...p.rear},front:{...arms.front},off:p.offAngle,frontAngle:p.frontAngle,free:arms.free,assist:arms.assist,
+ return {p,body:p.body,angle:p.angle,side,view:p.b437r?.view??a.angle,depth:b437r3Depth(p),face:p.flip,rear:{...p.rear},front:{...arms.front},off:p.offAngle,frontAngle:p.frontAngle,free:arms.free,assist:arms.assist,
  legs:p.b437r?.legs||[0,1].map(i=>b435Leg(p.b437r?.actor||a,p.body,i)),nock:p.bowNock??p.def.rear[0]};
 }
 function b437r2Blend(a,target,from,w){
@@ -3153,7 +3153,7 @@ function b437r2Blend(a,target,from,w){
  const base=p.point(0),baseSide=target.side||target.face,co=p.ux,si=p.uy;
  const ribbonMap=z=>{const x=z.x-base.x,y=z.y-base.y;return point(x*co+y*si,(-x*si+y*co)/baseSide);};
  const offMap=z=>{const old=p.offAngle??p.angle,delta=(offAngle??angle)-old,x=z.x-target.front.x,y=z.y-target.front.y;return {x:front.x+x*Math.cos(delta)-y*Math.sin(delta),y:front.y+x*Math.sin(delta)+y*Math.cos(delta)};};
- return {...p,body:b,sh:b.sh,angle,ux,uy,ox,oy,point,rear,front,flip:face,recoil:0,offAngle,frontAngle,bowNock:a.hero===15?rearLoc[0]:p.bowNock,b437r:{yaw,side,legs,free:target.free,assist:mix(from.assist,target.assist),bridge:true,ribbonMap,offMap}};
+ return {...p,body:b,sh:b.sh,angle,ux,uy,ox,oy,point,rear,front,flip:face,recoil:0,offAngle,frontAngle,bowNock:a.hero===15?rearLoc[0]:p.bowNock,b437r:{yaw,side,view:from.view+b437rDelta(from.view,target.view)*w,depth:b437r3BridgeDepth(from,target,w,yaw),legs,free:target.free,assist:mix(from.assist,target.assist),bridge:true,ribbonMap,offMap}};
 }
 function b437rPose(a,p,presentation){
  const target=b437rNeutralPose(a,p,presentation);
@@ -3183,6 +3183,100 @@ function b437r2Arm(a,rig,ax,ay,hand,c,w,free=false,straight=0,high=0){
  const l=calc(-1),r=calc(1),j={x:lerp(l.x,r.x,m),y:lerp(l.y,r.y,m)};
  stickStroke(ax,ay,j.x,j.y,c,w);stickStroke(j.x,j.y,hand.x,hand.y,c,w);drawWardrobeArm(a,ax,ay,j,hand.x,hand.y,w);
 }
+// B43.7R-3: upright, opaque front/back surfaces on the existing 2.5D rig.
+// Positive depth is the front-facing bridge (downward aim); negative is the rear.
+function b437r3Depth(rig){return clamp(rig.b437r?.depth||0,-1,1);}
+function b437r3NeutralDepth(angle,yaw){return Math.sign(Math.sin(angle))*Math.sqrt(Math.max(0,1-yaw*yaw));}
+function b437r3BridgeDepth(from,target,w,yaw){
+ const f=from.depth||0,t=target.depth||0;
+ if(from.side*target.side<0&&f*t>=0){
+  const sign=Math.sign(f)||Math.sign(t)||Math.sign(Math.sin(from.view+b437rDelta(from.view,target.view)*.5))||1;
+  return sign*Math.sqrt(Math.max(0,1-yaw*yaw));
+ }
+ return lerp(f,t,w);
+}
+function b437r3Surface(a,rig,base){
+ const depth=b437r3Depth(rig),v=Math.abs(depth);if(v<.015)return;
+ const rear=depth<0,[type,,, ,crest]=WARDROBE[a.hero],[c,d,l]=IDENTITIES[a.hero],sil=SILHOUETTES[a.hero],yaw=rig.b437r.yaw,
+ w=(type==='plate'?6.9:type==='rig'?6.3:type==='robe'?5.5:5.8)*sil[2],waist=3.8*sil[3],loose=type==='coat'||type==='robe',hem=(loose?18:16)*sil[4];
+ ctx.save();wardrobeFrame(rig.body,1);ctx.translate(yaw*w*.16,0);ctx.scale(v,1);
+ // Central solid garment panel replaces the foreshortened side details in depth order.
+ poly([[-w*.88,.4],[-w*.69,-1],[w*.69,-1],[w*.88,.4],[w*.72,7],[waist*.92,12],[waist*(loose?1.1:.92),hem],[-waist*(loose?1.1:.92),hem],[-waist*.92,12],[-w*.72,7]],base,'#18232e',.9);
+ if(rear){
+  poly([[-w*.76,1],[0,3],[w*.76,1],[w*.60,6],[0,9],[-w*.60,6]],d,c,.8);
+  line(0,3,0,hem-1,d,1);
+  if(loose){poly([[-waist,8],[-waist*1.1,hem],[0,hem-2],[waist*1.1,hem],[waist,8],[0,10]],base,d,.8);line(0,11,0,hem-2,l,.7);}
+  else{line(-waist,12,waist,12,'#15212d',1.8);}
+  b437r3Kit(a,w,waist);
+ }else{
+  if(type==='plate'){poly([[-w*.77,1],[-1.2,1],[0,3],[1.2,1],[w*.77,1],[w*.61,7],[0,9],[-w*.61,7]],d,c,.9);poly([[-waist,8],[waist,8],[waist*.8,12],[-waist*.8,12]],base,l,.7);}
+  else if(type==='rig'){for(const sx of [-1,1]){poly([[sx*w*.70,1],[sx*w*.24,0],[sx*w*.31,7],[sx*w*.56,9]],d,c,.8);poly([[sx*waist*.15,8],[sx*waist*.92,8],[sx*waist*.92,12],[sx*waist*.15,12]],d,'#14212d',.7);}}
+  else{for(const sx of [-1,1]){poly([[sx*w*.71,0],[sx*1.0,1],[sx*1.8,6],[sx*w*.51,4]],d,c,.75);if(loose)line(sx*1.6,6,sx*waist*.75,hem-1,c,.8);}line(0,5,0,hem-1,d,1);}
+  line(-waist*.94,13,waist*.94,13,'#15212d',1.8);poly([[-1.6,12],[1.6,12],[1.6,14],[-1.6,14]],d,l,.6);
+  if(visualDensity<2)b437r3Crest(crest,0,5,c,l,d);
+ }
+ ctx.restore();
+}
+function b437r3Crest(k,x,y,c,l,d){
+ switch(k){
+ case 'cross':line(x-2,y,x+2,y,l,1);line(x,y-2,x,y+2,l,1);break;
+ case 'shield':poly([[x-2,y-1.5],[x+2,y-1.5],[x+1.6,y+1],[x,y+2],[x-1.6,y+1]],d,l,.7);break;
+ case 'coil':case 'dial':case 'gear':case 'disc':circle(x,y,2,d,l,.8);line(x,y,x+1,y-1,l,.8);break;
+ case 'prism':poly([[x,y-2],[x+2,y],[x,y+2],[x-2,y]],c,l,.65);break;
+ case 'crescent':arcLine(x,y,2,-1.7,1.7,l,1.1);break;
+ case 'grid':for(const i of [-1,1])for(const j of [-1,1])circle(x+i,y+j,.65,l);break;
+ case 'arrow':case 'chevron':case 'wing':line(x-2,y+1,x,y-1,l,1);line(x,y-1,x+2,y+1,l,1);break;
+ case 'fist':poly([[x-2,y-1],[x+2,y-1],[x+1.4,y+2],[x-1.4,y+2]],c,l,.7);break;
+ case 'flame':poly([[x-2,y+1],[x,y-3],[x+2,y+1],[x,y+2]],c,l,.65);break;
+ default:line(x-2,y-1,x+2,y-1,l,.9);line(x-2,y+1,x+2,y+1,l,.9);
+ }
+}
+function b437r3Kit(a,w,waist){
+ const [c,d,l,id]=IDENTITIES[a.hero],r=Math.min(w*.57,4.8),low=visualDensity>=2;
+ const P=(pts,fill=d)=>poly(pts,fill,c,.85),L=(x,y,X,Y,col=l,k=.9)=>line(x,y,X,Y,col,k);
+ switch(id){
+ case 'wing':for(const s of [-1,1]){P([[0,1],[s*r*1.45,0],[s*r*1.7,7],[s*r*.50,11]]);L(s*r*.55,3,s*r*1.4,6);}break;
+ case 'disc':case 'coil':case 'spool':case 'dial':circle(0,5,r,d,c,.9);circle(0,5,r*.55,'#182631',l,.7);L(0,5,r*.4,3);if(id==='spool')L(-r,9,r,9);break;
+ case 'satellite':P([[-r,3],[0,0],[r,3],[r*.7,9],[-r*.7,9]]);for(let i=0;i<3;i++){const an=i*TAU/3+Math.PI/2;circle(Math.cos(an)*r*.65,4.5+Math.sin(an)*r*.65,1.25,l,d,.6);}break;
+ case 'prismatic':case 'prism':P([[0,-.5],[r,5],[0,11],[-r,5]]);P([[0,1],[r*.47,5],[0,8.5],[-r*.47,5]],l);break;
+ case 'tank':case 'mortar':for(const s of [-1,1]){P([[s*r*.15,0],[s*r,0],[s*r,12],[s*r*.15,12]]);L(s*r*.57,2,s*r*.57,10);}L(-r,6,r,6,c,1.4);break;
+ case 'archer':case 'lancer':case 'crescent':P([[-r,-1],[r*.15,-1],[r*.65,12],[-r*.6,12]]);L(-r*.7,1,r*.35,11);if(id==='archer')for(let j=0;j<3;j++)L(-r*.65+j*1.4,-1,-r*.65+j*1.4,-4);else L(-r*.3,-1,-r*.65,-5,c,1.4);break;
+ case 'scarf':case 'crest':case 'halo':case 'tuning':P([[-r,1],[0,3],[r,1],[r*.75,6],[0,8],[-r*.75,6]]);L(-r*.65,3,0,5);L(0,5,r*.65,3);break;
+ case 'guard':case 'shield':case 'anvil':P([[-r,0],[r,0],[r,7],[0,11],[-r,7]]);P([[-r*.6,2],[r*.6,2],[r*.6,6],[0,8],[-r*.6,6]],'#263746');L(-r*.7,4,r*.7,4);break;
+ case 'beacon':case 'drone':case 'pack':case 'scope':case 'visor':case 'breacher':case 'gauntlet':case 'twin':default:
+  P([[-r,0],[r,0],[r*.95,10],[-r*.95,10]]);
+  for(const s of [-1,1]){P([[s*r*.8,1],[s*.5,1],[s*.5,8],[s*r*.8,8]],'#25323f');L(s*r*.62,3,s*.8,3);if(!low)L(s*r*.62,6,s*.8,6,c);}
+  if(id==='beacon'||id==='drone')L(r*.75,0,r*.95,-5);break;
+ }
+}
+function b437r3Head(a,depth,yaw,ink){
+ const v=Math.abs(depth);if(v<.015)return;
+ const rear=depth<0,[,type,,,,hair]=WARDROBE[a.hero],[c,d,l]=IDENTITIES[a.hero];
+ ctx.save();ctx.translate(yaw*1.1,0);ctx.scale(v,1);
+ const P=(pts,fill=hair,edge=d,w=.9)=>poly(pts,fill,edge,w),L=(x,y,X,Y,col=l,w=1)=>line(x,y,X,Y,col,w);
+ const helm=['helm','crest','crest2'].includes(type),hood=['hood','cowl'].includes(type),cap=['cap','workcap','beret'].includes(type),visor=['visor','scope','goggles','pilot'].includes(type),long=['long','braid','ponytail','bob'].includes(type);
+ if(helm){P([[-8,-5],[-5,-10],[0,-12],[5,-10],[8,-5],[8,3],[4,7],[-4,7],[-8,3]],d,c,1.1);if(type==='crest'||type==='crest2')P([[-3,-10],[0,-15],[3,-10]],hair,l);if(rear){L(0,-10,0,5,c);L(-5,2,5,2);}else{P([[-6,-4],[6,-4],[6,2],[-6,2]],ink,'#17232e');L(-4,-3,4,-3,c);}}
+ else if(hood){P([[-9,3],[-9,-5],[-5,-11],[0,-13],[5,-11],[9,-5],[9,3],[5,7],[-5,7]],hair,d,1.15);if(rear){L(0,-11,0,5,c);L(-5,4,5,4);}else P([[-6,-3],[0,-8],[6,-3],[5,5],[-5,5]],ink,d,.9);}
+ else if(cap){P([[-8,-4],[-6,-9],[0,-11],[6,-9],[8,-4]],type==='beret'?d:hair,c);if(rear){L(-5,-5,5,-5,d,1.6);L(0,-9,0,-5);}else{P([[-7,-4],[7,-4],[9,-2],[5,0],[-5,0],[-9,-2]],d,c);if(type==='workcap')L(-4,-7,4,-7);}}
+ else if(visor||type==='mask'||type==='comm'||type==='antenna'){
+  P([[-8,-5],[-4,-10],[4,-10],[8,-5],[5,-2],[-5,-2]]);
+  if(rear){P([[-7,-2],[7,-2],[6,5],[-6,5]],d,c);L(-4,0,4,0);L(0,-2,0,5,c);}
+  else if(visor){P([[-8,-3],[8,-3],[7,1],[-7,1]],d,c);L(-6,-1,6,-1);if(type==='goggles'){circle(-3,-1,2,d,l,.8);circle(3,-1,2,d,l,.8);}}
+  else if(type==='mask')P([[-7,2],[7,2],[5,7],[-5,7]],d,c);
+  if(type==='comm'||type==='antenna'||type==='pilot'){for(const s of [-1,1])circle(s*7,0,2.1,d,c,.75);L(-7,-2,-9,-10);}
+ }
+ else if(long||rear){
+  const bottom=rear?(long?8:3):-3;
+  P([[-8,-4],[-6,-10],[0,-12],[6,-10],[8,-4],[7,bottom],[0,bottom+1],[-7,bottom]],hair,d);
+  if(rear){L(-3,-8,-3,bottom-1,c,.8);L(3,-8,3,bottom-1,c,.8);if(type==='braid'||type==='ponytail'){P([[-2,3],[2,3],[3,12],[0,14],[-3,12]]);if(type==='braid')for(let j=0;j<3;j++)L(-2,6+j*2,2,7+j*2);}}
+  else{L(-5,-7,-1,-3,c);L(2,-9,5,-5,c);}
+ }else{
+  const h=type==='spike'? -15:-11;
+  P([[-8,-4],[-6,-9],[-3,h+3],[0,h],[4,h+3],[7,-9],[8,-4],[3,-3],[0,-6],[-3,-3]]);
+  L(-4,-7,3,-8,c,.8);if(type==='halo')arcLine(0,-2,12,-2.55,-.45,l,1.5);
+ }
+ ctx.restore();
+}
 function b437rTorsoBase(a,rig,base){
  const t=rig.b437r;if(!t||Math.abs(t.yaw)>.999)return;
  const [type,,,,,cloth]=WARDROBE[a.hero],sil=SILHOUETTES[a.hero],w=(type==='plate'?6.9:type==='rig'?6.3:type==='robe'?5.5:5.8)*sil[2],waist=3.8*sil[3],loose=type==='coat'||type==='robe',hem=(loose?18:16)*sil[4],k=.88+.12*Math.abs(t.yaw);
@@ -3207,7 +3301,7 @@ function drawActor(a,alpha,presentation=null){
  if(rig.blade)drawBladeRibbon(a,rig);if(a.hero===13)drawHammerContact(a,rig);
  if(rig.b437r?.legs)b437r2Arm(a,rig,lean+rig.b437r.yaw*1.5,sh,rear,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high);else if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);
  // Faceless head with role-specific hair and headgear.
- drawWardrobeHead(a,headX,head,rig.flip,ink,rig.b437r?.side??rig.flip);
+ drawWardrobeHead(a,headX,head,rig.flip,ink,rig.b437r?.side??rig.flip,b437r3Depth(rig),rig.b437r?.yaw??rig.flip);
  // Faceless head.
  // Actual weapon art stays in one local coordinate system for both facings.
  ctx.save();ctx.translate(rig.ox,rig.oy);ctx.rotate(rig.angle);ctx.scale(1,rig.b437r?.side??rig.flip);ctx.translate(-rig.recoil,0);
