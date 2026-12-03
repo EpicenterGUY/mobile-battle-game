@@ -1332,7 +1332,7 @@ function b44Basic(a){const c=HERO[a.hero].color;
  if(a.hero===35){const seen=new Set();area(a,110,27,{cone:true,knock:110,wall:22,seen});slash(a,110,c);if(actors.some(b=>b.team!==a.team&&seen.has(b.id)))tenthGain(a);}
  else fire(a,a.angle,a.hero===34?24:a.hero===36?18:22,a.hero===34?1420:a.hero===36?970:1040,a.hero===34?.52:a.hero===36?.53:.59,c,false,{b44Charge:a.hero,slow:a.hero===37?.9:0});
 }
-function b44Contact(s,b){if(s.b44Charge===undefined||s.tenthGained||b.hp<=0||s.a.hp<=0)return;
+function b44Contact(s,b){if(s.b44Charge===undefined||s.tenthGained||s.a.hp<=0||s.a.dead>0)return;
  if(s.b44Charge===37&&b.slow<=0)return;s.tenthGained=true;tenthGain(s.a);
 }
 function b44Skill(a,k){const h=a.hero,c=HERO[h].color,o={x:a.x,y:a.y-28},v=k===2?Number(a.transcend):a.mutations[k],alt=v===2;
