@@ -3514,9 +3514,23 @@ function b437rNeutralPose(a,p,presentation){
 // B43.7R-2: bridge actual consecutive render poses at action boundaries.
 // This does not evaluate a fake attack on a cloned simulation actor.
 const B437R2_HISTORY=new WeakMap(),B437R2_TIME=.080;
+// B47.5: action identities, gait hysteresis and adaptive visual-only transitions.
+function b475Motion(a,previous){
+ const speed=Math.abs(a.vx||0),moving=speed>(['run','back'].includes(previous?.gait)?28:55);
+ const gait=!a.ground?'air':a.crouch?'crouch':moving?(a.moveFace===a.face?'run':'back'):'idle';
+ const cast=a.castTime>0&&a.castKind>=0, basic=a.attack>0||a.basicArt&&a.basicArtT>0;
+ const action=a.reload>0?'reload':a.flash>0?'flash':a.dash>0?'dash':cast?'cast:'+a.castKind+':'+(a.castVariant||0):basic?'basic':a.guard>0?'guard':'neutral';
+ const phase=cast?a.castTime:basic?Math.max(a.attack||0,a.basicArtT||0):0;
+ return {gait,action,phase,seq:a.bladeSequence||0};
+}
+function b475Transition(old,next){return old.action!==next.action||old.gait!==next.gait||next.action==='basic'&&old.seq!==next.seq||next.action.startsWith('cast:')&&next.phase>old.phase+.045;}
+function b475Distance(from,to){return {angle:Math.abs(b437rDelta(from.angle,to.angle)),hand:Math.max(Math.hypot(from.rear.x-to.rear.x,from.rear.y-to.rear.y),Math.hypot(from.front.x-to.front.x,from.front.y-to.front.y)),body:Math.hypot(from.body.lean-to.body.lean,from.body.sh-to.body.sh),side:Math.abs(from.side-to.side)};}
+function b475Duration(d,motion){const length=.055+Math.min(.055,d.angle*.025+d.hand*.002+d.body*.002+d.side*.012);return motion.action.startsWith('cast:')||motion.action==='basic'?Math.min(.080,length):Math.max(B437R2_TIME,length);}
 function b437r2Clock(a,dt){const h=B437R2_HISTORY.get(a);if(h)h.clock+=Math.max(0,dt);}
 function b437r2Protected(a,p){return reduceMotion||a.flash>0||a.reload>0||a.dash>0||a.knock>0||p.hammerContact>.01||a.chainVisual&&a.attack>0;}
 function b437r2Snapshot(a,p){
+ // Store the actual visible reload hand, not the unmodified simulation grip.
+ if(a.reload>0&&!p.b473Reload)p=b473ReloadRig(a,p);
  const arms=armPresentation(p.b437r?.actor||a,p),side=p.b437r?.side??p.flip;
  return {p,body:p.body,angle:p.angle,side,view:p.b437r?.view??a.angle,depth:b437r3Depth(p),face:p.flip,rear:{...p.rear},front:{...arms.front},off:p.offAngle,frontAngle:p.frontAngle,free:arms.free,assist:arms.assist,
  legs:p.b437r?.legs||[0,1].map(i=>b435Leg(p.b437r?.actor||a,p.body,i)),nock:p.bowNock??p.def.rear[0]};
@@ -3555,17 +3569,24 @@ function b437rPose(a,p,presentation){
  if(presentation)return target;
  if(reduceMotion){B437R2_HISTORY.delete(a);return target;}
  let h=B437R2_HISTORY.get(a);
- const active=b437rLocked(a),protectedFrame=b437r2Protected(a,p),current=b437r2Snapshot(a,target);
- if(!h){h={clock:0,seen:0,last:current,active,protectedFrame,face:a.face,from:null,at:0};B437R2_HISTORY.set(a,h);return target;}
+ const active=b437rLocked(a),protectedFrame=b437r2Protected(a,p),current=b437r2Snapshot(a,target),motion=b475Motion(a,h?.motion);
+ if(!h){h={clock:0,seen:0,last:current,active,protectedFrame,face:a.face,motion,from:null,at:0,duration:B437R2_TIME};B437R2_HISTORY.set(a,h);return target;}
  const gap=h.clock-h.seen;h.seen=h.clock;
- if(gap>.18||protectedFrame){h.from=null;h.last=current;h.active=active;h.protectedFrame=protectedFrame;h.face=a.face;return target;}
- // An action boundary, a real facing reversal while attacking, or return from a protected frame.
- const transition=active!==h.active||(active&&a.face!==h.face)||h.protectedFrame;
- const d=Math.abs(b437rDelta(h.last.angle,current.angle)),dis=Math.hypot(h.last.rear.x-current.rear.x,h.last.rear.y-current.rear.y);
- if(transition&&(d>.16||dis>3||Math.abs(h.last.side-current.side)>.15)){h.from=h.last;h.at=h.clock;}
- h.active=active;h.face=a.face;h.protectedFrame=false;
+ if(gap>.18||protectedFrame){h.from=null;h.last=current;h.active=active;h.protectedFrame=protectedFrame;h.face=a.face;h.motion=motion;return target;}
+ const transition=active!==h.active||(active&&a.face!==h.face)||h.protectedFrame||b475Transition(h.motion,motion);
+ const d=b475Distance(h.last,current);
+ if(transition&&(d.angle>.14||d.hand>2.2||d.body>1.8||d.side>.12)){h.from=h.last;h.at=h.clock;h.duration=b475Duration(d,motion);}
+ h.active=active;h.face=a.face;h.protectedFrame=false;h.motion=motion;
  let result=target;
- if(h.from){const q=clamp((h.clock-h.at+Math.min(gap,.02))/B437R2_TIME,0,1);if(q>=1)h.from=null;else result=b437r2Blend(a,current,h.from,bladeEase(q))||target;}
+ if(h.from){
+  const q=clamp((h.clock-h.at+Math.min(gap,.02))/h.duration,0,1);
+  if(q>=1)h.from=null;
+  else{
+   // A rejected bridge is retried closer to the valid target, never outside existing safety bounds.
+   const w=bladeEase(q),blend=b437r2Blend(a,current,h.from,w)||b437r2Blend(a,current,h.from,lerp(w,1,.5));
+   if(blend)result=blend;else h.from=null;
+  }
+ }
  h.last=b437r2Snapshot(a,result);
  return result;
 }
