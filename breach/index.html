@@ -838,6 +838,7 @@ const HEAVY_FRAMES={
 };
 // B42.2 presentation-only motion profiles.
 const MOTION_BEATS={
+ drive:[.12,.38,.68,2.8,6.2,1.8,.95],
  burst:[.12,.29,.46,2.2,3.5,1.1,.50],plant:[.20,.43,.66,1.2,2.4,3,.72],thrust:[.12,.39,.57,2.5,5.1,1.5,.85],retreat:[.14,.37,.60,1,-3.8,1.4,.65],
  guard:[.18,.40,.72,1,1.4,2.6,.78],rail:[.22,.40,.53,3.3,1.6,1.2,.62],lift:[.16,.38,.61,1.7,2,-2.9,.44],wave:[.20,.46,.65,1.1,3.1,-1.4,.44],
  pull:[.19,.42,.65,1,-2.9,1.2,.58],command:[.21,.44,.73,.8,2,-.8,.38],drop:[.21,.54,.73,2.1,3.9,4,.85],spin:[.15,.45,.70,2,2.8,1.4,.60],focus:[.26,.48,.69,1.5,1.2,.8,.42],sweep:[.19,.43,.61,2,3.8,1.8,.70]};
@@ -846,7 +847,7 @@ const MOTION_BY_HERO=[
 const MOTION_ALT=[['plant','retreat'],['sweep','thrust'],['thrust','command'],['guard','thrust'],['rail','retreat'],['command','pull'],['thrust','sweep'],['thrust','plant'],['plant','drop'],['burst','drop'],['rail','plant'],['wave','drop'],['burst','focus'],['sweep','pull'],['command','plant'],['focus','wave'],['guard','thrust'],['thrust','drop'],['spin','retreat'],['rail','thrust'],['guard','command'],['burst','guard'],['drop','thrust'],['guard','wave'],['thrust','retreat'],['thrust','plant'],['thrust','lift']];
 function motionBeat(a){
  if(reduceMotion||a.castTime<=0||!(a.castDur>0)||a.castKind<0||a.castKind>2||a.chainVisual||a.flash>0||a.reload>0)return null;
- const k=a.castKind,q=clamp(1-a.castTime/a.castDur,0,1),name=a.castVariant===2&&k<2?MOTION_ALT[a.hero][k]:MOTION_BY_HERO[a.hero][k],p=MOTION_BEATS[name],v=a.castVariant===1?1.08:a.castVariant===3?1.12:1;
+ const k=a.castKind,q=clamp(1-a.castTime/a.castDur,0,1),requested=a.castVariant===2&&k<2?MOTION_ALT[a.hero]?.[k]:MOTION_BY_HERO[a.hero]?.[k],name=Object.hasOwn(MOTION_BEATS,requested)?requested:'thrust',p=MOTION_BEATS[name],v=a.castVariant===1?1.08:a.castVariant===3?1.12:1;
  const f=sampleHeavy([[0,[0,0,0,0]],[p[0],[-p[3],-p[4]*.12,p[6]*.35,0]],[p[1],[p[4],p[5],p[6],1]],[p[2],[p[4]*.55,p[5]*.65,p[6]*.70,.7]],[1,[0,0,0,0]]],q);
  return {x:(a.face||1)*f[0]*v,y:f[1]*v,step:clamp(f[2],0,1),release:f[3],q,name,kind:k,e:Math.sin(Math.PI*q)};
 }
@@ -4416,7 +4417,7 @@ function syncSkillIcons(a){const key=a.hero+':'+a.mutations.join(':')+':'+a.tran
 const DECK_MODES={survival:['개인전','16명 / 14분부터 최종 결전','초반에는 무한 부활, 이후 제한 부활과 안전 구역 축소를 거쳐 마지막 생존자를 결정합니다.'],frontline:['거점전','5 대 5 / 최대 12분','거점을 확보하고 적 코어의 방어막을 해제하여 코어를 파괴하세요.'],team:['소규모 교전','3 대 3 / 최대 4분','20점 선승. 쓰러져도 다시 전장에 투입됩니다.'],mass:['대규모 교전','5 대 5 / 최대 6분','35점 선승. 더 많은 전투원과 함께 교전합니다.'],practice:['전투 훈련','개인 훈련 / 시간 제한 없음','모든 기술과 저장한 빌드를 연습할 수 있습니다.']};
 const DECK_ARENAS={yard:['환승기지','5층 환승 노선 · 넓은 측면 통로와 4개 가속 터미널.','#6e9b9c'],foundry:['제철소','5층 공업 지대 · 넓은 우회 발판과 중앙 분출·냉각 장치.','#c18f61'],spire:['고층 연구시설','5층 고층 연구시설 · 분기된 상층 발판과 도약·활공 장치.','#91a9d3'],vault:['지하 격리시설','5층 지하 격리동 · 중장 엄폐물, 짧은 교전 구간과 양방향 전이 게이트.','#c0a0d6']};
 let deckTab='operative',roleFilter='all';
-function heroMatches(i,filter){return filter==='all'||filter==='blade'&&[1,6,13,18,22,27,33,35,38,40].includes(i)||filter==='support'&&[2,3,5,7,11,14,17,20,23,26,29,31,32,36,40,41].includes(i)||filter==='ranged'&&[0,4,8,9,10,12,15,16,19,21,24,25,28,30,34,37,39].includes(i);}
+function heroMatches(i,filter){return filter==='all'||filter==='blade'&&[1,6,13,18,22,27,33,35,38,40,42,45,46].includes(i)||filter==='support'&&[2,3,5,7,11,14,17,20,23,26,29,31,32,36,40,41,44,45,46].includes(i)||filter==='ranged'&&[0,4,8,9,10,12,15,16,19,21,24,25,28,30,34,37,39,43,44,46].includes(i);}
 // Roster uses the actual in-game character renderer, without advancing the simulation.
 const rosterCache=new Map(),rosterActors=new Map();
 let rosterClock=0,rosterLastDraw=-1;
@@ -4700,7 +4701,7 @@ B471_ROWS.push([['breaker','aftercast','cycle','lowstep'],['strider','xpropel','
 B471_NAMES.push(['외곽 절단','기동 월도','간격 유지'],['축전 정밀','기동 사격','격발 순환'],['생체 회복','전투 개화','전선 지원'],['중량 방어','인력 파쇄','전선 고정']);
 B471_ROWS.push([['firstguard','breaker','shockclock','plate'],['jetspool','citadel','cycle','countermesh'],['countermesh','retimer','grapple','plate']]);B471_NAMES.push(['단층 돌입','압력 역전','전선 고정']);
 B493_BASIC.push(.085);B493_SKILL[46]=[.13,.14,.27];B491_IMPACT.push('heavy');
-delete B437C[46];B437D[46]=[[5,1,.85,'thrust'],[8,2,1,'drive'],[2,5,1,'drop'],[4,4,1,'drop'],[-3,1,.85,'guard']];BASIC_STYLE[46]=[.30,4,1,'drive','지층 압축',B52_DATA.tip];ULT_ART[46]=[4,4];CARRY[46]=[-.25,-.12,4];B474_FREE[46]=[-4,17,6,10,8,11];FREE_ARM_HEROES.push(46);
+delete B437C[46];B437D[46]=[[5,1,.85,'thrust'],[8,2,1,'drive'],[2,5,1,'drop'],[4,4,1,'drop'],[-3,1,.85,'guard']];BASIC_STYLE[46]=[.30,4,1,'drive','지층 압축',B52_DATA.tip];ULT_ART[46]=[4,4];CARRY[46]=[-.25,-.12,4];B474_FREE[46]=[-4,17,6,10,8,11];FREE_ARM_HEROES.push(46);MOTION_ALT[46]=['guard','plant'];
 b462HeavyInit();b463Init();b44eProfiles();b441Init();
 for(let h=38;h<42;h++){const p=HERO_BUILDS[h];p[0].items=[['breaker','grapple','power','citadel'],['crossfire','swiftbolt','power','plate'],['citadel','basalt','plate','hourglass'],['chronolock','stalker','cycle','plate']][h-38];p[1].items=[['finisher','lowstep','basalt','cycle'],['redline','echochip','ghostrail','plate'],['breaker','basalt','grapple','cycle'],['pulseclock','rhythm','runner','hybrid']][h-38];}
 function b501Profiles(){
