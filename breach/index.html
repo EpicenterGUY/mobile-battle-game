@@ -6944,7 +6944,7 @@ function b66qa3bAnchorGround(a,p){
 function b66qa3bSuture(a,p,n,v){
  const urgent=actors.filter(b=>b47Live(b)&&b!==a&&b.team===a.team&&b.hp/maxHP(b)<=.4&&bodyContact(p.x,p.y,b,155)).sort((u,v)=>u.hp/maxHP(u)-v.hp/maxHP(v)||u.id-v.id)[0];
  auroraPulse(a,p,155,15,30+n*5,2.5);
- if(urgent&&b47Live(urgent)){urgent.wardT=Math.max(urgent.wardT,3.2);urgent.wardBy=a.id;followArt(a,'qaSutureLock',urgent.x,urgent.y-28,35,0);}
+ if(urgent&&b47Live(urgent)&&urgent.wardT<=3.2){urgent.wardT=3.2;urgent.wardBy=a.id;followArt(a,'qaSutureLock',urgent.x,urgent.y-28,35,0);}
  followArt(a,'qaSutureQ',p.x,p.y,155,0);if(v)reworkField(a,'latticePulse',p,155,0,.6,0,0,14,1);
 }
 function b66qa3bImpact(f){
