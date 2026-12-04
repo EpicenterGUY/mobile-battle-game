@@ -1,0 +1,522 @@
+{
+  "lv": 5,
+  "seconds": 6,
+  "matches": 4032,
+  "checks": 16130,
+  "ko": 34,
+  "draw": 237,
+  "stats": [
+    {
+      "name": "VECTOR",
+      "score": 61,
+      "zero": 0,
+      "ko": 19,
+      "loss": 0,
+      "damage": 283
+    },
+    {
+      "name": "ONYX",
+      "score": 58.5,
+      "zero": 1,
+      "ko": 1,
+      "loss": 0,
+      "damage": 206
+    },
+    {
+      "name": "FORGE",
+      "score": 57,
+      "zero": 0,
+      "ko": 4,
+      "loss": 0,
+      "damage": 273
+    },
+    {
+      "name": "TEMPEST",
+      "score": 56.5,
+      "zero": 0,
+      "ko": 3,
+      "loss": 0,
+      "damage": 233
+    },
+    {
+      "name": "NEXUS",
+      "score": 54.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 195
+    },
+    {
+      "name": "SERAPH",
+      "score": 54,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 170
+    },
+    {
+      "name": "INTERCEPT",
+      "score": 52,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 230
+    },
+    {
+      "name": "KESTREL",
+      "score": 50.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 218
+    },
+    {
+      "name": "WEAVER",
+      "score": 50,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 241
+    },
+    {
+      "name": "MIRAGE",
+      "score": 50,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 211
+    },
+    {
+      "name": "IGNIS",
+      "score": 50,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 222
+    },
+    {
+      "name": "SHADE",
+      "score": 49.5,
+      "zero": 0,
+      "ko": 7,
+      "loss": 1,
+      "damage": 238
+    },
+    {
+      "name": "AURORA",
+      "score": 47,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 188
+    },
+    {
+      "name": "GRAVEN",
+      "score": 46,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 151
+    },
+    {
+      "name": "ORBIT",
+      "score": 44,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 221
+    },
+    {
+      "name": "RELAYA",
+      "score": 44,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 152
+    },
+    {
+      "name": "POLARIS",
+      "score": 43.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 210
+    },
+    {
+      "name": "SWITCHBACK",
+      "score": 42.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 2,
+      "damage": 228
+    },
+    {
+      "name": "TALON",
+      "score": 41.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 204
+    },
+    {
+      "name": "REAPER",
+      "score": 40.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 1,
+      "damage": 194
+    },
+    {
+      "name": "SPLINTER",
+      "score": 37,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 200
+    },
+    {
+      "name": "ARCLIGHT",
+      "score": 36.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 200
+    },
+    {
+      "name": "CANTOR",
+      "score": 36.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 163
+    },
+    {
+      "name": "MANTIS",
+      "score": 36.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 210
+    },
+    {
+      "name": "CHRONOS",
+      "score": 36,
+      "zero": 0,
+      "ko": 0,
+      "loss": 2,
+      "damage": 204
+    },
+    {
+      "name": "BREAKNOT",
+      "score": 36,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 135
+    },
+    {
+      "name": "BARRAGE",
+      "score": 33.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 176
+    },
+    {
+      "name": "CALIBER",
+      "score": 33,
+      "zero": 0,
+      "ko": 0,
+      "loss": 2,
+      "damage": 211
+    },
+    {
+      "name": "PENDULUM",
+      "score": 33,
+      "zero": 0,
+      "ko": 0,
+      "loss": 1,
+      "damage": 173
+    },
+    {
+      "name": "LATTICE",
+      "score": 32.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 170
+    },
+    {
+      "name": "VANTAGE",
+      "score": 31.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 1,
+      "damage": 167
+    },
+    {
+      "name": "RIVET",
+      "score": 31.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 1,
+      "damage": 181
+    },
+    {
+      "name": "AEGIS",
+      "score": 29.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 122
+    },
+    {
+      "name": "INERTIA",
+      "score": 29,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 165
+    },
+    {
+      "name": "RUPTURE",
+      "score": 28.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 187
+    },
+    {
+      "name": "RAMPART",
+      "score": 28,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 100
+    },
+    {
+      "name": "VITALIS",
+      "score": 27.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 1,
+      "damage": 163
+    },
+    {
+      "name": "TESSEN",
+      "score": 27.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 169
+    },
+    {
+      "name": "FULCRUM",
+      "score": 26.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 1,
+      "damage": 185
+    },
+    {
+      "name": "BALLAST",
+      "score": 26,
+      "zero": 23,
+      "ko": 0,
+      "loss": 0,
+      "damage": 79
+    },
+    {
+      "name": "SHIGURE",
+      "score": 26,
+      "zero": 0,
+      "ko": 0,
+      "loss": 2,
+      "damage": 170
+    },
+    {
+      "name": "COLOSSUS",
+      "score": 25,
+      "zero": 20,
+      "ko": 0,
+      "loss": 0,
+      "damage": 89
+    },
+    {
+      "name": "ESCROW",
+      "score": 25,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 118
+    },
+    {
+      "name": "TRIGON",
+      "score": 23,
+      "zero": 0,
+      "ko": 0,
+      "loss": 1,
+      "damage": 179
+    },
+    {
+      "name": "ANCHOR",
+      "score": 21,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 117
+    },
+    {
+      "name": "UPDRAFT",
+      "score": 20.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 162
+    },
+    {
+      "name": "RUBER",
+      "score": 20.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 175
+    },
+    {
+      "name": "BANNERET",
+      "score": 20,
+      "zero": 3,
+      "ko": 0,
+      "loss": 0,
+      "damage": 80
+    },
+    {
+      "name": "SUTURE",
+      "score": 19.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 141
+    },
+    {
+      "name": "LIMEN",
+      "score": 19.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 2,
+      "damage": 145
+    },
+    {
+      "name": "RICOCHET",
+      "score": 18,
+      "zero": 0,
+      "ko": 0,
+      "loss": 1,
+      "damage": 167
+    },
+    {
+      "name": "VESPER",
+      "score": 17,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 170
+    },
+    {
+      "name": "GLACIER",
+      "score": 17,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 147
+    },
+    {
+      "name": "VOLT",
+      "score": 15.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 2,
+      "damage": 142
+    },
+    {
+      "name": "ASTRAEA",
+      "score": 15,
+      "zero": 0,
+      "ko": 0,
+      "loss": 2,
+      "damage": 148
+    },
+    {
+      "name": "PARALLAX",
+      "score": 14,
+      "zero": 0,
+      "ko": 0,
+      "loss": 3,
+      "damage": 168
+    },
+    {
+      "name": "TECTON",
+      "score": 13.5,
+      "zero": 17,
+      "ko": 0,
+      "loss": 0,
+      "damage": 98
+    },
+    {
+      "name": "BLOOM",
+      "score": 13.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 129
+    },
+    {
+      "name": "MERIDIAN",
+      "score": 10,
+      "zero": 0,
+      "ko": 0,
+      "loss": 2,
+      "damage": 138
+    },
+    {
+      "name": "HALBERD",
+      "score": 9.5,
+      "zero": 4,
+      "ko": 0,
+      "loss": 0,
+      "damage": 121
+    },
+    {
+      "name": "ARCANUM",
+      "score": 9.5,
+      "zero": 0,
+      "ko": 0,
+      "loss": 4,
+      "damage": 144
+    },
+    {
+      "name": "MORROW",
+      "score": 6,
+      "zero": 0,
+      "ko": 0,
+      "loss": 0,
+      "damage": 115
+    },
+    {
+      "name": "MONOLITH",
+      "score": 5.5,
+      "zero": 1,
+      "ko": 0,
+      "loss": 2,
+      "damage": 118
+    },
+    {
+      "name": "CAIRN",
+      "score": 3.5,
+      "zero": 5,
+      "ko": 0,
+      "loss": 0,
+      "damage": 74
+    }
+  ]
+}
