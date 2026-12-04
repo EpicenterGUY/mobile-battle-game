@@ -1840,7 +1840,7 @@ function b44Aux(a){if(a.hero>=38)return b46Aux(a);const o={x:a.x,y:a.y-28},c=HER
 function b44Bot(a,b,d){if(a.hero>=38)return b46Bot(a,b,d);
  if(a.actionLock>0||a.dash>0||b.protect>0)return false;
  const h=a.hero,n=tenthCharge(a),hp=a.hp/maxHP(a),r=BOT_STYLE[h];
- if(h===36&&a.mutations[1]!==2&&a.cool[1]<=0){const patient=b77bPatient(a),p=patient?{x:patient.x,y:patient.y-28}:{x:a.x,y:a.y-28};if(botHealNeed(a,p,145,12+n*6)>8)return skill(a,1);}
+ if(h===36&&a.mutations[1]!==2&&a.cool[1]<=0){const patient=b77bPatient(a),p=patient?{x:patient.x,y:patient.y-28}:{x:a.x,y:a.y-28};if(botHealNeed(a,p,145,12+n*6)>8||mode==='survival'&&n>=2&&d<=130)return skill(a,1);}
  if(ultReady(a)&&d<r.ult&&(n>=2||b.hp/maxHP(b)<.55||h===35&&d<135))return skill(a,2);
  if(a.cool[1]<=0&&d<(h===34?750:h===35?125:h===36?220:290)&&(n>0||h===37||h===35&&hp<.65)&&!(h===36&&a.mutations[1]!==2))return skill(a,1);
  if(a.cool[0]<=0&&d<(h===34?730:h===35?125:h===36?255:630))return skill(a,0);
@@ -7371,7 +7371,7 @@ function b66qa3bAnchorGround(a,p){
  for(const f of floors){const q={x:p.x,y:f.y-14};if(Math.hypot(q.x-a.x,q.y-(a.y-28))<=230.01&&clearLine(a.x,a.y-28,q.x,q.y))return q;}return null;
 }
 function b66qa3bSuture(a,p,n,v){
- const urgent=actors.filter(b=>b47Live(b)&&b!==a&&b.team===a.team&&b.hp/maxHP(b)<=.4&&bodyContact(p.x,p.y,b,155)).sort((u,v)=>u.hp/maxHP(u)-v.hp/maxHP(v)||u.id-v.id)[0];
+ const urgent=actors.filter(b=>b47Live(b)&&(b!==a||mode==='survival')&&b.team===a.team&&b.hp/maxHP(b)<=.4&&bodyContact(p.x,p.y,b,155)).sort((u,v)=>u.hp/maxHP(u)-v.hp/maxHP(v)||u.id-v.id)[0];
  auroraPulse(a,p,155,15,30+n*5,2.5);
  if(urgent&&b47Live(urgent)&&urgent.wardT<=3.2){urgent.wardT=3.2;urgent.wardBy=a.id;followArt(a,'qaSutureLock',urgent.x,urgent.y-28,35,0);}
  followArt(a,'qaSutureQ',p.x,p.y,155,0);if(v)reworkField(a,'latticePulse',p,155,0,.6,0,0,14,1);
@@ -7400,7 +7400,7 @@ function b66qa3bArt(f){
 HERO[27].desc[0]+=' · 발판·살아있는 엄폐·바닥에 설치, 실제 지점은 시전자 반경230 이내.';HERO[27].desc[2]+=' · 3번째 파동 중심65 안 적 속박 0.5초(CC 저항 적용).';
 HERO[32].desc[2]+=' · 반경150→135→120(초월 추가150), 첫 파동 아군 가속10% 1.2초.';
 HERO[35].desc[2]+=' · 초월 후속 충격은 반경160 엄폐 피해20 추가.';
-HERO[36].desc[2]+=' · 시전 직전 체력40% 이하 최저 체력비 아군 1명 수호 3.2초.';
+HERO[36].desc[2]+=' · 시전 직전 체력40% 이하 최저 체력비 아군 1명 수호 3.2초.';HERO[36].desc[2]+=" 개인전에서는 시전 직전 체력 40% 이하인 자신도 위급 대상 수호 3.2초 적용 가능(범위 내).";if(SKILL_INFO[36][2]!==HERO[36].desc[2])SKILL_INFO[36][2]+=" 개인전에서는 시전 직전 체력 40% 이하인 자신도 위급 대상 수호 3.2초 적용 가능(범위 내).";
 HERO[45].desc[2]+=' · 초월 후속파는 시전 시 유효 소환체(없으면 자신) 위치에 고정, 견인90.';
 HERO[52].desc[0]+=" · 개인전: 회복할 대상이 없으면 피해 18 및 둔화 0.65초, 실제 자기 회복 시 전하 획득 및 구난 숙련 진행.";if(SKILL_INFO[52][0]!==HERO[52].desc[0])SKILL_INFO[52][0]+=" · 개인전: 회복할 대상이 없으면 피해 18 및 둔화 0.65초, 실제 자기 회복 시 전하 획득 및 구난 숙련 진행.";
 HERO[52].desc[2]+=' · 후속 구호 직전 체력35% 이하 실제 치유 대상 강인함 1.5초.';
@@ -7937,7 +7937,7 @@ function b77bSutureStart(a,p,v,alt){
 }
 function b77bSutureE(a,o,n,v){
  const b=b77bPatient(a),p=b?{x:b.x,y:b.y-28}:o;a.b77bPatient=null;
- auroraPulse(a,p,145,0,12+n*6,v===1?2.5:1.6);
+ auroraPulse(a,p,145,mode==='survival'&&n>0?8+n*2:0,12+n*6,v===1?2.5:1.6,mode==='survival'&&n>0?.55:0);
  if(b){b59Beam(a,o,p);b73Cue(a,'b77bSuture',p.x,p.y,145,0,.48);}
 }
 function b77bHUD(a){
@@ -7957,7 +7957,7 @@ function b77bArt(f){
  else{for(const d of [-1,0,1]){const y=d*r*.45;line(-r*.5,y,r*.65,y,c,2.5);line(r*.25,y-7,r*.65,y,L,2);line(r*.25,y+7,r*.65,y,L,2);}}
  }finally{ctx.restore();}return true;
 }
-const B77B_INFO={30:[1,' 일반/강화 SHIFT의 실제 대인 피해로 5초 측고 표식(최신 1명). 일반/강화 E가 표식 적에게 실제 피해를 주면 표식 소비, 수직 띄우기 및 0.65초 둔화.'],31:[1,' 일반/강화 E는 기존 피해 후 4초 상승기류를 남긴다. 범위 내 자신/아군의 자발적 점프가 대상당 1회 12~24% 강화된다.'],32:[1,' 일반/강화 E는 살아 있는 격자와 시전자 사이가 60 이상이고 사선이 열려 있으면 원형 폭발 대신 폭 92/126의 연결 회랑에서 기존 피해·치유·수호를 적용. 그 외 기존 원형 효과.'],36:[1,' 일반/강화 SHIFT로 실제 회복한 아군 중 시전 전 체력 비율 최저 1명과 6초 연결. 일반/강화 E는 280 이내 사선이 열린 연결 대상 중심으로 발동 후 연결 소비(불가 시 자신 중심).']};
+const B77B_INFO={30:[1,' 일반/강화 SHIFT의 실제 대인 피해로 5초 측고 표식(최신 1명). 일반/강화 E가 표식 적에게 실제 피해를 주면 표식 소비, 수직 띄우기 및 0.65초 둔화.'],31:[1,' 일반/강화 E는 기존 피해 후 4초 상승기류를 남긴다. 범위 내 자신/아군의 자발적 점프가 대상당 1회 12~24% 강화된다.'],32:[1,' 일반/강화 E는 살아 있는 격자와 시전자 사이가 60 이상이고 사선이 열려 있으면 원형 폭발 대신 폭 92/126의 연결 회랑에서 기존 피해·치유·수호를 적용. 그 외 기존 원형 효과.'],36:[1,' 일반/강화 SHIFT로 실제 회복한 아군 중 시전 전 체력 비율 최저 1명과 6초 연결. 일반/강화 E는 280 이내 사선이 열린 연결 대상 중심으로 발동 후 연결 소비(불가 시 자신 중심). 개인전에서 앰플을 1개 이상 소비하면 자신 중심 반경 145에 피해 8+앰플당 2 및 둔화 0.55초도 적용.']};
 for(const [id,[k,desc]] of Object.entries(B77B_INFO)){SKILL_INFO[id][k]+=desc;HERO[id].desc[k]=SKILL_INFO[id][k];if(IDENTITY_REWORK[id])IDENTITY_REWORK[id].info[k]=SKILL_INFO[id][k];}
 
 
