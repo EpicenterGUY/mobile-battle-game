@@ -8255,8 +8255,8 @@ function b81Profiles(){
  // B82a: successful simulation actions, not input presses, drive the receipt.
  let b83Preset='recommended';
 const B82_BUTTONS=[['touchSkill1','desktopSkill1'],['touchSkill2','desktopSkill2'],['touchUlt','desktopUlt'],['touchMob','desktopMob'],['deskExtra4','rackExtra4','touchExtra4'],['deskExtra5','rackExtra5'],['deskExtra6','rackExtra6']];
- // B83b: relative level advantage, bounded and applied only once to actual PvP damage.
-function b83bLevelScale(a,b,kind=mode){if(!a||!b||a.b71Neutral||b.b71Neutral||a.team===b.team)return 1;if(kind!=='ascension'&&!(kind==='practice'&&(a.b71Growth||b.b71Growth)))return 1;const gap=clamp((a.level||1)-(b.level||1),-14,14),steps=Math.max(0,Math.abs(gap)-2);return gap>0?1+Math.min(1.08,steps*.09):1-Math.min(.30,steps*.025);}
+ // B83c-1: preserve gaps <=6; accelerate extreme gaps, once per PvP hit.
+function b83bLevelScale(a,b,kind=mode){if(!a||!b||a.b71Neutral||b.b71Neutral||a.team===b.team)return 1;if(kind!=='ascension'&&!(kind==='practice'&&(a.b71Growth||b.b71Growth)))return 1;const gap=clamp((a.level||1)-(b.level||1),-14,14),steps=Math.max(0,Math.abs(gap)-2);const extra=Math.max(0,steps-4);return gap>0?1+Math.min(2.52,steps*.09+extra*extra*.0225):1-Math.min(.652,steps*.025+extra*extra*.0055);}
 function b82PvPScale(a,b,kind,time){return a?.b71Neutral||b?.b71Neutral||kind==='survival'&&time<120?1:1.10;}
  function b82Record(a,k,result){if(a===me&&result===true&&B82_BUTTONS[k]){a.b82Receipts??={};a.b82Receipts[k]=elapsed+.65;}return result;}
  function skill(a,k){return b82Record(a,k,b82SkillCore(a,k));}
