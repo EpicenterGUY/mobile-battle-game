@@ -6839,8 +6839,9 @@ function b66qa3Counter(a,n,v){
 function b66qa3CounterEcho(f){
  const a=f.owner;
  for(const b of nearbyAt(a,f.x,f.y,f.r)){const dx=b.x-f.x,dy=b.y-28-f.y,d=Math.hypot(dx,dy);if(d<f.inner)continue;hit(a,b,f.n,dx/Math.max(1,d)*100,0,f);if(b47Live(b))b.slow=Math.max(b.slow,f.slow);}
- // Edge-only damage to core and summons: use their existing area contact rules only when center is outside inner ring.
+ // Retain core and companion damage with the same outer-ring center exclusion.
  if(mode==='frontline'){const c=coreBodies[1-a.team];if(c&&Math.hypot(c.x+c.w*.5-f.x,c.y+c.h*.5-f.y)>=f.inner)coreArea(a,f.x,f.y,f.r,f.n);}
+ const seen=new Set();for(const owner of actors){const c=b651Companion(owner);if(c?.id==='beast'&&Math.hypot(c.x-f.x,c.y-f.y)<f.inner)seen.add(c);}b654AreaDamage(a,f.x,f.y,f.r,f.n,null,seen);
  followArt(a,'qaColossusEcho',f.x,f.y,f.r,0);
 }
 function b66qa3Bloom(a,o,n,v){
