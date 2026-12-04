@@ -325,7 +325,7 @@ function tone(freq,end,dur,vol,type='triangle',delay=0){if(!soundEnabled||!audio
 // B42.4: short input snapshots, per-action aim, and bounded landing buffer.
 const TOUCH_REACH=[
  [380,410,190,340],[100,115,310,150],[470,330,335,220],[420,135,175,170],[780,700,680,850],[510,410,170,320],[95,285,130,140],[510,450,480,330],[590,380,320,430],[510,400,400,300],[180,350,130,300],[550,480,140,320],[1000,1000,750,1150],[115,135,180,180],[490,310,400,360],[620,640,620,450],[190,280,420,240],[420,320,170,320],[125,145,155,145],[430,420,190,330],[380,335,290,310],[470,415,110,460],[105,230,130,150],[420,320,170,335],[470,440,205,330],[280,330,330,270],[440,330,250,330]];
-function actionReach(a,k=-1){if(mode==='survival'&&a.hero===42&&k===1&&a.mutations[1]!==2)return (a.mutations[1]===1?175:145)+(a.b78Edge>elapsed?20:0)+65;if(mode==='survival'&&a.hero===53&&k===0&&a.mutations[0]!==2)return 275;if(a.hero===39&&k===-1)return a.b46Burst?470:850;if(a.hero===39&&k===1&&a.mutations[1]!==2)return a.b46Burst?540:900;if(k>=4)return b54Extra(a,k)?.reach??0;return TOUCH_REACH[a.hero]?.[k+1]??BOT_STYLE[a.hero].fire;}
+function actionReach(a,k=-1){if(mode==='survival'&&a.hero===42&&k===-1)return 145;if(mode==='survival'&&a.hero===42&&k===1&&a.mutations[1]!==2)return (a.mutations[1]===1?175:145)+(a.b78Edge>elapsed?20:0)+65;if(mode==='survival'&&a.hero===53&&k===0&&a.mutations[0]!==2)return 275;if(a.hero===39&&k===-1)return a.b46Burst?470:850;if(a.hero===39&&k===1&&a.mutations[1]!==2)return a.b46Burst?540:900;if(k>=4)return b54Extra(a,k)?.reach??0;return TOUCH_REACH[a.hero]?.[k+1]??BOT_STYLE[a.hero].fire;}
 function captureCombatAim(a,k,m,manual=false){if(k===3)return {dir:m,angle:a.angle,targetId:null};
  if(manual)return {dir:0,angle:Math.atan2(aim.y,aim.x),targetId:null};
  const target=chooseTouchTarget(a,touchTargetLock,k);return {dir:0,angle:target?touchTargetAngle(a,target):m?m<0?Math.PI:0:Math.atan2(aim.y,aim.x),targetId:target?.id??null};}
@@ -1641,7 +1641,7 @@ function b46Charge(a){if(elapsed>=(a.b46GainAt??-10)+.5){a.b46GainAt=elapsed;ten
 function b46Melee(a,r,n,momentum=false,knock=80){const seen=new Set();area(a,r,n,{cone:true,knock,wall:18,seen});slash(a,r,HERO[a.hero].color);if(momentum&&actors.some(b=>b.team!==a.team&&seen.has(b.id)))tenthGain(a);}
 
 function b483Melee(a,r,n,extra=0,edge=85,knock=0,gain=false,contact=null){
- const o={x:a.x,y:a.y-28};let earned=false;for(const b of actors){if(b.team===a.team||b.hp<=0||b.dead>0||b.protect>0||!bodyContact(o.x,o.y,b,r,a.angle))continue;const outer=Math.hypot(b.x-a.x,b.y-a.y)>=edge,hp=b.hp;hit(a,b,n+(outer?extra:0),Math.sign(b.x-a.x)*knock,0,o);if(contact&&outer&&b.hp<hp&&!b.b71Neutral)contact(b);if(mode==='survival'&&a.hero===42&&a.castKind===1&&a.mutations[1]!==2&&b.hp<hp&&b47Live(b))b.slow=Math.max(b.slow,1.3);earned=earned||(gain&&(a.hero===45||outer));}
+ const o={x:a.x,y:a.y-28};let earned=false;for(const b of actors){if(b.team===a.team||b.hp<=0||b.dead>0||b.protect>0||!bodyContact(o.x,o.y,b,r,a.angle))continue;const outer=Math.hypot(b.x-a.x,b.y-a.y)>=edge,hp=b.hp;hit(a,b,n+(outer?extra:0),Math.sign(b.x-a.x)*knock,0,o);if(contact&&outer&&b.hp<hp&&!b.b71Neutral)contact(b);if(mode==='survival'&&a.hero===42&&a.castKind===1&&a.mutations[1]!==2&&b.hp<hp&&b47Live(b)){b.slow=Math.max(b.slow,1.3);if(!a.b87HookProc){a.b87HookProc=true;giveAuxSpeed(a,.30,2);a.cool[0]=Math.max(0,a.cool[0]-2);}}earned=earned||(gain&&(a.hero===45||outer));}
  if(earned)tenthGain(a);b654AreaDamage(a,o.x,o.y,r,n,a.angle);coreArea(a,o.x,o.y,r,n,a.angle);slash(a,r,HERO[a.hero].color);
 }
 // B52: terrain-based compression fighter.
@@ -1766,10 +1766,10 @@ function b53Armory(a,p,c){if(a.hero>=50)return b63Armory(a,p,c);const h=a.hero,t
  else if(h===48){P([[-3,-3],[8,-5],[15,-3],[15,3],[8,5],[-3,3]],d);L(13,0,23,0,l,2);for(const side of [-1,1])P([[19,0],[23,side*10],[30,side*8],[t,side*2],[26,side*4]],d,c,1.2);circle(27,0,5,'#20353e',l,1.4);circle(27,0,2.5,c);for(let j=0;j<3;j++)circle(8+j*4,-3,1.1,j<tenthCharge(a)?l:'#25343b');}
  else{L(-8,0,40,0,'#28253a',4);L(-6,0,38,0,d,1.7);P([[30,-3],[37,-11],[48,-14],[t,-9],[50,-4],[43,1],[37,6],[31,4]],d,c,1.3);P([[37,-10],[48,-13],[t,-9],[49,-7],[42,-3]],l,c,.7);L(29,0,39,0,c,2);circle(34,0,3,d,l,1);}
 }
-function b483Basic(a){if(a.hero>=47)return b53Basic(a);if(a.hero===46)return b52Basic(a);const c=HERO[a.hero].color;if(a.hero===42)b483Melee(a,125,22,8,85,0,true);else if(a.hero===43||a.hero===44)fire(a,a.angle,a.hero===43?24:20,a.hero===43?1320:940,.51,c,false,{b46Charge:true});else b483Melee(a,105,25,0,85,70,true);}
+function b483Basic(a){if(a.hero>=47)return b53Basic(a);if(a.hero===46)return b52Basic(a);const c=HERO[a.hero].color;if(a.hero===42)b483Melee(a,mode==='survival'?145:125,22,8,85,0,true);else if(a.hero===43||a.hero===44)fire(a,a.angle,a.hero===43?24:20,a.hero===43?1320:940,.51,c,false,{b46Charge:true});else b483Melee(a,105,25,0,85,70,true);}
 function b483Skill(a,k){
  if(a.hero>=47)return b53Skill(a,k);if(a.hero===46)return b52Skill(a,k);const h=a.hero,c=HERO[h].color,o={x:a.x,y:a.y-28},v=k===2?Number(a.transcend):a.mutations[k],alt=v===2,n=k===0?0:tenthSpend(a);
- if(h===42){if(k===0){if(alt){area(a,115,28);ring(o.x,o.y,115,c);}else b483Melee(a,155,24,v===1?14:8,90,0,true,b=>b78EdgeSet(a,b));}else if(k===1){const edge=!alt&&b78EdgeSpend(a);let used=false;b483Melee(a,(v===1?175:145)+(edge?20:0)+(mode==='survival'&&!alt?65:0),22+n*5,0,85,alt?130:-125,false,b=>{if(edge&&!used){used=true;a.mobCD=Math.max(0,a.mobCD-1.5);b73Cue(a,'b78Edge',b.x,b.y-28,30,a.angle,.35);}});}else b66qa1Halberd(a,n,v);}
+ if(h===42){if(k===0){if(alt){area(a,115,28);ring(o.x,o.y,115,c);}else b483Melee(a,155,24,v===1?14:8,90,0,true,b=>b78EdgeSet(a,b));}else if(k===1){const edge=!alt&&b78EdgeSpend(a);let used=false;a.b87HookProc=false;b483Melee(a,(v===1?175:145)+(edge?20:0)+(mode==='survival'&&!alt?65:0),22+n*5,0,85,alt?130:mode==='survival'?-245:-125,false,b=>{if(edge&&!used){used=true;a.mobCD=Math.max(0,a.mobCD-1.5);b73Cue(a,'b78Edge',b.x,b.y-28,30,a.angle,.35);}});}else b66qa1Halberd(a,n,v);}
  else if(h===43){if(k===0){fire(a,a.angle,alt?22:v===1?34:27,1450,.50,c,false,{b46Charge:true,pierce:alt?1:0});b66h2fMuzzleArt(a,'b66FulIgnite',28);}else if(k===1){for(const ang of alt?[-.04,.04]:[0])fire(a,a.angle+ang,alt?15+n*4:22+n*8+(v===1?6:0)+b66h1cLastRound(a),1500,.48,c);b66h2fMuzzleArt(a,'b66FulDischarge',46);}else{for(let j=0;j<6;j++)fire(a,a.angle+(j-2.5)*.06,12+n*2+(v?3:0),1420,.46,c);b66h2fMuzzleArt(a,'b66FulSix',66);}}
  else if(h===44){if(k===0){if(alt)b483Melee(a,145,27);else{b75aBloomHeal(a,v);ring(o.x,o.y,125,c);}}else if(k===1){const r=v===1?180:155;if(alt)tenthWard(a,o,r,2);else{b483Heal(a,o,r,12+n*6,.12);b78BloomSpend(a,o,r,v);}ring(o.x,o.y,r,c);}else{b66qa3Bloom(a,o,n,v);}}
  else{if(k===0){if(alt){area(a,110,20);a.auxArmorT=Math.max(a.auxArmorT,2);ring(o.x,o.y,110,c);}else b483Melee(a,115,v===1?32:25,0,85,125);}else if(k===1){const r=v===1?155:130;if(alt)pulseAt(a,o.x,o.y,r,18+n*6,1.8);else b66h1bGravity(a,r,n);}else{area(a,160,30+n*5,{lift:-260,wall:22});followArt(a,'qaBallastQ',o.x,o.y,160,0);if(v){const p=b66h1bGravityOrigin(a),f=reworkField(a,'qaBallastEcho',p,160,15,.65);f.qaRemote=p.id==='beast';}}}
@@ -2691,7 +2691,7 @@ function b72aPursue(a,b,d,reserve){
 }
 function bot(a,dt){
  a.autoTargetId=null;if(a.dummy){physics(a,dt,0,false,false);return;}
- const h=HERO[a.hero],s=a.hero===39?{...BOT_STYLE[39],range:a.b46Burst?260:560,fire:actionReach(a,-1)}:BOT_STYLE[a.hero],br=a.brain,recover=botRecovery(a);let m=0,jump=false,drop=false;a.botTimer-=dt;
+ const h=HERO[a.hero],s=mode==='survival'&&a.hero===42?{...BOT_STYLE[42],range:125,fire:145}:a.hero===39?{...BOT_STYLE[39],range:a.b46Burst?260:560,fire:actionReach(a,-1)}:BOT_STYLE[a.hero],br=a.brain,recover=botRecovery(a);let m=0,jump=false,drop=false;a.botTimer-=dt;
  if(a.botTimer<=0){a.botTimer=.17+((a.id%4)*.031);let found=chooseBotTarget(a);if(found)br.memory=found;else if(br.memory&&(br.memory.until<elapsed||!actors.some(t=>t.id===br.memory.id&&b47Live(t)&&b72TargetOK(a,t))))br.memory=null;
  if(!br.memory&&elapsed>br.nextPatrol){br.nextPatrol=elapsed+5+rand(0,2);br.patrol=(br.patrol+1)%5;}
  let b=br.memory&&actors.find(t=>t.id===br.memory.id&&t.hp>0&&t.dead<=0),visible=b&&sight(a,b);if(!recover||BOT_SUPPORT.includes(a.hero)&&a.hp/maxHP(a)>.28)botSupport(a,visible?b:null);
@@ -5870,18 +5870,18 @@ function b654Cast(a){
 }
 function b654Update(a,c,dt){
  if(!platforms.includes(c.surface)||Math.hypot(c.x-a.x,c.y-a.y+28)>520){b654Cooldown(a);b651State(a).companion=null;return;}
- const col=HERO[45].color;
+ const col=HERO[45].color,solo=mode==='survival',reach=solo?78:65;
  if(c.pending){
  if(elapsed<c.pending.at)return;
  const p=c.pending;c.pending=null;c.strikeAt=elapsed;c.hits++;
- for(const b of nearbyAt(a,p.x,p.y,65))hit(a,b,14,Math.sign(b.x-p.x)*55,0,{x:p.x,y:p.y});
- ring(p.x,p.y,65,col);c.next=elapsed+1.5;return;
+ let earned=false;for(const b of nearbyAt(a,p.x,p.y,reach)){const hp=b.hp;hit(a,b,14,Math.sign(b.x-p.x)*55,0,{x:p.x,y:p.y});if(solo&&b.hp<hp){earned=true;if(b47Live(b))b.slow=Math.max(b.slow,.8);}}if(earned)tenthGain(a);
+ ring(p.x,p.y,reach,col);c.next=elapsed+1.5;return;
  }
- const targets=actors.filter(b=>b47Live(b)&&b.team!==a.team&&b.protect<=0&&Math.abs(b.y-c.surface.y)<55&&Math.hypot(b.x-c.x,b.y-28-c.y)<=240&&clearLine(c.x,c.y,b.x,b.y-28)).sort((u,v)=>Math.abs(u.x-c.x)-Math.abs(v.x-c.x));
+ const targets=actors.filter(b=>b47Live(b)&&b.team!==a.team&&b.protect<=0&&Math.abs(b.y-c.surface.y)<55&&Math.hypot(b.x-c.x,b.y-28-c.y)<=(solo?420:240)&&clearLine(c.x,c.y,b.x,b.y-28)).sort((u,v)=>Math.abs(u.x-c.x)-Math.abs(v.x-c.x));
  const b=targets[0];
- if(c.hits<3&&elapsed>=c.next&&b&&bodyContact(c.x,c.y,b,65)){c.pending={x:c.x,y:c.y,at:elapsed+.32};c.face=Math.sign(b.x-c.x)||c.face;return;}
+ if(c.hits<3&&elapsed>=c.next&&b&&bodyContact(c.x,c.y,b,reach)){c.pending={x:c.x,y:c.y,at:elapsed+.32};c.face=Math.sign(b.x-c.x)||c.face;return;}
  const p=c.surface,tx=elapsed<c.manualUntil&&c.target?c.target.x:b?b.x:a.x-a.face*42;
- const x=clamp(tx,p.x+24,p.x+p.w-24),dx=x-c.x,move=Math.sign(dx)*Math.min(Math.abs(dx),c.speed*dt);
+ const x=clamp(tx,p.x+24,p.x+p.w-24),dx=x-c.x,move=Math.sign(dx)*Math.min(Math.abs(dx),(solo?Math.max(c.speed,360):c.speed)*dt);
  if(Math.abs(dx)<22){c.target=null;return;}
  if(clearLine(c.x,c.y,c.x+move,c.y)&&clearLine(c.x,c.y+12,c.x+move,c.y+12)){c.x+=move;c.face=Math.sign(move)||c.face;c.walk+=Math.abs(move)*.085;}else c.target=null;
 }
@@ -5895,7 +5895,7 @@ function b654AreaDamage(a,x,y,r,n,angle=null,seen=null,arc=1.16){
 function b654DrawAll(){
  for(const a of actors){const c=b651Companion(a);if(c?.id!=='beast'||!onScreen(c.x,c.y,72)||(a.team!==me?.team&&!visibleInFrame(c.x,c.y)))continue;
  const col=HERO[45].color,team=a.team===me?.team?'#8dd8ed':'#ff968d',q=c.pending?clamp(1-(c.pending.at-elapsed)/.32,0,1):0,impact=reduceMotion?0:clamp(1-(elapsed-(c.strikeAt??-10))/.28,0,1);
- if(c.pending){ctx.save();ctx.globalAlpha=.12+.12*q;circle(c.pending.x,c.pending.y,65,team);ctx.globalAlpha=.85;arcLine(c.pending.x,c.pending.y,65,0,TAU,team,1.6);arcLine(c.pending.x,c.pending.y,61,-Math.PI/2,-Math.PI/2+TAU*q,col,2);ctx.restore();}
+ if(c.pending){ctx.save();ctx.globalAlpha=.12+.12*q;circle(c.pending.x,c.pending.y,mode==='survival'?78:65,team);ctx.globalAlpha=.85;arcLine(c.pending.x,c.pending.y,mode==='survival'?78:65,0,TAU,team,1.6);arcLine(c.pending.x,c.pending.y,mode==='survival'?74:61,-Math.PI/2,-Math.PI/2+TAU*q,col,2);ctx.restore();}
  ctx.save();ctx.translate(c.x,c.y);ctx.scale(c.face||1,1);const gait=reduceMotion?0:c.walk||0,drop=impact*4-q*3;
  for(const far of [true,false])for(const f of [-1,1]){const x=f*12,step=Math.sin(gait+(far?Math.PI:0)+(f===1?Math.PI:0))*(reduceMotion?0:4),j={x:x+f*5+step,y:8+drop},foot={x:x+step,y:21};b653Segment({x,y:drop},j,2.6,far?'#3b4b50':'#728c87',col);b653Segment(j,foot,2.3,'#465b57',col);circle(j.x,j.y,2.3,'#23343e',col,.8);line(foot.x-4,foot.y,foot.x+4,foot.y,col,2);}
  poly([[-20,-4+drop],[-13,-11+drop],[9,-13+drop],[17,-6+drop],[14,5+drop],[-12,7+drop],[-21,3+drop]],'#425852','#b5ddd0',1.4);
@@ -7831,7 +7831,7 @@ function b77aBasicInterrupted(a){return !b47Live(a)||a.knock>0||b66s2Left(a,'dis
 function b76a2Aim(a,z,fn){const old=a.angle,face=a.face;a.angle=z.angle; a.face=z.face;try{return fn();}finally{a.angle=old;a.face=face;}}
 function b76a2Start(a){
  const h=a.hero,d=B76A2_TRACKS[h];if(!d)return false;
- const wide=h===1&&b67hSword(a)>0,dur=wide?.40:d[0],fraction=h===6?(a.shadePair?.step===1?.34:.32):h===13?(a.heavyPair?.step===1?.55:.53):d[1],angle=a.angle,face=Math.abs(Math.cos(angle))>.12?Math.sign(Math.cos(angle)):a.face||1;
+ const wide=h===1&&b67hSword(a)>0,dur=wide?.40:d[0],fraction=mode==='survival'&&h===42?.38:h===6?(a.shadePair?.step===1?.34:.32):h===13?(a.heavyPair?.step===1?.55:.53):d[1],angle=a.angle,face=Math.abs(Math.cos(angle))>.12?Math.sign(Math.cos(angle)):a.face||1;
  const z={hero:h,angle,face,start:elapsed,at:elapsed+dur*fraction,end:elapsed+dur,pending:true,wide,momentum:h===38&&Math.hypot(a.vx,a.vy)>=180,boosted:h===16&&a.mobBuff>0};
  if(wide){a.b67hSwordRounds--;B61_ACTION.set(a,{kind:'b67hWideCut',at:elapsed,d:[.40,5,-2,.55,0,0,'cut'],angle});}
  if(h===16)a.mobBuff=0;
@@ -8265,8 +8265,8 @@ const B82_BUTTONS=[['touchSkill1','desktopSkill1'],['touchSkill2','desktopSkill2
 function b83cTempo(a,b,kind=mode){if(!a||!b||a.b71Neutral||b.b71Neutral||a.team===b.team||kind!=='ascension'&&!(kind==='practice'&&a.b71Growth&&b.b71Growth))return 1;const low=Math.min(a.level||1,b.level||1),gap=Math.abs((a.level||1)-(b.level||1));return 1+clamp((low-6)/9,0,1)*.14*clamp((7-gap)/5,0,1);}
 function b83bLevelScale(a,b,kind=mode){if(!a||!b||a.b71Neutral||b.b71Neutral||a.team===b.team)return 1;if(kind!=='ascension'&&!(kind==='practice'&&(a.b71Growth||b.b71Growth)))return 1;const gap=clamp((a.level||1)-(b.level||1),-14,14),steps=Math.max(0,Math.abs(gap)-2);const extra=Math.max(0,steps-4);return gap>0?1+Math.min(2.52,steps*.09+extra*extra*.0225):1-Math.min(.652,steps*.025+extra*extra*.0055);}
 // B86a: solo-only approach and ability selection. Existing team combat is unchanged.
-function b86Describe(){const notes=[[42,1,' / 개인전: 견인 사거리 +65, 적중 시 1.3초 둔화.'],[53,0,' / 개인전: 말뚝 지정 거리 275.']];for(const [h,k,n] of notes){SKILL_INFO[h][k]+=n;if(HERO[h].desc!==SKILL_INFO[h])HERO[h].desc[k]+=n;}for(const [h,n] of [[42,' / 개인전: 3초 이동속도 +38%.'],[53,' / 개인전: 2.5초 이동속도 +22%.']])AUX_SKILLS[h][3]+=n;}
-function b86Pursue(a,b,d,reserve){if(mode!=='survival'||![42,53].includes(a.hero)||!b47Live(a)||!b47Live(b)||b.protect>0||a.dash>0||a.knock>0||b493Wait(a)>0||Math.abs(a.y-b.y)>65||!clearLine(a.x,a.y-28,b.x,b.y-28))return false;const h=a.hero;if(h===42&&a.cool[1]<=0&&a.mutations[1]!==2&&d>125&&bodyContact(a.x,a.y-28,b,actionReach(a,1),a.angle))return skill(a,1);if(h===53&&a.cool[0]<=0&&a.mutations[0]!==2&&d>145&&d<=275&&!b56Ready(a,0))return skill(a,0);if(!reserve&&a.mobCD<=0&&d>145&&d<500&&a.hp/maxHP(a)>=.5)return mobility(a,Math.sign(b.x-a.x));return false;}
+function b86Describe(){BASIC_INFO[42]+=' / 개인전: 사거리 145, 타격 발동 단축.';const notes=[[42,1,' / 개인전: 견인 사거리 +65, 견인 강화 및 적중 시 1.3초 둔화. 적중 1회당 2초 이속 +30%, S1 재사용 대기시간 2초 감소.'],[53,0,' / 개인전: 말뚝 지정 거리 275.']];for(const [h,k,n] of notes){SKILL_INFO[h][k]+=n;if(HERO[h].desc!==SKILL_INFO[h])HERO[h].desc[k]+=n;}for(const [h,n] of [[42,' / 개인전: 3초 이동속도 +38%.'],[53,' / 개인전: 2.5초 이동속도 +22%.']])AUX_SKILLS[h][3]+=n;}
+function b86Pursue(a,b,d,reserve){if(mode!=='survival'||![42,45,53].includes(a.hero)||!b47Live(a)||!b47Live(b)||b.protect>0||a.dash>0||a.knock>0||b493Wait(a)>0||Math.abs(a.y-b.y)>65||!clearLine(a.x,a.y-28,b.x,b.y-28))return false;const h=a.hero;if(h===45){const p=b651Companion(a);if(!p&&a.ground&&d>=160&&d<=380&&b54CD(a,4)<=0)return b654Cast(a);if(p&&a.cool[1]<=0&&a.mutations[1]!==2&&bodyContact(p.x,p.y,b,a.mutations[1]===1?155:130)&&clearLine(a.x,a.y-28,p.x,p.y)&&Math.hypot(p.x-a.x,p.y-a.y+28)<=340)return skill(a,1);return false;}if(h===42&&a.cool[1]<=0&&a.mutations[1]!==2&&d>125&&bodyContact(a.x,a.y-28,b,actionReach(a,1),a.angle))return skill(a,1);if(h===53&&a.cool[0]<=0&&a.mutations[0]!==2&&d>145&&d<=275&&!b56Ready(a,0))return skill(a,0);if(!reserve&&a.mobCD<=0&&d>145&&d<500&&a.hp/maxHP(a)>=.5)return mobility(a,Math.sign(b.x-a.x));return false;}
 // B84a-1: provisional solo-only damage calibration; LV1/5/10 anchors.
 const B84_SOLO_DAMAGE=Object.freeze({"8":[0.96,0.94,0.88],"19":[0.94,0.94,0.97],"22":[0.94,0.94,0.94],"35":[1.05,1.05,1.05],"42":[1.06,1.07,1.1],"52":[1.08,1.1,1.08],"53":[1.08,1.1,1.1]});
 function b84SoloDamage(a,b,kind=mode){if(kind!=='survival'||!a||!b||a.b71Neutral||b.b71Neutral||a.team===b.team)return 1;const p=B84_SOLO_DAMAGE[a.hero];if(!p)return 1;const lv=clamp(a.level||1,1,10);return lv<=5?lerp(p[0],p[1],(lv-1)/4):lerp(p[1],p[2],(lv-5)/5);}
