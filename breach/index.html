@@ -347,9 +347,11 @@ function b493Wait(a){
  const dash=a.dash>0&&(a.dashStrike&&a.dashStrike.until>=elapsed||a.dashSlash||a.talonUlt||a.mirageEcho)?a.dash:0;
  const rush=a.b52Rush?Math.max(0,a.b52Rush.until-elapsed):0,sg=a.sgAction?.kind==='dash'?Math.max(0,a.sgAction.until-elapsed):0;return Math.max(a.actionLock||0,combo,dash,rush,sg);
 }
-function b89BasicTempo(a){const solo=mode==='survival';if([3,45,53].includes(a.hero))return solo?.92:.95;if(a.hero===37)return .93;if(solo&&[52,56].includes(a.hero))return .94;return 1;}
+function b89BasicTempo(a){const solo=mode==='survival';if([4,12,51,59].includes(a.hero))return .94;if([3,45,53].includes(a.hero))return solo?.92:.95;if(a.hero===37)return .93;if(solo&&[52,56].includes(a.hero))return .94;return 1;}
 function b493BasicLock(a){return B493_BASIC[a.hero]??.055;}
-function b493SkillLock(a,k){return B493_SKILL[a.hero]?.[k]??RECOVERY[a.hero][k];}
+// B90: only shorten verified ordinary-skill recovery; keep ultimate and active-action gates.
+const B90_RECOVERY=Object.freeze({58:[null,.18],59:[.28,.16],60:[.15,.17],61:[.16,.18],62:[.16,.18],63:[.17,.19]});
+function b493SkillLock(a,k){const base=B493_SKILL[a.hero]?.[k]??RECOVERY[a.hero][k];if(k>=2||a.hero===59&&k===1&&a.mutations[1]===2)return base;return B90_RECOVERY[a.hero]?.[k]??base;}
 function bufferCombatInput(a,k,dir=0,targetId=null,angle=a.angle,point=null){
  if(b66s2Restricted(a,k))return false;
  if(a.hp<=0||a.dead>0||a.eliminated||!Number.isInteger(k)||k<0||(k>=4&&!b54Extra(a,k)))return false;
@@ -7768,7 +7770,7 @@ function b75bState(a){return a.b75b??={runes:0,blood:0,stars:[],open:false,jobs:
 function b75bStars(a){const z=b75bState(a);z.stars=z.stars.filter(p=>p.until>elapsed);return z.stars;}
 function b75bLabel(a){const z=b75bState(a);return a.hero===60?'룬 '+(z.runes&1?'화':'·')+(z.runes&2?'빙':'·'):a.hero===61?'혈정 '+z.blood+'/3':a.hero===62?'천체 '+b75bStars(a).length+'/2':z.open?'철선 전개':'철선 접힘';}
 function b75bFx(a,kind,p,r,angle=0,life=.45){b67dFx(a,kind,p.x,p.y,r,angle,life);}
-function b75bBasic(a){const z=b75bState(a),h=a.hero,c=HERO[h].color;if(h===63){const r=mode==='survival'?(z.open?155:115):z.open?125:92;a.attack=a.attackDur=.34;a.basicArtT=.34;a.actionLock=Math.max(a.actionLock,.18);z.fan={at:elapsed+(mode==='survival'?.10:.15),angle:a.angle,r,n:z.open?24:28,knock:mode==='survival'?20:z.open?35:65};}else if(h===61)b75eBloodBasic(a);else fire(a,a.angle,h===60?19:20,h===62?1050:1150,.52,c,false,{b75bSpell:true});}
+function b75bBasic(a){const z=b75bState(a),h=a.hero,c=HERO[h].color;if(h===63){const r=mode==='survival'?(z.open?155:115):z.open?125:92;a.attack=a.attackDur=.34;a.basicArtT=.34;a.actionLock=Math.max(a.actionLock,.18);z.fan={at:elapsed+(mode==='survival'?.10:.15),angle:a.angle,r,n:z.open?24:28,knock:mode==='survival'?20:z.open?35:65};}else if(h===61)b75eBloodBasic(a);else fire(a,a.angle,h===60?19:20,h===62?1050:1150,h===62?.59:.55,c,false,{b75bSpell:true});}
 function b75bBlood(a){const cost=Math.ceil(maxHP(a)*.045);if(a.hp<=cost+1)return 0;a.hp-=cost;const z=b75bState(a);z.blood=Math.min(3,z.blood+1);return cost;}
 function b75bLeech(a,p,r,n,heal){const list=nearbyAt(a,p.x,p.y,r).filter(b=>clearLine(p.x,p.y,b.x,b.y-28)).map(b=>[b,b.hp]);for(const [b] of list)hit(a,b,n,0,0,p);b654AreaDamage(a,p.x,p.y,r,n);coreArea(a,p.x,p.y,r,n);const dealt=list.reduce((v,[b,hp])=>v+Math.max(0,hp-Math.max(0,b.hp)),0);a.hp=Math.min(maxHP(a),a.hp+Math.min(heal,dealt*.4));b75bFx(a,r===165?'b75cEclipse':'b75cDrain',p,r,0,r===165?.72:.5);return list.some(([b,hp])=>!b.b71Neutral&&b.hp<hp);}
 function b75bQueue(a,p,r,n,slow,delay,kind){b75bState(a).jobs.push({x:p.x,y:p.y,r,n,slow,at:elapsed+delay,kind});b75bFx(a,'b75bWarn',p,r,0,delay);}
