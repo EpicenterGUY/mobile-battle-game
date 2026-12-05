@@ -5882,11 +5882,11 @@ function rlabDraw(canvas,s,p,guides){
    drawActor(a,1,null,p);
    if(guides&&!b133Beast(a)){const pt=(z,col)=>circle(z.x,z.y,2.1,col,'#10202b',.65);pt(m.arms.rear,'#85e4c0');pt(m.arms.front,'#83c9ff');pt(m.tip,'#ffda94');pt({x:m.phys.x-a.x,y:m.phys.y-a.y},'#ff8e92');line(m.tip.x,m.tip.y,m.phys.x-a.x,m.phys.y-a.y,'#ff8e9280',.6);}
   }finally{c.restore();}
-  m.renderAngle=renderRig.angle;m.beast=b133Beast(a);return m;
+  m.renderAngle=renderRig.angle;m.beast=b133Beast(a);m.beastKind=m.beast?b137Pose(a).kind:'';return m;
  });
 }
 function rlabFresh(i,config={}){return {actor:rlabActor(i),time:20,angle:0,action:'idle',stance:'idle',variant:0,speed:'90',quality:0,zoom:1,guides:true,playing:true,phase:0,flipClock:0,...config};}
-function rlabRestart(){const s=ROTATION_LAB;s.actor=rlabActor(Number($('rotationHero').value)||0);s.time=20;s.phase=0;s.flipClock=0;s.actor.angle=s.angle;syncFacing(s.actor);rlabEnvironment(s.time,s.quality,()=>rlabStartAction(s.actor,s));s.dirty=true;}
+function rlabRestart(){const s=ROTATION_LAB;s.actor=rlabActor(Number($('rotationHero').value)||0);for(const opt of $('rotationAction').options)if(opt.value.startsWith('beast'))opt.disabled=s.actor.hero!==64;if(s.actor.hero!==64&&s.action.startsWith('beast')){s.action='idle';$('rotationAction').value='idle';}s.time=20;s.phase=0;s.flipClock=0;s.actor.angle=s.angle;syncFacing(s.actor);rlabEnvironment(s.time,s.quality,()=>rlabStartAction(s.actor,s));s.dirty=true;}
 function rlabOpen(){
  if(running&&!paused)return;
  clearInput();$('rotationHero').innerHTML=HERO.map((h,i)=>'<option value="'+i+'">'+h.ko+' · '+h.name+'</option>').join('');$('rotationHero').value=String(selected);$('menu').hidden=true;$('rotationPanel').hidden=false;rlabRestart();
@@ -5915,7 +5915,7 @@ function b126dActionAudit(j,q){
  const p=rlabAdvance(s,0,false),m=rlabDraw(j.canvas,s,p,false);
  if(!m.finite)throw Error('active pose nonfinite '+q.action+'/'+q.variant);
  j.maxGrip=Math.max(j.maxGrip,m.rear,m.front);
- if(p.b437r?.legs&&(m.rear>1e-5||m.front>1e-5))throw Error('active reconstructed grip '+q.action+'/'+q.variant);
+ if(!m.beast&&p.b437r?.legs&&(m.rear>1e-5||m.front>1e-5))throw Error('active reconstructed grip '+q.action+'/'+q.variant);
 }
 function rlabAuditOne(j){
  const q=b126dAuditCase(j.index,HERO.length);if(q.action){b126dActionAudit(j,q);return;}const ci=Math.floor(j.index/72),i=q.hero,stance=q.stance,angle=q.angle;
@@ -5939,7 +5939,7 @@ function rlabFrame(dt,force=false){
  const s=ROTATION_LAB;if($('rotationPanel').hidden||!s.actor)return;
  if(s.playing||s.dirty||force){try{const p=rlabAdvance(s,s.playing||force?dt:0,s.playing||force);const m=rlabDraw($('rotationCanvas'),s,p,s.guides),deg=Math.round(s.angle*180/Math.PI)%360;
   $('rotationAngle').value=String(deg);$('rotationDegrees').textContent=deg+'°';
-  $('rotationStats').textContent=m.beast?'환수 형태 · '+b137Pose(a).kind+' · 인간형 파지 가이드 숨김':'조준 '+deg+'° · 무기 '+Math.round((m.renderAngle*180/Math.PI+360)%360)+'° · '+(m.depth>.05?'정면':m.depth<-.05?'후면':'측면')+' · 시각/물리 '+m.delta.toFixed(1)+'px · '+(m.protected?'보호 자세':p.b437r?.bridge?'동작 연결':'일반 자세')+' · 초록: 주손 / 파랑: 보조 손 / 노랑: 무기 끝 / 빨강: 물리 총구';
+  $('rotationStats').textContent=m.beast?'환수 형태 · '+m.beastKind+' · 인간형 파지 가이드 숨김':'조준 '+deg+'° · 무기 '+Math.round((m.renderAngle*180/Math.PI+360)%360)+'° · '+(m.depth>.05?'정면':m.depth<-.05?'후면':'측면')+' · 시각/물리 '+m.delta.toFixed(1)+'px · '+(m.protected?'보호 자세':p.b437r?.bridge?'동작 연결':'일반 자세')+' · 초록: 주손 / 파랑: 보조 손 / 노랑: 무기 끝 / 빨강: 물리 총구';
   s.dirty=false;
  }catch(e){s.playing=false;$('rotationPlay').textContent='재생';$('rotationReport').textContent='미리보기 오류: '+String(e);}}
  rlabAuditTick();
