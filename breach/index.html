@@ -1047,7 +1047,13 @@ function heavyOverheadPose(a,override=null){
  return {angle,ux,uy,flip:face,sh:b.sh,ox,oy,recoil:0,load:0,rp:reloadPose(a),point,rear:point(...def.rear),front:point(...def.front),def,body:b,ready:1,hang:0,high:0,blade:true,offAngle:0,bladeQ:q,bladeActive:active,overhead:true,heavyStep:step,hammerContact:contact};
 }
 // Shoulder-relative IK: fixed segment lengths and a consistent mirrored elbow branch.
-function meleeElbow(ax,ay,bx,by,face){const d=Math.hypot(bx-ax,by-ay);if(d<.001)return {x:ax-face*12,y:ay};const l2=12+clamp((d-4)/8,0,1);return joint(ax,ay,bx,by,12,l2,face);}
+function meleeElbow(ax,ay,bx,by,face){
+ const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy),bend=clamp(face,-1,1);
+ // Folded and extended poses use a bounded visual elbow; never displace the grip.
+ if(d<.001)return {x:ax,y:ay+12*bend};
+ const ux=dx/d,uy=dy/d,l1=12,l2=12+clamp((d-4)/8,0,1),along=clamp((l1*l1-l2*l2+d*d)/(2*d),0,d),height=Math.sqrt(Math.max(0,l1*l1-along*along));
+ return {x:ax+ux*along-uy*height*bend,y:ay+uy*along+ux*height*bend};
+}
 // No angle-sign-dependent bend selection: the cross product always has the same local sign.
 function drawMeleeArm(ax,ay,bx,by,face,c,w,a=null){const j=meleeElbow(ax,ay,bx,by,face);stickStroke(ax,ay,j.x,j.y,c,w);stickStroke(j.x,j.y,bx,by,c,w);drawWardrobeArm(a,ax,ay,j,bx,by,w);}
 function bladePose(a,visual=false,override=null){
@@ -3431,7 +3437,7 @@ function b474FreeDepth(a,rig,arms){
 function armPresentation(a,rig){const b=rig.body,face=rig.flip,free=FREE_ARM_HEROES.includes(a.hero),ax=b.lean-(rig.b437r?.yaw??face)*1.5,ay=b.sh;if(b75aMagic(a.hero)){const g=rig.b75e||b75eGeometry(a,b,rig.b437r?.yaw??face);return {front:g.off,rear:g.hand,ax,ay,free:true,assist:0};}if(a.hero===63&&rig.b79aFan)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};const brace=b66h2fBrace(a,rig,ax,ay);if(brace)return brace;const steady=b71bhGunArm(a,rig,ax,ay);if(steady)return steady;if(rig.gauntlet)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};if(rig.b437r?.legs)return {front:rig.front,rear:rig.rear,ax,ay,free:rig.b437r.free,assist:rig.b437r.assist};if(rig.b61Free)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};const art=b474FreeArm(a,rig,ax,ay);if(art)return {...art,rear:rig.rear,ax,ay,free:true};if(rig.b437bFree)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};let front=rig.front,assist=0;if(free){const stride=b.stride,walk=Math.sin(a.walk+Math.PI)*stride,cast=a.castTime>0?Math.sin(Math.PI*clamp(1-a.castTime/a.castDur,0,1)):0,air=a.ground?0:Math.max(0,-b.air)*4;const reach=[14,17,20].includes(a.hero)?cast*.65:0;const gesture=castFreeGesture(a);const relaxed={x:ax+face*(-3+walk*7*(b.loco?b.loco.p[6]:1)*(1-rig.ready*.65)+b.retreat*2+(gesture?gesture.x:reach*13)),y:ay+19-Math.abs(walk)*4-air+(gesture?gesture.y:-reach*10)};assist=a.reload>0?rig.rp.env:0;front={x:lerp(relaxed.x,front.x,assist),y:lerp(relaxed.y,front.y,assist)};const d=Math.hypot(front.x-ax,front.y-ay);if(d>24){front={x:ax+(front.x-ax)*24/d,y:ay+(front.y-ay)*24/d};}}return {front,rear:rig.rear,ax,ay,free,assist};}
 // B71bh: stabilize the non-firing arm without moving the simulation muzzle.
 function b71bhGunArm(a,rig,ax,ay){if(b75aMagic(a.hero)||!(HERO[a.hero]?.ammo>0)||[3,19].includes(a.hero)||rig.gauntlet||rig.blade||a.reload>0||rig.b473Reload||a.knock>0||a.dash>0)return null;const firing=a.flash>0||a.attack>0||a.shot>0||a.hero===59&&!!a.mlShot;if(!firing||a.castTime>0&&a.flash<=0&&a.hero!==59)return null;const yaw=clamp(rig.b437r?.yaw??rig.flip,-1,1);if(rig.def.front)return {front:rig.front,rear:rig.rear,ax,ay,free:false,assist:1};return {front:{x:ax-yaw*4,y:ay+17},rear:rig.rear,ax,ay,free:true,assist:0};}
-function drawFarArm(a,rig,p,far,withHand=true){if(rig.b437r?.legs){b437r2Arm(a,rig,p.ax,p.ay,p.front,far,3.8,p.free&&p.assist<.2,rig.def.front&&!rig.blade?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)&&!p.free?rig.hang:0),rig.def.front?rig.high:0);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);return;}if(rig.overhead||rig.shadeStep!=null||rig.meleeIK){drawMeleeArm(p.ax,p.ay,p.front.x,p.front.y,rig.flip,far,3.8,a);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);return;}drawArm(p.ax,p.ay,p.front.x,p.front.y,rig.flip,far,3.8,p.free&&p.assist<.2,rig.def.front&&!rig.blade?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)&&!p.free?rig.hang:0),rig.def.front?rig.high:0,a);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);}
+function drawFarArm(a,rig,p,far,withHand=true){if(rig.b437r?.legs){b437r2Arm(a,rig,p.ax,p.ay,p.front,far,3.8,p.free&&p.assist<.2,rig.def.front&&!rig.blade?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)&&!p.free?rig.hang:0),rig.def.front?rig.high:0);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);return;}if(rig.overhead||rig.shadeStep!=null||rig.meleeIK){drawMeleeArm(p.ax,p.ay,p.front.x,p.front.y,rig.b123dBend??rig.flip,far,3.8,a);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);return;}drawArm(p.ax,p.ay,p.front.x,p.front.y,rig.flip,far,3.8,p.free&&p.assist<.2,rig.def.front&&!rig.blade?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)&&!p.free?rig.hang:0),rig.def.front?rig.high:0,a);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);}
 function fireBufferDuration(a){return Math.min(.42,Math.max(.22,(a?b493Wait(a):0)+.09,(a?.shot||0)+.06,(a?.reload||0)+.06));}
 // B24: the far arm uses the main body hue with a shallow shadow, not the dark armor accent.
 function rearLimbColor(main,shadow){const a=Number.parseInt(main.slice(1),16),b=Number.parseInt(shadow.slice(1),16);return '#'+[16,8,0].map(n=>Math.round(((a>>n)&255)*.78+((b>>n)&255)*.22).toString(16).padStart(2,'0')).join('');}
@@ -4567,7 +4573,7 @@ function b437r2Arm(a,rig,ax,ay,hand,c,w,free=false,straight=0,high=0){
  const calc=f=>{const j=melee?meleeElbow(ax,ay,hand.x,hand.y,f):armElbow(ax,ay,hand.x,hand.y,f,free);
   if(!melee&&high>0&&!free){j.x=lerp(j.x,ax+f*Math.max(8,(hand.x-ax)*f*.62+2),high);j.y=lerp(j.y,ay+(hand.y-ay)*.43+2,high);}
   if(!melee){j.x=lerp(j.x,ax+(hand.x-ax)*.48,straight);j.y=lerp(j.y,ay+(hand.y-ay)*.48,straight);}return j;};
- const l=calc(-1),r=calc(1),j={x:lerp(l.x,r.x,m),y:lerp(l.y,r.y,m)};
+ const l=calc(-1),r=calc(1),j=melee&&Number.isFinite(rig.b123dBend)?meleeElbow(ax,ay,hand.x,hand.y,rig.b123dBend):{x:lerp(l.x,r.x,m),y:lerp(l.y,r.y,m)};
  stickStroke(ax,ay,j.x,j.y,c,w);stickStroke(j.x,j.y,hand.x,hand.y,c,w);drawWardrobeArm(a,ax,ay,j,hand.x,hand.y,w);
 }
 // B43.7R-3: upright, opaque front/back surfaces on the existing 2.5D rig.
@@ -4764,7 +4770,8 @@ function b437r4Occluders(a,rig,part){
  const T=(x,y)=>({x:b.lean+x*sx*co-(center+(y-center)*sy)*len/18*si,y:b.sh+x*sx*si+(center+(y-center)*sy)*len/18*co});
  // The mask is deliberately inset to avoid cutting outside the drawn opaque garment.
  const torso=[[-w*.78,1],[w*.78,1],[w*.65,7],[waist*.78,12],[waist*.78,15],[-waist*.78,15],[-waist*.78,12],[-w*.65,7]].map(z=>T(...z));
- return {q,torso,head:{x:b.headX,y:b.head,rx:8.1*sil[0]*sx,ry:8.1*sil[1]*sy}};
+ const hp=b123bHeadProfile(WARDROBE[a.hero][1]),rx=(a.hero===58?8.4:hp[0]*.9)*sil[0]*sx,ry=(a.hero===58?9.0:hp[1]*.88)*sil[1]*sy;
+ return {q,torso,head:{x:b.headX,y:b.head-.35*sy,rx,ry}};
 }
 function b437r4Behind(a,rig,part,draw){
  const m=b437r4Occluders(a,rig,part);if(!m){draw();return;}
@@ -4913,17 +4920,31 @@ function b123cGripHand(a,rig,hand,ink,support){
  if(visualDensity<2&&a.hit<=0)line(-.7,-1.2,.8,-1.2,IDENTITIES[a.hero][2],.65);
  }finally{ctx.restore();}
 }
+// B123d: use the action's initial elbow branch throughout a swing, not instantaneous facing.
+const B123D_ELBOW=new WeakMap();
+function b123dBend(a,rig,preview=false){
+ const yaw=clamp(rig.b437r?.yaw??rig.flip,-1,1),melee=rig.overhead||rig.shadeStep!=null||rig.meleeIK;
+ const cast=a.castTime>0&&a.castKind>=0,basic=a.attack>0||a.basicArt&&a.basicArtT>0;
+ const action=cast?'cast:'+a.castKind+':'+(a.castVariant||0):basic?'basic:'+ (a.bladeSequence||0):null;
+ if(!melee||!action){if(!preview)B123D_ELBOW.delete(a);return yaw;}
+ const angle=cast?a.castAngle:a.basicAngle,phase=cast?a.castTime:Math.max(a.attack||0,a.basicArtT||0);
+ const initial=Number.isFinite(angle)&&Math.abs(Math.cos(angle))>.08?Math.sign(Math.cos(angle)):rig.flip||1;
+ if(preview)return initial;
+ const old=B123D_ELBOW.get(a);
+ const bend=old&&old.hero===a.hero&&old.action===action&&phase<=old.phase+.045&&elapsed-old.at<.22?old.bend:initial;
+ B123D_ELBOW.set(a,{hero:a.hero,action,phase,bend,at:elapsed});return bend;
+}
 function b91RearFree(a,rig,arms,paired,linked){return !paired&&!linked&&!arms.b66Brace&&!rig.b473Reload&&a.reload<=0&&arms.free&&arms.assist<.2&&!rig.gauntlet;}
 function drawActor(a,alpha,presentation=null,previewRig=null){
  if(a.dead>0||a.hp<=0)return;if(a.b71Neutral){b71aDraw(a);return;}
  const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],bike=!presentation&&!previewRig&&b652Mounted(a),baseRig=b473ReloadRig(a,previewRig||b437rPose(a,b435ActorPose(a,presentation?combatArtPose(a):b77cPose(a,combatArtPose(a)),presentation),presentation)),rig=bike?b652rSeatRig(a,baseRig):b79aFanRig(a,b75eRig(a,b66d2cRig(a,b66d1dRig(a,b66d1Stance(a,b66dBodyRig(a,baseRig)))))),forge=!presentation&&!previewRig&&b653Frame(a);
- if(a.hero===50)rig.b650Chains=(!presentation&&!previewRig)?b643wGeometry(a,rig,x,y):[];
+ rig.b123dBend=b123dBend(a,rig,!!presentation||!!previewRig);if(a.hero===50)rig.b650Chains=(!presentation&&!previewRig)?b643wGeometry(a,rig,x,y):[];
  const {stride,idle,hip,hipX,sh,head,headX,lean}=rig.body,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face;
  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';if(!presentation&&!previewRig){drawArrival(a);if(!reduceMotion&&a.attack<=0&&a.castTime<=0&&a.flash<=0&&a.ground&&Math.abs(a.vx)<18){const q=clamp((elapsed-a.arrivalAt)/.42,0,1);ctx.translate(0,-Math.sin(Math.PI*q)*MOMENTS[a.hero][3]);}}else if(presentation){ctx.globalAlpha=presentation.opacity??1;ctx.rotate(presentation.tilt||0);}
  ctx.fillStyle='#09111888';ctx.beginPath();ctx.ellipse(0,1,17,3,0,0,TAU);ctx.fill();if(!presentation&&!previewRig)b435LandingCue(a,rig.body);
  function leg(offset,c){const {ax,hip,j,p}=b66d1gLegPose(a,rig,offset,bike);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);if(forge)b653Leg(a,rig,{x:ax,y:hip},j,p,offset===1);}
  if(bike){b652rRider(a,rig,ink,far);}else{drawWardrobeBack(a,rig);drawIdentityBack(a,rig);b66dBack(a,rig);drawB38Kit(a,rig);if(forge)b653Back(a,rig);drawWardrobeHairBack(a,headX,head,rig.flip,rig.b437r?.side??rig.flip);const arms=armPresentation(rig.b437r?.actor||a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];const paired=b66d1dPaired(a),offDepth=paired?b472OffDepth(a,rig):0,farPair=paired&&offDepth>=.999,mainDepth=forge?0:b437r4Occlusion(a,rig,'main'),farMain=mainDepth>=.999,linkedSupport=b66h3bLinked(a,rig,arms,mainDepth,forge),rearFree=b91RearFree(a,rig,arms,paired,linkedSupport),freeNear=!rearFree&&!linkedSupport&&!paired&&!!B474_FREE[a.hero]&&arms.free&&b474FreeDepth(a,rig,arms)<.999;
- const mainArm=()=>{if(rig.b437r?.legs)b437r2Arm(a,rig,lean+rig.b437r.yaw*1.5,sh,rear,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high);else if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);};
+ const mainArm=()=>{if(rig.b437r?.legs)b437r2Arm(a,rig,lean+rig.b437r.yaw*1.5,sh,rear,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high);else if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.b123dBend??rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);};
  const mainUnit=()=>{if(a.hero===58){b437r4Main(a,rig,ink,!!previewRig,true);if(linkedSupport)drawFarArm(a,rig,arms,armInk,false);mainArm();}else{if(linkedSupport)drawFarArm(a,rig,arms,armInk,false);mainArm();b437r4Main(a,rig,ink,!!previewRig,true);}if(!rig.gauntlet)b123cGripHand(a,rig,rear,ink,false);if(linkedSupport)b123cGripHand(a,rig,front,armInk,true);};
  if(farMain){mainUnit();if(!linkedSupport&&!paired&&(!arms.free||rig.b473Reload))circle(front.x,front.y,2.2,armInk,'#14202a',.8);}
  if(farPair)b473OffUnit(a,rig,arms,ink,armInk,!!previewRig);if(rearFree)drawFarArm(a,rig,arms,armInk);leg(1,far);leg(0,ink);if(!farPair&&!paired){if(!rearFree&&!freeNear&&!linkedSupport)drawFarArm(a,rig,arms,armInk,!rig.b473Reload);if(rig.gauntlet&&!rig.b437r)b437r4Off(a,rig,ink,front);}
