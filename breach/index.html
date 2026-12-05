@@ -5249,7 +5249,7 @@ function b144GripRig(a,p){
  const valid=(v,off)=>Math.hypot(v.x-b.lean+(off?1:-1)*yaw*1.5,v.y-b.sh)<=(off?27:25.8);
  let r=p;
  // Never change the transform of an active attack. Only the visible hand contacts may move.
- if(g){const rear=p.point(...g.rear),front=g.front?p.point(...g.front):p.front;if(valid(rear,false)&&(!g.front||valid(front,true))){r={...p,def:{...p.def,rear:g.rear,...(g.front?{front:g.front}:{})},rear,front,b144Grip:true};}}
+ if(g){const rear=p.point(...g.rear),options=g.front?(a.hero===68?[g.front,[18,3],[14,4]]:[g.front]):[null];for(const loc of options){const front=loc?p.point(...loc):p.front;if(valid(rear,false)&&(!loc||valid(front,true))){r={...p,def:{...p.def,rear:g.rear,...(loc?{front:loc}:{})},rear,front,b144Grip:true};break;}}}
  const active=a.flash>0||a.attack>0||a.castTime>0||a.dash>0||a.guard>0||a.basicArt&&a.basicArtT>0||a.mlShot||p.b437r?.bridge||b61Active(a);
  if(active||!a.ground||a.crouch||Math.abs(yaw)<.80||!g&&!r.def.front)return r;
  const view=p.b437r?.view??a.angle,faceAim=Math.abs(Math.cos(view)),w=clamp((faceAim-.78)/.22,0,1)*clamp((Math.abs(yaw)-.80)/.20,0,1);
