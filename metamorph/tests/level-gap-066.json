@@ -1,0 +1,2103 @@
+{
+  "source": "6d6372e6736911e4478ff5b8805afda2d611a194",
+  "summary": {
+    "n": 36,
+    "errors": [],
+    "highLevelWins": 24,
+    "lowLevelWins": 0,
+    "undecided": 0,
+    "sameLevelKO": 10,
+    "gapN": 24,
+    "repeatEqual": true
+  },
+  "rows": [
+    {
+      "config": {
+        "left": [
+          0
+        ],
+        "right": [
+          5
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 8.95000000000006,
+      "firstKO": 8.95000000000006,
+      "rows": [
+        {
+          "char": 0,
+          "name": "카이른",
+          "level": 10,
+          "hp": 1289.0753246753245,
+          "max": 1715,
+          "shield": 0,
+          "damage": 1130.0000000000002,
+          "casts": 4,
+          "hits": 9,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 5,
+          "name": "바스티온",
+          "level": 1,
+          "hp": 0,
+          "max": 1130,
+          "shield": 0,
+          "damage": 425.9246753246755,
+          "casts": 3,
+          "hits": 5,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          5
+        ],
+        "right": [
+          0
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 10.850000000000087,
+      "firstKO": 10.850000000000087,
+      "rows": [
+        {
+          "char": 5,
+          "name": "바스티온",
+          "level": 1,
+          "hp": 0,
+          "max": 1130,
+          "shield": 0,
+          "damage": 484.79512987013004,
+          "casts": 4,
+          "hits": 7,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 0,
+          "name": "카이른",
+          "level": 10,
+          "hp": 1230.2048701298697,
+          "max": 1715,
+          "shield": 0,
+          "damage": 1130,
+          "casts": 5,
+          "hits": 9,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          0
+        ],
+        "right": [
+          5
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 11.450000000000095,
+      "firstKO": 11.450000000000095,
+      "rows": [
+        {
+          "char": 0,
+          "name": "카이른",
+          "level": 1,
+          "hp": 0,
+          "max": 1085,
+          "shield": 0,
+          "damage": 750.8247093023255,
+          "casts": 6,
+          "hits": 10,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 5,
+          "name": "바스티온",
+          "level": 10,
+          "hp": 1009.1752906976748,
+          "max": 1760,
+          "shield": 129.625,
+          "damage": 1085,
+          "casts": 4,
+          "hits": 7,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          5
+        ],
+        "right": [
+          0
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 11.275000000000093,
+      "firstKO": 11.275000000000093,
+      "rows": [
+        {
+          "char": 5,
+          "name": "바스티온",
+          "level": 10,
+          "hp": 1153.9866279069777,
+          "max": 1760,
+          "shield": 129.625,
+          "damage": 1085.0000000000002,
+          "casts": 5,
+          "hits": 7,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 0,
+          "name": "카이른",
+          "level": 1,
+          "hp": 0,
+          "max": 1085,
+          "shield": 0,
+          "damage": 606.0133720930228,
+          "casts": 5,
+          "hits": 9,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          0
+        ],
+        "right": [
+          5
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 19.14999999999998,
+      "firstKO": 19.14999999999998,
+      "rows": [
+        {
+          "char": 0,
+          "name": "카이른",
+          "level": 10,
+          "hp": 240.95779220779195,
+          "max": 1715,
+          "shield": 0,
+          "damage": 1760.0000000000002,
+          "casts": 10,
+          "hits": 18,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 5,
+          "name": "바스티온",
+          "level": 10,
+          "hp": 0,
+          "max": 1760,
+          "shield": 0,
+          "damage": 1474.0422077922078,
+          "casts": 6,
+          "hits": 12,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          5
+        ],
+        "right": [
+          0
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 22.224999999999806,
+      "firstKO": 22.224999999999806,
+      "rows": [
+        {
+          "char": 5,
+          "name": "바스티온",
+          "level": 10,
+          "hp": 54.74883720930272,
+          "max": 1760,
+          "shield": 29.925,
+          "damage": 1715,
+          "casts": 8,
+          "hits": 15,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 0,
+          "name": "카이른",
+          "level": 10,
+          "hp": 0,
+          "max": 1715,
+          "shield": 0,
+          "damage": 1705.2511627906972,
+          "casts": 9,
+          "hits": 19,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          12
+        ],
+        "right": [
+          7
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 21.99999999999982,
+      "firstKO": 21.99999999999982,
+      "rows": [
+        {
+          "char": 12,
+          "name": "세이블",
+          "level": 10,
+          "hp": 420.98157894736875,
+          "max": 1655,
+          "shield": 0,
+          "damage": 1050,
+          "casts": 6,
+          "hits": 10,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 7,
+          "name": "네미아",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 1234.0184210526315,
+          "casts": 9,
+          "hits": 17,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          7
+        ],
+        "right": [
+          12
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 21.99999999999982,
+      "firstKO": 21.99999999999982,
+      "rows": [
+        {
+          "char": 7,
+          "name": "네미아",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 1313.0131578947369,
+          "casts": 9,
+          "hits": 17,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 12,
+          "name": "세이블",
+          "level": 10,
+          "hp": 341.98684210526324,
+          "max": 1655,
+          "shield": 0,
+          "damage": 1049.9999999999998,
+          "casts": 6,
+          "hits": 10,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          12
+        ],
+        "right": [
+          7
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 9.600000000000069,
+      "firstKO": 9.600000000000069,
+      "rows": [
+        {
+          "char": 12,
+          "name": "세이블",
+          "level": 1,
+          "hp": 0,
+          "max": 1025,
+          "shield": 0,
+          "damage": 230.42545966539987,
+          "casts": 3,
+          "hits": 4,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 7,
+          "name": "네미아",
+          "level": 10,
+          "hp": 1449.5745403346002,
+          "max": 1680,
+          "shield": 45.60296052631561,
+          "damage": 1024.9999999999995,
+          "casts": 5,
+          "hits": 7,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          7
+        ],
+        "right": [
+          12
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 10.950000000000088,
+      "firstKO": 10.950000000000088,
+      "rows": [
+        {
+          "char": 7,
+          "name": "네미아",
+          "level": 10,
+          "hp": 1444.1562132935119,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1024.9999999999998,
+          "casts": 5,
+          "hits": 5,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 12,
+          "name": "세이블",
+          "level": 1,
+          "hp": 0,
+          "max": 1025,
+          "shield": 0,
+          "damage": 235.84378670648817,
+          "casts": 3,
+          "hits": 5,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          12
+        ],
+        "right": [
+          7
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 19.34999999999997,
+      "firstKO": 19.34999999999997,
+      "rows": [
+        {
+          "char": 12,
+          "name": "세이블",
+          "level": 10,
+          "hp": 0,
+          "max": 1655,
+          "shield": 0,
+          "damage": 675.1343141671433,
+          "casts": 5,
+          "hits": 7,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 7,
+          "name": "네미아",
+          "level": 10,
+          "hp": 1004.8656858328569,
+          "max": 1680,
+          "shield": 155.92500000000064,
+          "damage": 1654.9999999999998,
+          "casts": 9,
+          "hits": 14,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          7
+        ],
+        "right": [
+          12
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 21.049999999999873,
+      "firstKO": 21.049999999999873,
+      "rows": [
+        {
+          "char": 7,
+          "name": "네미아",
+          "level": 10,
+          "hp": 842.7281654022773,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1655,
+          "casts": 9,
+          "hits": 13,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 12,
+          "name": "세이블",
+          "level": 10,
+          "hp": 0,
+          "max": 1655,
+          "shield": 0,
+          "damage": 837.2718345977227,
+          "casts": 6,
+          "hits": 9,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          2
+        ],
+        "right": [
+          14
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 13.625000000000126,
+      "firstKO": 13.625000000000126,
+      "rows": [
+        {
+          "char": 2,
+          "name": "엘리시아",
+          "level": 10,
+          "hp": 1077.9388157894737,
+          "max": 1680,
+          "shield": 83.12499999999994,
+          "damage": 1075,
+          "casts": 6,
+          "hits": 8,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 14,
+          "name": "라젠",
+          "level": 1,
+          "hp": 0,
+          "max": 1075,
+          "shield": 0,
+          "damage": 919.2611842105265,
+          "casts": 7,
+          "hits": 14,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          14
+        ],
+        "right": [
+          2
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 11.7750000000001,
+      "firstKO": 11.7750000000001,
+      "rows": [
+        {
+          "char": 14,
+          "name": "라젠",
+          "level": 1,
+          "hp": 0,
+          "max": 1075,
+          "shield": 0,
+          "damage": 762.4927631578948,
+          "casts": 6,
+          "hits": 11,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 2,
+          "name": "엘리시아",
+          "level": 10,
+          "hp": 1086.907236842105,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1075,
+          "casts": 5,
+          "hits": 7,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          2
+        ],
+        "right": [
+          14
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 8.700000000000056,
+      "firstKO": 8.700000000000056,
+      "rows": [
+        {
+          "char": 2,
+          "name": "엘리시아",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 349.275657894737,
+          "casts": 5,
+          "hits": 6,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 14,
+          "name": "라젠",
+          "level": 10,
+          "hp": 1355.7243421052633,
+          "max": 1705,
+          "shield": 0,
+          "damage": 1111.5,
+          "casts": 5,
+          "hits": 8,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          14
+        ],
+        "right": [
+          2
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 8.475000000000053,
+      "firstKO": 8.475000000000053,
+      "rows": [
+        {
+          "char": 14,
+          "name": "라젠",
+          "level": 10,
+          "hp": 1333.171710526316,
+          "max": 1705,
+          "shield": 0,
+          "damage": 1111.5,
+          "casts": 5,
+          "hits": 9,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 2,
+          "name": "엘리시아",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 371.8282894736843,
+          "casts": 4,
+          "hits": 7,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          2
+        ],
+        "right": [
+          14
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 21.82499999999983,
+      "firstKO": 21.82499999999983,
+      "rows": [
+        {
+          "char": 2,
+          "name": "엘리시아",
+          "level": 10,
+          "hp": 342.96842105263187,
+          "max": 1680,
+          "shield": 82.44999999999992,
+          "damage": 1705,
+          "casts": 8,
+          "hits": 17,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 14,
+          "name": "라젠",
+          "level": 10,
+          "hp": 0,
+          "max": 1705,
+          "shield": 0,
+          "damage": 1850.1315789473683,
+          "casts": 9,
+          "hits": 18,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          14
+        ],
+        "right": [
+          2
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 25.399999999999626,
+      "firstKO": 25.399999999999626,
+      "rows": [
+        {
+          "char": 14,
+          "name": "라젠",
+          "level": 10,
+          "hp": 212.685328947368,
+          "max": 1705,
+          "shield": 0,
+          "damage": 2125,
+          "casts": 13,
+          "hits": 22,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 2,
+          "name": "엘리시아",
+          "level": 10,
+          "hp": 0,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1492.314671052632,
+          "casts": 10,
+          "hits": 14,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          21
+        ],
+        "right": [
+          24
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 9.875000000000073,
+      "firstKO": 9.875000000000073,
+      "rows": [
+        {
+          "char": 21,
+          "name": "발테온",
+          "level": 10,
+          "hp": 1349.6225806451612,
+          "max": 1740,
+          "shield": 120.3612903225805,
+          "damage": 1050,
+          "casts": 6,
+          "hits": 6,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 24,
+          "name": "아델리아",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 390.37741935483876,
+          "casts": 4,
+          "hits": 6,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          24
+        ],
+        "right": [
+          21
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 10.750000000000085,
+      "firstKO": 10.750000000000085,
+      "rows": [
+        {
+          "char": 24,
+          "name": "아델리아",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 371.0145161290323,
+          "casts": 4,
+          "hits": 8,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 21,
+          "name": "발테온",
+          "level": 10,
+          "hp": 1368.9854838709678,
+          "max": 1740,
+          "shield": 137.9903225806453,
+          "damage": 1050,
+          "casts": 6,
+          "hits": 7,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          21
+        ],
+        "right": [
+          24
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 11.550000000000097,
+      "firstKO": 11.550000000000097,
+      "rows": [
+        {
+          "char": 21,
+          "name": "발테온",
+          "level": 1,
+          "hp": 0,
+          "max": 1110,
+          "shield": 0,
+          "damage": 562.8208223684213,
+          "casts": 6,
+          "hits": 7,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 24,
+          "name": "아델리아",
+          "level": 10,
+          "hp": 1117.179177631579,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1110,
+          "casts": 6,
+          "hits": 7,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          24
+        ],
+        "right": [
+          21
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 12.050000000000104,
+      "firstKO": 12.050000000000104,
+      "rows": [
+        {
+          "char": 24,
+          "name": "아델리아",
+          "level": 10,
+          "hp": 1117.104177631579,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1110,
+          "casts": 6,
+          "hits": 8,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 21,
+          "name": "발테온",
+          "level": 1,
+          "hp": 0,
+          "max": 1110,
+          "shield": 0,
+          "damage": 562.8958223684212,
+          "casts": 6,
+          "hits": 7,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          21
+        ],
+        "right": [
+          24
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 23.074999999999758,
+      "firstKO": 23.074999999999758,
+      "rows": [
+        {
+          "char": 21,
+          "name": "발테온",
+          "level": 10,
+          "hp": 0,
+          "max": 1740,
+          "shield": 0,
+          "damage": 1521.488309210525,
+          "casts": 10,
+          "hits": 13,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 24,
+          "name": "아델리아",
+          "level": 10,
+          "hp": 158.511690789475,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1740.0000000000002,
+          "casts": 10,
+          "hits": 15,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          24
+        ],
+        "right": [
+          21
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 27.6249999999995,
+      "firstKO": 27.6249999999995,
+      "rows": [
+        {
+          "char": 24,
+          "name": "아델리아",
+          "level": 10,
+          "hp": 38.492480263159166,
+          "max": 1680,
+          "shield": 28.358421052632014,
+          "damage": 1740,
+          "casts": 11,
+          "hits": 20,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 21,
+          "name": "발테온",
+          "level": 10,
+          "hp": 0,
+          "max": 1740,
+          "shield": 0,
+          "damage": 1641.5075197368408,
+          "casts": 12,
+          "hits": 15,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          27
+        ],
+        "right": [
+          20
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 19.999999999999932,
+      "firstKO": 19.999999999999932,
+      "rows": [
+        {
+          "char": 27,
+          "name": "이오나",
+          "level": 10,
+          "hp": 1037.9526315789465,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1050.0000000000002,
+          "casts": 9,
+          "hits": 8,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 20,
+          "name": "세레니아",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 642.0473684210534,
+          "casts": 9,
+          "hits": 10,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          20
+        ],
+        "right": [
+          27
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 15.225000000000149,
+      "firstKO": 15.225000000000149,
+      "rows": [
+        {
+          "char": 20,
+          "name": "세레니아",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 300.6671052631584,
+          "casts": 6,
+          "hits": 4,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 27,
+          "name": "이오나",
+          "level": 10,
+          "hp": 1379.3328947368416,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1049.9999999999998,
+          "casts": 7,
+          "hits": 8,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          27
+        ],
+        "right": [
+          20
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 13.500000000000124,
+      "firstKO": 13.500000000000124,
+      "rows": [
+        {
+          "char": 27,
+          "name": "이오나",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 240.35723684210603,
+          "casts": 6,
+          "hits": 5,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 20,
+          "name": "세레니아",
+          "level": 10,
+          "hp": 1439.6427631578936,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1050,
+          "casts": 6,
+          "hits": 8,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          20
+        ],
+        "right": [
+          27
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 22.399999999999796,
+      "firstKO": 22.399999999999796,
+      "rows": [
+        {
+          "char": 20,
+          "name": "세레니아",
+          "level": 10,
+          "hp": 1086.3226973684204,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1050.0000000000002,
+          "casts": 8,
+          "hits": 9,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 27,
+          "name": "이오나",
+          "level": 1,
+          "hp": 0,
+          "max": 1050,
+          "shield": 0,
+          "damage": 593.6773026315794,
+          "casts": 9,
+          "hits": 12,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          27
+        ],
+        "right": [
+          20
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 29.999999999999364,
+      "firstKO": null,
+      "rows": [
+        {
+          "char": 27,
+          "name": "이오나",
+          "level": 10,
+          "hp": 535.7161184210527,
+          "max": 1680,
+          "shield": 13.301315789473318,
+          "damage": 1581.6138157894745,
+          "casts": 12,
+          "hits": 17,
+          "kills": 0,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 20,
+          "name": "세레니아",
+          "level": 10,
+          "hp": 98.38618421052556,
+          "max": 1680,
+          "shield": 42.08026315789459,
+          "damage": 1144.2838815789473,
+          "casts": 11,
+          "hits": 12,
+          "kills": 0,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          20
+        ],
+        "right": [
+          27
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 29.999999999999364,
+      "firstKO": null,
+      "rows": [
+        {
+          "char": 20,
+          "name": "세레니아",
+          "level": 10,
+          "hp": 178.23092105263126,
+          "max": 1680,
+          "shield": 42.08026315789459,
+          "damage": 979.6529605263162,
+          "casts": 11,
+          "hits": 10,
+          "kills": 0,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 27,
+          "name": "이오나",
+          "level": 10,
+          "hp": 700.3470394736836,
+          "max": 1680,
+          "shield": 0,
+          "damage": 1501.769078947369,
+          "casts": 12,
+          "hits": 16,
+          "kills": 0,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          38
+        ],
+        "right": [
+          39
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 10.650000000000084,
+      "firstKO": 10.650000000000084,
+      "rows": [
+        {
+          "char": 38,
+          "name": "폴라릭",
+          "level": 10,
+          "hp": 1203.0095394736836,
+          "max": 1650,
+          "shield": 79.725,
+          "damage": 1065.0000000000002,
+          "casts": 5,
+          "hits": 6,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 39,
+          "name": "루네시스",
+          "level": 1,
+          "hp": 0,
+          "max": 1065,
+          "shield": 0,
+          "damage": 446.990460526316,
+          "casts": 5,
+          "hits": 5,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          39
+        ],
+        "right": [
+          38
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 10.650000000000084,
+      "firstKO": 10.650000000000084,
+      "rows": [
+        {
+          "char": 39,
+          "name": "루네시스",
+          "level": 1,
+          "hp": 0,
+          "max": 1065,
+          "shield": 0,
+          "damage": 520.4023026315791,
+          "casts": 5,
+          "hits": 6,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 38,
+          "name": "폴라릭",
+          "level": 10,
+          "hp": 1129.5976973684205,
+          "max": 1650,
+          "shield": 79.725,
+          "damage": 1065.0000000000002,
+          "casts": 5,
+          "hits": 6,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          38
+        ],
+        "right": [
+          39
+        ],
+        "levelA": 1,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 13.750000000000128,
+      "firstKO": 13.750000000000128,
+      "rows": [
+        {
+          "char": 38,
+          "name": "폴라릭",
+          "level": 1,
+          "hp": 0,
+          "max": 1020,
+          "shield": 0,
+          "damage": 615.7924836601308,
+          "casts": 6,
+          "hits": 7,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 39,
+          "name": "루네시스",
+          "level": 10,
+          "hp": 1079.2075163398692,
+          "max": 1695,
+          "shield": 3.888888888888851,
+          "damage": 1019.9999999999999,
+          "casts": 7,
+          "hits": 5,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          39
+        ],
+        "right": [
+          38
+        ],
+        "levelA": 10,
+        "levelB": 1,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 9.500000000000068,
+      "firstKO": 9.500000000000068,
+      "rows": [
+        {
+          "char": 39,
+          "name": "루네시스",
+          "level": 10,
+          "hp": 1259.9428104575163,
+          "max": 1695,
+          "shield": 0,
+          "damage": 1019.9999999999999,
+          "casts": 5,
+          "hits": 6,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 38,
+          "name": "폴라릭",
+          "level": 1,
+          "hp": 0,
+          "max": 1020,
+          "shield": 0,
+          "damage": 435.0571895424837,
+          "casts": 4,
+          "hits": 5,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          38
+        ],
+        "right": [
+          39
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 21.27499999999986,
+      "firstKO": 21.27499999999986,
+      "rows": [
+        {
+          "char": 38,
+          "name": "폴라릭",
+          "level": 10,
+          "hp": 308.89473684210475,
+          "max": 1650,
+          "shield": 77.99999999999993,
+          "damage": 1694.9999999999998,
+          "casts": 8,
+          "hits": 12,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 39,
+          "name": "루네시스",
+          "level": 10,
+          "hp": 0,
+          "max": 1695,
+          "shield": 0,
+          "damage": 1341.1052631578953,
+          "casts": 9,
+          "hits": 8,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "left": [
+          39
+        ],
+        "right": [
+          38
+        ],
+        "levelA": 10,
+        "levelB": 10,
+        "seconds": 30,
+        "seed": 11
+      },
+      "elapsed": 21.499999999999847,
+      "firstKO": 21.499999999999847,
+      "rows": [
+        {
+          "char": 39,
+          "name": "루네시스",
+          "level": 10,
+          "hp": 0,
+          "max": 1695,
+          "shield": 0,
+          "damage": 1463.6006578947374,
+          "casts": 9,
+          "hits": 10,
+          "kills": 0,
+          "alive": false,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        },
+        {
+          "char": 38,
+          "name": "폴라릭",
+          "level": 10,
+          "hp": 186.3993421052625,
+          "max": 1650,
+          "shield": 78.29999999999994,
+          "damage": 1694.9999999999998,
+          "casts": 9,
+          "hits": 12,
+          "kills": 1,
+          "alive": true,
+          "support": {
+            "heal": 0,
+            "shield": 0,
+            "prevent": 0,
+            "links": 0,
+            "boost": 0
+          }
+        }
+      ]
+    }
+  ]
+}
