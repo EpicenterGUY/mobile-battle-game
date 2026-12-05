@@ -1,0 +1,487 @@
+{
+  "before": [
+    {
+      "lv": 8,
+      "comp": [
+        [
+          35,
+          44,
+          52
+        ],
+        [
+          55,
+          56,
+          34
+        ]
+      ],
+      "flip": 0,
+      "damage": 4543,
+      "healing": 1999,
+      "kills": 5,
+      "proc": 7
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          35,
+          44,
+          52
+        ],
+        [
+          55,
+          56,
+          34
+        ]
+      ],
+      "flip": 1,
+      "damage": 5496,
+      "healing": 3014,
+      "kills": 1,
+      "proc": 29
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          54,
+          2,
+          48
+        ],
+        [
+          40,
+          29,
+          12
+        ]
+      ],
+      "flip": 0,
+      "damage": 5202,
+      "healing": 2735,
+      "kills": 2,
+      "proc": 19
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          54,
+          2,
+          48
+        ],
+        [
+          40,
+          29,
+          12
+        ]
+      ],
+      "flip": 1,
+      "damage": 4011,
+      "healing": 1308,
+      "kills": 3,
+      "proc": 8
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          35,
+          56,
+          55
+        ],
+        [
+          13,
+          44,
+          34
+        ]
+      ],
+      "flip": 0,
+      "damage": 2236,
+      "healing": 666,
+      "kills": 3,
+      "proc": 9
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          35,
+          56,
+          55
+        ],
+        [
+          13,
+          44,
+          34
+        ]
+      ],
+      "flip": 1,
+      "damage": 1907,
+      "healing": 339,
+      "kills": 3,
+      "proc": 7
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          35,
+          44,
+          52
+        ],
+        [
+          55,
+          56,
+          34
+        ]
+      ],
+      "flip": 0,
+      "damage": 935,
+      "healing": 525,
+      "kills": 0,
+      "proc": 7
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          35,
+          44,
+          52
+        ],
+        [
+          55,
+          56,
+          34
+        ]
+      ],
+      "flip": 1,
+      "damage": 2104,
+      "healing": 1070,
+      "kills": 0,
+      "proc": 11
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          54,
+          2,
+          48
+        ],
+        [
+          40,
+          29,
+          12
+        ]
+      ],
+      "flip": 0,
+      "damage": 5655,
+      "healing": 2696,
+      "kills": 2,
+      "proc": 22
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          54,
+          2,
+          48
+        ],
+        [
+          40,
+          29,
+          12
+        ]
+      ],
+      "flip": 1,
+      "damage": 2565,
+      "healing": 1648,
+      "kills": 0,
+      "proc": 9
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          35,
+          56,
+          55
+        ],
+        [
+          13,
+          44,
+          34
+        ]
+      ],
+      "flip": 0,
+      "damage": 2568,
+      "healing": 579,
+      "kills": 3,
+      "proc": 9
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          35,
+          56,
+          55
+        ],
+        [
+          13,
+          44,
+          34
+        ]
+      ],
+      "flip": 1,
+      "damage": 2681,
+      "healing": 759,
+      "kills": 3,
+      "proc": 8
+    }
+  ],
+  "after": [
+    {
+      "lv": 8,
+      "comp": [
+        [
+          35,
+          44,
+          52
+        ],
+        [
+          55,
+          56,
+          34
+        ]
+      ],
+      "flip": 0,
+      "damage": 4543,
+      "healing": 1999,
+      "kills": 5,
+      "proc": 7
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          35,
+          44,
+          52
+        ],
+        [
+          55,
+          56,
+          34
+        ]
+      ],
+      "flip": 1,
+      "damage": 4001,
+      "healing": 2400,
+      "kills": 0,
+      "proc": 25
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          54,
+          2,
+          48
+        ],
+        [
+          40,
+          29,
+          12
+        ]
+      ],
+      "flip": 0,
+      "damage": 4393,
+      "healing": 1864,
+      "kills": 2,
+      "proc": 14
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          54,
+          2,
+          48
+        ],
+        [
+          40,
+          29,
+          12
+        ]
+      ],
+      "flip": 1,
+      "damage": 4011,
+      "healing": 1308,
+      "kills": 3,
+      "proc": 8
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          35,
+          56,
+          55
+        ],
+        [
+          13,
+          44,
+          34
+        ]
+      ],
+      "flip": 0,
+      "damage": 2236,
+      "healing": 666,
+      "kills": 3,
+      "proc": 9
+    },
+    {
+      "lv": 8,
+      "comp": [
+        [
+          35,
+          56,
+          55
+        ],
+        [
+          13,
+          44,
+          34
+        ]
+      ],
+      "flip": 1,
+      "damage": 1907,
+      "healing": 339,
+      "kills": 3,
+      "proc": 7
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          35,
+          44,
+          52
+        ],
+        [
+          55,
+          56,
+          34
+        ]
+      ],
+      "flip": 0,
+      "damage": 935,
+      "healing": 525,
+      "kills": 0,
+      "proc": 7
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          35,
+          44,
+          52
+        ],
+        [
+          55,
+          56,
+          34
+        ]
+      ],
+      "flip": 1,
+      "damage": 5015,
+      "healing": 2801,
+      "kills": 2,
+      "proc": 16
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          54,
+          2,
+          48
+        ],
+        [
+          40,
+          29,
+          12
+        ]
+      ],
+      "flip": 0,
+      "damage": 1872,
+      "healing": 1161,
+      "kills": 0,
+      "proc": 9
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          54,
+          2,
+          48
+        ],
+        [
+          40,
+          29,
+          12
+        ]
+      ],
+      "flip": 1,
+      "damage": 3154,
+      "healing": 1693,
+      "kills": 1,
+      "proc": 14
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          35,
+          56,
+          55
+        ],
+        [
+          13,
+          44,
+          34
+        ]
+      ],
+      "flip": 0,
+      "damage": 2568,
+      "healing": 579,
+      "kills": 3,
+      "proc": 9
+    },
+    {
+      "lv": 15,
+      "comp": [
+        [
+          35,
+          56,
+          55
+        ],
+        [
+          13,
+          44,
+          34
+        ]
+      ],
+      "flip": 1,
+      "damage": 2681,
+      "healing": 759,
+      "kills": 3,
+      "proc": 8
+    }
+  ],
+  "conditions": "60s flat 120Hz 3v3 fixed growth, profile 0 with deliberate medrefund and asc_medic gear on healers, objective orders disabled, ult starts 0, 3 compositions mirrored per level; equipment injected, not purchased; counts reset at death."
+}
