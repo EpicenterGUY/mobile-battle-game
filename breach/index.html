@@ -3537,7 +3537,7 @@ function b474FreeDepth(a,rig,arms){
  const act=a.castTime>0||a.attack>0||a.basicArtT>0||a.flash>0;
  return act?1-bladeEase(clamp((reach-4)/13,0,1))*(.35+.65*bladeEase(clamp((d+.3),0,1))):1;
 }
-function armPresentation(a,rig){if(rig.b162Arms)return rig.b162Arms;const b=rig.body,face=rig.flip,free=FREE_ARM_HEROES.includes(a.hero),ax=b.lean-(rig.b437r?.yaw??face)*1.5,ay=b.sh;if((rig.b144Grip||a.hero===68)&&rig.def.front)return {front:rig.front,rear:rig.rear,ax,ay,free:false,assist:1};if(b75aMagic(a.hero)){const g=rig.b75e||b75eGeometry(a,b,rig.b437r?.yaw??face);return {front:g.off,rear:g.hand,ax,ay,free:true,assist:0};}if(a.hero===63&&rig.b79aFan)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};const brace=b66h2fBrace(a,rig,ax,ay);if(brace)return brace;const steady=b71bhGunArm(a,rig,ax,ay);if(steady)return steady;if(rig.gauntlet)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};if(rig.b437r?.legs)return {front:rig.front,rear:rig.rear,ax,ay,free:rig.b437r.free,assist:rig.b437r.assist};if(rig.b61Free)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};const art=b474FreeArm(a,rig,ax,ay);if(art)return {...art,rear:rig.rear,ax,ay,free:true};if(rig.b437bFree)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};let front=rig.front,assist=0;if(free){const stride=b.stride,walk=Math.sin(a.walk+Math.PI)*stride,cast=a.castTime>0?Math.sin(Math.PI*clamp(1-a.castTime/a.castDur,0,1)):0,air=a.ground?0:Math.max(0,-b.air)*4;const reach=[14,17,20].includes(a.hero)?cast*.65:0;const gesture=castFreeGesture(a);const relaxed={x:ax+face*(-3+walk*7*(b.loco?b.loco.p[6]:1)*(1-rig.ready*.65)+b.retreat*2+(gesture?gesture.x:reach*13)),y:ay+19-Math.abs(walk)*4-air+(gesture?gesture.y:-reach*10)};assist=a.reload>0?rig.rp.env:0;front={x:lerp(relaxed.x,front.x,assist),y:lerp(relaxed.y,front.y,assist)};const d=Math.hypot(front.x-ax,front.y-ay);if(d>24){front={x:ax+(front.x-ax)*24/d,y:ay+(front.y-ay)*24/d};}}return {front,rear:rig.rear,ax,ay,free,assist};}
+function armPresentation(a,rig){if(rig.b162Arms)return rig.b162Arms;const b=rig.body,face=rig.flip,free=FREE_ARM_HEROES.includes(a.hero),ax=b.lean-(rig.b437r?.yaw??face)*1.5,ay=b.sh;if(rig.b163Free)return {front:rig.b163Free,rear:rig.rear,ax,ay,free:true,assist:0};if((rig.b144Grip||a.hero===68)&&rig.def.front)return {front:rig.front,rear:rig.rear,ax,ay,free:false,assist:1};if(b75aMagic(a.hero)){const g=rig.b75e||b75eGeometry(a,b,rig.b437r?.yaw??face);return {front:g.off,rear:g.hand,ax,ay,free:true,assist:0};}if(a.hero===63&&rig.b79aFan)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};const brace=b66h2fBrace(a,rig,ax,ay);if(brace)return brace;const steady=b71bhGunArm(a,rig,ax,ay);if(steady)return steady;if(rig.gauntlet)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};if(rig.b437r?.legs)return {front:rig.front,rear:rig.rear,ax,ay,free:rig.b437r.free,assist:rig.b437r.assist};if(rig.b61Free)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};const art=b474FreeArm(a,rig,ax,ay);if(art)return {...art,rear:rig.rear,ax,ay,free:true};if(rig.b437bFree)return {front:rig.front,rear:rig.rear,ax,ay,free:true,assist:0};let front=rig.front,assist=0;if(free){const stride=b.stride,walk=Math.sin(a.walk+Math.PI)*stride,cast=a.castTime>0?Math.sin(Math.PI*clamp(1-a.castTime/a.castDur,0,1)):0,air=a.ground?0:Math.max(0,-b.air)*4;const reach=[14,17,20].includes(a.hero)?cast*.65:0;const gesture=castFreeGesture(a);const relaxed={x:ax+face*(-3+walk*7*(b.loco?b.loco.p[6]:1)*(1-rig.ready*.65)+b.retreat*2+(gesture?gesture.x:reach*13)),y:ay+19-Math.abs(walk)*4-air+(gesture?gesture.y:-reach*10)};assist=a.reload>0?rig.rp.env:0;front={x:lerp(relaxed.x,front.x,assist),y:lerp(relaxed.y,front.y,assist)};const d=Math.hypot(front.x-ax,front.y-ay);if(d>24){front={x:ax+(front.x-ax)*24/d,y:ay+(front.y-ay)*24/d};}}return {front,rear:rig.rear,ax,ay,free,assist};}
 // B71bh: stabilize the non-firing arm without moving the simulation muzzle.
 function b71bhGunArm(a,rig,ax,ay){if(b75aMagic(a.hero)||!(HERO[a.hero]?.ammo>0)||[3,19].includes(a.hero)||rig.gauntlet||rig.blade||a.reload>0||rig.b473Reload||a.knock>0||a.dash>0)return null;const firing=a.flash>0||a.attack>0||a.shot>0||a.hero===59&&!!a.mlShot;if(!firing||a.castTime>0&&a.flash<=0&&a.hero!==59)return null;const yaw=clamp(rig.b437r?.yaw??rig.flip,-1,1);if(rig.def.front)return {front:rig.front,rear:rig.rear,ax,ay,free:false,assist:1};return {front:{x:ax-yaw*4,y:ay+17},rear:rig.rear,ax,ay,free:true,assist:0};}
 function drawFarArm(a,rig,p,far,withHand=true){if(a.hero===38){let hand=p.front;if(p.free){const d=Math.hypot(hand.x-p.ax,hand.y-p.ay),k=Math.min(1,B161_REACH/Math.max(d,1e-8));hand={x:p.ax+(hand.x-p.ax)*k,y:p.ay+(hand.y-p.ay)*k};}b161Limb(a,rig,p.ax,p.ay,hand,far,3.8,true);if(p.free&&withHand)circle(hand.x,hand.y,2.2,far,'#14202a',.8);return;}if((!p.free||p.b66Brace)&&(b144GunLimb(a,rig,p.ax,p.ay,p.front,far,3.8,true)||b145HeldLimb(a,rig,p.ax,p.ay,p.front,far,3.8,true)))return;if(rig.b437r?.legs){b437r2Arm(a,rig,p.ax,p.ay,p.front,far,3.8,p.free&&p.assist<.2,rig.def.front&&!rig.blade?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)&&!p.free?rig.hang:0),rig.def.front?rig.high:0);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);return;}if(rig.overhead||rig.shadeStep!=null||rig.meleeIK){drawMeleeArm(p.ax,p.ay,p.front.x,p.front.y,rig.b123dBend??rig.flip,far,3.8,a);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);return;}drawArm(p.ax,p.ay,p.front.x,p.front.y,rig.flip,far,3.8,p.free&&p.assist<.2,rig.def.front&&!rig.blade?clamp((rig.uy-.5)/.5,0,1):(![3,5,6].includes(a.hero)&&!p.free?rig.hang:0),rig.def.front?rig.high:0,a);if(p.free&&withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);}
@@ -5496,7 +5496,7 @@ function b162CommonRig(a,p){
  if(Math.hypot(v.x,v.y)>1e-7){
   if(firing){
    // Preserve the actual launch frame; move shoulder/head presentation rather than the muzzle.
-   const dx=-v.x,dy=-v.y,body={...b,lean:b.lean+dx,sh:b.sh+dy,headX:b.headX+dx,head:b.head+dy};
+   const dx=-v.x,dy=-v.y,body={...b,lean:b.lean+dx,sh:b.sh+dy,headX:b.headX+dx,head:b.head+dy,hipX:b.hipX+dx*.38,hip:b.hip+dy*.32};
    q={...p,body,sh:body.sh,b162BodyShift:{x:dx,y:dy}};sh1=move(primary,dx,dy);sh2=move(secondary,dx,dy);
   }else{
    const frame=p.b437r,bridge=frame?.ribbonMap,g=p.b75e;
@@ -5516,15 +5516,15 @@ function b162ReachError(p,arms){
 }
 // B163: free-hand anticipation and recovery for the two mobility reworks.
 function b163CastRig(a,p){
- if(![31,57].includes(a.hero)||reduceMotion||a.reload>0||a.knock>0||p.def.front||p.gauntlet)return p;
+ if(![31,57].includes(a.hero)||reduceMotion||a.reload>0||a.knock>0||p.def.front&&!p.gauntlet)return p;
  const active=a.castTime>0&&a.castDur>0,base=a.basicArt&&a.basicArtT>0;
  if(!active&&!base)return p;
  const q=clamp(active?1-a.castTime/a.castDur:1-a.basicArtT/Math.max(.01,BASIC_STYLE[a.hero][0]),0,1);
- const k=active?a.castKind:-1,weight=Math.sin(Math.PI*q),yaw=p.b437r?.yaw??p.flip,b=p.body;
+ const k=active?a.castKind:-1,weight=q<.28?bladeEase(q/.28):q<.58?1:1-bladeEase((q-.58)/.42),yaw=p.b437r?.yaw??p.flip,b=p.body;
  const track=a.hero===31?(k===0?[-5,-19]:k===2?[-13,-10]:[11,1]):(k===0?[10,-12]:k===2?[-10,-16]:[10,3]);
  const h={x:b.lean-yaw*1.5+yaw*track[0],y:b.sh+track[1]};
  const front={x:lerp(p.front.x,h.x,weight),y:lerp(p.front.y,h.y,weight)};
- return {...p,front,...(p.b75e?{b75e:{...p.b75e,off:front}}:{})};
+ return {...p,front,b163Free:front,...(p.b75e?{b75e:{...p.b75e,off:front}}:{})};
 }
 function b141RenderRig(a,baseRig){return b162CommonRig(a,b163CastRig(a,b161InertiaRig(a,b160GripRig(a,b148RecoveryRig(a,b147Contact(a,b144GripRig(a,b124bUpper(a,b79aFanRig(a,b75eRig(a,b66d2cRig(a,b66d1dRig(a,b66d1Stance(a,b66dBodyRig(a,baseRig))))))))))))));}
 function drawActor(a,alpha,presentation=null,previewRig=null){
@@ -10102,6 +10102,7 @@ AUX_SKILLS[31][3]='반경 100 자신·아군 1.7초 수호 및 2초 가속 12%.'
 SKILL_INFO[57][0]='위치 지정 임시 발판 6초, 양 팀 이용 가능, 탄환 통과. 아군과 자신은 발판마다 1회 점프 속도 +35%(강화 +45%, 대체 +22%).';
 SKILL_INFO[57][2]+=' 아군과 자신은 궁극기 발판마다 1회 점프 속도 +45%(초월 +55%).';
 PASSIVES[57][1]+=' 발판 도약은 아군 전용, 대상당 발판별 1회.';
+MUTATIONS[31][0][1]='자신 상승 속도 880, 상승 지원 +40%.';MUTATIONS[57][0][1]='발판 폭 155, 아군 점프 속도 +45%.';ALT_MUTATIONS[57][0][1]='좁은 발판 9초, 아군 점프 속도 +22%.';ASCEND[57][1]='발판 10초, 설치 파동 피해 42, 아군 점프 속도 +55%.';
 for(const h of [31,57])HERO[h].desc=SKILL_INFO[h].slice();
 B124D_SUMMARY[31][0]='자신을 띄우고 출발점에 아군 도약 기류를 남깁니다. 아군은 점프를 눌러 높은 곳으로 이동합니다.';
 B124D_SUMMARY[31][1]='공격과 동시에 지정 위치에 강한 상승기류를 만듭니다. 기압이 많을수록 도약도 강해집니다.';
