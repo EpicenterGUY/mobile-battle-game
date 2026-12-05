@@ -9,9 +9,13 @@
     "ammo": {
       "base": 6,
       "cap": 8,
-      "loaded": 7,
+      "loaded": 8,
       "duration": 0.9106598984771576,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.60666666666662,
+        4.60666666666662
+      ]
     },
     "finite": true
   },
@@ -35,9 +39,13 @@
     "ammo": {
       "base": 12,
       "cap": 14,
-      "loaded": 13,
+      "loaded": 14,
       "duration": 0.770558375634518,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.748333333333294,
+        4.748333333333294
+      ]
     },
     "finite": true
   },
@@ -51,9 +59,13 @@
     "ammo": {
       "base": 9,
       "cap": 11,
-      "loaded": 10,
+      "loaded": 11,
       "duration": 0.9106598984771576,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.60666666666662,
+        4.60666666666662
+      ]
     },
     "finite": true
   },
@@ -67,9 +79,13 @@
     "ammo": {
       "base": 5,
       "cap": 7,
-      "loaded": 6,
+      "loaded": 7,
       "duration": 1.1558375634517766,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.364999999999942,
+        4.364999999999942
+      ]
     },
     "finite": true
   },
@@ -113,9 +129,13 @@
     "ammo": {
       "base": 18,
       "cap": 20,
-      "loaded": 19,
+      "loaded": 20,
       "duration": 0.9863147208121829,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.5316666666666165,
+        4.5316666666666165
+      ]
     },
     "finite": true
   },
@@ -129,9 +149,13 @@
     "ammo": {
       "base": 10,
       "cap": 12,
-      "loaded": 11,
+      "loaded": 12,
       "duration": 0.8406091370558376,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.681666666666624,
+        4.681666666666624
+      ]
     },
     "finite": true
   },
@@ -147,7 +171,11 @@
       "cap": 22,
       "loaded": 22,
       "duration": 1.1908629441624365,
-      "valid": true
+      "valid": true,
+      "cool": [
+        4.331666666666607,
+        4.331666666666607
+      ]
     },
     "finite": true
   },
@@ -161,9 +189,13 @@
     "ammo": {
       "base": 8,
       "cap": 10,
-      "loaded": 9,
+      "loaded": 10,
       "duration": 0.8756345177664975,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.639999999999955,
+        4.639999999999955
+      ]
     },
     "finite": true
   },
@@ -177,9 +209,13 @@
     "ammo": {
       "base": 4,
       "cap": 5,
-      "loaded": 4,
+      "loaded": 5,
       "duration": 1.2609137055837565,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.256666666666603,
+        4.256666666666603
+      ]
     },
     "finite": true
   },
@@ -253,9 +289,13 @@
     "ammo": {
       "base": 24,
       "cap": 26,
-      "loaded": 25,
+      "loaded": 26,
       "duration": 1.0157360406091371,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.506666666666615,
+        4.506666666666615
+      ]
     },
     "finite": true
   },
@@ -279,9 +319,13 @@
     "ammo": {
       "base": 5,
       "cap": 7,
-      "loaded": 6,
+      "loaded": 7,
       "duration": 1.1558375634517766,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.364999999999942,
+        4.364999999999942
+      ]
     },
     "finite": true
   },
@@ -315,9 +359,13 @@
     "ammo": {
       "base": 10,
       "cap": 12,
-      "loaded": 11,
+      "loaded": 12,
       "duration": 0.9456852791878173,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.573333333333285,
+        4.573333333333285
+      ]
     },
     "finite": true
   },
@@ -361,9 +409,13 @@
     "ammo": {
       "base": 8,
       "cap": 10,
-      "loaded": 9,
+      "loaded": 10,
       "duration": 1.050761421319797,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.464999999999947,
+        4.464999999999947
+      ]
     },
     "finite": true
   },
@@ -387,9 +439,13 @@
     "ammo": {
       "base": 4,
       "cap": 5,
-      "loaded": 4,
+      "loaded": 5,
       "duration": 1.1558375634517766,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.364999999999942,
+        4.364999999999942
+      ]
     },
     "finite": true
   },
@@ -433,9 +489,13 @@
     "ammo": {
       "base": 7,
       "cap": 9,
-      "loaded": 8,
+      "loaded": 9,
       "duration": 1.0157360406091371,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.506666666666615,
+        4.506666666666615
+      ]
     },
     "finite": true
   },
@@ -469,9 +529,13 @@
     "ammo": {
       "base": 5,
       "cap": 7,
-      "loaded": 6,
+      "loaded": 7,
       "duration": 1.050761421319797,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.464999999999947,
+        4.464999999999947
+      ]
     },
     "finite": true
   },
@@ -495,9 +559,13 @@
     "ammo": {
       "base": 9,
       "cap": 11,
-      "loaded": 10,
+      "loaded": 11,
       "duration": 1.050761421319797,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.464999999999947,
+        4.464999999999947
+      ]
     },
     "finite": true
   },
@@ -541,9 +609,13 @@
     "ammo": {
       "base": 6,
       "cap": 8,
-      "loaded": 7,
+      "loaded": 8,
       "duration": 1.0857868020304569,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.431666666666612,
+        4.431666666666612
+      ]
     },
     "finite": true
   },
@@ -572,8 +644,8 @@
     "ok": true,
     "cd0": 4.921875,
     "other": 4.0325,
-    "aux": false,
-    "auxCD": 0,
+    "aux": true,
+    "auxCD": 7.734375,
     "ammo": null,
     "finite": true
   },
@@ -587,9 +659,13 @@
     "ammo": {
       "base": 6,
       "cap": 8,
-      "loaded": 7,
+      "loaded": 8,
       "duration": 0.9807106598984773,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.53999999999995,
+        4.53999999999995
+      ]
     },
     "finite": true
   },
@@ -633,9 +709,13 @@
     "ammo": {
       "base": 5,
       "cap": 7,
-      "loaded": 6,
+      "loaded": 7,
       "duration": 1.1558375634517766,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.364999999999942,
+        4.364999999999942
+      ]
     },
     "finite": true
   },
@@ -679,9 +759,13 @@
     "ammo": {
       "base": 10,
       "cap": 12,
-      "loaded": 11,
+      "loaded": 12,
       "duration": 0.9807106598984773,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.53999999999995,
+        4.53999999999995
+      ]
     },
     "finite": true
   },
@@ -710,8 +794,8 @@
     "ok": true,
     "cd0": 4.921875,
     "other": 4.0325,
-    "aux": false,
-    "auxCD": 0,
+    "aux": true,
+    "auxCD": 6.328125,
     "ammo": null,
     "finite": true
   },
@@ -725,9 +809,13 @@
     "ammo": {
       "base": 4,
       "cap": 5,
-      "loaded": 4,
+      "loaded": 5,
       "duration": 1.471065989847716,
-      "valid": false
+      "valid": true,
+      "cool": [
+        4.048333333333259,
+        4.048333333333259
+      ]
     },
     "finite": true
   },
