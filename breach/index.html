@@ -5473,7 +5473,7 @@ function b162ClampHand(sh,h,R=B162_REACH){
 }
 function b162Joint(ax,ay,h,preferred){
  const dx=h.x-ax,dy=h.y-ay,d=Math.hypot(dx,dy);
- if(d<1e-7){const px=preferred.x-ax,py=preferred.y-ay,n=Math.hypot(px,py)||1;return {x:ax+(px||0)/n*12,y:ay+(py||0)/n*12};}
+ if(d<1e-7){const px=preferred.x-ax,py=preferred.y-ay,n=Math.hypot(px,py);return n>1e-8?{x:ax+px/n*12,y:ay+py/n*12}:{x:ax,y:ay+12};}
  const ux=dx/d,uy=dy/d,sign=((preferred.x-ax)*(-uy)+(preferred.y-ay)*ux)<0?-1:1;
  const along=d<1?d*.5:(144-169+d*d)/(2*d),height=Math.sqrt(Math.max(0,144-along*along));
  return {x:ax+ux*along-uy*height*sign,y:ay+uy*along+ux*height*sign};
@@ -5491,7 +5491,7 @@ function b162CommonRig(a,p){
  const dual=firing&&a.hero===19;
  const centers=[{x:primary.x-ar.rear.x,y:primary.y-ar.rear.y}];
  if(shared||dual)centers.push({x:secondary.x-ar.front.x,y:secondary.y-ar.front.y});
- const v=b161Shift(centers,B162_REACH),move=(h,dx=v.x,dy=v.y)=>({x:h.x+dx,y:h.y+dy});
+ let v=b161Shift(centers,B162_REACH);const impossible=centers.length===2&&Math.hypot(centers[0].x-centers[1].x,centers[0].y-centers[1].y)>2*B162_REACH;if(impossible)v=b161Shift([centers[0]],B162_REACH);const move=(h,dx=v.x,dy=v.y)=>({x:h.x+dx,y:h.y+dy});
  let q=p,rear=ar.rear,front=ar.front,sh1=primary,sh2=secondary;
  if(Math.hypot(v.x,v.y)>1e-7){
   if(firing){
@@ -5506,7 +5506,7 @@ function b162CommonRig(a,p){
     ...(frame?{b437r:{...frame,ribbonMap:z=>move(bridge?bridge(z):z)}}:{})};
   }
  }
- if(!shared&&!dual)front=b162ClampHand(sh2,front);
+ if(!shared&&!dual||impossible){front=b162ClampHand(sh2,front);if(impossible)q={...q,b162UnreachableSupport:true};}
  if(q.b75e)q={...q,b75e:{...q.b75e,off:front}};
  return {...q,rear,front,b162Arms:{...ar,rear,front,ax:sh2.x,ay:sh2.y},b162Shoulders:[sh1,sh2]};
 }
@@ -6268,7 +6268,7 @@ function rlabMetrics(a,p){
  const ar=armPresentation(p.b437r?.actor||a,p),r=p.def.rear,tip=p.point(p.def.tip),phys=muzzle(a),grip=p.point(a.hero===15?(p.bowNock??r[0]):r[0],a.hero===15?0:r[1]);
  const rear=Math.hypot(grip.x-ar.rear.x,grip.y-ar.rear.y),f=p.def.front&&!ar.free&&!p.b473Reload?p.point(...p.def.front):null,front=f?Math.hypot(f.x-ar.front.x,f.y-ar.front.y):0;
  const values=[p.angle,tip.x,tip.y,p.rear.x,p.rear.y,ar.front.x,ar.front.y,phys.x,phys.y,rear,front,p.body.head,p.body.hip];
- const physical=weaponPose(a),offDelta=a.hero===19?Math.hypot(ar.front.x+p.ux*18-physical.front.x-physical.ux*18,ar.front.y+p.uy*18-physical.front.y-physical.uy*18):0;const m={finite:values.every(Number.isFinite)&&Number.isFinite(offDelta),rear,front,tip,phys,arms:ar,delta:Math.hypot(tip.x-(phys.x-a.x),tip.y-(phys.y-a.y)),offDelta,depth:b437r3Depth(p),protected:b437r2Protected(a,p)};m.kind=b437qaLabKind(a,p,m);m.handleError=b160GripError(a,p,ar);m.reachError=b162ReachError(p,ar);return m;
+ const physical=weaponPose(a),offDelta=a.hero===19?Math.hypot(ar.front.x+p.ux*18-physical.front.x-physical.ux*18,ar.front.y+p.uy*18-physical.front.y-physical.uy*18):0;const m={finite:values.every(Number.isFinite)&&Number.isFinite(offDelta),rear,front,tip,phys,arms:ar,delta:Math.hypot(tip.x-(phys.x-a.x),tip.y-(phys.y-a.y)),offDelta,depth:b437r3Depth(p),protected:b437r2Protected(a,p)};m.kind=b437qaLabKind(a,p,m);m.handleError=b160GripError(a,p,ar);m.reachError=b162ReachError(p,ar);m.unreachableSupport=!!p.b162UnreachableSupport;return m;
 }
 function rlabDraw(canvas,s,p,guides){
  return rlabEnvironment(s.time,s.quality,()=>{
@@ -6311,7 +6311,7 @@ function b126dActionAudit(j,q){
  const a=s.actor;
  rlabEnvironment(s.time,s.quality,()=>{a.angle=q.angle;syncFacing(a);rlabStartAction(a,s);a.castTime*=1-q.phase;a.attack*=1-q.phase;a.basicArtT*=1-q.phase;});
  const p=rlabAdvance(s,0,false),m=rlabDraw(j.canvas,s,p,false);
- if(!m.finite)throw Error('active pose nonfinite '+q.action+'/'+q.variant);if(m.handleError>1e-5)throw Error('painted handle contact '+q.action+'/'+q.variant);if(m.reachError>1e-5)throw Error('arm reach '+q.action+'/'+q.variant);
+ if(!m.finite)throw Error('active pose nonfinite '+q.action+'/'+q.variant);if(m.handleError>1e-5)throw Error('painted handle contact '+q.action+'/'+q.variant);if(m.reachError>1e-5||m.unreachableSupport)throw Error('arm reach '+q.action+'/'+q.variant);
  j.maxGrip=Math.max(j.maxGrip,m.rear,m.front);
  if(!m.beast&&p.b437r?.legs&&(m.rear>1e-5||m.front>1e-5))throw Error('active reconstructed grip '+q.action+'/'+q.variant);
 }
@@ -6319,7 +6319,7 @@ function rlabAuditOne(j){
  const q=b126dAuditCase(j.index,HERO.length);if(q.action){b126dActionAudit(j,q);return;}const ci=Math.floor(j.index/72),i=q.hero,stance=q.stance,angle=q.angle;
  if(ci!==j.case){j.case=ci;j.state=rlabFresh(i,{stance,speed:'0',zoom:1,quality:0,guides:false});}
  const s=j.state;s.angle=angle;const p=rlabAdvance(s,1/60,false),m=rlabDraw(j.canvas,s,p,false);
- if(!m.finite)throw Error('nonfinite pose');if(m.handleError>1e-5)throw Error('painted handle contact');if(m.reachError>1e-5)throw Error('arm reach');
+ if(!m.finite)throw Error('nonfinite pose');if(m.handleError>1e-5)throw Error('painted handle contact');if(m.reachError>1e-5||m.unreachableSupport)throw Error('arm reach');
  j.maxDelta=Math.max(j.maxDelta,m.delta);j.maxGrip=Math.max(j.maxGrip,m.rear,m.front);
  // Legacy active poses can have non-rigid off-hand offsets; only judge reconstructed rigs.
  if(p.b437r?.legs&&(m.rear>1e-5||m.front>1e-5))throw Error('reconstructed grip');
