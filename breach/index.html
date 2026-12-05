@@ -4952,10 +4952,38 @@ function b123dBend(a,rig,preview=false){
  const bend=old&&old.hero===a.hero&&old.action===action&&phase<=old.phase+.045&&elapsed-old.at<.22?old.bend:initial;
  B123D_ELBOW.set(a,{hero:a.hero,action,phase,bend,at:elapsed});return bend;
 }
+// B124b: upper-body anticipation and recovery with immutable weapon/grip anchors.
+const B124B_UPPER=Object.freeze({
+ brace:[1.65,.85,.9,.24,.54],sweep:[2.65,1.25,1.5,.30,.56],
+ cast:[1.35,.8,1.2,.32,.57],thrust:[2.7,1.0,.9,.24,.48],
+ snap:[1.65,.65,1.0,.17,.42],slam:[2.4,1.8,1.7,.36,.62],
+ draw:[1.9,.75,.7,.40,.65]
+});
+function b124bUpper(a,p){
+ if(reduceMotion||a.reload>0||a.flash>0||a.knock>0||a.dash>0||a.guard>0||a.mlShot||p.hammerContact>.01||p.b61Contact||p.b437r?.bridge||b652Mounted(a)||b653Frame(a))return p;
+ const shot=a.b122cVisualShot,age=shot?elapsed-shot.at:Infinity;if(age>=0&&age<=.075)return p;
+ const release=a.b76aRelease,ra=release?elapsed-release.at:Infinity;if(ra>=0&&ra<.20)return p;
+ const cast=a.castTime>0&&a.castKind>=0&&a.castDur>0,basic=a.attack>0||a.basicArt&&a.basicArtT>0;
+ if(!cast&&!basic)return p;
+ const t=cast?a.castTime:a.attack>0?a.attack:a.basicArtT,dur=cast?a.castDur:a.attack>0?(a.attackDur||BASIC_STYLE[a.hero][0]):BASIC_STYLE[a.hero][0],q=clamp(1-t/Math.max(.001,dur),0,1);
+ const [step,lift,kind]=b124aStepProfile(a,p),[wind,press,rise,load,contact]=B124B_UPPER[kind],f=clamp(p.b437r?.yaw??p.flip,-1,1);
+ const anticipation=Math.sin(Math.PI*clamp(q/contact,0,1)),strike=Math.sin(Math.PI*clamp((q-load)/(1-load),0,1)),scale=cast?(a.castKind===2?1.20:a.castKind===1?1.08:.90):1;
+ const amp=clamp(step/2.4,.55,1.45)*scale,back=kind==='brace'||kind==='draw',slam=kind==='slam';
+ const dx=f*amp*(-wind*anticipation+(back?-press:press)*strike),dy=amp*((slam?rise:rise*.42)*strike-rise*anticipation*.65),b=p.body;
+ const arms=armPresentation(p.b437r?.actor||a,p),reach=(h,x,y)=>Math.hypot(h.x-x,h.y-y),rear0=reach(arms.rear,b.lean+f*1.5,b.sh),front0=reach(arms.front,b.lean-f*1.5,b.sh);
+ const clearance=(x,y)=>pointSegmentDistance(x,y,p.ox,p.oy,p.ux*p.def.tip,p.uy*p.def.tip),head0=clearance(b.headX,b.head);
+ for(const w of [1,.75,.5,.25]){
+  const x=dx*w,y=dy*w,lean=b.lean+x,sh=b.sh+y,headX=b.headX+x*.72,head=b.head+y*.65;
+  if(reach(arms.rear,lean+f*1.5,sh)>Math.max(25.8,rear0)+.001||reach(arms.front,lean-f*1.5,sh)>Math.max(26.8,front0)+.001)continue;
+  if(clearance(headX,head)<Math.min(10,head0)-.001||b.hip-sh<6||b.hip-sh>23)continue;
+  return {...p,sh,body:{...b,lean,sh,headX,head,idle:false},b124b:{kind,q,x,y}};
+ }
+ return p;
+}
 function b91RearFree(a,rig,arms,paired,linked){return !paired&&!linked&&!arms.b66Brace&&!rig.b473Reload&&a.reload<=0&&arms.free&&arms.assist<.2&&!rig.gauntlet;}
 function drawActor(a,alpha,presentation=null,previewRig=null){
  if(a.dead>0||a.hp<=0)return;if(a.b71Neutral){b71aDraw(a);return;}
- const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],bike=!presentation&&!previewRig&&b652Mounted(a),baseRig=b473ReloadRig(a,previewRig||b437rPose(a,b435ActorPose(a,presentation?combatArtPose(a):b77cPose(a,combatArtPose(a)),presentation),presentation)),rig=bike?b652rSeatRig(a,baseRig):b79aFanRig(a,b75eRig(a,b66d2cRig(a,b66d1dRig(a,b66d1Stance(a,b66dBodyRig(a,baseRig)))))),forge=!presentation&&!previewRig&&b653Frame(a);
+ const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],bike=!presentation&&!previewRig&&b652Mounted(a),baseRig=b473ReloadRig(a,previewRig||b437rPose(a,b435ActorPose(a,presentation?combatArtPose(a):b77cPose(a,combatArtPose(a)),presentation),presentation)),rig=bike?b652rSeatRig(a,baseRig):b124bUpper(a,b79aFanRig(a,b75eRig(a,b66d2cRig(a,b66d1dRig(a,b66d1Stance(a,b66dBodyRig(a,baseRig))))))),forge=!presentation&&!previewRig&&b653Frame(a);
  rig.b123dBend=b123dBend(a,rig,!!presentation||!!previewRig);if(a.hero===50)rig.b650Chains=(!presentation&&!previewRig)?b643wGeometry(a,rig,x,y):[];
  const {stride,idle,hip,hipX,sh,head,headX,lean}=rig.body,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face;
  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';if(!presentation&&!previewRig){drawArrival(a);if(!reduceMotion&&a.attack<=0&&a.castTime<=0&&a.flash<=0&&a.ground&&Math.abs(a.vx)<18){const q=clamp((elapsed-a.arrivalAt)/.42,0,1);ctx.translate(0,-Math.sin(Math.PI*q)*MOMENTS[a.hero][3]);}}else if(presentation){ctx.globalAlpha=presentation.opacity??1;ctx.rotate(presentation.tilt||0);}
