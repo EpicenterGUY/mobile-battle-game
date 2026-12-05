@@ -7872,7 +7872,7 @@ function b66qa3CounterEcho(f){
  followArt(a,'qaColossusEcho',f.x,f.y,f.r,0);
 }
 function b66qa3Bloom(a,o,n,v){
- const seed=mode==='survival'&&(a.b78Seeds||[]).some(z=>z.b===a&&z.life===a.lifeStart&&z.until>elapsed);if(seed)b78BloomSpend(a,o,180,v);
+ const seed=mode==='survival'&&(a.b78Seeds||[]).some(z=>z.b===a&&z.life===a.lifeStart&&z.until>elapsed)&&b78BloomSpend(a,o,180,v)>0;
  area(a,180,22+(seed?10:0),{heal:12+n*3+(b100Team(a)?5:0)});
  if(v)tenthWard(a,o,180,2);
  const f=reworkField(a,'qaBloomHeal',o,180,0,.6,0,0,8+n*3);f.follow=true;
@@ -8023,7 +8023,7 @@ HERO[32].desc[2]+=' · 반경150→135→120(초월 추가150), 첫 파동 아�
 HERO[35].desc[2]+=' · 초월 후속 충격은 반경160 엄폐 피해20 추가.';
 HERO[36].desc[2]+=' · 시전 직전 체력40% 이하 최저 체력비 아군 1명 수호 3.2초.';HERO[36].desc[2]+=" 개인전에서는 시전 직전 체력 40% 이하인 자신도 위급 대상 수호 3.2초 적용 가능(범위 내).";if(SKILL_INFO[36][2]!==HERO[36].desc[2])SKILL_INFO[36][2]+=" 개인전에서는 시전 직전 체력 40% 이하인 자신도 위급 대상 수호 3.2초 적용 가능(범위 내).";
 HERO[45].desc[2]+=' · 초월 후속파는 시전 시 유효 소환체(없으면 자신) 위치에 고정, 견인90.';
-HERO[52].desc[0]+=" · 개인전: 회복할 대상이 없으면 피해 18 및 둔화 0.65초, 실제 자기 회복 시 전하 획득 및 구난 숙련 진행.";if(SKILL_INFO[52][0]!==HERO[52].desc[0])SKILL_INFO[52][0]+=" · 개인전: 회복할 대상이 없으면 피해 18 및 둔화 0.65초, 실제 자기 회복 시 전하 획득 및 구난 숙련 진행.";
+HERO[52].desc[0]+=" · 개인전: 회복과 피해 18 및 둔화 1.1초를 함께 적용. 실제 자기 회복 시 구난 숙련 진행.";if(SKILL_INFO[52][0]!==HERO[52].desc[0])SKILL_INFO[52][0]+=" · 개인전: 회복과 피해 18 및 둔화 1.1초를 함께 적용. 실제 자기 회복 시 구난 숙련 진행.";
 HERO[52].desc[2]+=' · 후속 구호 직전 체력35% 이하 실제 치유 대상 강인함 1.5초.';
 for(const [h,k] of [[27,0],[27,2],[32,2],[35,2],[36,2],[45,2],[52,2]])SKILL_INFO[h][k]=HERO[h].desc[k];
 
@@ -9147,5 +9147,5 @@ for(const d of MODULES)if(d.proc?.action==='ward'||['supportWard','criticalWard'
  }
 
 // B125e: solo support mechanics; team coefficients remain unchanged.
-for(const [h,k,n] of [[44,0,' / 개인전 일반·강화 SHIFT로 사선 내 적 영웅 실제 피해 시 자신에게 꽃씨 1개(5초, 갱신).'],[44,2,' / 개인전 자기 꽃씨 소비 시 원시 피해 +10 및 수호 1.3초(초월 1.8초).'],[52,0,' / 개인전 일반·강화: 회복과 피해18 파동을 동시에 적용, 실제 회복 또는 적 영웅 피해 시 포자 1회.'],[52,2,' / 개인전 첫 파동 원시 피해 28 및 둔화 0.75초.'],[56,1,' / 개인전 자신의 유효 계약 미정산 피해의 40%(내림, 최대8)를 정산 파동 원시 피해에 추가.']]){SKILL_INFO[h][k]+=n;HERO[h].desc=SKILL_INFO[h].slice();if(IDENTITY_REWORK[h])IDENTITY_REWORK[h].info=SKILL_INFO[h].slice();}
+for(const [h,k,n] of [[44,0,' / 개인전 일반·강화 SHIFT로 사선 내 적 영웅 실제 피해 시 자신에게 꽃씨 1개(5초, 갱신).'],[44,2,' / 개인전 자기 꽃씨 소비 시 원시 피해 +10 및 수호 1.3초(초월 1.8초).'],[52,0,' / 개인전 일반·강화: 회복과 피해18 파동을 동시에 적용, 실제 회복 또는 적 영웅 피해 시 전하 1회.'],[52,2,' / 개인전 첫 파동 원시 피해 28 및 둔화 0.75초.'],[56,1,' / 개인전 자신의 유효 계약 미정산 피해의 40%(내림, 최대8)를 정산 파동 원시 피해에 추가.']]){SKILL_INFO[h][k]+=n;HERO[h].desc=SKILL_INFO[h].slice();if(IDENTITY_REWORK[h])IDENTITY_REWORK[h].info=SKILL_INFO[h].slice();}
 </script><div id="b124gTip" class="b124gTip" role="tooltip" hidden><strong id="b124gTipName"></strong><div id="b124gTipBody"></div></div></body></html>
