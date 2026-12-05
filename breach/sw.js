@@ -1,6 +1,6 @@
 'use strict';
-const BUILD='B124c';
-const CACHE='breach-offline-v242-'+BUILD.toLowerCase();
+const BUILD='B124d';
+const CACHE='breach-offline-v243-'+BUILD.toLowerCase();
 const SCOPE=new URL(self.registration.scope);
 const urls=['./','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg'].map(p=>new URL(p,SCOPE).href);
 const isGame=u=>u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)&&['','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg'].includes(u.pathname.slice(SCOPE.pathname.length));
