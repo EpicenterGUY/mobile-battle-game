@@ -1,0 +1,291 @@
+{
+  "build": "ba72ef18544242a2badb70865f11305b6c7d785a",
+  "hz": 120,
+  "seconds": 6,
+  "selection": "64 adjacent unique pairs, including 0/63, mirrored",
+  "stages": [
+    {
+      "mode": "survival",
+      "level": 1,
+      "matches": 128,
+      "zeroDamage": [
+        [
+          40,
+          39,
+          0,
+          0,
+          202
+        ]
+      ],
+      "ko": 0,
+      "damage": 37268
+    },
+    {
+      "mode": "survival",
+      "level": 5,
+      "matches": 128,
+      "zeroDamage": [
+        [
+          39,
+          40,
+          1,
+          288,
+          0
+        ]
+      ],
+      "ko": 6,
+      "damage": 50378
+    },
+    {
+      "mode": "survival",
+      "level": 10,
+      "matches": 128,
+      "zeroDamage": [],
+      "ko": 10,
+      "damage": 58885
+    },
+    {
+      "mode": "ascension",
+      "level": 15,
+      "matches": 128,
+      "zeroDamage": [
+        [
+          13,
+          12,
+          0,
+          0,
+          38
+        ],
+        [
+          34,
+          35,
+          1,
+          440,
+          0
+        ],
+        [
+          35,
+          34,
+          0,
+          0,
+          353
+        ],
+        [
+          56,
+          55,
+          0,
+          0,
+          385
+        ]
+      ],
+      "ko": 27,
+      "damage": 66187
+    }
+  ],
+  "extended": {
+    "seconds": 15,
+    "cases": [
+      {
+        "kind": "survival",
+        "lv": 1,
+        "heroes": [
+          "스위치백",
+          "콜로서스"
+        ],
+        "rows": [
+          [
+            39,
+            40,
+            1,
+            421,
+            33,
+            0,
+            0,
+            1000,
+            49,
+            0,
+            0
+          ],
+          [
+            40,
+            39,
+            0,
+            0,
+            425,
+            0,
+            0,
+            0,
+            1000,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "survival",
+        "lv": 5,
+        "heroes": [
+          "스위치백",
+          "콜로서스"
+        ],
+        "rows": [
+          [
+            39,
+            40,
+            1,
+            472,
+            0,
+            0,
+            0,
+            1000,
+            0,
+            0,
+            1
+          ],
+          [
+            40,
+            39,
+            0,
+            29,
+            489,
+            0,
+            0,
+            0,
+            1000,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "ascension",
+        "lv": 15,
+        "heroes": [
+          "밴티지",
+          "그레이븐"
+        ],
+        "rows": [
+          [
+            12,
+            13,
+            1,
+            559,
+            99,
+            1,
+            0,
+            822,
+            0,
+            0,
+            1
+          ],
+          [
+            13,
+            12,
+            0.5,
+            0,
+            38,
+            0,
+            0,
+            1000,
+            1000,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "ascension",
+        "lv": 15,
+        "heroes": [
+          "캘리버",
+          "텍톤"
+        ],
+        "rows": [
+          [
+            34,
+            35,
+            1,
+            516,
+            0,
+            1,
+            0,
+            1000,
+            0,
+            0,
+            1
+          ],
+          [
+            35,
+            34,
+            0,
+            0,
+            353,
+            0,
+            1,
+            435,
+            1000,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "ascension",
+        "lv": 15,
+        "heroes": [
+          "인터셉트",
+          "에스크로"
+        ],
+        "rows": [
+          [
+            55,
+            56,
+            1,
+            508,
+            154,
+            0,
+            1,
+            631,
+            0,
+            0,
+            1
+          ],
+          [
+            56,
+            55,
+            0,
+            0,
+            453,
+            1,
+            1,
+            0,
+            1000,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "extraCast": {
+    "heroes": [
+      2,
+      12,
+      46,
+      50,
+      51,
+      52,
+      53
+    ],
+    "before": [
+      4,
+      5
+    ],
+    "after": [
+      3.65,
+      4.65
+    ],
+    "ownCooldownUnchanged": true
+  },
+  "limitations": "Flat terrain, frozen growth, profile 0, 1v1 even for ascension. Candidate tested before title-only build label change. Not all pairs, team modes, real browser or all gear/mutations."
+}
