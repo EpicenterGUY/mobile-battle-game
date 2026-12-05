@@ -1,0 +1,774 @@
+[
+  {
+    "i": 0,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 5.9765625,
+    "ammo": {
+      "base": 6,
+      "cap": 8,
+      "loaded": 7,
+      "duration": 0.9106598984771576,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 1,
+    "ok": true,
+    "cd0": 3.515625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 2,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": {
+      "base": 12,
+      "cap": 14,
+      "loaded": 13,
+      "duration": 0.770558375634518,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 3,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": {
+      "base": 9,
+      "cap": 11,
+      "loaded": 10,
+      "duration": 0.9106598984771576,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 4,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": {
+      "base": 5,
+      "cap": 7,
+      "loaded": 6,
+      "duration": 1.1558375634517766,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 5,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 6,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 5.2734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 7,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 8,
+    "ok": true,
+    "cd0": 7.03125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": {
+      "base": 18,
+      "cap": 20,
+      "loaded": 19,
+      "duration": 0.9863147208121829,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 9,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 5.2734375,
+    "ammo": {
+      "base": 10,
+      "cap": 12,
+      "loaded": 11,
+      "duration": 0.8406091370558376,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 10,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": {
+      "base": 20,
+      "cap": 22,
+      "loaded": 22,
+      "duration": 1.1908629441624365,
+      "valid": true
+    },
+    "finite": true
+  },
+  {
+    "i": 11,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 5.9765625,
+    "ammo": {
+      "base": 8,
+      "cap": 10,
+      "loaded": 9,
+      "duration": 0.8756345177664975,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 12,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 9.140625,
+    "ammo": {
+      "base": 4,
+      "cap": 5,
+      "loaded": 4,
+      "duration": 1.2609137055837565,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 13,
+    "ok": true,
+    "cd0": 4.5703125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 14,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 15,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 5.625,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 16,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 17,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 18,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 5.625,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 19,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": {
+      "base": 24,
+      "cap": 26,
+      "loaded": 25,
+      "duration": 1.0157360406091371,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 20,
+    "ok": true,
+    "cd0": 6.328125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 21,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": {
+      "base": 5,
+      "cap": 7,
+      "loaded": 6,
+      "duration": 1.1558375634517766,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 22,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 5.625,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 23,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 24,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": {
+      "base": 10,
+      "cap": 12,
+      "loaded": 11,
+      "duration": 0.9456852791878173,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 25,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 26,
+    "ok": true,
+    "cd0": 4.5703125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 27,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 28,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 6.328125,
+    "ammo": {
+      "base": 8,
+      "cap": 10,
+      "loaded": 9,
+      "duration": 1.050761421319797,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 29,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 30,
+    "ok": true,
+    "cd0": 5.2734375,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": {
+      "base": 4,
+      "cap": 5,
+      "loaded": 4,
+      "duration": 1.1558375634517766,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 31,
+    "ok": true,
+    "cd0": 4.5703125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 32,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 33,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 34,
+    "ok": true,
+    "cd0": 4.5703125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": {
+      "base": 7,
+      "cap": 9,
+      "loaded": 8,
+      "duration": 1.0157360406091371,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 35,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 36,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 37,
+    "ok": true,
+    "cd0": 5.2734375,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": {
+      "base": 5,
+      "cap": 7,
+      "loaded": 6,
+      "duration": 1.050761421319797,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 38,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 39,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": {
+      "base": 9,
+      "cap": 11,
+      "loaded": 10,
+      "duration": 1.050761421319797,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 40,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 41,
+    "ok": true,
+    "cd0": 4.5703125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 42,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 43,
+    "ok": true,
+    "cd0": 4.5703125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": {
+      "base": 6,
+      "cap": 8,
+      "loaded": 7,
+      "duration": 1.0857868020304569,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 44,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 45,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 46,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": false,
+    "auxCD": 0,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 47,
+    "ok": true,
+    "cd0": 4.5703125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": {
+      "base": 6,
+      "cap": 8,
+      "loaded": 7,
+      "duration": 0.9807106598984773,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 48,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 49,
+    "ok": true,
+    "cd0": 4.5703125,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 50,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 51,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": {
+      "base": 5,
+      "cap": 7,
+      "loaded": 6,
+      "duration": 1.1558375634517766,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 52,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 53,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 9.140625,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 54,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 55,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": {
+      "base": 10,
+      "cap": 12,
+      "loaded": 11,
+      "duration": 0.9807106598984773,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 56,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 57,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 58,
+    "ok": true,
+    "cd0": 4.921875,
+    "other": 4.0325,
+    "aux": false,
+    "auxCD": 0,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 59,
+    "ok": true,
+    "cd0": 5.625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 8.4375,
+    "ammo": {
+      "base": 4,
+      "cap": 5,
+      "loaded": 4,
+      "duration": 1.471065989847716,
+      "valid": false
+    },
+    "finite": true
+  },
+  {
+    "i": 60,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 61,
+    "ok": true,
+    "cd0": 4.21875,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.734375,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 62,
+    "ok": true,
+    "cd0": 3.515625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 7.03125,
+    "ammo": null,
+    "finite": true
+  },
+  {
+    "i": 63,
+    "ok": true,
+    "cd0": 3.515625,
+    "other": 4.0325,
+    "aux": true,
+    "auxCD": 6.328125,
+    "ammo": null,
+    "finite": true
+  }
+]
