@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='B136';
+const BUILD='B137';
 const CACHE='breach-offline-v273-'+BUILD.toLowerCase();
 const SCOPE=new URL(self.registration.scope);
 const urls=['./','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg'].map(p=>new URL(p,SCOPE).href);
