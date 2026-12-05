@@ -7903,7 +7903,7 @@ function b75eWeapon(a,p,c){const g=p.b75e||b75eGeometry(a,p.body,p.b437r?.yaw??p
  }finally{ctx.restore();}}
 function b75eBloodBasic(a){
  syncFacing(a);const end=orbAimPoint(a,230),o={x:a.x,y:a.y-28};b76aRelease(a,Math.atan2(end.y-o.y,end.x-o.x));
- const p=b79aBloodPoint(a,o,muzzle(a),end);if(!p)return;a.b122cBloodAim={at:elapsed,angle:Math.atan2(p.point.y-p.from.y,p.point.x-p.from.x)};
+ const grip=b75eGeometry(a,weaponPose(a).body,a.face||1).hand;a.b122cBloodAim={at:elapsed,angle:Math.atan2(end.y-a.y-grip.y,end.x-a.x-grip.x)};const p=b79aBloodPoint(a,o,muzzle(a),end);if(!p)return;
  b79aTrace(a,p.from,p.point,'b79aBloodTrace',.34);pulseAt(a,p.point.x,p.point.y,36,21);b88ContactCue(a,p.point.x,p.point.y,36,0,Math.PI);b75bFx(a,'b79aBloodImpact',p.point,36,0,.44);
 }
 // End B75e.
