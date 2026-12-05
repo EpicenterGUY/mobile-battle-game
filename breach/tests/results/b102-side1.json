@@ -1,0 +1,1841 @@
+{
+  "source": "3efed40c3bdcb5c0a6eefdb4ded3c222cc12943d",
+  "rows": [
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "center",
+      "lv": 1,
+      "side": 1,
+      "first": 0.3,
+      "damageTicks": 158,
+      "checkpoints": [
+        [
+          2,
+          0,
+          495,
+          487
+        ],
+        [
+          11.7,
+          0,
+          782,
+          821
+        ],
+        [
+          18.7,
+          0,
+          1034,
+          1043
+        ]
+      ],
+      "damage": 189,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "cover",
+      "lv": 1,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 153,
+      "checkpoints": [
+        [
+          -4.6,
+          0,
+          560,
+          561
+        ],
+        [
+          -3,
+          0,
+          906,
+          990
+        ],
+        [
+          -19.2,
+          0,
+          1005,
+          1183
+        ]
+      ],
+      "damage": 198,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "height",
+      "lv": 1,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "center",
+      "lv": 1,
+      "side": 1,
+      "first": 0.4,
+      "damageTicks": 161,
+      "checkpoints": [
+        [
+          14.4,
+          0,
+          477,
+          258
+        ],
+        [
+          -8.4,
+          0,
+          870,
+          746
+        ],
+        [
+          -14.3,
+          0,
+          1042,
+          960
+        ]
+      ],
+      "damage": 180,
+      "heal": 195,
+      "block": 47,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "cover",
+      "lv": 1,
+      "side": 1,
+      "first": 0.55,
+      "damageTicks": 119,
+      "checkpoints": [
+        [
+          -29,
+          0,
+          455,
+          647
+        ],
+        [
+          2.8,
+          -1,
+          587,
+          781
+        ],
+        [
+          4.7,
+          -1,
+          784,
+          979
+        ]
+      ],
+      "damage": 211,
+      "heal": 53,
+      "block": 38,
+      "deaths": 1,
+      "ult": 0
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "height",
+      "lv": 1,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "center",
+      "lv": 1,
+      "side": 1,
+      "first": 0.05,
+      "damageTicks": 125,
+      "checkpoints": [
+        [
+          -3.7,
+          0,
+          622,
+          650
+        ],
+        [
+          3.1,
+          0,
+          887,
+          877
+        ],
+        [
+          12.5,
+          0,
+          968,
+          894
+        ]
+      ],
+      "damage": 153,
+      "heal": 0,
+      "block": 0,
+      "deaths": 1,
+      "ult": 0
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "cover",
+      "lv": 1,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 124,
+      "checkpoints": [
+        [
+          0.1,
+          0,
+          602,
+          518
+        ],
+        [
+          -17.5,
+          0,
+          835,
+          778
+        ],
+        [
+          -26.6,
+          -1,
+          907,
+          987
+        ]
+      ],
+      "damage": 215,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "height",
+      "lv": 1,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "center",
+      "lv": 1,
+      "side": 1,
+      "first": 0.15,
+      "damageTicks": 87,
+      "checkpoints": [
+        [
+          -3.5,
+          0,
+          528,
+          549
+        ],
+        [
+          -3.6,
+          0,
+          663,
+          713
+        ],
+        [
+          -8.3,
+          0,
+          663,
+          713
+        ]
+      ],
+      "damage": 159,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "cover",
+      "lv": 1,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 129,
+      "checkpoints": [
+        [
+          -10.1,
+          0,
+          416,
+          577
+        ],
+        [
+          -4,
+          0,
+          529,
+          643
+        ],
+        [
+          -12.2,
+          0,
+          938,
+          1074
+        ]
+      ],
+      "damage": 177,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "height",
+      "lv": 1,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "center",
+      "lv": 1,
+      "side": 1,
+      "first": 0.4,
+      "damageTicks": 143,
+      "checkpoints": [
+        [
+          -10,
+          0,
+          375,
+          329
+        ],
+        [
+          -26,
+          0,
+          613,
+          594
+        ],
+        [
+          -27.9,
+          -1,
+          901,
+          743
+        ]
+      ],
+      "damage": 312,
+      "heal": 40,
+      "block": 21,
+      "deaths": 1,
+      "ult": 0
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "cover",
+      "lv": 1,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 144,
+      "checkpoints": [
+        [
+          -12.1,
+          0,
+          495,
+          473
+        ],
+        [
+          -7.5,
+          0,
+          857,
+          751
+        ],
+        [
+          1.6,
+          0,
+          1097,
+          843
+        ]
+      ],
+      "damage": 332,
+      "heal": 69,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "height",
+      "lv": 1,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "center",
+      "lv": 1,
+      "side": 1,
+      "first": 0.3,
+      "damageTicks": 155,
+      "checkpoints": [
+        [
+          3.7,
+          0,
+          544,
+          356
+        ],
+        [
+          10.9,
+          0,
+          887,
+          680
+        ],
+        [
+          25.3,
+          0,
+          1185,
+          937
+        ]
+      ],
+      "damage": 347,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "cover",
+      "lv": 1,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 170,
+      "checkpoints": [
+        [
+          -3.5,
+          0,
+          550,
+          402
+        ],
+        [
+          -8.2,
+          0,
+          862,
+          842
+        ],
+        [
+          -30.8,
+          0,
+          1080,
+          1126
+        ]
+      ],
+      "damage": 264,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "height",
+      "lv": 1,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "center",
+      "lv": 8,
+      "side": 1,
+      "first": 0.3,
+      "damageTicks": 217,
+      "checkpoints": [
+        [
+          -6,
+          0,
+          681,
+          709
+        ],
+        [
+          -6.4,
+          0,
+          958,
+          1107
+        ],
+        [
+          29.9,
+          0,
+          1428,
+          1417
+        ]
+      ],
+      "damage": 206,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "cover",
+      "lv": 8,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 71,
+      "checkpoints": [
+        [
+          -31.2,
+          0,
+          304,
+          557
+        ],
+        [
+          -49,
+          0,
+          344,
+          742
+        ],
+        [
+          -47,
+          -1,
+          344,
+          818
+        ]
+      ],
+      "damage": 140,
+      "heal": 0,
+      "block": 0,
+      "deaths": 1,
+      "ult": 1
+    },
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "height",
+      "lv": 8,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "center",
+      "lv": 8,
+      "side": 1,
+      "first": 0.4,
+      "damageTicks": 178,
+      "checkpoints": [
+        [
+          19.5,
+          0,
+          642,
+          463
+        ],
+        [
+          33.4,
+          0,
+          1113,
+          762
+        ],
+        [
+          32.2,
+          0,
+          1423,
+          939
+        ]
+      ],
+      "damage": 238,
+      "heal": 551,
+      "block": 54,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "cover",
+      "lv": 8,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 100,
+      "checkpoints": [
+        [
+          -33.9,
+          -1,
+          469,
+          499
+        ],
+        [
+          -31.6,
+          -2,
+          532,
+          815
+        ],
+        [
+          0,
+          -2,
+          532,
+          815
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 9,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "height",
+      "lv": 8,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "center",
+      "lv": 8,
+      "side": 1,
+      "first": 0.05,
+      "damageTicks": 172,
+      "checkpoints": [
+        [
+          8.9,
+          0,
+          683,
+          709
+        ],
+        [
+          17.3,
+          0,
+          1183,
+          980
+        ],
+        [
+          30.8,
+          1,
+          1564,
+          1234
+        ]
+      ],
+      "damage": 197,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "cover",
+      "lv": 8,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 66,
+      "checkpoints": [
+        [
+          -42.6,
+          -1,
+          397,
+          645
+        ],
+        [
+          -33.3,
+          -2,
+          397,
+          801
+        ],
+        [
+          0,
+          -2,
+          397,
+          801
+        ]
+      ],
+      "damage": 121,
+      "heal": 0,
+      "block": 0,
+      "deaths": 1,
+      "ult": 1
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "height",
+      "lv": 8,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "center",
+      "lv": 8,
+      "side": 1,
+      "first": 0.3,
+      "damageTicks": 161,
+      "checkpoints": [
+        [
+          18.6,
+          0,
+          757,
+          557
+        ],
+        [
+          11.7,
+          0,
+          1172,
+          967
+        ],
+        [
+          26.8,
+          0,
+          1483,
+          1153
+        ]
+      ],
+      "damage": 213,
+      "heal": 0,
+      "block": 12,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "cover",
+      "lv": 8,
+      "side": 1,
+      "first": 0.65,
+      "damageTicks": 37,
+      "checkpoints": [
+        [
+          -31.9,
+          0,
+          287,
+          498
+        ],
+        [
+          -6.4,
+          0,
+          287,
+          498
+        ],
+        [
+          0,
+          0,
+          287,
+          498
+        ]
+      ],
+      "damage": 45,
+      "heal": 0,
+      "block": 19,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "height",
+      "lv": 8,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "center",
+      "lv": 8,
+      "side": 1,
+      "first": 0.4,
+      "damageTicks": 184,
+      "checkpoints": [
+        [
+          -0.7,
+          0,
+          565,
+          471
+        ],
+        [
+          -15.4,
+          0,
+          1099,
+          915
+        ],
+        [
+          -41,
+          0,
+          1335,
+          1207
+        ]
+      ],
+      "damage": 289,
+      "heal": 175,
+      "block": 33,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "cover",
+      "lv": 8,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 73,
+      "checkpoints": [
+        [
+          -26.9,
+          -1,
+          483,
+          483
+        ],
+        [
+          -12.4,
+          -1,
+          547,
+          592
+        ],
+        [
+          -4.9,
+          -1,
+          547,
+          592
+        ]
+      ],
+      "damage": 0,
+      "heal": 67,
+      "block": 0,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "height",
+      "lv": 8,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "center",
+      "lv": 8,
+      "side": 1,
+      "first": 0.3,
+      "damageTicks": 184,
+      "checkpoints": [
+        [
+          -5.3,
+          0,
+          627,
+          731
+        ],
+        [
+          12.9,
+          0,
+          1147,
+          1224
+        ],
+        [
+          12.3,
+          1,
+          1381,
+          1447
+        ]
+      ],
+      "damage": 424,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "cover",
+      "lv": 8,
+      "side": 1,
+      "first": 1.05,
+      "damageTicks": 85,
+      "checkpoints": [
+        [
+          -21.6,
+          0,
+          222,
+          384
+        ],
+        [
+          -31.5,
+          0,
+          300,
+          592
+        ],
+        [
+          -34.4,
+          -1,
+          370,
+          835
+        ]
+      ],
+      "damage": 146,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "height",
+      "lv": 8,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "center",
+      "lv": 15,
+      "side": 1,
+      "first": 0.3,
+      "damageTicks": 205,
+      "checkpoints": [
+        [
+          3,
+          0,
+          672,
+          939
+        ],
+        [
+          30,
+          0,
+          1277,
+          1295
+        ],
+        [
+          49,
+          0,
+          1731,
+          1711
+        ]
+      ],
+      "damage": 442,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "cover",
+      "lv": 15,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 191,
+      "checkpoints": [
+        [
+          -13.3,
+          0,
+          394,
+          666
+        ],
+        [
+          -31.4,
+          0,
+          822,
+          1350
+        ],
+        [
+          -22.8,
+          0,
+          1130,
+          1683
+        ]
+      ],
+      "damage": 134,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 42,
+      "name": "핼버드",
+      "terrain": "height",
+      "lv": 15,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "center",
+      "lv": 15,
+      "side": 1,
+      "first": 0.4,
+      "damageTicks": 165,
+      "checkpoints": [
+        [
+          -6.1,
+          0,
+          589,
+          631
+        ],
+        [
+          -13.2,
+          0,
+          1085,
+          1204
+        ],
+        [
+          17.4,
+          0,
+          1380,
+          1290
+        ]
+      ],
+      "damage": 156,
+      "heal": 668,
+      "block": 62,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "cover",
+      "lv": 15,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 94,
+      "checkpoints": [
+        [
+          -41.6,
+          -1,
+          425,
+          643
+        ],
+        [
+          2.9,
+          -1,
+          671,
+          846
+        ],
+        [
+          8,
+          -1,
+          671,
+          846
+        ]
+      ],
+      "damage": 55,
+      "heal": 429,
+      "block": 52,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 52,
+      "name": "모로우",
+      "terrain": "height",
+      "lv": 15,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "center",
+      "lv": 15,
+      "side": 1,
+      "first": 0.05,
+      "damageTicks": 199,
+      "checkpoints": [
+        [
+          0.1,
+          0,
+          648,
+          820
+        ],
+        [
+          10.1,
+          0,
+          1248,
+          1302
+        ],
+        [
+          33.5,
+          0,
+          1858,
+          1744
+        ]
+      ],
+      "damage": 450,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "cover",
+      "lv": 15,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 62,
+      "checkpoints": [
+        [
+          -41,
+          -1,
+          450,
+          685
+        ],
+        [
+          -33.3,
+          -2,
+          450,
+          920
+        ],
+        [
+          0,
+          -2,
+          450,
+          920
+        ]
+      ],
+      "damage": 154,
+      "heal": 0,
+      "block": 0,
+      "deaths": 1,
+      "ult": 1
+    },
+    {
+      "hero": 53,
+      "name": "케른",
+      "terrain": "height",
+      "lv": 15,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "center",
+      "lv": 15,
+      "side": 1,
+      "first": 0.3,
+      "damageTicks": 186,
+      "checkpoints": [
+        [
+          -6.6,
+          0,
+          784,
+          916
+        ],
+        [
+          22.8,
+          0,
+          1462,
+          1244
+        ],
+        [
+          73.2,
+          0,
+          2161,
+          1475
+        ]
+      ],
+      "damage": 358,
+      "heal": 0,
+      "block": 6,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "cover",
+      "lv": 15,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 61,
+      "checkpoints": [
+        [
+          -44.6,
+          -1,
+          413,
+          720
+        ],
+        [
+          -32.4,
+          -2,
+          467,
+          958
+        ],
+        [
+          -33.3,
+          -2,
+          467,
+          958
+        ]
+      ],
+      "damage": 186,
+      "heal": 0,
+      "block": 25,
+      "deaths": 1,
+      "ult": 1
+    },
+    {
+      "hero": 54,
+      "name": "배너렛",
+      "terrain": "height",
+      "lv": 15,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "center",
+      "lv": 15,
+      "side": 1,
+      "first": 0.4,
+      "damageTicks": 187,
+      "checkpoints": [
+        [
+          5.6,
+          0,
+          656,
+          550
+        ],
+        [
+          18.3,
+          0,
+          1202,
+          943
+        ],
+        [
+          50.1,
+          0,
+          1767,
+          1011
+        ]
+      ],
+      "damage": 291,
+      "heal": 334,
+      "block": 41,
+      "deaths": 0,
+      "ult": 1
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "cover",
+      "lv": 15,
+      "side": 1,
+      "first": 0.6,
+      "damageTicks": 95,
+      "checkpoints": [
+        [
+          -47.3,
+          -1,
+          457,
+          706
+        ],
+        [
+          -24.6,
+          -2,
+          614,
+          919
+        ],
+        [
+          0,
+          -2,
+          614,
+          919
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 56,
+      "name": "에스크로",
+      "terrain": "height",
+      "lv": 15,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "center",
+      "lv": 15,
+      "side": 1,
+      "first": 0.3,
+      "damageTicks": 182,
+      "checkpoints": [
+        [
+          -18.4,
+          0,
+          646,
+          983
+        ],
+        [
+          -31.1,
+          -1,
+          1000,
+          1545
+        ],
+        [
+          -6.8,
+          -1,
+          1216,
+          1753
+        ]
+      ],
+      "damage": 139,
+      "heal": 0,
+      "block": 0,
+      "deaths": 1,
+      "ult": 1
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "cover",
+      "lv": 15,
+      "side": 1,
+      "first": 1.05,
+      "damageTicks": 71,
+      "checkpoints": [
+        [
+          -20.1,
+          0,
+          346,
+          386
+        ],
+        [
+          -29.5,
+          -1,
+          530,
+          587
+        ],
+        [
+          -19.8,
+          -1,
+          592,
+          774
+        ]
+      ],
+      "damage": 302,
+      "heal": 0,
+      "block": 0,
+      "deaths": 1,
+      "ult": 1
+    },
+    {
+      "hero": 63,
+      "name": "텟센",
+      "terrain": "height",
+      "lv": 15,
+      "side": 1,
+      "first": null,
+      "damageTicks": 0,
+      "checkpoints": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "damage": 0,
+      "heal": 0,
+      "block": 0,
+      "deaths": 0,
+      "ult": 0
+    }
+  ]
+}
