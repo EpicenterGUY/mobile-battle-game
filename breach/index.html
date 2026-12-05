@@ -1236,7 +1236,7 @@ const B437QA_LAUNCH=new WeakMap(),B437QA_FLASH=new WeakMap(),B437QA_MELEE=new Se
 function b437qaRemember(a,s,offhand){
  const r={x:s.x,y:s.y,angle:Math.atan2(s.vy,s.vx),poseAngle:s.b123aPoseAngle,blocked:s.b123aBlocked,at:elapsed,off:!!offhand};
  B437QA_LAUNCH.set(s,r);let pair=B437QA_FLASH.get(a);if(!pair){pair=[null,null];B437QA_FLASH.set(a,pair);}
- const i=offhand?1:0;if(!pair[i]||pair[i].at!==elapsed)pair[i]=r;const prev=a.b122cVisualShot;if(!prev||prev.at!==elapsed||Math.abs(b437rDelta(a.angle,r.angle))<Math.abs(b437rDelta(a.angle,prev.angle)))a.b122cVisualShot=r;
+ const i=offhand?1:0;if(!pair[i]||pair[i].at!==elapsed)pair[i]=r;const prev=a.b122cVisualShot;if(!prev||prev.at!==elapsed||Math.abs(b437rDelta(r.poseAngle??a.angle,r.angle))<Math.abs(b437rDelta(prev.poseAngle??a.angle,prev.angle)))a.b122cVisualShot=r;
 }
 function b437qaTail(s,x,y){
  const r=B437QA_LAUNCH.get(s);if(!r||s.pull||s.reflected)return null;
