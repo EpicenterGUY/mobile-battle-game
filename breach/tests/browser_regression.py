@@ -246,7 +246,7 @@ def roster_render(page):
     result = page.evaluate("""() => {
      const prior=me; paused=true; shots=[]; fx=[]; walls=[];
      const rendered=[];
-     for (let hero=0;hero<33;hero++) {
+     for (let hero=0;hero<36;hero++) {
       const player=make(hero,0,450,true), target=make(0,1,540);
       me=player; actors=[player,target]; resetIdentity(player); resetIdentity(target);
       me.protect=target.protect=0; me.ground=true; target.dummy=true;
@@ -263,8 +263,8 @@ def roster_render(page):
      me=prior;
      return rendered;
     }""")
-    assert len(result)==33 and len(set(result))==33, result
-    print("Earlier 33: real Canvas standing, backward aim and airborne basic render", flush=True)
+    assert len(result)==36 and len(set(result))==36, result
+    print("Earlier 36: real Canvas standing, backward aim and airborne basic render", flush=True)
 
 
 def labs_and_cache(page, url, screenshots):
@@ -273,7 +273,7 @@ def labs_and_cache(page, url, screenshots):
     page.goto(url + "fx-lab.html")
     hrefs = page.locator("li a").evaluate_all("(nodes)=>nodes.map(a=>a.href)")
     b284_lab = url + "fx-b284.html"
-    assert set(hrefs) >= {url + f"fx-b{i}.html" for i in range(273,285)}
+    assert set(hrefs) >= {url + f"fx-b{i}.html" for i in range(273,286)}
     assert len(hrefs)==len(set(hrefs))
     for href in hrefs:
         response = page.goto(href)
@@ -299,17 +299,26 @@ def labs_and_cache(page, url, screenshots):
     for _ in range(4):
         page.locator("#phase").press("PageUp")
     screenshot(page, screenshots, "b284-effects")
+    page.goto(url + "fx-b285.html")
+    page.wait_for_function("document.querySelectorAll('canvas').length===34")
+    assert all(page.evaluate(pixel_script)), "unpainted B285 effect"
+    page.locator("#team").select_option("1")
+    page.locator("#density").select_option("low")
+    page.locator("#phase").press("End")
+    assert all(page.evaluate(pixel_script)), "unpainted compact B285 effect"
+    screenshot(page, screenshots, "b285-effects")
     page.goto(url)
     page.wait_for_function("navigator.serviceWorker.controller")
     page.wait_for_function("""async build => (await caches.keys()).some(k => k.endsWith('-'+build.toLowerCase())) &&
-        !!(await caches.match(new URL('b284-fx.js',location.href)))""", arg=build)
+        !!(await caches.match(new URL('b284-fx.js',location.href))) &&
+        !!(await caches.match(new URL('b285-fx.js',location.href)))""", arg=build)
     page.context.set_offline(True)
     try:
         page.reload()
-        page.wait_for_function("build => BREACH_BUILD===build && typeof drawB284Effect==='function'", arg=build)
+        page.wait_for_function("build => BREACH_BUILD===build && typeof drawB284Effect==='function' && typeof drawB285Effect==='function'", arg=build)
     finally:
         page.context.set_offline(False)
-    print("FX labs B273–B284, B284 pixels/controls, service worker and offline load", flush=True)
+    print("FX labs B273–B285, B284/B285 pixels and controls, service worker and offline load", flush=True)
 
 
 def main():
