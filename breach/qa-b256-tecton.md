@@ -1,0 +1,11 @@
+# B256 — Tecton and rolling regression
+
+## Changes
+- Tecton: separate forward basic piston, SHIFT drive, E compression/brace, Q overhead pose tracks, retaining existing two-handed rig and motion reach safeguards. Distinct strike, full-compression, armor, ward, speed and compression effects; Q aftershock warning shows real radius and 2/2 stage. HUD shows armor time and full compression.
+- Shared actual range helper aligns actionReach with existing combat branches in frontline, solo survival and growth team modes; E alternate support radius 120. Damage, cooldown, wall damage and actual attack radii unchanged.
+- E alternate spent all compression without benefit from its amount. Deliberate small balance change: ward duration 1.8 + 0.2 per compression (up to 2.4 s), existing 3s personal armor unchanged. Reset stale full-compression pose flag when alternative selected.
+- Source skill descriptions updated to reflect live values.
+## Skill identity
+Tecton is a siege tank: destroys cover, gains compression from basic/SHIFT, spends it on E forward pressure or Q wide disruption. Anchor is terrain placement/pull; Rampart is escort/absorption. Tecton is a close-range siege bruiser rather than another shield or pull tank. Alternate E now rewards resource use without damage; assess ward uptime, high wall damage, and solo reach in live matches. No summon, transformation or mount introduced.
+## Verification
+One inline script parsed. 238 isolated assertions using extracted live functions and stubbed dependencies, including three modes and variants, damage/radius/cost/ward/echo, motion track endpoints and finite keyframes, low/normal effect dispatch and Canvas stack, 2214 finite geometry values. Regression: Caliber twin-shot tag, Rampart protected target exclusion, Lattice blocked corridor, Ricochet tail clamp, Meridian life-bound mark. Previous Relaya, Updraft and Anchor skill assessment retained; not newly executed. Full checklist retained including grip/opposite arm/joints/reach/layers, locomotion/reload/360 aim, timing and projectile origin, attack/support/self effects, dash and ultimate, summons/riding where applicable, input/audio/performance/balance/deployment. Motion keyframes are not a complete rig or live browser test. All roster regression and live verification remain incomplete.
