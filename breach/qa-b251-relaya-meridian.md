@@ -1,0 +1,6 @@
+# B251 — Relaya visual re-review and Meridian individual QA
+- Relaya: separated deploy/attack/support/ultimate, actual heal cross, ward shield, speed arrows, charge marks, projectile and dash. Link point timer and LOS-aware ally line. Ultimate warnings group by cast, show next pulse and self stage. Following target locks to original life, so respawn does not reacquire the prior pulse. Existing range, damage, cooldown and healing values unchanged.
+- Meridian: quieter two-handed recoil profile, basic/skill/ultimate shot weight separation, muzzle-origin clipping, launch/contact cues, high-ground charge mark, visible ally-only survey target with expiry timer and LOS visibility, dedicated dash. Existing shared grip/reload/layer logic kept; no numerical balance changes. Codex clarifies actual high-ground and survey contact rules.
+- Mount/companion suitability: neither Relaya nor Meridian needs a mount; retain mobile support and precision sniper identities respectively.
+- Isolated checks: 360 (canvas stub, link target/life/LOS branches, charge threshold and once-per-shot, JS syntax); subsequent 35 checks (survey marker visibility/timer, localized warning, JS syntax). Total 395. No actual browser run.
+- Pending: continuous motion, actual grip and layer alignment, effects readability in real fights, hit feel, sound, performance, full balance and deployment. 
