@@ -11808,6 +11808,14 @@ BASIC_INFO[16]='실제 창날 2연격: 1타 피해 10, 2타 피해 14 (기세 13
 PASSIVES[16][1]='X/S1/Q 뒤 2초간 다음 기본 2연격 피해 24→32(13+19). 돌진한 실제 경로를 E로 활용.';
 IDENTITY_REWORK[16].pass=PASSIVES[16].slice();
 BASIC_INFO[19]='좌우 기관단총 교대 사격: 탄약 1발, 기본 피해 18(궁 강화 19), 탄창 24발. 동조 격발은 탄약 2발·각 피해 13.';
+// B249 Anchor codex: actual planted versus unplanted Q, blocked dash and variants.
+SKILL_INFO[27][0]='조준 지점 아래 유효 지형에 말뚝 설치(거리 230, 생존전 310). 유지 8초, 반경 95 피해 19·둔화 0.7초(생존전 1.3초). 지형이 없으면 전방 105 피해 19.';
+SKILL_INFO[27][1]='말뚝이 있으면 장력 최대 1 소비, 경로가 열려 있으면 말뚝으로 돌진. 중심 반경 120 피해 24+장력당 5(말뚝 및 소비 시 추가 4), 견인·둔화 1.1초. 말뚝 제거. 없으면 자신 중심에서 장력 전부 소비.';
+SKILL_INFO[27][2]='장력 전부 소비. 0.24/0.61/0.98초에 각 피해 18+장력당 3 및 견인. 말뚝이 있으면 반경 145→125→95, 3타 추가 피해 12. 없으면 반경 145 유지. 3타 중심 반경 65 속박 0.5초.';
+HERO[27].desc=SKILL_INFO[27].slice();if(IDENTITY_REWORK[27])IDENTITY_REWORK[27].info=SKILL_INFO[27].slice();
+B124D_SUMMARY[27]=['유효 지형에 말뚝을 설치해 지역을 선점합니다. 지형이 없으면 전방을 공격합니다.','말뚝이 있으면 장력을 아끼며 견인합니다. 벽에 막히면 돌진만 생략합니다.','말뚝 또는 자신 중심에 연속 견인 파동을 일으킵니다. 말뚝을 사용하면 좁아지는 범위와 강한 마무리를 얻습니다.'];
+B124E_NUMBERS[27]=[['거리 230 / 생존전 310','반경 95 / 피해 19 / 8초','강화 반경 120'],['피해 24+장력당 5 / 말뚝·소비 추가 4','반경 120 / 강화 145','대체 반경 140 / 피해 26+장력당 5'],['피해 18+장력당 3 × 3','말뚝 반경 145→125→95 / 3타 +12','3타 중심 65 속박 0.5초']];
+B124L_TACTICS[27]=['말뚝 중심의 전선 장악과 장력 견인','말뚝 만료, 돌진 경로 차단, 마지막 파동 회피','SHIFT 말뚝 → 평타 장력 → E 견인 또는 Q 봉쇄 / X 아군 수호'];
 // B146: bind title first; unrelated setup failures must not strand the player.
 btSetup();for(const [label,fn] of [['조작',setupControls],['연구소',setupLab],['업데이트',setupPWA],['음향',syncSound],['전장',mapInit],['로비 복원',restoreLobby],['온라인',setupOnline],['훈련',b83Setup]])b146Try(label,fn);requestAnimationFrame(frame);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',b131Setup,{once:true});else b131Setup();
