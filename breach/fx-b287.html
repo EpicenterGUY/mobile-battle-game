@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BREACH B287 · 이펙트 연구소</title>
+<style>
+:root{color-scheme:dark;background:#101922;color:#f1eee6;font:16px system-ui}
+body{margin:0}main{max-width:1140px;margin:auto;padding:24px}a{color:#9be9ff}
+h1{margin-bottom:8px}h2{border-top:1px solid #384555;padding-top:16px;color:#ffc789}
+.controls{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}button,select{font:inherit;padding:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px}
+figure{margin:0;background:#182633;border:1px solid #374859;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;background:#172332}figcaption{padding:8px 10px;font-size:.88rem}
+</style>
+<script src="./b287-fx.js" defer></script>
+</head>
+<body>
+<main>
+<nav><a href="./fx-lab.html">전체 이펙트 연구소</a> · <a href="./index.html">게임</a></nav>
+<h1>B287 · 핼버드 · 풀크럼 · 블룸 / 셰이드 · 위버 · 포지</h1>
+<p>전투와 같은 렌더러를 사용합니다. 프레임을 멈추고 팀 경계와 발사·적중·지원 모양을 비교할 수 있습니다.</p>
+<div class="controls">
+<label>팀 <select id="team"><option value="0">아군</option><option value="1">적군</option></select></label>
+<label>품질 <select id="density"><option value="normal">기본</option><option value="low">간소화</option></select></label>
+<label>진행 <input id="phase" type="range" min="0" max="100" value="35"></label>
+<button id="play" type="button" aria-pressed="false">재생</button>
+</div>
+<div id="examples"></div>
+</main>
+<script>
+const groups = [
+ ['핼버드','b263',[
+  ['기본 끝날','Basic',125,{edge:85}],['외곽 베기','Edge',155,{edge:90}],
+  ['갈고리','Hook',165],['밀치기','Push',145],['회전 베기','Spin',115]
+ ]],
+ ['풀크럼','b264',[
+  ['점화탄 발사','Launch',25,{k:'ignite'}],['잔탄 방출','Launch',38,{k:'last'}],
+  ['육연 격발','Launch',48,{k:'six'}],['잔탄 적중','Hit',18,{k:'last'}]
+ ]],
+ ['블룸','b108',[
+  ['치유 개화','BloomE',155],['공격 개화','BloomE',155,{attack:true}],['아군 수호','BloomWard',155]
+ ]],
+ ['셰이드','b275',[
+  ['1타 아래 베기','ShadeBasic',101,{step:0}],['2타 역검','ShadeBasic',106,{step:1}],['3타 교차','ShadeBasic',117,{step:2}]
+ ]],
+ ['위버','b66',[['절단 방전','WireCut',75,{width:30}],['강화 방전','WireCut',75,{width:46}]]],
+ ['포지','qa',[['포탄 충격','ForgeShell',90],['포탑 기폭','ForgeShell',145,{detonate:true}]]]
+];
+const byId = (id) => document.getElementById(id);
+const entries = [];
+let request = null;
+for (const [name, family, effects] of groups) {
+ const section = document.createElement('section'), title = document.createElement('h2'), grid = document.createElement('div');
+ title.textContent = name;
+ grid.className = 'grid';
+ section.append(title,grid);
+ byId('examples').append(section);
+ for (const [caption, kind, r, art] of effects) {
+  const figure = document.createElement('figure'), canvas = document.createElement('canvas'), text = document.createElement('figcaption');
+  canvas.width = 300;
+  canvas.height = 160;
+  text.textContent = caption;
+  figure.append(canvas,text);
+  grid.append(figure);
+  entries.push({ctx:canvas.getContext('2d'),style:family+kind,r,art});
+ }
+}
+function render(phase) {
+ const team = Number(byId('team').value), low = byId('density').value === 'low';
+ for (const {ctx,style,r,art} of entries) {
+  ctx.clearRect(0,0,300,160);
+  ctx.save();
+  const scale = Math.min(1.8,70/r);
+  ctx.translate(style.startsWith('b264') ? 100 : 146,83);
+  ctx.scale(scale,scale);
+  drawB287Effect(ctx,{style,r,x:0,y:0,team,art,life:1-phase,max:1},0,low);
+  ctx.restore();
+ }
+}
+const phase = byId('phase'), play = byId('play');
+function stop() {
+ if (request !== null) cancelAnimationFrame(request);
+ request = null;
+ play.setAttribute('aria-pressed','false');
+ play.textContent = '재생';
+}
+for (const id of ['phase','team','density']) byId(id).addEventListener('input',() => {
+ stop();
+ render(Number(phase.value)/100);
+});
+play.addEventListener('click',() => {
+ if (request !== null) { stop(); return; }
+ const start = performance.now();
+ function frame(now) {
+  phase.value = Math.round(((now-start)%1350)/13.5);
+  render(Number(phase.value)/100);
+  request = requestAnimationFrame(frame);
+ }
+ play.setAttribute('aria-pressed','true');
+ play.textContent = '정지';
+ request = requestAnimationFrame(frame);
+});
+addEventListener('DOMContentLoaded',() => render(Number(phase.value)/100));
+</script>
+</body>
+</html>
