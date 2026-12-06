@@ -1,9 +1,10 @@
 'use strict';
-const BUILD='B283';
+const BUILD='B284';
 const CACHE='breach-offline-v294-'+BUILD.toLowerCase();
 const SCOPE=new URL(self.registration.scope);
-const urls=['./','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg'].map(p=>new URL(p,SCOPE).href);
-const isGame=u=>u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)&&['','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg'].includes(u.pathname.slice(SCOPE.pathname.length));
+const resources=['','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg','b284-fx.js','fx-lab.html','fx-b284.html'];
+const urls=resources.map(p=>new URL(p||'./',SCOPE).href);
+const isGame=u=>u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)&&resources.includes(u.pathname.slice(SCOPE.pathname.length));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urls.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data?.type==='BREACH_SKIP_WAITING')e.waitUntil(self.skipWaiting());});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('breach-offline-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BREACH B284 · 이펙트 연구소</title>
+<style>
+:root{color-scheme:dark;background:#101922;color:#f1eee6;font:16px system-ui}
+body{margin:0}main{max-width:1140px;margin:auto;padding:24px}a{color:#9be9ff}
+h1{margin-bottom:8px}h2{border-top:1px solid #384555;padding-top:16px;color:#ffc789}
+.controls{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}button,select{font:inherit;padding:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px}
+figure{margin:0;background:#182633;border:1px solid #374859;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;background:#172332}figcaption{padding:8px 10px;font-size:.88rem}
+</style>
+<script src="./b284-fx.js" defer></script>
+</head>
+<body>
+<main>
+<nav><a href="./fx-lab.html">전체 이펙트 연구소</a> · <a href="./index.html">게임</a></nav>
+<h1>B284 · 램파트, 캘리버, 텍톤</h1>
+<p>전투와 같은 렌더러를 사용합니다. 프레임을 멈추고 팀 경계와 발사·적중·지원 모양을 비교할 수 있습니다.</p>
+<div class="controls">
+<label>팀 <select id="team"><option value="0">아군</option><option value="1">적군</option></select></label>
+<label>품질 <select id="density"><option value="normal">기본</option><option value="low">간소화</option></select></label>
+<label>진행 <input id="phase" type="range" min="0" max="100" value="35"></label>
+<button id="play" type="button" aria-pressed="false">재생</button>
+</div>
+<div id="examples"></div>
+</main>
+<script>
+const groups = [
+ ['램파트',254,[
+  ['방패 타격','Strike',108],['결의 타격','Strike',128,{heavy:true}],['철벽 돌파','Rush',105],
+  ['개인 흡수막','Barrier',33],['피해 흡수','Absorb',27],['결의','Resolve',25,{n:3}],
+  ['수호 계약','Link',195],['아군 가로막기','Intercept',24],['대체 E 수호','Ward',180],['불퇴의 성벽','Ult',155]
+ ]],
+ ['캘리버',255,[
+  ['기본 총구','Launch',14,{k:-1}],['정밀탄 총구','Launch',23,{k:0}],['대체 쌍발','Launch',23,{k:0,twin:true}],
+  ['밀치기 탄환 총구','Launch',29,{k:1}],['밀치기 적중','Hit',24,{k:1,impact:true}],['궁극 산개 총구','Launch',38,{k:2,count:3}],
+  ['초월 산개 총구','Launch',38,{k:2,count:4}],['궁극 적중','Hit',25,{k:2}],
+  ['약실 압력','Charge',25,{n:3}],['탄약 보충과 가속','Ammo',28,{n:2,speed:true}]
+ ]],
+ ['텍톤',256,[
+  ['피스톤 평타','Basic',110],['유압 돌파','Drive',112],['최대 압축','Crush',125,{full:true}],
+  ['압축 스택','Charge',26,{n:3}],['개인 중갑','Armor',30],['아군 수호 발동','Ward',25],
+  ['수호 범위','Aid',120],['가속','Speed',22],
+  ['단층 파쇄','Ult',160,{stage:1,count:2}],['여진 예고','Warning',160,{stage:2,count:2}],
+  ['여진 적중','Ult',160,{stage:2,count:2}]
+ ]]
+];
+const byId = (id) => document.getElementById(id);
+const entries = [];
+let request = null;
+for (const [name, family, effects] of groups) {
+ const section = document.createElement('section'), title = document.createElement('h2'), grid = document.createElement('div');
+ title.textContent = name;
+ grid.className = 'grid';
+ section.append(title,grid);
+ byId('examples').append(section);
+ for (const [caption, kind, r, art] of effects) {
+  const figure = document.createElement('figure'), canvas = document.createElement('canvas'), text = document.createElement('figcaption');
+  canvas.width = 300;
+  canvas.height = 160;
+  text.textContent = caption;
+  figure.append(canvas,text);
+  grid.append(figure);
+  entries.push({ctx:canvas.getContext('2d'),style:'b'+family+kind,r,art});
+ }
+}
+function render(phase) {
+ const team = Number(byId('team').value), low = byId('density').value === 'low';
+ for (const {ctx,style,r,art} of entries) {
+  ctx.clearRect(0,0,300,160);
+  ctx.save();
+  const scale = Math.min(2,70/r);
+  ctx.translate(style === 'b255Launch' ? 112 : 150,83);
+  ctx.scale(scale,scale);
+  drawB284Effect(ctx,{style,r,x:0,y:0,team,art,life:1-phase,max:1},0,low);
+  ctx.restore();
+ }
+}
+const phase = byId('phase'), play = byId('play');
+function stop() {
+ if (request !== null) cancelAnimationFrame(request);
+ request = null;
+ play.setAttribute('aria-pressed','false');
+ play.textContent = '재생';
+}
+for (const id of ['phase','team','density']) byId(id).addEventListener('input',() => {
+ stop();
+ render(Number(phase.value)/100);
+});
+play.addEventListener('click',() => {
+ if (request !== null) { stop(); return; }
+ const start = performance.now();
+ function frame(now) {
+  phase.value = Math.round(((now-start)%1350)/13.5);
+  render(Number(phase.value)/100);
+  request = requestAnimationFrame(frame);
+ }
+ play.setAttribute('aria-pressed','true');
+ play.textContent = '정지';
+ request = requestAnimationFrame(frame);
+});
+addEventListener('DOMContentLoaded',() => render(Number(phase.value)/100));
+</script>
+</body>
+</html>
