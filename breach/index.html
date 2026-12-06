@@ -12534,6 +12534,7 @@ function b280Art(f){
  if(k==='b280CantorHeal'){plus(0,-z*.25,7,g);return true;}
  if(k==='b280CantorWard'){shield(z,g);return true;}
  if(k==='b280CantorSpeed'){for(const j of [-1,1])arrow(j*z*.58,-5,j,'#a6ecff');return true;}
+ if(k==='b76cCantorM'){for(const j of [-1,1]){arcLine(0,0,z*.72,j>0?-.9:2.24,j>0?.9:4.04,'#a6ecff',3);arrow(j*z*.55,0,-j,w);}diamond(0,0,6,'#ffe0a3');return true;}
  if(k==='b280CantorLaunch'){for(let j=0;j<3;j++)arcLine(z*.25*j,0,z*(.38+j*.17),-1.08,1.08,j===2?w:g,2.8);return true;}
  if(k==='b245CantorNotes'||k==='b245CantorBeat'){const notes=a.notes||[],n=k==='b245CantorBeat'?a.n||0:notes.length;for(let j=0;j<n;j++){const x=(j-(n-1)*.5)*12,y=-r-q*5;if(notes[j]==='S')plus(x,y,4);else if(notes[j]==='A')arrow(x+3,y,1,c);else diamond(x,y,4,'#ffe0a3');}return true;}
  const aid=k.includes('Aid')||['b76cCantorS','b245CantorAux','b59Encore'].includes(k),mixed=k.includes('Mix')||k==='b76cCantorM',ult=k.endsWith('Q')||k==='b66CantorEcho',danger=a.damage!==undefined?a.damage>0:!['b76cCantorS','b245CantorAux','b59Encore'].includes(k),heals=a.heal!==undefined?a.heal>0:aid||mixed;
