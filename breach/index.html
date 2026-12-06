@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101923"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon-192.svg"><title>METAMORPH : BREACH</title><meta name="breach-build" content="B194">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101923"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon-192.svg"><title>METAMORPH : BREACH</title><meta name="breach-build" content="B195">
 <style>
 :root{color-scheme:dark;--bg:#0d141d;--panel:#18232e;--line:#354958;--ink:#e4ebeb;--muted:#9baeb6;--accent:#a6ddd2;--gold:#e9c18c}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font:14px system-ui,sans-serif;color:var(--ink)}button,a{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1e2c38;padding:10px 15px;border-radius:5px}button:hover,button:focus-visible{border-color:var(--accent)}button:disabled{opacity:.5}a{color:var(--accent)}[hidden]{display:none!important}#world{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.heroPortrait,#resultArt{position:static;inset:auto;pointer-events:none;touch-action:auto}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(100deg,#0c141df5 0%,#0c141dc9 65%,#0c141d6b);overflow:auto;padding:16px;z-index:5}.shell{width:min(950px,100%);max-height:100%;overflow:auto;padding:clamp(16px,3vw,30px);border:1px solid #4b606a;background:linear-gradient(145deg,#192b36f5,#101820fa);box-shadow:0 24px 80px #0008;position:relative}.shell:before{content:"";position:absolute;top:0;left:0;width:86px;height:3px;background:var(--accent)}.eyebrow{letter-spacing:.23em;font-size:10px;font-weight:800;color:#9fbac4}.logo{display:flex;align-items:center;gap:15px}.mark{width:56px;height:56px;border:1px solid #7fa8ae;display:grid;place-items:center;background:#172c35;flex:none}.mark svg{width:44px}.logo h1{font-size:clamp(23px,4.5vw,43px);line-height:1;letter-spacing:.06em;margin:5px 0;font-weight:900}.logo h1 span{color:var(--accent)}.sub{color:var(--muted);font-size:12px;line-height:1.65}.section{font-size:11px;font-weight:800;letter-spacing:.13em;color:#b4c6cb;margin:19px 0 8px;border-left:2px solid var(--accent);padding-left:9px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choices button{text-align:left;display:flex;gap:9px;align-items:center;min-height:74px;min-width:0}.choices button.on,.mode.on{background:#28423e;border-color:#9ac4b6;box-shadow:inset 3px 0 #9ac4b6}.sigil{height:44px;width:44px;flex:none;border:1px solid currentColor;background:#101d25;display:grid;place-items:center;font-weight:900;font-size:22px}.choices small,.mode small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.choices b{font-size:14px}.modes{display:flex;gap:8px;flex-wrap:wrap}.modes .mode{min-width:110px}.mode{flex:1;text-align:left}.detail{padding:10px 12px;background:#0e1923;border:1px solid #344b59;display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;font-size:11px;color:#b5c7ce}.detail span{flex:1;min-width:125px}.detail strong{color:#edf0eb;display:block;margin-bottom:4px}.actions{display:flex;gap:10px;align-items:center;margin-top:12px}.primary{flex:1;text-align:left;font-size:15px;font-weight:850;background:#b4d1c3;color:#14251f;border-color:#c6e3d4}.primary span{float:right;font-size:11px}.links{font-size:11px;display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.hud{position:absolute;inset:0;pointer-events:none}.top{position:absolute;left:12px;right:12px;top:max(8px,env(safe-area-inset-top));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}.top .brand{font-size:10px;font-weight:850;letter-spacing:.12em;color:#c1d0d1;text-shadow:0 2px 4px #000}.score{display:flex;align-items:center;gap:12px;background:#101b25e8;border:1px solid #49616e;padding:6px 13px;min-width:170px;justify-content:center;clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%)}.score b{font-size:22px;font-variant-numeric:tabular-nums}.blue{color:#8ecbff}.red{color:#f49291}.clock{font-size:12px;color:#c8d3d4;font-variant-numeric:tabular-nums}.right{text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:8px}.right button{pointer-events:auto;padding:5px 10px}.feed{position:absolute;right:14px;top:58px;font-size:11px;line-height:1.6;text-align:right;text-shadow:0 2px 5px #000;color:#d4e2e5;max-width:38vw}.status{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#101b25e8;border:1px solid #536876;padding:9px 12px;min-width:290px}.status b{font-size:12px;letter-spacing:.05em}.statmain{width:155px}.bar{height:7px;background:#303e45;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:#9dd6ba;width:100%}.bar.ult i{background:#e4bb77}.statsmall{font-size:10px;color:#a9bac3;margin-top:5px;font-variant-numeric:tabular-nums}.skills{display:flex;gap:5px}.skills button{position:relative;overflow:hidden;padding:5px;min-width:55px;height:48px;pointer-events:auto;font-size:10px;background:#21313c}.skills strong{display:block;font-size:13px;color:#dbeae9}.skills .ultimate{border-color:#b49b6a}.skills .cool{position:absolute;bottom:0;left:0;height:3px;background:#9ab8cb}.toast{position:absolute;top:23%;left:50%;transform:translateX(-50%);font-size:19px;font-weight:850;letter-spacing:.12em;text-align:center;text-shadow:0 2px 12px #000;color:#f5d7a3;white-space:nowrap}.hint{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);font-size:10px;color:#b4c3cc;text-align:center;white-space:nowrap;text-shadow:0 2px 3px #000}.touch{display:none}.touch button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;padding:0;font-weight:800;background:#1c2d3cbb;border:1px solid #7896a9aa}.move{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,54px);gap:7px}.move button{width:54px;height:49px;font-size:21px}.combat{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,52px);gap:7px}.combat button{height:46px;font-size:11px}.combat .fire{grid-row:span 2;height:99px;border-color:#dca4a0;background:#683e3bbd;font-size:15px}.combat .ultkey{border-color:#e5c17f}.result{max-width:480px;text-align:center}.result h2{font-size:38px;letter-spacing:.13em}.result button{margin:5px}.rotate{display:none}
 @media(pointer:coarse),(max-width:700px){.touch{display:block}.status{min-width:0;width:min(40vw,270px);padding:7px;gap:0;bottom:max(8px,env(safe-area-inset-bottom))}.statmain{width:100%}.skills{display:none}.hint{bottom:60px;max-width:45%;white-space:normal;font-size:9px}.top .brand{font-size:9px}.score{min-width:120px;padding:4px 9px;gap:9px}.score b{font-size:17px}.feed{font-size:10px;top:44px}.right{font-size:10px}.right button{font-size:10px}.choices button{padding:7px}.sigil{width:35px;height:35px}.shell{padding:14px}.section{margin-top:12px}.detail{margin:7px 0}.sub{font-size:11px}}
@@ -309,7 +309,7 @@
 <section class="overlay" id="labPanel" hidden role="dialog" aria-modal="true" aria-labelledby="labTitle"><div class="shell settingsShell"><div class="eyebrow">WORKSHOP / BUILD SIMULATOR</div><h1 id="labTitle">빌드 연구소</h1><div id="labBody"></div><p id="labNotice" class="sub" role="status"></p><div class="actions"><button id="labReset">초기화</button><button id="labSave">프리셋 저장</button><button id="labClose">돌아가기</button><button id="labLaunch" class="primary">이 빌드로 훈련</button></div></div></section><section class="overlay" id="rotationPanel" hidden role="dialog" aria-modal="true" aria-labelledby="rotationTitle"><div class="shell rotationShell"><div class="eyebrow">MOTION LAB / B43.7R</div><h1 id="rotationTitle">회전 연구소</h1><div class="rotationLayout"><div><canvas id="rotationCanvas" width="640" height="400" aria-label="캐릭터 회전 및 전투 자세 미리보기"></canvas><div class="rotationStats" id="rotationStats" aria-live="off"></div></div><div class="rotationControls"><label>캐릭터<select id="rotationHero"></select></label><label>동작<select id="rotationAction"><option value="idle">대기 / 조준</option><option value="basic">기본 공격</option><option value="s1">스킬 1</option><option value="e">스킬 2</option><option value="q">궁극기</option><option value="x">보조 스킬</option><option value="reload">재장전</option><option value="flash">발사 순간</option><option value="beastBasic">포포 환수 · 발톱</option><option value="beastS1">포포 환수 · 내려찍기</option><option value="beastE">포포 환수 · 개화</option><option value="beastX">포포 환수 · 도약</option><option value="beastFinish">포포 환수 · 마무리</option></select></label><label>이동 상태<select id="rotationStance"><option value="idle">지상 대기</option><option value="walk">전진</option><option value="back">후진</option><option value="air">공중</option><option value="crouch">웅크리기</option></select></label><label>변질<select id="rotationVariant"><option value="0">기본</option><option value="1">강화 / 초월</option><option value="2">대체</option></select></label><label>회전 속도<select id="rotationSpeed"><option value="30">30°/s</option><option value="90" selected>90°/s</option><option value="180">180°/s</option><option value="360">360°/s</option><option value="-180">역회전 180°/s</option><option value="flip">180° 급반전</option></select></label><label>품질<select id="rotationQuality"><option value="0">높음</option><option value="1">중간</option><option value="2">낮음</option><option value="3">동작 감소</option></select></label><label>조준 각도 <output id="rotationDegrees">0°</output><input id="rotationAngle" type="range" min="0" max="360" step="1" value="0"></label><label>확대 <input id="rotationZoom" type="range" min="1" max="2" step=".1" value="1"></label><label class="rotationCheck"><input id="rotationGuides" type="checkbox" checked> 손·무기 끝·물리 발사점 표시</label><div class="actions"><button id="rotationPlay">일시정지</button><button id="rotationStep">1프레임</button><button id="rotationFlip">반전</button><button id="rotationReplay">동작 재생</button></div></div></div><p class="sub">실제 게임 렌더러를 이용한 자세 미리보기이며 피해·탄환·스킬 효과 자체를 실행하지 않습니다. 진단 점은 시각 좌표와 물리 총구의 차이를 표시하며, 모든 차이가 오류인 것은 아닙니다.</p><div class="actions"><button id="rotationAudit">전 캐릭터 방향 검사</button><button id="rotationCancel" disabled>검사 중지</button><button id="rotationClose">돌아가기</button></div><progress id="rotationProgress" value="0" max="1"></progress><p id="rotationReport" class="sub" role="status">검사 대기 중</p></div></section><section class="overlay" id="settingsPanel" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="shell settingsShell"><div class="eyebrow">CONTROL LAB / PERSONAL CONFIG</div><h1 id="settingsTitle">조작 설정</h1><div class="settingTabs"><button id="settingsTouch">모바일 배치</button><button id="settingsKeys">키보드</button><button id="settingsFree">자유 배치</button></div><div id="settingBody"></div><p id="settingNotice" class="sub" role="status"></p><div class="actions"><button id="settingsReset">현재 탭 초기화</button><button id="settingsClose" class="primary">저장 · 돌아가기</button></div></div></section><section class="overlay" id="intelPanel" hidden role="dialog" aria-modal="true" aria-labelledby="intelTitle"><div class="shell intelShell"><div class="eyebrow">FIELD INTEL / COMBAT REFERENCE</div><h1 id="intelTitle">전투 기술 정보</h1><div id="intelHero"></div><div id="intelTabs" class="intelTabs"><button data-intel="skills" class="on">스킬</button><button data-intel="status">상태 · 장비</button></div><div id="intelBody"></div><button id="intelClose" class="primary" style="width:100%;margin-top:12px">전투 복귀 · I / ESC</button></div></section><section class="overlay" id="buildPanel" hidden><div class="shell"><div class="eyebrow">FIELD EVOLUTION / BUILD</div><h1>전투 빌드</h1><div id="buildInfo" class="sub"></div><div id="buildChoices"></div><button id="buildClose" class="primary" style="width:100%;margin-top:14px">전투 복귀 / B</button></div></section><section class="overlay" id="end" hidden><div class="shell result"><div class="eyebrow">OPERATION COMPLETE</div><h2 id="verdict"></h2><div class="resultStage"><canvas id="resultArt" width="640" height="224" aria-label="전투 결과 캐릭터 연출"></canvas><div id="resultOperative"></div></div><p id="summary" class="sub"></p><p id="resultSurvival"></p><div id="resultContribution" aria-label="전투 기여도"></div><button id="again" class="primary">다시 전투</button><button id="lobby">로비</button></div></section>
 <script>
 'use strict';
-const BREACH_BUILD=document.querySelector('meta[name="breach-build"]')?.content||"B194";
+const BREACH_BUILD=document.querySelector('meta[name="breach-build"]')?.content||"B195";
 const $=id=>document.getElementById(id), cv=$('world'), TAU=Math.PI*2;let ctx=cv.getContext('2d');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, rand=(a,b)=>a+Math.random()*(b-a);
 const HERO=[
@@ -1553,18 +1553,50 @@ function b194SwapArt(f){
  }finally{ctx.restore();}
 }
 function b193MirageMuzzle(f,p){const dx=p.x-f.x,dy=p.y-f.y,d=Math.hypot(dx,dy),k=d>0?Math.min(reduceMotion?21:19,Math.max(0,d-2))/d:0,q={x:f.x+dx*k,y:f.y+dy*k};return clearLine(f.x,f.y,q.x,q.y)&&clearLine(q.x,q.y,p.x,p.y)?q:{x:f.x,y:f.y};}
+// B195: full coat/visor hologram silhouette, a separate status ring, and a readable muzzle.
 function b193DrawMirage(f,c,enemy,progress){
- const age=elapsed-(f.b193ShotAt??-10),kick=reduceMotion?0:clamp(1-age/.10,0,1),face=Math.cos(f.angle)>=0?1:-1,ang=f.angle||0,ux=Math.cos(ang),uy=Math.sin(ang),w='#ffe2f5',m=21-kick*2;
- ctx.save();try{ctx.globalAlpha=enemy?.68:.82;
- circle(0,-19,9,'#6c537e',c,1.3);
- poly([[-8,-20],[-5,-27],[5,-28],[9,-21],[4,-17],[0,-22],[-4,-17]],'#51405c',c,1);
- stickStroke(-face*2,8,-face*7,24,c,3);stickStroke(face*3,8,face*8,24,c,3);
- const ax=-face*3,ay=-7,hand={x:-face*5,y:14},j=b193MirageElbow(ax,ay,hand,face);
- stickStroke(ax,ay,j.x,j.y,c,3);stickStroke(j.x,j.y,hand.x,hand.y,c,3);
- poly([[-6,-9],[6,-9],[8,10],[-7,10]],'#56435f',c,1.3);
- const hx=ux*(m-13)-uy*4,hy=uy*(m-13)+ux*4,shx=face*3,shy=-7,el=b193MirageElbow(shx,shy,{x:hx,y:hy},face);stickStroke(shx,shy,el.x,el.y,c,3.6);stickStroke(el.x,el.y,hx,hy,c,3.6);
- ctx.save();ctx.rotate(ang);poly([[m-12,-3],[m,-3],[m,3],[m-10,3],[m-12,7],[m-16,6],[m-13,0]],'#d8b6e5',c,1);line(m-9,-1,m,-1,w,1.2);if(age>=0&&age<.10)poly([[m,0],[m+5,-3*kick],[m+10,0],[m+5,3*kick]],w,c,.8);ctx.restore();
- arcLine(0,0,29,-Math.PI/2,-Math.PI/2+TAU*progress,c,1.8);if(f.blocks>0)poly([[-4,-34],[4,-34],[4,-30],[0,-26],[-4,-30]],'#f0d8ff',c,1);else arcLine(0,-30,4,0,TAU,c,1);if(f.type==='miragePhantom'){const ready=f.owner===me&&b194MirageReady(f);poly([[-4,30],[0,26],[4,30],[0,34]],ready?'#fff0fa':'#28343f',c,1.2);}else{line(-5,29,5,29,c,1.8);}
+ const age=elapsed-(f.b193ShotAt??-10),kick=reduceMotion?0:clamp(1-age/.10,0,1),ang=Number.isFinite(f.angle)?f.angle:0,ux=Math.cos(ang),uy=Math.sin(ang),face=ux>=0?1:-1,m=21-kick*2,w='#fff0fa',edge=enemy?'#ff968d':'#b8eaff',phantom=f.type==='miragePhantom';
+ const fade=reduceMotion?1:Math.max(.42,Math.min(1,(f.total-f.t)/.12+.42,f.t/.16+.42)),base=ctx.globalAlpha;
+ ctx.save();try{
+ ctx.globalAlpha=base*fade*.85;
+ // Floating projection anchor, not a physical platform.
+ ctx.save();ctx.translate(0,24);ctx.scale(1,.28);arcLine(0,0,19,0,TAU,edge,2);arcLine(0,0,13,0,TAU,c,1.2);ctx.restore();
+ ctx.save();ctx.scale(face,1);
+ // Far sleeve, split coat and boots retain the hero's asymmetrical bob/prism profile.
+ poly([[-5,-9],[-12,3],[-14,18],[-4,13],[1,2]],'#49374f',c,1.2);
+ stickStroke(-4,6,-7,17,'#a477b4',3.5);stickStroke(-7,17,-9,23,c,3.5);
+ stickStroke(4,6,6,17,'#d8a6dc',3.8);stickStroke(6,17,9,23,c,3.8);
+ poly([[-12,21],[-7,21],[-4,25],[-12,25]],'#3b304c',c,1);
+ poly([[5,21],[10,21],[13,25],[5,25]],'#3b304c',c,1);
+ const ax=-3,ay=-8,h={x:-9,y:9},j=b193MirageElbow(ax,ay,h,1);
+ stickStroke(ax,ay,j.x,j.y,'#a477b4',3.4);stickStroke(j.x,j.y,h.x,h.y,'#d8b6e5',3.1);circle(h.x,h.y,1.8,c,'#43354f',.7);
+ poly([[-7,-11],[5,-11],[9,-4],[7,8],[11,15],[2,12],[0,7],[-5,14],[-9,14],[-7,3]],'#634967',c,1.3);
+ poly([[-5,-10],[0,-5],[-2,5],[-6,8],[-4,0]],'#c394d7',c,.8);
+ poly([[5,-10],[1,-5],[4,5],[8,8],[5,0]],'#80608b',c,.8);
+ line(-5,6,6,6,'#30283e',2.5);poly([[-1,4],[2,6],[-1,8],[-3,6]],w,c,.7);
+ circle(0,-19,9.4,'#7d638f',c,1.2);
+ poly([[-10,-19],[-9,-25],[-5,-29],[3,-30],[9,-26],[10,-20],[5,-16],[3,-23],[-2,-20],[-5,-14],[-9,-16]],'#51405f',c,1);
+ poly([[-8,-25],[-3,-28],[4,-28],[7,-25],[0,-26],[-4,-22]],'#b08ac7',c,.7);
+ poly([[1,-22],[8,-23],[9,-20],[7,-18],[1,-19]],'#322c49',edge,1);
+ line(2,-21,7,-21,w,1.25);poly([[-9,-23],[-12,-20],[-9,-17],[-7,-20]],'#a984bf',edge,.9);
+ ctx.restore();
+ // Aim arm and pistol stay in world-angle space, with a stable shoulder and bounded elbow.
+ const shx=face*3,shy=-8,grip={x:ux*(m-12)-uy*4,y:uy*(m-12)+ux*4},el=b193MirageElbow(shx,shy,grip,face);
+ stickStroke(shx,shy,el.x,el.y,'#bc8ec8',4);stickStroke(el.x,el.y,grip.x,grip.y,c,3.8);
+ ctx.save();ctx.rotate(ang);
+ poly([[m-15,-4],[m-2,-4],[m,-2],[m,3],[m-10,3],[m-12,8],[m-16,7],[m-13,0]],'#805d97',edge,1.2);
+ poly([[m-13,-3],[m-2,-3],[m-2,0],[m-12,0]],'#d8b6e5',c,.7);
+ line(m-11,-1,m-2,-1,w,1.2);line(m-2,-2,m-2,2,'#372943',1);
+ circle(m-12,4,1.9,c,'#48344f',.7);
+ if(age>=0&&age<.10){const k=reduceMotion?.65:kick;poly([[m,0],[m+5,-4*k],[m+12*k,0],[m+5,4*k]],w,edge,1);}
+ ctx.restore();
+ // A small fixed-opacity identity frame: no false hitbox or extra gameplay objects.
+ ctx.globalAlpha=base*fade*.72;
+ if(visualDensity<2){for(const z of [-1,1]){line(z*18,-23,z*18,-13,edge,1);line(z*18,-23,z*12,-23,edge,1);line(z*18,16,z*18,20,edge,1);}}
+ if(!reduceMotion&&visualDensity<2){const scan=-26+((elapsed*36)%50);ctx.globalAlpha=base*fade*.24;line(-10,scan,10,scan,edge,1.1);}
+ ctx.globalAlpha=base*.98;arcLine(0,0,29,-Math.PI/2,-Math.PI/2+TAU*progress,edge,1.9);
+ if(f.blocks>0)poly([[-4,-34],[4,-34],[4,-30],[0,-26],[-4,-30]],w,c,1);else arcLine(0,-30,4,0,TAU,c,1);
+ if(phantom){const ready=f.owner===me&&b194MirageReady(f);poly([[-4,30],[0,26],[4,30],[0,34]],ready?w:'#28343f',edge,1.2);}else line(-5,29,5,29,edge,1.8);
  }finally{ctx.restore();}
 }
 function mirageFire(f){const a=f.owner,targets=nearbyAt(a,f.x,f.y,380),marked=targets.find(b=>b.id===a.mirageTargetId&&a.mirageTargetUntil>elapsed),flank=f.type==='miragePhantom';if(flank&&(!marked||f.b66Mark===a.mirageTargetUntil))return;const b=marked||targets.sort((u,v)=>Math.hypot(u.x-f.x,u.y-28-f.y)-Math.hypot(v.x-f.x,v.y-28-f.y))[0];if(!b)return;if(flank){f.b66Mark=a.mirageTargetUntil;followArt(a,'b66MirageCross',f.x,f.y,44,Math.atan2(b.y-28-f.y,b.x-f.x));}
@@ -3734,7 +3766,7 @@ function b474FreeArm(a,rig,ax,ay){
 }
 function b474FreeDepth(a,rig,arms){
  if(a.hero===2&&arms.free&&rig.b163Free)return 0;
- if(a.hero===9&&arms.free&&a.reload<=0&&!rig.b473Reload){const reach=(arms.front.x-arms.ax)*(rig.b437r?.yaw??rig.flip);return a.castTime>0&&reach>4?1-bladeEase(clamp((reach-4)/6,0,1)):1;}
+ if(a.hero===9&&arms.free&&a.reload<=0&&!rig.b473Reload){const reach=(arms.front.x-arms.ax)*(rig.b437r?.yaw??rig.flip);return a.castTime>0?1-bladeEase(clamp((reach-2)/7,0,1)):1;}
  // B126d: a relaxed non-firing hand stays behind the body during firearm recoil.
  if(b126dRearGunHand(a,rig,arms))return 1;
  if(arms.b66Brace)return b437r4Occlusion(a,rig,'main');
@@ -5919,19 +5951,21 @@ function b166WeightTransfer(a,p){
  return {...p,body:{...b,hipX:b.hipX+f*w.x*gain*shape.x,hip},b166Weight:true};
 }
 // B193: independent free hand, relaxed at the side with a continuous projected elbow.
+// B195: relaxed bent wrist near the hip, independent of every shot; cast uses a short hand-led gesture.
 function b193MirageHand(a,b,yaw,ax,ay){
- const f=clamp(yaw,-1,1),moving=clamp(Math.abs(a.vx||0)/240,0,1),walk=reduceMotion?0:Math.sin(a.walk||0)*moving,cycle=b165GunCycle(a),ready=cycle?1:Math.max(b177GunHold(a),bladeEase(clamp(a.readyPose||0,0,1)));
- let x=lerp(-3+walk*5,-4,ready),y=lerp(23-Math.abs(walk)*2,22,ready);
- if(!a.ground){const air=clamp(Math.abs(a.vy||0)/650,0,1);x=lerp(x,-7,air*.7);y=lerp(y,17,air*.7);}
- if(a.crouch)y-=3;
- if(a.dash>0){x=lerp(x,-8,.65);y=lerp(y,17,.65);}
- if(a.castTime>0&&a.castDur>0&&!reduceMotion){const q=clamp(1-a.castTime/a.castDur,0,1),k=a.castKind,track=k===0?[7,9]:k===1?[2,13]:[8,8],w=Math.sin(Math.PI*q);x=lerp(x,track[0],w);y=lerp(y,track[1],w);}
- return b162ClampHand({x:ax,y:ay},{x:ax+f*x,y:Math.min(a.ground?-3:Infinity,ay+y)});
+ const f=clamp(yaw,-1,1),moving=clamp(Math.abs(a.vx||0)/240,0,1),walk=reduceMotion?0:Math.sin(a.walk||0)*moving;
+ const ready=bladeEase(clamp(Math.max(b177GunHold(a),a.readyPose||0),0,1));
+ let x=lerp(-5+walk*3,-6,ready),y=lerp(17-Math.abs(walk)*2,16,ready);
+ if(!a.ground){const air=clamp(Math.abs(a.vy||0)/650,0,1);x=lerp(x,-9,air*.65);y=lerp(y,13,air*.65);}
+ if(a.crouch)y-=2;
+ if(a.dash>0){x=lerp(x,-10,.65);y=lerp(y,12,.65);}
+ if(a.castTime>0&&a.castDur>0&&!reduceMotion){const q=clamp(1-a.castTime/a.castDur,0,1),track=a.castKind===0?[11,5]:a.castKind===1?[7,8]:[10,2],w=bladeEase(clamp(q/.24,0,1))*bladeEase(clamp((1-q)/.35,0,1));x=lerp(x,track[0],w);y=lerp(y,track[1],w);}
+ return b162ClampHand({x:ax,y:ay},{x:ax+f*x,y:Math.min(a.ground?-3:Infinity,ay+y)},21);
 }
 function b193MirageElbow(ax,ay,h,yaw){
  const dx=h.x-ax,dy=h.y-ay,d=Math.hypot(dx,dy);if(d<.001)return{x:ax,y:ay};
- const ux=dx/d,uy=dy/d,nx=-uy,ny=ux,side=clamp(yaw,-1,1),along=d*.49,cap=Math.sqrt(Math.max(0,12.5**2-Math.max(along,d-along)**2)),pole=(-side*.55)*nx+.6*ny;
- const bend=clamp(pole,-1,1)*Math.min(cap,4.1,d*.18);
+ const ux=dx/d,uy=dy/d,nx=-uy,ny=ux,side=clamp(yaw,-1,1),along=d*.49,cap=Math.sqrt(Math.max(0,12.5**2-Math.max(along,d-along)**2)),pole=(-side*.86)*nx+.32*ny;
+ const bend=clamp(pole,-1,1)*Math.min(cap,5.2,d*.26);
  return{x:ax+ux*along+nx*bend,y:ay+uy*along+ny*bend};
 }
 function b162CommonRig(a,p){
