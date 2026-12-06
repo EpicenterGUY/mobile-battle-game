@@ -1,0 +1,5 @@
+# B259 — Inertia and Glacier projectile follow-up
+- Inertia: distinct basic, alternate SHIFT, dash, reverse brake, E, alternate E, Q and delayed blade cues; seated cast tracks; delayed basic uses recorded timing; E target-selection range equals its original damage range including mounted speed bonus. Mount/dismount and momentum cues. Existing coefficients, cooldowns and mount duration retained.
+- Glacier: preserve real damage projectiles, suppress generic decoration/signature overlay on custom shots, retain piercing capsule identity after pierce is consumed. No damage or hitbox change.
+- Isolated checks: 2,153 assertions on E reach, pose curves, staff reach/length, rod tracks, visual dispatch and mock Canvas state; 5,662 finite drawing numbers. Additional 14 prior-character assertions for Tecton, Ricochet, Suture, Lattice, Meridian, Rampart, Relaya. Inline JS parsed. Full previous roster, actual rendering, mount transitions, layers, inputs, audio, performance, balance and Pages deployment remain unverified.
+- User wrote 글레이아; no exact roster match, interpreted as Glacier due to preceding work. No new character added. Keep full rolling checklist.
