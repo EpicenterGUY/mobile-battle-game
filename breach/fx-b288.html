@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BREACH B288 · 이펙트 연구소</title>
+<style>
+:root{color-scheme:dark;background:#101922;color:#f1eee6;font:16px system-ui}
+body{margin:0}main{max-width:1140px;margin:auto;padding:24px}a{color:#9be9ff}
+h1{margin-bottom:8px}h2{border-top:1px solid #384555;padding-top:16px;color:#ffc789}
+.controls{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}button,select{font:inherit;padding:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px}
+figure{margin:0;background:#182633;border:1px solid #374859;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;background:#172332}figcaption{padding:8px 10px;font-size:.88rem}
+</style>
+<script src="./b286-fx.js" defer></script>
+<script src="./b287-fx.js" defer></script>
+<script src="./b288-fx.js" defer></script>
+</head>
+<body>
+<main>
+<nav><a href="./fx-lab.html">전체 이펙트 연구소</a> · <a href="./index.html">게임</a></nav>
+<h1>B288 · 트라이곤 · 스위치백 · 콜로서스 · 밸러스트</h1>
+<p>발동, 적중, 소멸을 순서대로 재생하거나 팀과 품질별로 비교합니다.</p>
+<div class="controls">
+<label>팀 <select id="team"><option value="0">아군</option><option value="1">적군</option></select></label>
+<label>품질 <select id="density"><option value="normal">기본</option><option value="low">간소화</option></select></label>
+<label>진행 <input id="phase" type="range" min="0" max="100" value="35"></label>
+<label>렌더러 <select id="revision"><option value="after">B288</option><option value="before">B287</option></select></label>
+<button id="play" type="button" aria-pressed="false">재생</button>
+</div>
+<div id="examples"></div>
+</main>
+<script>
+const groups = [
+ ['트라이곤',[
+  ['프리즘 설치','b286PrismDeploy',85],['기본 프리즘 적중','b288PrismHit',21],
+  ['일반 연결','b286PrismBeam',30,{length:172}],['강화 연결','b286PrismBeam',45,{length:172}],
+  ['궁극 결합','b286PrismBeam',30,{length:172,ultimate:true}],['프리즘 없는 궁극','b286PrismPulse',135]
+ ]],
+ ['스위치백',[
+  ['정밀 발사','b288SwitchShot',32],['연사 발사','b288SwitchShot',22,{burst:true}],
+  ['모드 전환','b286Step',34,{burst:true}],['교차 사선 적중','b286Cross',31,{incoming:1.30}]
+ ]],
+ ['콜로서스',[
+  ['기본 주먹','b261Punch',103],['강타','b261Drive',120],['최대 충격 반격','b261Counter',125,{n:3}],
+  ['궁극 지면 파쇄','b261Ult',165],['초월 외곽 여진','b261Echo',165,{inner:80}]
+ ]],
+ ['밸러스트',[
+  ['기계 수호수 소환','b266Summon',32],['층간 도약','b269Hop',24],['수호수 찍기','b266BeastHit',65],
+  ['수호수 피격','b288BeastDamage',22]
+ ]],
+ ['브레이크노트·스플린터·크로노스',[
+  ['잽','b55Jab',73],['훅','b55Hook',88],['어퍼','b55Upper',80],
+  ['집속 파편 적중','b268Hit',20,{k:'dense'}],['회귀 실패','b288ChronosFail',23]
+ ]],
+ ['이전 리워크 비교',[
+  ['캘리버 초월탄 적중','b255Hit',25,{k:2,impact:true}],['풀크럼 잔탄 적중','b264Hit',23,{k:'last'}],
+  ['블룸 치유 개화','b108BloomE',155],['블룸 공격 개화','b108BloomE',155,{attack:true}],
+  ['블룸 아군 수호','b108BloomWard',155]
+ ]]
+];
+const byId = (id) => document.getElementById(id);
+const entries = [];
+let request = null;
+for (const [name, effects] of groups) {
+ const section = document.createElement('section'), title = document.createElement('h2'), grid = document.createElement('div');
+ title.textContent = name;
+ grid.className = 'grid';
+ section.append(title,grid);
+ byId('examples').append(section);
+ for (const [caption, kind, r, art] of effects) {
+  const figure = document.createElement('figure'), canvas = document.createElement('canvas'), text = document.createElement('figcaption');
+  canvas.width = 300;
+  canvas.height = 160;
+  text.textContent = caption;
+  figure.append(canvas,text);
+  grid.append(figure);
+  entries.push({ctx:canvas.getContext('2d'),style:kind,r,art});
+ }
+}
+function render(phase) {
+ const team = Number(byId('team').value), low = byId('density').value === 'low';
+ const before = byId('revision').value === 'before';
+ for (const {ctx,style,r,art} of entries) {
+  ctx.clearRect(0,0,300,160);
+  ctx.save();
+  const length=art?.length||0, zoom=Math.min(1.65,70/r,length?222/(length+r*2):Infinity);
+  ctx.translate(length?150-length*zoom*.5:150,83);
+  ctx.scale(zoom,zoom);
+  const effect={style,r,x:0,y:0,team,art,life:1-phase,max:1};
+  const painted=before?(drawB287Effect(ctx,effect,0,low)||drawB286Effect(ctx,effect,0,low)):
+   drawB288Effect(ctx,effect,0,low);
+  ctx.restore();
+  if(!painted){
+   ctx.fillStyle='#9faebb';ctx.font='13px system-ui';ctx.textAlign='center';
+   ctx.fillText('B287 독립 미리보기 없음',150,85);
+  }
+ }
+}
+
+const phase = byId('phase'), play = byId('play');
+function stop() {
+ if (request !== null) cancelAnimationFrame(request);
+ request = null;
+ play.setAttribute('aria-pressed','false');
+ play.textContent = '재생';
+}
+for (const id of ['phase','team','density','revision']) byId(id).addEventListener('input',() => {
+ stop();
+ render(Number(phase.value)/100);
+});
+play.addEventListener('click',() => {
+ if (request !== null) { stop(); return; }
+ const start = performance.now();
+ function frame(now) {
+  phase.value = Math.round(((now-start)%1350)/13.5);
+  render(Number(phase.value)/100);
+  request = requestAnimationFrame(frame);
+ }
+ play.setAttribute('aria-pressed','true');
+ play.textContent = '정지';
+ request = requestAnimationFrame(frame);
+});
+addEventListener('DOMContentLoaded',() => render(Number(phase.value)/100));
+</script>
+</body>
+</html>
