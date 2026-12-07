@@ -911,7 +911,7 @@ function legacyBodyPose(a,lowerOnly=false){const up=lowerOnly?0:liftIntent(a),g=
 function legacyLegPose(a,b,offset){const {idle,stride,retreat,brake}=b,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face,phase=a.walk+offset*Math.PI,g=GAIT[a.hero],s=RETREAT_STYLE[a.hero],plant=a.face*.82*(offset?-STANCES[a.hero][4]:STANCES[a.hero][3]);let fx,fy;
 if(idle){fx=plant;fy=-1;}else if(!a.ground){const rise=clamp(-a.vy/760,0,1),fall=clamp(a.vy/760,0,1);fx=moveDir*(offset?-7-8*rise-3*fall:7+9*rise+4*fall);fy=offset?-5-10*rise+3*fall:-1-8*rise-2*fall;fx=lerp(fx,a.face*(offset?-10-3*rise:8+2*rise),retreat);fy=lerp(fy,offset?-5-5*rise:-3-8*rise,retreat);}
 else if(a.crouch){fx=lerp(moveDir*(offset?-6:9),a.face*(offset?-9:8),retreat);fy=-1;}
-else{fx=lerp(plant,moveDir*Math.sin(phase)*g[0],stride);fy=-1-Math.max(0,Math.cos(phase))*g[1]*stride;const extra=a.hero>=12,backX=plant*(1-stride)+a.face*((offset?-2:2)*stride*(1-stride)-Math.sin(phase)*Math.max(7,g[0]*s[0]*(extra?.78:.37))*stride),backY=-1-Math.max(0,-Math.cos(phase))*g[1]*s[1]*(extra?.90:.62)*stride;fx=lerp(fx,backX,retreat);fy=lerp(fy,backY,retreat);fx-=a.face*brake*(offset?3:0);fy=lerp(fy,-1,brake*.65);}
+else{fx=lerp(plant,moveDir*Math.sin(phase)*g[0],stride);fy=-1-Math.max(0,Math.cos(phase))*g[1]*stride;const extra=a.hero>=12,backX=plant*(1-stride)+a.face*((offset?-2:2)*stride*(1-stride)-Math.sin(phase)*Math.max((B435_GAIT[a.hero]?.[0]??1)<=.86?9.5:7,g[0]*s[0]*(extra?.78:.37))*stride),backY=-1-Math.max(0,-Math.cos(phase))*g[1]*s[1]*(extra?.90:.62)*stride;fx=lerp(fx,backX,retreat);fy=lerp(fy,backY,retreat);fx-=a.face*brake*(offset?3:0);fy=lerp(fy,-1,brake*.65);}
 if(a.ground&&!idle){fx=lerp(fx,plant,b.up*.24);fy=lerp(fy,-1,b.up*.34);}else if(!a.ground){fy-=b.up*(offset?2:3);}if(b.bladeStep){const step=b.bladeStep*(a.hero===13?1-retreat*.8:1);fx=lerp(fx,a.face*(offset?-(b.bladeHeavy?15:11):(b.bladeHeavy?18:20)),step*.85);fy=a.ground?lerp(fy,-1,step):lerp(fy,offset?-10:-5,step*.65);}const facing=lerp(moveDir,a.face,Math.max(retreat,b.bladeStep||0));return {x:fx,y:fy,toe:facing*(idle?STANCES[a.hero][5]*.6:4),bend:-facing};}
 // Visual reload phases, indexed by operative. Never modify the actual reload timer.
 const RELOAD_STYLE=['pump','none','core','pistol','bolt','none','none','none','mag','pistol','tank','clock',"bolt","none","none","none","none","none","none","pistol","none","mag","none","none",
@@ -5602,7 +5602,9 @@ function b435Leg(a,b,offset){
  let x=out.x,y=out.y;
  if(a.ground){
   const travel=b.stride*(1-Math.max(land,brake*.75))*(a.crouch?.40:1),plant=face*.82*(offset?-STANCES[a.hero][4]:STANCES[a.hero][3]);
-  x+=(x-plant)*(d[0]-1)*travel;y=-1+(y+1)*(1+(d[1]-1)*travel);
+  // Fade the standing anchor in heavy retreat travel, not during forward or static poses.
+  const stridePlant=plant*(1-b.retreat*b.stride);
+  x+=(x-stridePlant)*(d[0]-1)*travel;y=-1+(y+1)*(1+(d[1]-1)*travel);
   const settle=clamp(land*.64+brake*.33+he*.45,0,.85);
   x=lerp(x,face*side*(8.5+5*d[4])+dir*he*2,settle);y=lerp(y,-1,settle);
  }else{
