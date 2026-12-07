@@ -1,0 +1,148 @@
+name: Breach gait and release notes integration verification
+on:
+  push:
+    branches: [breach-gait-release-integration]
+permissions:
+  contents: read
+concurrency:
+  group: breach-gait-release-integration
+  cancel-in-progress: true
+jobs:
+  gait:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0
+          python -m playwright install --with-deps chromium
+          BROWSER="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          test -x "$BROWSER"
+          if [ ! -e /usr/bin/chromium ]; then
+            sudo ln -s "$BROWSER" /usr/bin/chromium
+          fi
+      - name: Isolated math diagnostic
+        run: |
+          mkdir -p gait-report
+          git worktree add --detach /tmp/breach-gait-base c32a9e8af4241258028a5013ad1cba18aac9dd41
+          cp breach/tests/browser_gait_roster.py /tmp/breach-gait-base/breach/tests/
+          node breach/tests/gait_common_math.cjs /tmp/breach-gait-base/breach/index.html | tee gait-report/math.json
+      - name: Actual Chromium representative gait screen
+        run: |
+          python breach/tests/browser_gait_roster.py --hero aurora --hero vantage --hero orbit --hero vector --hero reaper --hero switchback --hero trigon --report gait-report/representatives.json
+      - name: Baseline and trial full roster gait screens
+        run: |
+          python /tmp/breach-gait-base/breach/tests/browser_gait_roster.py --report gait-report/baseline.json
+          python breach/tests/browser_gait_roster.py --report gait-report/roster.json
+      - name: Compare scenario classifications
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          def load(path):
+              with open(path) as f:
+                  return json.load(f)['rows']
+          def key(r):
+              return tuple(r[k] for k in ('id','burst','fixed','backward','direction'))
+          base_rows=load('gait-report/baseline.json')
+          trial_rows=load('gait-report/roster.json')
+          base={key(r):r for r in base_rows}
+          trial={key(r):r for r in trial_rows}
+          assert len(base_rows)==len(base)==len(trial_rows)==len(trial)==568, 'Missing or duplicate scenario'
+          assert base.keys()==trial.keys(), 'Scenario identity changed'
+          counts=Counter((base[k]['status'],trial[k]['status']) for k in base)
+          improved=[k for k in base if base[k]['status']=='review-candidate' and trial[k]['status']=='screen-pass']
+          regressed=[k for k in base if base[k]['status']=='screen-pass' and trial[k]['status']!='screen-pass']
+          forward_changed=[k for k in base if not base[k]['backward'] and base[k]!=trial[k]]
+          print('Status transitions:',dict(counts))
+          print('Improved:',len(improved),'Regressed:',len(regressed),'Forward metrics changed:',len(forward_changed))
+          result={'transitions':[{ 'before':a,'after':b,'count':n} for (a,b),n in counts.items()], 'improved':improved,'regressed':regressed,'forward_changed':forward_changed}
+          from statistics import mean
+          retreat_keys=[k for k in base if base[k]['backward']]
+          assert len(retreat_keys)==284, 'Retreat coverage changed'
+          changes=[(k,round(trial[k]['plant_drift']-base[k]['plant_drift'],2)) for k in retreat_keys]
+          old_drift=mean(base[k]['plant_drift'] for k in retreat_keys)
+          new_drift=mean(trial[k]['plant_drift'] for k in retreat_keys)
+          result['retreat_plant_drift']={'before_mean':old_drift,'after_mean':new_drift,
+              'increased':sum(d>0 for k,d in changes),'decreased':sum(d<0 for k,d in changes),
+              'unchanged':sum(d==0 for k,d in changes),'worst_increase':max(d for k,d in changes),
+              'per_case':changes}
+          print('Retreat plant drift:',{k:v for k,v in result['retreat_plant_drift'].items() if k!='per_case'})
+          with open('gait-report/comparison.json','w') as f:json.dump(result,f,indent=2)
+          representatives=load('gait-report/representatives.json')
+          assert len(representatives)==len({key(r) for r in representatives})==64, 'Representative coverage changed'
+          assert all(r['status']=='screen-pass' for r in representatives), 'Representative gait regression'
+          assert not regressed, 'Previously passing gait scenario regressed'
+          assert not forward_changed, 'Forward gait changed in retreat-only trial'
+          assert all(r['status'] in ('screen-pass','review-candidate') for r in trial_rows), 'Invalid or incomplete gait sample'
+          assert len(improved)==172, 'Second trial crossing gains not preserved'
+          assert all(r['status']=='screen-pass' for r in trial_rows), 'Remaining gait candidates'
+          assert new_drift<old_drift, 'Mean retreat plant drift did not improve'
+          assert all(d<=0.02 for k,d in changes), 'Retreat plant drift regression beyond rounding tolerance'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breach-gait-report
+          path: gait-report/
+          retention-days: 7
+  visual-and-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser dependencies
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0
+          python -m playwright install --with-deps chromium
+          BROWSER="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          test -x "$BROWSER"
+          if [ ! -e /usr/bin/chromium ]; then
+            sudo ln -s "$BROWSER" /usr/bin/chromium
+          fi
+      - name: Capture seven remaining candidates against B296
+        run: |
+          git worktree add --detach /tmp/breach-visual-base c32a9e8af4241258028a5013ad1cba18aac9dd41
+          python breach/tests/browser_gait_visual_review.py --reference /tmp/breach-visual-base --out gait-visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breach-gait-visual-evidence
+          path: gait-visual/
+          retention-days: 7
+      - name: Existing browser regression
+        run: python breach/tests/browser_regression.py
+      - name: Existing B294 actual match input regression
+        run: python breach/tests/browser_b294.py --match-only
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0
+          python -m playwright install --with-deps chromium
+          BROWSER="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          test -x "$BROWSER"
+          if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$BROWSER" /usr/bin/chromium; fi
+      - run: node --check breach/ui/release-notes.js
+      - run: python breach/tests/browser_release_notes.py
