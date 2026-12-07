@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## 공통 후진 보행 3차 후보 — 접지 위상 개선 (미배포)
+
+- 두 번째 후보 5d3ac33의 [시각/회귀 CI 47892324541](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47892324541) 성공: 28개 전후 GIF/PNG 생성, browser_regression.py 및 browser_b294.py --match-only 통과. 아티팩트 16092119043의 comparison.json 전수 집계와 7명×4시점 220 px/s 우측 이동 실제 하체 GIF 프레임 비교: 발 순서 교대 0→9~10회, 접지발 월드 이동량 평균 8.05→8.31 px/표본(28/28 증가). 시각 승인 보류.
+- [568개 전체 CI 47892353625](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47892353625)의 아티팩트 16093006968 baseline.json/roster.json을 동일 ID·태세·속도·이동방향으로 대조: 후진 284개 평균 9.127→9.507 px/표본, 222 증가·62 동일·0 감소, 최대 +1.81(녹스 고유 속도). 발 교대만으로 합격시키지 않는다.
+- 코드 분석: legacyLegPose의 후진 수평 궤적은 실제 이동방향의 sin 위상인데 후진 수직 스윙은 -cos 양수 구간이었다. 접지 중 발이 진행방향으로 이동하는 구간을 줄이기 위한 3차 후보 1ddd27d는 후진 수직 스윙을 cos 양수 구간으로 변경했다. 정지/공중 분기와 전투 물리 및 기존 진폭/앵커 보정 유지. 이는 원인 가설 및 후보로서 개선 수치는 미검증.
+- 독립 breach-gait-visual-review의 b5357ff에서 568개 전부 통과·172개 개선 보존·전진 불변·평균 후진 접지발 이동량 감소 및 개별 +0.02 px/표본 이내(반올림 허용)를 임시 엄격 검증 기준으로 설정했다. 3차 후보 [자동 회귀 47895121816](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47895121816), [시각/실전 회귀 47895121867](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47895121867)는 결과 미확인(조회 당시 pending/queued). 둘의 결과와 PNG/GIF 및 급반전·특수형·접지 시각 검수를 확인하고 병합 여부를 판단한다. main c32a9e8/B297 및 업데이트 기록·정규 진행률·신캐 동결 유지. 실패시 기존 후보를 강제 병합하거나 기준을 사후 완화하지 않는다.
+
 ## 협동전 역할·조합 밸런스 후속 검수 (미배포)
 
 - [TEAM_BALANCE_AUDIT.md](./TEAM_BALANCE_AUDIT.md)에 기존 70인 주 역할 초벌 분류(누락·중복 0), 개인 이동/팀 이동/적 이동 제어 구분, 회복·보호·정화·전선·공성·공격·제어·전술 지원의 공급과 수요, 3v3 조합 및 성장·맵·장비별 검증 절차를 기록했다. 실제 전투 밸런스는 미검증이며 기존 공식 역할/스킬/수치를 변경하지 않았다.
