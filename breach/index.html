@@ -13637,6 +13637,19 @@ const B286_FREE_PROFILES=new Map([
 ]);
 
 
+// Use the common locomotion cycle during travel, with the upper-body aim excluded.
+function b294GroundGait(a){
+ if(!a.ground||a.crouch||Math.abs(a.vx)<=12)return null;
+ const body=bodyPose(a,true,true);
+ // Aiming backwards keeps the knee and toe orientation, but must not shorten the walking step.
+ return {...body,retreat:0,brake:0};
+}
+function b294GaitSole(a,gait,slot,stance,land){
+ if(!gait)return stance;
+ const weight=bladeEase(clamp((Math.abs(a.vx)-12)/106,0,1))*(1-land*.70);
+ const step=legPose(a,gait,slot);
+ return {...stance,x:lerp(stance.x,step.x,weight),y:lerp(stance.y,step.y,weight)};
+}
 // The rifle follows the shot/cast snapshot. Only locomotion owns the lower-body turn.
 function b293RifleLower(a,p){
  const b=p.body,loco=a.locomotion;
@@ -13646,20 +13659,19 @@ function b293RifleLower(a,p){
  const crouch=loco?.crouch??Number(a.crouch);
  const hip=a.ground?lerp(-24+crouch*8+land*2,b.hip,stride):b.hip;
  const hipX=b.hipX*(a.ground?stride:1);
- return {...p,body:{...p.body,hip,hipX},b293RifleLower:{face,travel,stride,land,crouch}};
+ return {...p,body:{...p.body,hip,hipX},b293RifleLower:{face,travel,stride,land,crouch,gait:b294GroundGait(a)}};
 }
 function b293RifleLeg(a,rig,i){
- const {face,travel,stride,land,crouch}=rig.b293RifleLower;
- // Keep the foot tracks in world space. Change their paint depth together when the body turns.
- const slot=face<0?1-i:i,side=slot?-1:1,phase=a.walk+slot*Math.PI;
+ const {face,travel,stride,land,crouch,gait}=rig.b293RifleLower;
+ // The same world-space tracks exchange paint depth when the body turns.
+ const slot=face<0?1-i:i,side=slot?-1:1;
  const rise=a.ground?0:clamp(-a.vy/760,0,1),fall=a.ground?0:clamp(a.vy/760,0,1);
- const step=stride*(1-land*.72)*(1-crouch*.45),swing=Math.max(0,Math.cos(phase));
  const trail=(1-side*face)*.5;
- const y=a.ground?-1-swing*step*5.8:-1-rise*(5+trail*2)-trail*(1-fall)*2.5;
- const x=a.ground?side*(8.1+land*1.4)+face*.75+Math.sin(phase)*step*5.1*Math.sign(travel):
-  rig.body.hipX+side*(7.6+fall*1.7)+travel*2;
- const sole={x,y,toe:face*4,heading:face,bend:-face};
- const flex=clamp(step*.24+land*.22+crouch*.40+rise*.36+fall*.14,0,.68);
+ const y=a.ground?-1:-1-rise*(5+trail*2)-trail*(1-fall)*2.5;
+ const x=a.ground?side*(8.1+land*1.4)+face*.75:rig.body.hipX+side*(7.6+fall*1.7)+travel*2;
+ const stance={x,y,toe:face*4,heading:face,bend:-face};
+ const sole=b294GaitSole(a,gait,slot,stance,land);
+ const flex=clamp(stride*.35+land*.22+crouch*.40+rise*.36+fall*.14,0,.68);
  return b291PelvisLeg(a,rig.body,sole,slot,.90,flex);
 }
 // Orbit, Aurora and Trigon attach at the same projected pelvis point below the jacket.
@@ -13682,21 +13694,19 @@ function b291PrismLower(a,p){
  const travel=clamp(a.vx/165,-1,1),crouch=loco?.crouch??Number(a.crouch);
  const land=a.ground?Math.sin(Math.PI*(loco?.land||0))*(loco?.landPower||0):0;
  const hip=a.ground?lerp(-23+crouch*8+land*2.6,b.hip,stride):b.hip;
- return {...p,body:{...p.body,hip,hipX:b.hipX*stride},b291Prism:{facing,travel,stride,land,crouch}};
+ return {...p,body:{...p.body,hip,hipX:b.hipX*stride},b291Prism:{facing,travel,stride,land,crouch,gait:b294GroundGait(a)}};
 }
 function b291PrismLeg(a,rig,i){
- const {facing,travel,stride,land,crouch}=rig.b291Prism;
- const side=i?-1:1,phase=a.walk+i*Math.PI;
+ const {facing,travel,stride,land,crouch,gait}=rig.b291Prism;
+ const side=i?-1:1;
  const rise=a.ground?0:clamp(-a.vy/760,0,1),fall=a.ground?0:clamp(a.vy/760,0,1);
  const lead=(1+side*lerp(facing,travel,Math.abs(travel)))*.5;
- const step=stride*(1-land*.75)*(1-crouch*.45);
- const x=a.ground?side*(8.8+land*1.2-crouch)+Math.sign(travel)*Math.sin(phase)*step*5.4:
-  rig.body.hipX+side*(7.9+fall*1.8)+travel*1.8;
- const y=a.ground?-1-Math.max(0,Math.cos(phase))*step*5.6:
-  -1-rise*lerp(8,4.5,lead)-(1-lead)*(1-fall)*2.8;
+ const x=a.ground?side*(8.8+land*1.2-crouch):rig.body.hipX+side*(7.9+fall*1.8)+travel*1.8;
+ const y=a.ground?-1:-1-rise*lerp(8,4.5,lead)-(1-lead)*(1-fall)*2.8;
  const foot=lerp(facing,Math.sign(travel),stride*.33),toe=foot*lerp(2.4,4,lead);
- const sole={x,y,toe,bend:-facing};
- const flex=clamp(stride*.27+land*.19+crouch*.44+rise*.38+fall*.16,0,.70);
+ const stance={x,y,toe,bend:-facing};
+ const sole=b294GaitSole(a,gait,i,stance,land);
+ const flex=clamp(stride*.35+land*.19+crouch*.44+rise*.38+fall*.16,0,.70);
  return b291PelvisLeg(a,rig.body,sole,i,.9,flex);
 }
 const B288_COLOSSUS_GAUNTLET=[
