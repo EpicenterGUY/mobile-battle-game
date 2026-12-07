@@ -71,6 +71,7 @@
    mods:Object.keys(p).filter(k=>/^b\d/.test(k)), free:!!ar.free,
    grips:[point(p.rear),point(p.front)], nominal,
    reach:p.b162Shoulders?.map((s,i)=>Math.hypot(s.x-nominal[i][0],s.y-nominal[i][1]))??[],
+   reachBudget:p.b162Shoulders?(a.hero===38?B161_REACH:B162_REACH):null,
    launch:from&&[from.m.x,from.m.y,from.angle],
    launchBasis:from&&(from.blocked?'cover-fallback':b75aMagic(a.hero)?'magic':'weapon'),
    frontAnchor:!ar.free&&p.def?.front?point(p.point(...p.def.front)):null,

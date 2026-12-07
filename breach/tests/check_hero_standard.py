@@ -156,11 +156,17 @@ def validate_roster(payload):
             if not all(map(finite,probe["reach"])):
                 report("error",label,"nonfinite shoulder-to-wrist distance")
             measures["reach"].extend(probe["reach"])
+            budget=probe["reachBudget"]
+            if budget is not None and any(reach>budget+1e-6 for reach in probe["reach"]):
+                report("error",label,"hand exceeds the selected shoulder reach budget")
             if probe["unreachableSupport"]:
                 measures["support_flags"].append(label)
-            if numeric_vector(probe["frontAnchor"],2):
+                report("error",label,"common rig cannot reach its support anchor")
+            if numeric_vector(probe["frontAnchor"],2) and numeric_vector(probe["nominal"][1],2):
                 delta=math.dist(probe["frontAnchor"],probe["nominal"][1])
                 measures["anchor_delta"].append(round(delta,3))
+                if delta>1e-6:
+                    report("error",label,"attached support wrist differs from rendered anchor")
             if ammo>0 and not numeric_vector(probe["launch"],3):
                 report("error",label,"nonfinite launch in clear fixture")
             legs=probe["legs"]
@@ -170,10 +176,15 @@ def validate_roster(payload):
                 if not all(finite(leg[field]) for field in ("x","y","kx","ky","fx","fy","sole")):
                     report("error",label,"nonfinite leg")
                 else:
-                    measures["legs"].append([
-                        round(math.hypot(leg["kx"]-leg["x"],leg["ky"]-leg["y"]),3),
-                        round(math.hypot(leg["fx"]-leg["kx"],leg["fy"]-leg["ky"]),3)
-                    ])
+                    thigh=math.hypot(leg["kx"]-leg["x"],leg["ky"]-leg["y"])
+                    shin=math.hypot(leg["fx"]-leg["kx"],leg["fy"]-leg["ky"])
+                    measures["legs"].append([round(thigh,3),round(shin,3)])
+                    # Noncrouched humanoid routes use 13 px per limb and
+                    # the engine stretch calculation based on a 25.9 px chain.
+                    span=math.hypot(leg["fx"]-leg["x"],leg["fy"]-leg["y"])
+                    limit=13*max(1,span/25.9)
+                    if min(thigh,shin)<=0 or max(thigh,shin)>limit+1e-6:
+                        report("error",label,"leg segment outside the selected solver envelope")
                     if label!="air" and leg["sole"]>0.01:
                         report("error",label,"sole penetrates reference ground")
     return findings,measurements
