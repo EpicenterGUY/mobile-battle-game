@@ -250,7 +250,7 @@ def roster_render(page):
     result = page.evaluate("""() => {
      const prior=me; paused=true; shots=[]; fx=[]; walls=[];
      const rendered=[];
-     for (let hero=0;hero<51;hero++) {
+     for (let hero=0;hero<54;hero++) {
       const player=make(hero,0,450,true), target=make(0,1,540);
       me=player; actors=[player,target]; resetIdentity(player); resetIdentity(target);
       me.protect=target.protect=0; me.ground=true; target.dummy=true;
@@ -267,8 +267,8 @@ def roster_render(page):
      me=prior;
      return rendered;
     }""")
-    assert len(result)==51 and len(set(result))==51, result
-    print("Earlier 51: real Canvas standing, backward aim and airborne basic render", flush=True)
+    assert len(result)==54 and len(set(result))==54, result
+    print("Earlier 54: real Canvas standing, backward aim and airborne basic render", flush=True)
 
 
 def labs_and_cache(page, url, screenshots):
@@ -359,6 +359,14 @@ def labs_and_cache(page, url, screenshots):
     page.locator("#zoom").select_option("compact")
     assert all(page.evaluate(pixel_script)), "unpainted compact B291 effect"
     screenshot(page, screenshots, "b291-effects")
+    page.goto(url + "fx-b292.html")
+    page.wait_for_function("document.querySelectorAll('canvas').length===17")
+    assert all(page.evaluate(pixel_script)), "unpainted B292 effect"
+    page.locator("#team").select_option("1")
+    page.locator("#density").select_option("low")
+    page.locator("#zoom").select_option("compact")
+    assert all(page.evaluate(pixel_script)), "unpainted compact B292 effect"
+    screenshot(page, screenshots, "b292-effects")
     page.goto(url)
     page.wait_for_function("navigator.serviceWorker.controller")
     page.wait_for_function("""async build => (await caches.keys()).some(k => k.endsWith('-'+build.toLowerCase())) &&
@@ -374,14 +382,16 @@ def labs_and_cache(page, url, screenshots):
         !!(await caches.match(new URL('b290-fx.js',location.href))) &&
         !!(await caches.match(new URL('fx-b290.html',location.href))) &&
         !!(await caches.match(new URL('b291-fx.js',location.href))) &&
-        !!(await caches.match(new URL('fx-b291.html',location.href)))""", arg=build)
+        !!(await caches.match(new URL('fx-b291.html',location.href))) &&
+        !!(await caches.match(new URL('b292-fx.js',location.href))) &&
+        !!(await caches.match(new URL('fx-b292.html',location.href)))""", arg=build)
     page.context.set_offline(True)
     try:
         page.reload()
-        page.wait_for_function("build => BREACH_BUILD===build && typeof drawB284Effect==='function' && typeof drawB285Effect==='function' && typeof drawB286Effect==='function' && typeof drawB287Effect==='function' && typeof drawB288Effect==='function' && typeof drawB289Effect==='function' && typeof drawB290Effect==='function' && typeof drawB291Effect==='function' && typeof b289RiflePose==='function'", arg=build)
+        page.wait_for_function("build => BREACH_BUILD===build && typeof drawB284Effect==='function' && typeof drawB285Effect==='function' && typeof drawB286Effect==='function' && typeof drawB287Effect==='function' && typeof drawB288Effect==='function' && typeof drawB289Effect==='function' && typeof drawB290Effect==='function' && typeof drawB291Effect==='function' && typeof drawB292Effect==='function' && typeof b289RiflePose==='function'", arg=build)
     finally:
         page.context.set_offline(False)
-    print("FX labs B273–B291, B284–B291 pixels and controls, service worker and offline load", flush=True)
+    print("FX labs B273–B292, B284–B292 pixels and controls, service worker and offline load", flush=True)
 
 
 def main():
