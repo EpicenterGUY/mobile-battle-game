@@ -1,0 +1,731 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Breach Hero Creation Contract",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "identity",
+    "stats",
+    "appearance",
+    "weapon",
+    "motion",
+    "combat",
+    "effects",
+    "ai",
+    "specials",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "id",
+        "legacyIndex",
+        "name",
+        "localizedName",
+        "role",
+        "difficulty"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "legacyIndex": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "localizedName": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "difficulty": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unverified"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "health",
+        "moveSpeed",
+        "magazine",
+        "attackInterval",
+        "reloadSeconds",
+        "cooldowns",
+        "growthProfile"
+      ],
+      "properties": {
+        "health": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "moveSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "magazine": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attackInterval": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reloadSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cooldowns": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 0
+        },
+        "growthProfile": {
+          "$ref": "#/$defs/symbol"
+        }
+      },
+      "additionalProperties": false
+    },
+    "appearance": {
+      "type": "object",
+      "required": [
+        "silhouette",
+        "wardrobe",
+        "palette",
+        "rigProfile",
+        "bodyType",
+        "layers"
+      ],
+      "properties": {
+        "silhouette": {
+          "$ref": "#/$defs/symbol"
+        },
+        "wardrobe": {
+          "$ref": "#/$defs/symbol"
+        },
+        "palette": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "minItems": 1
+        },
+        "rigProfile": {
+          "$ref": "#/$defs/symbol"
+        },
+        "bodyType": {
+          "enum": [
+            "humanoid",
+            "nonhumanoid",
+            "form-dependent"
+          ]
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "weapon": {
+      "type": "object",
+      "required": [
+        "family",
+        "rig",
+        "grip",
+        "anchors",
+        "alternateForms"
+      ],
+      "properties": {
+        "family": {
+          "$ref": "#/$defs/text"
+        },
+        "rig": {
+          "$ref": "#/$defs/symbol"
+        },
+        "grip": {
+          "enum": [
+            "one-hand",
+            "two-hand",
+            "dual",
+            "unheld",
+            "form-dependent"
+          ]
+        },
+        "anchors": {
+          "type": "object",
+          "required": [
+            "primary",
+            "support",
+            "muzzle",
+            "contact"
+          ],
+          "properties": {
+            "primary": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/point"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "support": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/point"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "muzzle": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/point"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "contact": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/point"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "alternateForms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "grip": {
+                "enum": [
+                  "one-hand",
+                  "two-hand",
+                  "dual"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "anchors": {
+                "properties": {
+                  "primary": {
+                    "$ref": "#/$defs/point"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "grip": {
+                "enum": [
+                  "two-hand",
+                  "dual"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "anchors": {
+                "properties": {
+                  "support": {
+                    "$ref": "#/$defs/point"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "motion": {
+      "type": "object",
+      "required": [
+        "profile",
+        "states",
+        "overrides"
+      ],
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/symbol"
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "idle",
+              "walk",
+              "backward",
+              "accelerate",
+              "brake",
+              "run",
+              "jump",
+              "rise",
+              "fall",
+              "land",
+              "turn",
+              "basic",
+              "chain",
+              "moving-fire",
+              "reload",
+              "skill",
+              "ultimate",
+              "hit",
+              "transform",
+              "mount",
+              "special"
+            ]
+          },
+          "minItems": 1
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "combat": {
+      "type": "object",
+      "required": [
+        "actions",
+        "resource",
+        "variants",
+        "transcend",
+        "identityRecord"
+      ],
+      "properties": {
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "phase",
+              "name",
+              "description",
+              "handler",
+              "targeting",
+              "timing",
+              "contact",
+              "fx",
+              "audio"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/text"
+              },
+              "phase": {
+                "enum": [
+                  "basic",
+                  "passive",
+                  "skill",
+                  "ultimate",
+                  "auxiliary",
+                  "other"
+                ]
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "description": {
+                "$ref": "#/$defs/text"
+              },
+              "handler": {
+                "$ref": "#/$defs/symbol"
+              },
+              "targeting": {
+                "$ref": "#/$defs/text"
+              },
+              "timing": {
+                "$ref": "#/$defs/text"
+              },
+              "contact": {
+                "$ref": "#/$defs/text"
+              },
+              "fx": {
+                "$ref": "#/$defs/text"
+              },
+              "audio": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "resource": {
+          "type": "object",
+          "required": [
+            "owner",
+            "state",
+            "reset"
+          ],
+          "properties": {
+            "owner": {
+              "$ref": "#/$defs/text"
+            },
+            "state": {
+              "$ref": "#/$defs/text"
+            },
+            "reset": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "additionalProperties": false
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "action",
+              "handler",
+              "trigger"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/text"
+              },
+              "action": {
+                "$ref": "#/$defs/text"
+              },
+              "handler": {
+                "$ref": "#/$defs/symbol"
+              },
+              "trigger": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "transcend": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "action",
+              "handler",
+              "effect"
+            ],
+            "properties": {
+              "action": {
+                "$ref": "#/$defs/text"
+              },
+              "handler": {
+                "$ref": "#/$defs/symbol"
+              },
+              "effect": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "identityRecord": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "effects": {
+      "type": "object",
+      "required": [
+        "visual",
+        "sound",
+        "densityRule",
+        "teamRule"
+      ],
+      "properties": {
+        "visual": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/symbol"
+          },
+          "minItems": 0
+        },
+        "sound": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/symbol"
+          },
+          "minItems": 0
+        },
+        "densityRule": {
+          "$ref": "#/$defs/text"
+        },
+        "teamRule": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ai": {
+      "type": "object",
+      "required": [
+        "handler",
+        "style",
+        "threatPolicy"
+      ],
+      "properties": {
+        "handler": {
+          "$ref": "#/$defs/symbol"
+        },
+        "style": {
+          "$ref": "#/$defs/symbol"
+        },
+        "threatPolicy": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "specials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "owner",
+          "states",
+          "reset",
+          "fallback"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/text"
+          },
+          "owner": {
+            "$ref": "#/$defs/text"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "minItems": 1
+          },
+          "reset": {
+            "$ref": "#/$defs/text"
+          },
+          "fallback": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "status",
+        "cases",
+        "exceptions"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "in-review",
+            "approved",
+            "blocked"
+          ]
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "result",
+              "source",
+              "scope"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "data",
+                  "function",
+                  "render",
+                  "device",
+                  "balance",
+                  "audio"
+                ]
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "unverified"
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/text"
+              },
+              "scope": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "reason",
+              "scope",
+              "owner",
+              "revisit",
+              "evidence"
+            ],
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/text"
+              },
+              "scope": {
+                "$ref": "#/$defs/text"
+              },
+              "owner": {
+                "$ref": "#/$defs/text"
+              },
+              "revisit": {
+                "$ref": "#/$defs/text"
+              },
+              "evidence": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*(\\.[A-Za-z_$][A-Za-z0-9_$]*)*$"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "override": {
+      "type": "object",
+      "required": [
+        "state",
+        "part",
+        "hook",
+        "reason",
+        "enter",
+        "exit",
+        "priority"
+      ],
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/text"
+        },
+        "part": {
+          "enum": [
+            "upper",
+            "lower",
+            "hand",
+            "weapon",
+            "contact",
+            "layer",
+            "whole-form"
+          ]
+        },
+        "hook": {
+          "$ref": "#/$defs/symbol"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "enter": {
+          "$ref": "#/$defs/text"
+        },
+        "exit": {
+          "$ref": "#/$defs/text"
+        },
+        "priority": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

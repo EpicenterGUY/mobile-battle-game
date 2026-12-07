@@ -1,0 +1,68 @@
+{
+  "source": "38495ec9339150b4f69f5d0951009b38062a0c06",
+  "scenario": "Linux headless 1280x800, SW blocked for cold nav; Switchback practice moving fire, 4 ticks + Canvas paint, first 12 of 72 discarded per repeat",
+  "chromium": "156.0.8078.79",
+  "assets": {
+    "index.html": {
+      "bytes": 2337658,
+      "gzip9_bytes": 766112,
+      "sha256": "4d6820abe9b69e0e1b25e4d81d2f3b6e81f185cb3fb30b1b5d9a3a5a04c0eec8"
+    },
+    "b289-switchback.js": {
+      "bytes": 11152,
+      "gzip9_bytes": 4676,
+      "sha256": "db016b5340183bdbd811ef4b998cdeec279499f0b8842e8c8ea04d580376d2fc"
+    },
+    "ultimate-lab.js": {
+      "bytes": 5252,
+      "gzip9_bytes": 2421,
+      "sha256": "af3d3edeae5896ae5550d1a340fe567a485050e2d70e443e60a2edef272fc65d"
+    },
+    "sw.js": {
+      "bytes": 2085,
+      "gzip9_bytes": 1025,
+      "sha256": "b5fdfbb1bf15fe4556f51ed9b9f6ebbb2322a34fd28fe1e98ae53e04dfb8a2da"
+    }
+  },
+  "index_lines": 14092,
+  "landmarks": {
+    "make": 515,
+    "physics": 2916,
+    "projectileStart": 1526,
+    "b66d1gLegPose": 6001,
+    "b162CommonRig": 6666,
+    "drawActor": 6764,
+    "skill": 12003,
+    "render": 7637,
+    "b294UltimateStudy": 13998
+  },
+  "navigation_samples": [
+    {
+      "dom": 1240.9000000022352,
+      "load": 1247,
+      "firstContent": 404,
+      "bytes": 2337958,
+      "ready": 1346.6000000014901
+    },
+    {
+      "dom": 1034.5,
+      "load": 1038.800000000745,
+      "firstContent": 408,
+      "bytes": 2337958,
+      "ready": 1179.6000000014901
+    },
+    {
+      "dom": 1130.6000000014901,
+      "load": 1150.4000000022352,
+      "firstContent": 472,
+      "bytes": 2337958,
+      "ready": 1247.800000000745
+    }
+  ],
+  "navigation_median_load_ms": 1150.4000000022352,
+  "update_paint_ms": {
+    "n": 180,
+    "median": 3.25,
+    "p95": 11.5
+  }
+}

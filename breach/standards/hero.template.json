@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "id": "example-hero",
+    "legacyIndex": null,
+    "name": "Example",
+    "localizedName": "예시",
+    "role": "전술 사수",
+    "difficulty": "unverified"
+  },
+  "stats": {
+    "health": 150,
+    "moveSpeed": 300,
+    "magazine": 6,
+    "attackInterval": 0.4,
+    "reloadSeconds": 1.3,
+    "cooldowns": [
+      6,
+      8
+    ],
+    "growthProfile": "standardGrowth"
+  },
+  "appearance": {
+    "silhouette": "exampleSilhouette",
+    "wardrobe": "exampleWardrobe",
+    "palette": [
+      "#aee2f2",
+      "#2b4552"
+    ],
+    "rigProfile": "commonHuman",
+    "bodyType": "humanoid",
+    "layers": [
+      "farLimb",
+      "body",
+      "nearLimb",
+      "weapon"
+    ]
+  },
+  "weapon": {
+    "family": "rifle",
+    "rig": "exampleRifle",
+    "grip": "two-hand",
+    "anchors": {
+      "primary": [
+        5,
+        3
+      ],
+      "support": [
+        16,
+        1
+      ],
+      "muzzle": [
+        36,
+        0
+      ],
+      "contact": null
+    },
+    "alternateForms": []
+  },
+  "motion": {
+    "profile": "commonHuman",
+    "states": [
+      "idle",
+      "walk",
+      "backward",
+      "accelerate",
+      "brake",
+      "run",
+      "jump",
+      "rise",
+      "fall",
+      "land",
+      "turn",
+      "basic",
+      "chain",
+      "moving-fire",
+      "reload",
+      "skill",
+      "ultimate",
+      "hit"
+    ],
+    "overrides": [
+      {
+        "state": "reload",
+        "part": "hand",
+        "hook": "exampleReloadHand",
+        "reason": "탄창 부품을 교환",
+        "enter": "정규화 장전 진행도 진입",
+        "exit": "장전 완료 또는 취소",
+        "priority": 30
+      }
+    ]
+  },
+  "combat": {
+    "actions": [
+      {
+        "id": "basic",
+        "phase": "basic",
+        "name": "basic",
+        "description": "초안 설명",
+        "handler": "exampleBasic",
+        "targeting": "입력 스냅샷",
+        "timing": "시전 워밍업 및 실행 시점 기록",
+        "contact": "projectileStart",
+        "fx": "previewCue",
+        "audio": "previewVoice"
+      },
+      {
+        "id": "passive",
+        "phase": "passive",
+        "name": "passive",
+        "description": "초안 설명",
+        "handler": "examplePassive",
+        "targeting": "입력 스냅샷",
+        "timing": "시전 워밍업 및 실행 시점 기록",
+        "contact": "피격 이벤트",
+        "fx": "previewCue",
+        "audio": "previewVoice"
+      },
+      {
+        "id": "s1",
+        "phase": "skill",
+        "name": "s1",
+        "description": "초안 설명",
+        "handler": "exampleSkill",
+        "targeting": "입력 스냅샷",
+        "timing": "시전 워밍업 및 실행 시점 기록",
+        "contact": "실제 착탄",
+        "fx": "previewCue",
+        "audio": "previewVoice"
+      },
+      {
+        "id": "ult",
+        "phase": "ultimate",
+        "name": "ult",
+        "description": "초안 설명",
+        "handler": "exampleUltimate",
+        "targeting": "입력 스냅샷",
+        "timing": "시전 워밍업 및 실행 시점 기록",
+        "contact": "근접 범위 판정",
+        "fx": "previewCue",
+        "audio": "previewVoice"
+      }
+    ],
+    "resource": {
+      "owner": "actor",
+      "state": "예시 충전",
+      "reset": "사망·변신 종료 시 요구 조건 명시"
+    },
+    "variants": [],
+    "transcend": [
+      {
+        "action": "ult",
+        "handler": "exampleUltimate",
+        "effect": "초월 분기 및 상태를 구현 후 기록"
+      }
+    ],
+    "identityRecord": "COMBAT_IDENTITY.md 및 ULTIMATE_IDENTITY.md에 연결"
+  },
+  "effects": {
+    "visual": [
+      "previewCue"
+    ],
+    "sound": [
+      "previewVoice"
+    ],
+    "densityRule": "저품질에서 경계 유지",
+    "teamRule": "팀·대상 구분 유지"
+  },
+  "ai": {
+    "handler": "exampleBot",
+    "style": "rangedControl",
+    "threatPolicy": "사거리, 시야, 후퇴 조건 명시"
+  },
+  "specials": [],
+  "evidence": {
+    "status": "draft",
+    "cases": [
+      {
+        "kind": "render",
+        "result": "unverified",
+        "source": "실제 전장 캡처 경로를 기입",
+        "scope": "좌우·이동·장전"
+      }
+    ],
+    "exceptions": []
+  }
+}
