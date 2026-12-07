@@ -1,8 +1,8 @@
 'use strict';
-const BUILD='B288';
+const BUILD='B289';
 const CACHE='breach-offline-v294-'+BUILD.toLowerCase();
 const SCOPE=new URL(self.registration.scope);
-const resources=['','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg','b284-fx.js','fx-lab.html','fx-b284.html','fx-b285.html','b285-fx.js','fx-b286.html','b286-fx.js','fx-b287.html','b287-fx.js','fx-b288.html','b288-fx.js'];
+const resources=['','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg','b284-fx.js','fx-lab.html','fx-b284.html','fx-b285.html','b285-fx.js','fx-b286.html','b286-fx.js','fx-b287.html','b287-fx.js','fx-b288.html','b288-fx.js','fx-b289.html','b289-fx.js','b289-switchback.js'];
 const urls=resources.map(p=>new URL(p||'./',SCOPE).href);
 const isGame=u=>u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)&&resources.includes(u.pathname.slice(SCOPE.pathname.length));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urls.map(u=>new Request(u,{cache:'reload'}))))));
