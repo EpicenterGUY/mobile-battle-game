@@ -389,6 +389,11 @@ def labs_and_cache(page, url, screenshots):
     assert all(page.evaluate(pixel_script)), "unpainted compact B292 effect"
     screenshot(page, screenshots, "b292-effects")
     page.goto(url + "fx-b293.html")
+    assert page.locator("#samples canvas").count() == 32
+    assert all(page.evaluate(pixel_script)), "unpainted B293 effects"
+    page.locator("#team").select_option("1")
+    page.locator("#density").select_option("low")
+    assert all(page.evaluate(pixel_script)), "unpainted compact B293 effects"
     lab = page.frame_locator('iframe[title="스위치백 전투 이펙트"]')
     assert lab.locator("canvas").count() == 15
     assert all(lab.locator("html").evaluate(pixel_script)), "unpainted B293 effect"
@@ -414,7 +419,8 @@ def labs_and_cache(page, url, screenshots):
         !!(await caches.match(new URL('fx-b291.html',location.href))) &&
         !!(await caches.match(new URL('b292-fx.js',location.href))) &&
         !!(await caches.match(new URL('fx-b292.html',location.href))) &&
-        !!(await caches.match(new URL('fx-b293.html',location.href)))""", arg=build)
+        !!(await caches.match(new URL('fx-b293.html',location.href))) &&
+        !!(await caches.match(new URL('b293-fx.js',location.href)))""", arg=build)
     page.context.set_offline(True)
     try:
         page.reload()

@@ -7,17 +7,77 @@
 <style>
 :root{color-scheme:dark;background:#101922;color:#f1eee6;font:16px system-ui}
 body{margin:0}main{max-width:1080px;margin:auto;padding:24px}a{color:#9be9ff}
-h2{font-size:1.05rem}
+h2{font-size:1.05rem}.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}figure{margin:0;background:#182633;padding:8px;border-radius:8px}canvas{width:100%;display:block}label{display:inline-block;margin:8px 10px 8px 0}
 iframe{width:100%;height:48em;border:1px solid #384555;border-radius:8px}
 </style>
+<script src="./b293-fx.js" defer></script>
 </head>
 <body>
 <main>
 <nav><a href="./fx-lab.html">전체 이펙트 연구소</a> · <a href="./index.html">게임</a></nav>
-<h1>B293 · 스위치백</h1>
-<h2>정밀·연사·변형·교전 프로토콜</h2>
+<h1>B293 · 발판, 발도, 공성 사격</h1>
+<label>팀 <select id="team"><option value="0">아군</option><option value="1">적군</option></select></label>
+<label>품질 <select id="density"><option value="normal">기본</option><option value="low">간소화</option></select></label>
+<label>진행 <input id="phase" type="range" min="0" max="100" value="35"></label>
+<div id="samples"></div>
+<h2>스위치백 · 정밀·연사·변형·교전 프로토콜</h2>
 <p>게임과 같은 효과 코드로 정밀 단발, 연사, 엄폐 차단선, 무기 변형을 재생합니다. 실제 하체와 파지는 게임의 스위치백 선택창과 전투에서 볼 수 있습니다.</p>
 <iframe src="./fx-b289.html" title="스위치백 전투 이펙트"></iframe>
+<p><a href="./fx-b280.html">배라지 포격 · 오닉스 지진 · 칸토르 공격과 지원</a></p>
 </main>
+<script>
+const groups = [
+ ['라이멘 · 발판 투영기',[
+  ['설치 가능','b293DeckPreview',63],['설치 불가','b293DeckInvalid',63],
+  ['생성 예고','b293DeckBuild',63],['발판 결속','b293DeckLock',63],
+  ['현재 발판','b293DeckLive',63,{left:4,boost:true}],['만료 임박','b293DeckLive',63,{left:.7}],
+  ['소멸','b293DeckFade',63],['연결 경사 충격','b293DeckPulse',110,{linked:true}],
+  ['층계 공명 예고','b293DeckUlt',100],['층계 공명 적중','b293DeckImpact',100]
+ ]],
+ ['시구레 · 발도와 절흔',[
+  ['발도','b293DrawSlash',103],['돌진 궤적','b293DrawTrail',34],
+  ['절흔 후속 예고','b293DrawEchoWarn',35],['후속 적중','b293DrawEchoHit',35],
+  ['후속 빗나감','b293DrawEchoMiss',35],['궁극 1차','b293DrawSlash',125,{ult:true,stage:0}],
+  ['궁극 2차','b293DrawSlash',125,{ult:true,stage:1}],['궁극 3차','b293DrawSlash',155,{ult:true,stage:2}]
+ ]],
+ ['모노리스 · 대물 저격총',[
+  ['사격대 펼침','b293SiegeDeploy',25],['공성탄 장전','b293SiegeBase',25,{loaded:true}],
+  ['사격대 접힘','b293SiegeFold',25],['사선 예고','b293SiegeSight',200,{through:100}],
+  ['기본 발사','b293SiegeMuzzle',42],['준비탄 발사','b293SiegeMuzzle',70,{planted:true}],
+  ['관통','b293SiegePierce',38],['충돌','b293SiegeImpact',27],
+  ['궁극 발사','b293SiegeMuzzle',104,{ult:true}]
+ ]],
+ ['배라지와 오닉스 · 착탄과 타격',[
+  ['유탄 착탄','b293GrenadeContact',55],['중유탄 착탄','b293GrenadeContact',70,{heavy:true}],
+  ['잽','b293FistImpact',32,{hit:true}],['훅','b293FistImpact',37,{hit:true,hook:true}],
+  ['가드 반격','b293FistImpact',42,{hit:true,rip:true}]
+ ]]
+];
+const cards = [];
+for(const [title,examples] of groups){
+ const head=document.createElement('h2'), grid=document.createElement('div');
+ head.textContent=title;grid.className='samples';
+ document.querySelector('#samples').append(head,grid);
+ for(const [label,style,r,art] of examples){
+  const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
+  canvas.width=220;canvas.height=128;caption.textContent=label;figure.append(canvas,caption);grid.append(figure);
+  cards.push({ctx:canvas.getContext('2d'),style,r,art});
+ }
+}
+const team=document.querySelector('#team'),density=document.querySelector('#density'),phase=document.querySelector('#phase');
+function paint(){
+ for(const {ctx,style,r,art} of cards){
+  ctx.clearRect(0,0,220,128);
+  ctx.save();
+  ctx.translate(style==='b293SiegeSight'?30:style==='b293SiegeMuzzle'?60:110,64);
+  const zoom=Math.min(1.1,56/r);
+  ctx.scale(zoom,zoom);
+  drawB293Effect(ctx,{style,r,art,x:0,y:0,team:Number(team.value),life:1-Number(phase.value)/100,max:1},0,density.value==='low');
+  ctx.restore();
+ }
+}
+window.addEventListener('DOMContentLoaded',paint);
+for(const control of [team,density,phase])control.addEventListener('input',paint);
+</script>
 </body>
 </html>

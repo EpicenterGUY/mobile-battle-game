@@ -75,6 +75,7 @@
 - B290 트라이곤·밸러스트·펜듈럼 전후 및 선택창·전투 기록은 `python breach/tests/browser_b290.py --reference <B289 읽기 전용 경로> --screenshots <저장 경로>`를 사용한다. 정지 연사 GIF와 전신·하체 스틸을 함께 읽고, 탑승 점프의 고정 스텝 수치는 실제 맵 착지 및 키 입력 검증과 구분한다.
 - B292 정규 6명의 접촉·엄호·정산·명령 회귀는 `python breach/tests/browser_b292.py --reference <B291 읽기 전용 경로> --screenshots <경로>`를 사용한다. 대표 PC·Fold7 모션과 구역 및 발사 판정을 별도로 확인한다.
 - B293 스위치백의 전후 검수는 `python breach/tests/browser_b293.py --reference <B292 작업 트리> --screenshots <경로>`로 실행한다. `--match-only`는 선택창과 부활 보호 종료 후 PC·Fold7 3대3 경로를 확인한다.
+- B293 정규 전투와 동작은 `python breach/tests/browser_b293_regular.py --screenshots <경로>`에서 확인한다. Fold7 커버·내부 실제 터치 경로는 같은 스크립트의 `--mobile-only`로 실행한다.
 - 구문 검사와 필수 브라우저 회귀를 통과한 뒤 커밋하고 GitHub에 반영한다. 원격 `main`이 변경됐으면 최신 변경과 충돌 여부를 확인하고 재검증한다. 충돌 또는 필수 테스트 실패 상태에서는 병합하지 않는다. 직접 반영이 제한되면 검증된 커밋으로 PR을 만들거나 병합 가능한 상태로 준비한다.
 - 보고에는 캐릭터별 변경, 검증 범위와 결과, FX 예시, 미검증 항목, GitHub 상태, 다음 순번을 포함한다.
 
