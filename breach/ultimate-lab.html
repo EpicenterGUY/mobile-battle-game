@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BREACH · 궁극기 비교</title>
+<style>
+:root{color-scheme:dark;background:#101923;color:#e8edef;font:16px system-ui}
+body{margin:0}main{max-width:1260px;margin:auto;padding:clamp(12px,3vw,28px)}
+a{color:#a6e5e7}h1{margin:.7em 0 .22em}p{color:#b5c5ce;line-height:1.5}
+fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0;border:1px solid #364a5c}
+label{display:flex;align-items:center;gap:6px}button,select,input{font:inherit}
+select,button{background:#20313f;color:#f2f5f5;border:1px solid #566c82;border-radius:4px;padding:6px 8px;max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffe0a4}
+#stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{background:#162633;border:1px solid #405667;border-radius:6px;overflow:hidden}
+article header{padding:9px;display:flex;flex-wrap:wrap;gap:8px}article h2{margin:8px 10px;font-size:1rem}
+canvas{display:block;width:100%;height:auto;background:#111b27}
+output{display:block;padding:7px 10px;font-size:.85em;color:#b5d3e2;min-height:2.5em}
+.timeline{width:min(100%,270px);display:flex}input[type=range]{max-width:100%;flex:1}
+iframe{display:none}
+@media(max-width:680px){#stage{grid-template-columns:1fr}fieldset{gap:9px}label{max-width:100%}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./fx-lab.html">통합 연구소</a> · <a href="./index.html">게임</a></nav>
+<h1>궁극기 비교</h1>
+<p>두 모의 전장에서 게임의 실제 시전, 판정과 렌더러를 같은 배율·시간으로 재생합니다. 고정 표적과 준비 자원을 제공하는 훈련 표본입니다. 실전 AI와 대전 밸런스는 별도 검증 대상입니다.</p>
+<fieldset id="filters" disabled>
+<legend>비교 조건</legend>
+<label>유형 <select id="family"><option value="">전체</option></select></label>
+<label>비교 조합 <select id="pair">
+<option value="">직접 선택</option>
+<option value="kestrel,barrage">케스트럴 · 배라지</option>
+<option value="vesper,cantor">베스퍼 · 칸토르</option>
+<option value="shigure,shade">시구레 · 셰이드</option>
+<option value="monolith,vantage">모노리스 · 밴티지</option>
+<option value="astraea,trigon">아스트레아 · 트라이곤</option>
+<option value="arcanum,arcanum">아르카눔 기본 · 초월</option>
+</select></label>
+<label>효과 <select id="quality"><option value="normal">일반</option><option value="low">간소화</option></select></label>
+<label>시전자 <select id="team"><option value="ally">아군</option><option value="enemy">적군</option></select></label>
+</fieldset>
+<div id="stage"></div>
+<fieldset id="controls" disabled>
+<legend>재생</legend>
+<button id="play" type="button">재생</button><button id="restart" type="button">처음부터</button>
+<label class="timeline">진행 <input id="time" type="range" min="0" max="1200" value="0"></label>
+<span id="clock">0.00초</span>
+</fieldset>
+<p id="status" role="status">전투 렌더러를 불러오는 중입니다.</p>
+</main>
+<script src="./ultimate-lab.js" defer></script>
+</body>
+</html>

@@ -257,7 +257,7 @@ def roster_render(page):
       return paint.apply(this,arguments);
      };
      try {
-      for (let hero=0;hero<57;hero++) {
+      for (let hero=0;hero<60;hero++) {
        const player=make(hero,0,450,true), target=make(0,1,540);
        me=player; actors=[player,target]; resetIdentity(player); resetIdentity(target);
        me.protect=target.protect=0; me.ground=true; target.dummy=true;
@@ -285,8 +285,8 @@ def roster_render(page):
      } finally {me=prior;drawSilhouetteLeg=paint;}
      return rendered;
     }""")
-    assert len(result)==57 and len(set(result))==57, result
-    print("Earlier 57: real Canvas standing, forward/reverse, left/right turns, ground contact and airborne basic", flush=True)
+    assert len(result)==60 and len(set(result))==60, result
+    print("Earlier 60: real Canvas standing, forward/reverse, left/right turns, ground contact and airborne basic", flush=True)
 
 
 def labs_and_cache(page, url, screenshots):
@@ -295,12 +295,16 @@ def labs_and_cache(page, url, screenshots):
     page.goto(url + "fx-lab.html")
     hrefs = page.locator("li a").evaluate_all("(nodes)=>nodes.map(a=>a.href)")
     b284_lab = url + "fx-b284.html"
-    assert set(hrefs) >= {url + f"fx-b{i}.html" for i in range(273,294)}
+    assert set(hrefs) >= {url + f"fx-b{i}.html" for i in range(273,295)}
     assert len(hrefs)==len(set(hrefs))
     for href in hrefs:
         response = page.goto(href)
         assert response and response.ok, href
-        if href.endswith("/fx-b293.html"):
+        if href.endswith("/fx-b294.html"):
+            assert page.locator("li a[href^='./ultimate-lab.html']").count() == 4
+        elif href.endswith("/ultimate-lab.html"):
+            page.locator("#controls:not([disabled])").wait_for()
+        elif href.endswith("/fx-b293.html"):
             page.frame_locator("iframe").locator("canvas").first.wait_for(state="visible")
         else:
             page.wait_for_function("document.querySelectorAll('canvas').length>0")
@@ -420,7 +424,11 @@ def labs_and_cache(page, url, screenshots):
         !!(await caches.match(new URL('b292-fx.js',location.href))) &&
         !!(await caches.match(new URL('fx-b292.html',location.href))) &&
         !!(await caches.match(new URL('fx-b293.html',location.href))) &&
-        !!(await caches.match(new URL('b293-fx.js',location.href)))""", arg=build)
+        !!(await caches.match(new URL('b293-fx.js',location.href))) &&
+        !!(await caches.match(new URL('b294-fx.js',location.href))) &&
+        !!(await caches.match(new URL('fx-b294.html',location.href))) &&
+        !!(await caches.match(new URL('ultimate-lab.html',location.href))) &&
+        !!(await caches.match(new URL('ultimate-lab.js',location.href)))""", arg=build)
     page.context.set_offline(True)
     try:
         page.reload()
@@ -429,9 +437,12 @@ def labs_and_cache(page, url, screenshots):
         offline_lab = page.frame_locator('iframe[title="스위치백 전투 이펙트"]')
         offline_lab.locator("canvas").first.wait_for(state="visible")
         assert offline_lab.locator("canvas").count() == 15
+        page.goto(url + "ultimate-lab.html")
+        page.locator("#controls:not([disabled])").wait_for()
+        assert page.locator("#stage canvas").count() == 2
     finally:
         page.context.set_offline(False)
-    print("FX labs B273–B293, B284–B293 pixels and controls, service worker and offline load", flush=True)
+    print("FX labs B273–B294, B284–B293 pixels and controls, service worker and offline load", flush=True)
 
 
 def main():

@@ -183,19 +183,25 @@ def vector(page,url,out):
     assert page.evaluate("me.b292Pair.rounds===2&&!shots.length")
     ready(page)
     page.mouse.move(*target_mouse(page))
+    page.evaluate("""() => {
+      const original=fire, player=me, link=player.b292Pair;
+      window.vectorReceipts=[];
+      window.stopVectorReceipts=()=>{fire=original;};
+      fire=function(...args){
+       const result=original.apply(this,args);
+       const shot=shots.at(-1);
+       if(shot?.a===player&&shot.b292Pair===link&&!window.vectorReceipts.some(t=>t.h===shot.vectorHand))
+        window.vectorReceipts.push({h:shot.vectorHand,x:shot.launchX,y:shot.launchY});
+       return result;
+      };
+    }""")
     page.mouse.down()
     try:
-        observed=page.evaluate("""async () => {
-          const result=[];
-          for(let i=0;i<70&&result.length<2;i++){
-           for(const s of shots)if(s.a===me&&s.b292Pair&&!result.some(t=>t.h===s.vectorHand))
-            result.push({h:s.vectorHand,x:s.launchX,y:s.launchY});
-           await new Promise(r=>requestAnimationFrame(r));
-          }
-          return result;
-        }""")
+        page.wait_for_function("vectorReceipts.length>=2 || elapsed>=me.b292Pair.until")
+        observed=page.evaluate("vectorReceipts")
     finally:
         page.mouse.up()
+        page.evaluate("stopVectorReceipts()")
     assert [p["h"] for p in observed]==[0,1] and abs(observed[0]["y"]-observed[1]["y"])>.25,observed
     cue(page,"b292VectorPair")
     assert page.evaluate("me.b292Pair.done&&actors[1].slow>0")
