@@ -255,7 +255,14 @@ def pendulum(page,url,directory,label):
     for name,key,style,distance,variants,asc in PENDULUM:
         prepare(page,"pendulum",dist=distance,charge=3,transcend=asc)
         page.evaluate("platforms=[{x:0,y:750,w:W}]; me.mutations="+str(list(variants)))
-        if name=="lift":
+        if name=="lift" and label=="after":
+            # Start the target's jump as the actual windup begins. Browser input
+            # delivery can otherwise let the target land before the strike.
+            page.evaluate("""onWind=()=>{
+              const target=actors[1];target.y=target.py=699;target.vy=-160;target.ground=false;
+              onWind=null;
+            }""")
+        elif name=="lift":
             page.evaluate("actors[1].y=actors[1].py=699; actors[1].vy=-160; actors[1].ground=false")
         point=target_mouse(page)
         if key:
