@@ -69,6 +69,17 @@ jobs:
           print('Status transitions:',dict(counts))
           print('Improved:',len(improved),'Regressed:',len(regressed),'Forward metrics changed:',len(forward_changed))
           result={'transitions':[{ 'before':a,'after':b,'count':n} for (a,b),n in counts.items()], 'improved':improved,'regressed':regressed,'forward_changed':forward_changed}
+          from statistics import mean
+          retreat_keys=[k for k in base if base[k]['backward']]
+          assert len(retreat_keys)==284, 'Retreat coverage changed'
+          changes=[(k,round(trial[k]['plant_drift']-base[k]['plant_drift'],2)) for k in retreat_keys]
+          old_drift=mean(base[k]['plant_drift'] for k in retreat_keys)
+          new_drift=mean(trial[k]['plant_drift'] for k in retreat_keys)
+          result['retreat_plant_drift']={'before_mean':old_drift,'after_mean':new_drift,
+              'increased':sum(d>0 for k,d in changes),'decreased':sum(d<0 for k,d in changes),
+              'unchanged':sum(d==0 for k,d in changes),'worst_increase':max(d for k,d in changes),
+              'per_case':changes}
+          print('Retreat plant drift:',{k:v for k,v in result['retreat_plant_drift'].items() if k!='per_case'})
           with open('gait-report/comparison.json','w') as f:json.dump(result,f,indent=2)
           representatives=load('gait-report/representatives.json')
           assert len(representatives)==len({key(r) for r in representatives})==64, 'Representative coverage changed'
@@ -76,8 +87,10 @@ jobs:
           assert not regressed, 'Previously passing gait scenario regressed'
           assert not forward_changed, 'Forward gait changed in retreat-only trial'
           assert all(r['status'] in ('screen-pass','review-candidate') for r in trial_rows), 'Invalid or incomplete gait sample'
-          assert len(improved)>=144, 'Trial no longer preserves measured improvements'
-          assert sum(r['status']=='review-candidate' for r in trial_rows)<=28, 'Remaining review candidates increased'
+          assert len(improved)==172, 'Second trial crossing gains not preserved'
+          assert all(r['status']=='screen-pass' for r in trial_rows), 'Remaining gait candidates'
+          assert new_drift<old_drift, 'Mean retreat plant drift did not improve'
+          assert all(d<=0.02 for k,d in changes), 'Retreat plant drift regression beyond rounding tolerance'
           PY
       - uses: actions/upload-artifact@v4
         if: always()
