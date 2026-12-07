@@ -5,6 +5,11 @@
 
 ## B296 별도 브랜치 검증 및 신캐 기획 (미배포)
 
+- 사용자 결정: 카론·피코·카프라·볼더·모자이크·벨벳 6인 기획은 동결. 신규 설계 확장/프로토타입/등록을 중단하고 기존 70명 품질·모듈화를 우선한다.
+- [정밀 보행 CI 47890110917](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47890110917) 성공. 7명×2방향×2속도 28개 전후 비교, PNG/GIF 아티팩트 16092395817, 기존 브라우저 회귀 및 B294 3v3 PC/Fold7 커버·내부 입력 통과. 비교 JSON과 실제 GIF의 대표 프레임 판독 결과 잔여 28개 모두 발 순서 교대 0, 발 순서 폭은 개선되었으나 반대 방향 최대 0.04~0.86 px에 그침(1.5 px 기준 미달). 접지 미끄러짐 평균은 전후 약 7.63~8.77→7.65~8.83 px/표본, 전반적으로 소폭 악화. 정지/공중/특수형 시각 승인 아님.
+- `breach-gait-visual-review` 5d3ac33: 공통 B435_GAIT 저보폭 프로필 후진 최소 스윙 7→9.5, B435 보정의 고정 발 위치를 후진 stride에 따라 감소시키는 2차 후보. 시각 경로만 수정, 캐릭터별 임시 ID 분기 없음. a50c9f8에서 같은 브랜치에도 엄격 568개 회귀 CI 적용. 새 수치 및 GIF, 미끄러짐/전진 회귀 확인 전 병합 금지. B297 및 main은 변경하지 않음.
+
+
 - main은 c32a9e8. B297 Cloud 작업은 이 작업에서 접근·수정하지 않았다.
 - `breach-gait-audit-draft`의 804e2bb CI [47887964270](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47887964270): 568 동일 실제 Chromium 지상 기본형 시나리오에서 396→540 선별 통과, 144 개선·0 회귀·전진 지표 변경 0, 대표 64/64. 잔여 28개는 anchor, ballast, banneret, cairn, graven, rampart, tecton. 실제 시각/특수 형태/실기기 승인 아님.
 - 4986bc8은 비교 결과를 실제 실패 조건으로 강화(중복·누락, 대표 64, 기존 통과 회귀, 전진 변경, 무효 시나리오, 개선 144 미만, 잔여 28 초과). 강화 CI [47889443312](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47889443312) 성공.
