@@ -1,7 +1,7 @@
 name: Breach isolated gait audit
 on:
   push:
-    branches: [breach-gait-audit-draft]
+    branches: [breach-gait-audit-draft, breach-gait-visual-review]
     paths:
       - '.github/workflows/breach-gait-audit.yml'
       - 'breach/tests/browser_gait_roster.py'
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: breach-gait-audit
+  group: breach-gait-audit-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   gait:
