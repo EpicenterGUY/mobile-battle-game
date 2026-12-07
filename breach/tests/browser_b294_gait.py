@@ -60,21 +60,21 @@ CAPTURE = """({prepare,name,scenario,images,low})=>{
   return c.toDataURL().split(',')[1];
  };
  try{
-  for(let f=0;f<(matched?86:scenario==='drop'?70:193);f++){
+  for(let f=0;f<(matched?86:scenario==='drop'?70:215);f++){
    const heading=facing===1?0:Math.PI;
    let angle=heading;
    keys.clear();edges.clear();
    if(scenario==='live'){
     if(f>=7&&f<73)keys.add('d');
-    if(f>=73&&f<134)keys.add('a');
-    if(f>=145)keys.add('d');
+    if(f>=73&&f<149)keys.add('a');
+    if(f>=159)keys.add('d');
     angle=f<84?0:Math.PI;
     if(f>=24&&f<57)angle=Math.sin((f-24)*.17)*1.48;
     firing=f>=20&&f<105;
     if(f===108&&a.hero===39){a.ammo=2;edges.add('r');}
     if(f===140&&a.hero===39)edges.add('shift');
-    if(f===157)edges.add('space');
-    if(f===169&&a.hero!==39)edges.add('shift');
+    if(f===173)edges.add('space');
+    if(f===183&&a.hero!==39)edges.add('shift');
    }
    if(scenario==='drop'){if(f===8)keys.add('s');if(f>=13)keys.add('d');}
    for(let i=0;i<4;i++){
@@ -87,8 +87,9 @@ CAPTURE = """({prepare,name,scenario,images,low})=>{
      tick(STEP);
     }
    }
+   b437rUpdate(a,STEP*4);
    if(!images){
-    b437rUpdate(a,STEP*4);drawActor(a,1);
+    drawActor(a,1);
    }else{
     camX=a.x-vw/scale*.5;camY=a.y-vh/scale*.69;shake=0;render(1,0);
    }
@@ -217,7 +218,7 @@ def run(browser, root, label, out):
                             name, scenario, metrics)
                     log[name][scenario] = metrics
                 if scenario=="live":
-                    for key, part in (("native-right", rows[17:73]),("native-left", rows[87:134])):
+                    for key, part in (("native-right", rows[17:73]),("native-left", rows[87:149])):
                         metrics = gait_metrics(part, -1 if key.endswith("left") else 1)
                         metrics["speed"] = round(sum(abs(r["vx"]) for r in part)/len(part), 1)
                         log[name][key] = metrics
@@ -258,8 +259,9 @@ def prepare_strip(rows, labels, suffix, index):
     for r, label in zip(rows, labels, strict=True):
         im = Image.open(BytesIO(b64decode(r[index]["image"]))).convert("RGB")
         if suffix == "legs":
-            im = im.crop((53,53,111,88))
-        im = im.resize((im.width*2,im.height*2), Image.Resampling.NEAREST)
+            im = im.crop((43,39,121,89))
+        zoom=4 if suffix=="legs" else 2
+        im = im.resize((im.width*zoom,im.height*zoom), Image.Resampling.NEAREST)
         tiles.append((im, label))
     w,h=tiles[0][0].size
     board=Image.new("RGB",(w*min(3,len(tiles)),(h+21)*math.ceil(len(tiles)/3)),"#172938")
