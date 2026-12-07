@@ -182,7 +182,7 @@ function b289RiflePose(a,aim=a.angle,carry=false){
  const b162Arms={rear,front,ax,ay,free:false,assist:1,b289:true};
  const rig={body:b,sh:b.sh,ox,oy,ux,uy,angle,flip:f,point,front,rear,def,recoil:0,
   b289:{morph,load},b162Arms,b437r:{yaw,side,depth}};
- return b288PrismLower(a,rig);
+ return b293RifleLower(a,rig);
 }
 function b289LiveRig(a){
  const shot=a.b122cVisualShot,age=shot?elapsed-shot.at:Infinity;

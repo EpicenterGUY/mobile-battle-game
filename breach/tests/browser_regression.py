@@ -246,29 +246,47 @@ def earlier_interactions(page, url, screenshots):
 
 
 def roster_render(page):
-    # Representative locomotion/aim/action frames for the entire earlier batch.
+    # Check actual leg and weapon paint on fast grounded turns and airborne attacks.
     result = page.evaluate("""() => {
-     const prior=me; paused=true; shots=[]; fx=[]; walls=[];
-     const rendered=[];
-     for (let hero=0;hero<54;hero++) {
-      const player=make(hero,0,450,true), target=make(0,1,540);
-      me=player; actors=[player,target]; resetIdentity(player); resetIdentity(target);
-      me.protect=target.protect=0; me.ground=true; target.dummy=true;
-      me.mutations=[0,0]; me.ult=100; me.angle=0;
-      qa.poses.length=0;
-      const renderPose=()=>{ctx.save();ctx.translate(-390,-610);drawActor(me,1);ctx.restore();};
-      syncFacing(me); renderPose();
-      me.angle=Math.PI; me.vx=110; syncFacing(me); renderPose();
-      me.angle=-.45; me.ground=false; me.vy=-260; syncFacing(me);
-      basic(me); renderPose();
-      if(qa.poses.length!==3 || qa.poses.some(p=>!p.coordinates.every(Number.isFinite))) throw Error('roster rig '+hero);
-      rendered.push(HERO[hero].id); fx=[]; shots=[];
-     }
-     me=prior;
+     const prior=me, paint=drawSilhouetteLeg;
+     paused=true; shots=[]; fx=[]; walls=[];
+     const rendered=[], legs=[];
+     drawSilhouetteLeg=function(a,x,y,j,p,c,far){
+      if(a===me)legs.push({points:[x,y,j.x,j.y,p.x,p.y],sole:p.boot.soleY,far,
+                           length:Math.hypot(j.x-x,j.y-y)+Math.hypot(p.x-j.x,p.y-j.y)});
+      return paint.apply(this,arguments);
+     };
+     try {
+      for (let hero=0;hero<57;hero++) {
+       const player=make(hero,0,450,true), target=make(0,1,540);
+       me=player; actors=[player,target]; resetIdentity(player); resetIdentity(target);
+       me.protect=target.protect=0; me.ground=true; target.dummy=true;
+       me.mutations=[0,0]; me.ult=100;me.walk=.7;me.locomotion=makeLocomotion(me);
+       qa.poses.length=0;
+       const renderPose=()=>{
+        legs.length=0;ctx.save();ctx.translate(-390,-610);drawActor(me,1);ctx.restore();
+        if(legs.length!==2||!legs[0].far||legs[1].far||legs.some(z=>!z.points.every(Number.isFinite)||z.length>45))
+         throw Error('leg rig '+HERO[hero].id+' '+JSON.stringify(legs));
+        if(me.ground&&legs.some(z=>z.sole>.01))throw Error('below floor '+HERO[hero].id);
+       };
+       me.angle=.12;syncFacing(me);renderPose();
+       me.vx=145;me.gait=.64;me.moveFace=1;
+       for(const angle of [-1.4,Math.PI,1.4,Math.PI,0]){
+        me.angle=angle;syncFacing(me);updateLocomotion(me,STEP,1,true,me.vx,0);
+        me.walk+=.26;renderPose();
+       }
+       me.vx=-140;me.moveFace=-1;me.angle=-.45;syncFacing(me);renderPose();
+       me.ground=false;me.vy=-260;basic(me);renderPose();
+       me.vy=280;renderPose();
+       if(qa.poses.length!==9 || qa.poses.some(p=>!p.coordinates.every(Number.isFinite)))
+        throw Error('weapon rig '+HERO[hero].id);
+       rendered.push(HERO[hero].id); fx=[]; shots=[];
+      }
+     } finally {me=prior;drawSilhouetteLeg=paint;}
      return rendered;
     }""")
-    assert len(result)==54 and len(set(result))==54, result
-    print("Earlier 54: real Canvas standing, backward aim and airborne basic render", flush=True)
+    assert len(result)==57 and len(set(result))==57, result
+    print("Earlier 57: real Canvas standing, forward/reverse, left/right turns, ground contact and airborne basic", flush=True)
 
 
 def labs_and_cache(page, url, screenshots):
@@ -277,12 +295,15 @@ def labs_and_cache(page, url, screenshots):
     page.goto(url + "fx-lab.html")
     hrefs = page.locator("li a").evaluate_all("(nodes)=>nodes.map(a=>a.href)")
     b284_lab = url + "fx-b284.html"
-    assert set(hrefs) >= {url + f"fx-b{i}.html" for i in range(273,292)}
+    assert set(hrefs) >= {url + f"fx-b{i}.html" for i in range(273,294)}
     assert len(hrefs)==len(set(hrefs))
     for href in hrefs:
         response = page.goto(href)
         assert response and response.ok, href
-        page.wait_for_function("document.querySelectorAll('canvas').length>0")
+        if href.endswith("/fx-b293.html"):
+            page.frame_locator("iframe").locator("canvas").first.wait_for(state="visible")
+        else:
+            page.wait_for_function("document.querySelectorAll('canvas').length>0")
     page.goto(b284_lab)
     page.wait_for_function("document.querySelectorAll('canvas').length===31")
     pixel_script = """() => [...document.querySelectorAll('canvas')].map(c => {
@@ -367,6 +388,14 @@ def labs_and_cache(page, url, screenshots):
     page.locator("#zoom").select_option("compact")
     assert all(page.evaluate(pixel_script)), "unpainted compact B292 effect"
     screenshot(page, screenshots, "b292-effects")
+    page.goto(url + "fx-b293.html")
+    lab = page.frame_locator('iframe[title="스위치백 전투 이펙트"]')
+    assert lab.locator("canvas").count() == 15
+    assert all(lab.locator("html").evaluate(pixel_script)), "unpainted B293 effect"
+    lab.locator("#density").select_option("low")
+    lab.locator("#zoom").select_option("compact")
+    assert all(lab.locator("html").evaluate(pixel_script)), "unpainted compact B293 effect"
+    screenshot(page, screenshots, "b293-effects")
     page.goto(url)
     page.wait_for_function("navigator.serviceWorker.controller")
     page.wait_for_function("""async build => (await caches.keys()).some(k => k.endsWith('-'+build.toLowerCase())) &&
@@ -384,14 +413,19 @@ def labs_and_cache(page, url, screenshots):
         !!(await caches.match(new URL('b291-fx.js',location.href))) &&
         !!(await caches.match(new URL('fx-b291.html',location.href))) &&
         !!(await caches.match(new URL('b292-fx.js',location.href))) &&
-        !!(await caches.match(new URL('fx-b292.html',location.href)))""", arg=build)
+        !!(await caches.match(new URL('fx-b292.html',location.href))) &&
+        !!(await caches.match(new URL('fx-b293.html',location.href)))""", arg=build)
     page.context.set_offline(True)
     try:
         page.reload()
         page.wait_for_function("build => BREACH_BUILD===build && typeof drawB284Effect==='function' && typeof drawB285Effect==='function' && typeof drawB286Effect==='function' && typeof drawB287Effect==='function' && typeof drawB288Effect==='function' && typeof drawB289Effect==='function' && typeof drawB290Effect==='function' && typeof drawB291Effect==='function' && typeof drawB292Effect==='function' && typeof b289RiflePose==='function'", arg=build)
+        page.goto(url + "fx-b293.html")
+        offline_lab = page.frame_locator('iframe[title="스위치백 전투 이펙트"]')
+        offline_lab.locator("canvas").first.wait_for(state="visible")
+        assert offline_lab.locator("canvas").count() == 15
     finally:
         page.context.set_offline(False)
-    print("FX labs B273–B292, B284–B292 pixels and controls, service worker and offline load", flush=True)
+    print("FX labs B273–B293, B284–B293 pixels and controls, service worker and offline load", flush=True)
 
 
 def main():
