@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,13 +36,38 @@ jobs:
       - name: Isolated math diagnostic
         run: |
           mkdir -p gait-report
-          node breach/tests/gait_common_math.cjs | tee gait-report/math.json
+          git worktree add --detach /tmp/breach-gait-base c32a9e8af4241258028a5013ad1cba18aac9dd41
+          cp breach/tests/browser_gait_roster.py /tmp/breach-gait-base/breach/tests/
+          node breach/tests/gait_common_math.cjs /tmp/breach-gait-base/breach/index.html | tee gait-report/math.json
       - name: Actual Chromium representative gait screen
         run: |
           python breach/tests/browser_gait_roster.py --hero aurora --hero vantage --hero orbit --hero vector --hero reaper --hero switchback --hero trigon --report gait-report/representatives.json
-      - name: Actual Chromium full roster gait screen
+      - name: Baseline and trial full roster gait screens
         run: |
+          python /tmp/breach-gait-base/breach/tests/browser_gait_roster.py --report gait-report/baseline.json
           python breach/tests/browser_gait_roster.py --report gait-report/roster.json
+      - name: Compare scenario classifications
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          def load(path):
+              with open(path) as f:
+                  return json.load(f)['rows']
+          def key(r):
+              return tuple(r[k] for k in ('id','burst','fixed','backward','direction'))
+          base={key(r):r for r in load('gait-report/baseline.json')}
+          trial={key(r):r for r in load('gait-report/roster.json')}
+          assert base.keys()==trial.keys()
+          counts=Counter((base[k]['status'],trial[k]['status']) for k in base)
+          improved=[k for k in base if base[k]['status']=='review-candidate' and trial[k]['status']=='screen-pass']
+          regressed=[k for k in base if base[k]['status']=='screen-pass' and trial[k]['status']!='screen-pass']
+          forward_changed=[k for k in base if not base[k]['backward'] and base[k]!=trial[k]]
+          print('Status transitions:',dict(counts))
+          print('Improved:',len(improved),'Regressed:',len(regressed),'Forward metrics changed:',len(forward_changed))
+          result={'transitions':[{ 'before':a,'after':b,'count':n} for (a,b),n in counts.items()], 'improved':improved,'regressed':regressed,'forward_changed':forward_changed}
+          with open('gait-report/comparison.json','w') as f:json.dump(result,f,indent=2)
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
