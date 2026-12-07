@@ -321,6 +321,7 @@
 <script src="./b293-fx.js"></script>
 <script src="./b294-fx.js"></script>
 <script src="./effects/follow-art-dispatch.js"></script>
+<script src="./effects/team-mark.js"></script>
 <script>
 'use strict';
 const BREACH_BUILD=document.querySelector('meta[name="breach-build"]')?.content||"B296";
@@ -13124,7 +13125,7 @@ function b269Art(f){const k=f.style,keys=['b269Bind','b269Triage','b269WardZone'
 function b271PreviousRelaxed(a,p,ax,ay){const old=b270OldRelaxed(a,p,ax,ay),gun=b217SingleGun(a,p),f=clamp(p.b437r?.yaw??p.flip??a.face??1,-1,1),speed=clamp(Math.abs(a.vx||0)/260,0,1),walk=reduceMotion?0:Math.sin((a.walk||0)+Math.PI)*speed,air=a.ground?0:clamp(Math.abs(a.vy||0)/650,.15,1),ready=gun?Math.max(clamp(a.readyPose||0,0,1),b177GunHold(a),b165GunCycle(a)?1:0):clamp(p.ready||0,0,1),profile=b248IdleProfile(a.hero,gun);let x=-4.6+profile[0]*.55+walk*(gun?2.4:4)*(1-ready*.75),y=18+profile[1]*.55-Math.abs(walk)*1.1;if(gun){x=lerp(x,-5.7,ready);y=lerp(y,15.7,ready);}if(!a.ground){x=lerp(x,a.vy<0?-8:0,air*.7);y=lerp(y,a.vy<0?13:15,air*.7);}if(a.crouch)y-=2.5;const target={x:ax+f*x,y:Math.min(a.ground?-3:Infinity,ay+y)};return b162ClampHand({x:ax,y:ay},{x:lerp(old.x,target.x,.75),y:lerp(old.y,target.y,.75)},21.8);}
 function b270CanSettle(a,p,ar){return !!(ar.free&&ar.assist<.2&&!p.def.front&&!p.gauntlet&&!p.b473Reload&&!ar.b66Brace&&!b66d1dPaired(a)&&!b75aMagic(a.hero)&&![14,17,20,23,25,26,31,36,41,63,64,65,68,69].includes(a.hero)&&!p.b652r&&!b653Frame(a)&&!b652Mounted(a)&&a.castTime<=0&&a.reload<=0&&a.knock<=0&&a.guard<=0&&a.dash<=0&&!p.b61Free&&!p.b437bFree&&!p.b463Gesture&&!a.basicArt&&a.attack<=0&&(b217SingleGun(a,p)||b231FreeHeld(a,p,ar)));}
 function b270Settle(a,p,sh,front){const rest=b231Relaxed(a,p,sh.x,sh.y);return b162ClampHand(sh,{x:lerp(front.x,rest.x,.65),y:lerp(front.y,rest.y,.65)},21.8);}
-function b270TeamMark(x,y,enemy,alpha=.8,r=9){const c=enemy?'#ff9a8d':'#a6ecff';ctx.save();try{ctx.globalAlpha*=alpha;ctx.translate(x,y);const z=clamp(r,6,17);if(enemy){poly([[0,-z],[z,0],[0,z],[-z,0]],undefined,'#101722',3);poly([[0,-z],[z,0],[0,z],[-z,0]],undefined,c,1.7);}else{arcLine(0,0,z,0,TAU,'#101722',3);arcLine(0,0,z,0,TAU,c,1.7);}}finally{ctx.restore();}}
+function b270TeamMark(x,y,enemy,alpha=.8,r=9){return drawBreachTeamMark(ctx,x,y,enemy,alpha,r,clamp,poly,arcLine,TAU);}
 function b270TeamCue(f){if(!me||f.team===undefined||!Number.isFinite(f.x+f.y+f.r)||f.r<24)return;const q=clamp(f.life/Math.max(.001,f.max),0,1);if(q<.18)return;b270TeamMark(f.x,f.y,f.team!==me.team,.72,Math.min(13,Math.max(6,f.r*.10)));}
 function b270BeamEdge(f){if(!me||!Number.isFinite(f.x+f.y+f.x2+f.y2))return;const enemy=f.team!==me.team,c=enemy?'#ff998b':'#a6ecff';ctx.save();try{ctx.globalAlpha*=.78;ctx.setLineDash(enemy?[7,5]:[]);line(f.x,f.y,f.x2,f.y2,'#101722',6);line(f.x,f.y,f.x2,f.y2,c,4);ctx.setLineDash([]);}finally{ctx.restore();}}
 function b270PendWarning(f,progress){
