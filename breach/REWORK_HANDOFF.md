@@ -9,7 +9,7 @@
 - `breach-gait-audit-draft`의 804e2bb CI [47887964270](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47887964270): 568 동일 실제 Chromium 지상 기본형 시나리오에서 396→540 선별 통과, 144 개선·0 회귀·전진 지표 변경 0, 대표 64/64. 잔여 28개는 anchor, ballast, banneret, cairn, graven, rampart, tecton. 실제 시각/특수 형태/실기기 승인 아님.
 - 4986bc8은 비교 결과를 실제 실패 조건으로 강화(중복·누락, 대표 64, 기존 통과 회귀, 전진 변경, 무효 시나리오, 개선 144 미만, 잔여 28 초과). 새 CI 결과와 잔여 7명의 전신/하체 연속 캡처, 정지·공중·공격 및 3v3 회귀를 확인 후 병합 검토.
 - `breach-update-log-draft`의 5a293b3 CI [47887788810](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47887788810): 5개 PC/Fold7 크기와 오프라인 통과. 7850595에서 공개 업데이트 기록 갱신 규칙 추가. 두 후보의 결합은 최신 main/B297와 충돌 및 버전·SW 재검증 전 금지.
-- [신캐 기획 초안](./HERO_CONCEPTS_DRAFT.md): 셔틀, 마르모, 누가, 브레이드. 신규 게임 등록 없음. 정규 1차 63/70, 2차 27/70 유지. B297 모듈화 후 차례대로 재개한다.
+- [신캐 기획 초안](./HERO_CONCEPTS_DRAFT.md): 셔틀, 마르모, 피코, 브레이드. 신규 게임 등록 없음. 정규 1차 63/70, 2차 27/70 유지. B297 모듈화 후 차례대로 재개한다.
 
 ## B296 외부 FX 디스패치
 
