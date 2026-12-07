@@ -107,8 +107,10 @@ function drawB284Effect(ctx, effect, ownTeam, low = false) {
    for (let i = 0; i < spokes; i++) {
     ctx.save(); ctx.rotate(i*tau/spokes + (echo ? .22 : 0));
     if (rampart) {
-     plate([[reach*.54,-10],[reach*.87,-15],[reach,0],[reach*.87,15],[reach*.54,10]],dark,color,3);
-     line(reach*.67,0,reach*.93,0,light,2.6);
+     plate([[reach*.54,-10],[reach*.87,-15],[reach,0],[reach*.87,15],[reach*.54,10]],'#456b79',color,3);
+     line(reach*.61,-8,reach*.84,-12,light,2.6);
+     line(reach*.84,12,reach*.61,8,light,2.6);
+     line(reach*.67,0,reach*.93,0,light,2.2);
     } else {
      const d = i%2 ? -1 : 1;
      plate([[0,0],[reach*.29,d*11],[reach*.54,d*-10],[reach*.80,d*7],[reach,0],[reach*.76,d*15],[reach*.51,d*-1],[reach*.26,d*17]],dark,color,echo ? 2 : 3);

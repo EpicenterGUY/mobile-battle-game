@@ -134,8 +134,19 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
      shape([[bladeReach*.38,-8],[bladeReach*.69,-13],[bladeReach,0],[bladeReach*.76,10]],ink,color,3);
      line(bladeReach*.55,-4,bladeReach*.92,0,white,2.8);ctx.restore();
     }
+    if (kind==='Zero'){
+     const inner=13+16*q;
+     shape([[-inner,0],[0,-inner*.72],[inner,0],[0,inner*.72]],'#283641',white,2.6);
+     line(-inner*.52,0,inner*.52,0,white,4);
+     line(0,-inner*.42,0,inner*.42,color,3);
+    }
+    if (kind==='Warning'||kind==='Echo') {
+     const hub=kind==='Warning'?12:12+8*q;
+     shape([[hub,0],[0,-hub*.68],[-hub*.66,0],[0,hub*.68]],ink,color,2);
+     line(-hub*.25,0,hub*.72,0,white,2.7);
+    }
     if (kind==='Warning') arc(r*.93,-half,-half+2*half*q,white,3);
-    if (kind==='Echo'||kind==='Warning'||(kind==='Zero'&&a.count)) label('참격 '+stage+'/'+(a.count||2),full?0:r*.5,0);
+    if (kind==='Echo'||kind==='Warning'||(kind==='Zero'&&a.count)) label('참격 '+stage+'/'+(a.count||2),full?0:r*.5,full?22:0);
    }
   } else {
    boundary();
