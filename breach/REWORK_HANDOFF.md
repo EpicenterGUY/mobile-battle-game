@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## 통합 검증 및 특수형 모션 추가 검증 (미배포)
+
+- 통합 CI [47897152015](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47897152015)의 smoke job 146902731520 로그 확인: 1280×800, 411×960, 960×411, 768×841, 841×768 및 오프라인 업데이트 기록 모두 PASS. 기존 전투·보행 통합 jobs는 조회 당시 진행 중. main은 c32a9e8(B296)이며 원격 브랜치 검색에서 B297 이름 일치 없음. B297 Cloud 작업의 실제 내용은 확인할 수 없어 기존 보호 및 공개 보류 유지.
+- 통합 커밋 d7f3073에서 독립 `breach-gait-special-forms` 분기. c2f06ce에 [특수형 고정스텝 실제 Canvas 비교](https://github.com/EpicenterGUY/mobile-battle-game/blob/breach-gait-special-forms/breach/tests/browser_gait_special_forms.py), 8d83864에 전용 CI 등록([47897719163](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47897719163)). 포지 외골격·이너시아 바이크·밸러스트 환수 탑승·포포 환수형·스위치백 정밀/연사 두 상태 × 좌우 × 일반/저품질 24개 사례, 6개 이동 단계·76 프레임씩 총 1,824 전후 쌍을 목표로 한다. B296과 동일 물리 궤적, 활성 상태, 밸러스트 탑승 위치, 공중/착지, 종료 상태 검증 및 실제 GIF/PNG 생성. 직접 상태를 준비하는 고정스텝 진단이므로 실제 스킬 입력의 변신·탑승·태세 전환 연출, 실기기 및 전체 시각 품질 승인과 구분한다. CI 결과 미확인. 게임 코드/공개 버전 변경 없음.
+- 다음: 통합 및 특수형 CI 결과와 실제 프레임 판독 → B297의 실제 코드 확인 및 충돌 재검증 → 공개 반영 판단. 다음 모듈은 b270TeamMark 단일 함수(팀 판정과 호출 위치 유지). 정규 1차 63/70, 2차 27/70, 신캐 동결 및 70인 협동전 독립 감사 유지.
+
 ## 공통 후진 보행 3차 후보 — 자동 검증 통과 및 실제 프레임 판독 (미배포)
 
 - 통합 검증 브랜치 `breach-gait-release-integration` 생성, [PR #92](https://github.com/EpicenterGUY/mobile-battle-game/pull/92)로 업데이트 기록 초안을 병합(커밋 f196dc5). 병합 HTML은 3차 보행 후보의 원문과 업데이트 기록 script 1줄 외 동일함을 전체 문자열 대조로 확인, SW는 업데이트 기록 초안과 동일. 커밋 d7f3073에 독립 통합 CI(568개 보행·28개 시각 표본/기존 전투 및 3v3·업데이트 기록 5화면/오프라인) 등록. 통합 CI 결과 및 특수형 시각 검수, B297 실제 변경 확인 전 공개 배포 금지. B296 번호를 유지한 격리 시험으로 새 공개 버전 확정 아님.
