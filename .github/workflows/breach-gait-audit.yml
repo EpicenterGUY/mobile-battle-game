@@ -56,9 +56,12 @@ jobs:
                   return json.load(f)['rows']
           def key(r):
               return tuple(r[k] for k in ('id','burst','fixed','backward','direction'))
-          base={key(r):r for r in load('gait-report/baseline.json')}
-          trial={key(r):r for r in load('gait-report/roster.json')}
-          assert base.keys()==trial.keys()
+          base_rows=load('gait-report/baseline.json')
+          trial_rows=load('gait-report/roster.json')
+          base={key(r):r for r in base_rows}
+          trial={key(r):r for r in trial_rows}
+          assert len(base_rows)==len(base)==len(trial_rows)==len(trial)==568, 'Missing or duplicate scenario'
+          assert base.keys()==trial.keys(), 'Scenario identity changed'
           counts=Counter((base[k]['status'],trial[k]['status']) for k in base)
           improved=[k for k in base if base[k]['status']=='review-candidate' and trial[k]['status']=='screen-pass']
           regressed=[k for k in base if base[k]['status']=='screen-pass' and trial[k]['status']!='screen-pass']
@@ -67,6 +70,14 @@ jobs:
           print('Improved:',len(improved),'Regressed:',len(regressed),'Forward metrics changed:',len(forward_changed))
           result={'transitions':[{ 'before':a,'after':b,'count':n} for (a,b),n in counts.items()], 'improved':improved,'regressed':regressed,'forward_changed':forward_changed}
           with open('gait-report/comparison.json','w') as f:json.dump(result,f,indent=2)
+          representatives=load('gait-report/representatives.json')
+          assert len(representatives)==len({key(r) for r in representatives})==64, 'Representative coverage changed'
+          assert all(r['status']=='screen-pass' for r in representatives), 'Representative gait regression'
+          assert not regressed, 'Previously passing gait scenario regressed'
+          assert not forward_changed, 'Forward gait changed in retreat-only trial'
+          assert all(r['status'] in ('screen-pass','review-candidate') for r in trial_rows), 'Invalid or incomplete gait sample'
+          assert len(improved)>=144, 'Trial no longer preserves measured improvements'
+          assert sum(r['status']=='review-candidate' for r in trial_rows)<=28, 'Remaining review candidates increased'
           PY
       - uses: actions/upload-artifact@v4
         if: always()
