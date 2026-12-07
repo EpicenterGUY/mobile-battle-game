@@ -19,8 +19,13 @@ CUES = {
 
 # Observe real cue and rig functions by forwarding every call to the game.
 OBSERVE = """() => {
- window.qa = {cues:[], poses:[]};
- const cue = b73Cue, arms = b170BeginArms;
+ window.qa = {cues:[], poses:[], painted:new Set()};
+ const cue = b73Cue, arms = b170BeginArms, paint = drawFollowArt;
+ drawFollowArt = function(effect) {
+  const result=paint.apply(this,arguments);
+  if(effect.owner===me?.id)qa.painted.add(effect.style);
+  return result;
+ };
  b73Cue = function(a, style, x, y, r, angle, life, art) {
   if (a === me) qa.cues.push({style,x,y,r,angle,art});
   return cue.apply(this,arguments);
@@ -57,7 +62,7 @@ PREPARE = """({id,side=1,dist=94,mutation=false,transcend=false,charge=0}) => {
  me.tenthCharge=charge; me.tenthUntil=elapsed+7;
  foe.dummy=ally.dummy=true; foe.hp=2000;
  me.angle=side===1?0:Math.PI;
- qa.cues.length=qa.poses.length=0;
+ qa.cues.length=qa.poses.length=0;qa.painted.clear();
 }"""
 
 
@@ -138,8 +143,8 @@ def batch_inputs(page, url, screenshots):
             cue = CUES[hero][index]
             page.wait_for_function("style => qa.cues.some(f=>f.style===style)", arg=cue)
             if index == 3:
-                # Allow the actual FX pass to paint before capturing.
-                page.wait_for_function("style => fx.some(f=>f.style===style&&f.life<f.max)", arg=cue)
+                # Record the actual paint pass even for short effects that expire between polls.
+                page.wait_for_function("style => qa.painted.has(style)", arg=cue)
                 screenshot(page, screenshots, hero + "-ultimate", world=True)
             page.wait_for_function("qa.poses.length >= 8")
             snapshot = page.evaluate("""() => ({
@@ -273,7 +278,7 @@ def labs_and_cache(page, url, screenshots):
     page.goto(url + "fx-lab.html")
     hrefs = page.locator("li a").evaluate_all("(nodes)=>nodes.map(a=>a.href)")
     b284_lab = url + "fx-b284.html"
-    assert set(hrefs) >= {url + f"fx-b{i}.html" for i in range(273,290)}
+    assert set(hrefs) >= {url + f"fx-b{i}.html" for i in range(273,291)}
     assert len(hrefs)==len(set(hrefs))
     for href in hrefs:
         response = page.goto(href)
@@ -339,6 +344,14 @@ def labs_and_cache(page, url, screenshots):
     page.locator("#zoom").select_option("compact")
     assert all(page.evaluate(pixel_script)), "unpainted compact B289 effect"
     screenshot(page, screenshots, "b289-effects")
+    page.goto(url + "fx-b290.html")
+    page.wait_for_function("document.querySelectorAll('canvas').length===15")
+    assert all(page.evaluate(pixel_script)), "unpainted B290 effect"
+    page.locator("#team").select_option("1")
+    page.locator("#density").select_option("low")
+    page.locator("#zoom").select_option("compact")
+    assert all(page.evaluate(pixel_script)), "unpainted compact B290 effect"
+    screenshot(page, screenshots, "b290-effects")
     page.goto(url)
     page.wait_for_function("navigator.serviceWorker.controller")
     page.wait_for_function("""async build => (await caches.keys()).some(k => k.endsWith('-'+build.toLowerCase())) &&
@@ -350,14 +363,16 @@ def labs_and_cache(page, url, screenshots):
         !!(await caches.match(new URL('fx-b288.html',location.href))) &&
         !!(await caches.match(new URL('b289-switchback.js',location.href))) &&
         !!(await caches.match(new URL('b289-fx.js',location.href))) &&
-        !!(await caches.match(new URL('fx-b289.html',location.href)))""", arg=build)
+        !!(await caches.match(new URL('fx-b289.html',location.href))) &&
+        !!(await caches.match(new URL('b290-fx.js',location.href))) &&
+        !!(await caches.match(new URL('fx-b290.html',location.href)))""", arg=build)
     page.context.set_offline(True)
     try:
         page.reload()
-        page.wait_for_function("build => BREACH_BUILD===build && typeof drawB284Effect==='function' && typeof drawB285Effect==='function' && typeof drawB286Effect==='function' && typeof drawB287Effect==='function' && typeof drawB288Effect==='function' && typeof drawB289Effect==='function' && typeof b289RiflePose==='function'", arg=build)
+        page.wait_for_function("build => BREACH_BUILD===build && typeof drawB284Effect==='function' && typeof drawB285Effect==='function' && typeof drawB286Effect==='function' && typeof drawB287Effect==='function' && typeof drawB288Effect==='function' && typeof drawB289Effect==='function' && typeof drawB290Effect==='function' && typeof b289RiflePose==='function'", arg=build)
     finally:
         page.context.set_offline(False)
-    print("FX labs B273–B289, B284–B289 pixels and controls, service worker and offline load", flush=True)
+    print("FX labs B273–B290, B284–B290 pixels and controls, service worker and offline load", flush=True)
 
 
 def main():
