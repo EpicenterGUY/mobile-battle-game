@@ -10646,7 +10646,7 @@ function b293ShigureTick(a,dt){
  const angle=ult?z.angle+(stage===0?-.24:stage===1?.24:0):z.angle;
  const cut=()=>b67fCut(a,r,n,angle,new Set(),action,z.bonus??14,z.alt);
  const count=basic?b122cWithBasic(a,angle,cut):cut();
- b73Cue(a,'b293DrawSlash',a.x,a.y-28,r,angle,ult&&stage===2?.45:.30,{stage,ult,extended:!basic&&!ult});
+ b73Cue(a,'b293DrawSlash',a.x,a.y-28,r,angle,ult&&stage===2?.45:.30,{stage,ult});
  if(ult&&stage<2){z.stage=stage+1;z.at+=.22;return;}
  if(ult&&count){
   a.mobCD=Math.max(0,a.mobCD-2);giveAuxSpeed(a,.12,1.5);
@@ -10672,7 +10672,7 @@ function b293SheathLine(rig){
  return {x:b.hipX-f*4,y:b.hip-4,angle:f>0?-2.62:-.52};
 }
 function b293ShigureSheath(a,p){
- const b=p.body,f=p.flip,z=a.sgVisual,ult=a.sgUltVisual;
+ const f=p.flip,z=a.sgVisual,ult=a.sgUltVisual;
  const age=elapsed-(ult&&a.castKind===2&&a.castTime>0?ult.start:z?.start??-100);
  const duration=ult&&a.castKind===2&&a.castTime>0?.66:z?.dur??0;
  const q=age/duration,drawing=duration>0&&q>=0&&q<1&&a.knock<=0;

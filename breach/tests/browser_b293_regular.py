@@ -357,16 +357,67 @@ def mobile(browser, url, out):
         print(label,"six live selections and low-quality touch basic/SHIFT/E",flush=True)
 
 
+def aim_sweep(page, url):
+    setup(page,url,59,None)
+    result=page.evaluate("""({prepare,heroes})=>{
+     paused=true;
+     const original=b170BeginArms,rows=[];
+     let longest=0,grip=0,count=0;
+     b170BeginArms=function(a,p,preview){
+      if(a===me){
+       const arms=armPresentation(p.b437r?.actor||a,p);
+       for(const h of [arms.rear,arms.front]){
+        if(!Number.isFinite(h.x+h.y))throw Error(HERO[a.hero].id+' hand at '+a.angle);
+       }
+       if(p.b162Shoulders){
+        longest=Math.max(longest,...[arms.rear,arms.front].map((h,i)=>Math.hypot(h.x-p.b162Shoulders[i].x,h.y-p.b162Shoulders[i].y)));
+       }
+       if((a.hero===21||a.hero===59)&&p.def.front&&!arms.free){
+        const z=p.point(...p.def.front);
+        grip=Math.max(grip,Math.hypot(z.x-arms.front.x,z.y-arms.front.y));
+       }
+       count++;
+      }
+      return original.apply(this,arguments);
+     };
+     try{
+      for(const [hero,id] of heroes){
+       eval(prepare)({id});qa.poses.length=0;me.readyPose=1;
+       for(const grounded of [true,false])for(const reduced of [false,true]){
+        me.ground=grounded;me.vy=grounded?0:-210;reduceMotion=reduced;visualDensity=reduced?2:0;
+        for(let i=0;i<72;i++){
+         me.angle=i*Math.PI/36;syncFacing(me);b437rUpdate(me,.035);
+         ctx.save();ctx.translate(-390,-610);drawActor(me,1);ctx.restore();
+        }
+       }
+       rows.push(HERO[hero].id);
+      }
+     }finally{b170BeginArms=original;reduceMotion=false;}
+     return {rows,longest,grip,count};
+    }""",{"prepare":PREPARE,"heroes":list(HEROES.items())})
+    assert result["count"] == 1728 and result["longest"] < 28 and result["grip"] < .35, result
+    print("1728 actual Canvas frames at 5-degree aim intervals, standing/air, normal/low", result, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hero", choices=HEROES.values())
     parser.add_argument("--screenshots", type=Path)
     parser.add_argument("--mobile-only", action="store_true")
+    parser.add_argument("--aim-only", action="store_true")
     args = parser.parse_args()
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p, serve(ROOT) as url:
         browser = p.chromium.launch(executable_path="/usr/bin/chromium")
+        if args.aim_only:
+            page=browser.new_page(viewport={"width":1280,"height":800})
+            errors=[]
+            page.on("pageerror",lambda error:errors.append(error.stack or str(error)))
+            aim_sweep(page,url)
+            assert not errors, errors
+            browser.close()
+            return
         if args.mobile_only:
             mobile(browser,url,args.screenshots)
             browser.close()
