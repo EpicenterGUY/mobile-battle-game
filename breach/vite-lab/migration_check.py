@@ -18,6 +18,21 @@ sys.path.insert(0,str(LAB.parent/'tests'))
 from browser_b296 import SAVE_PROFILE, READ_SAVE
 from browser_regression import select_hero
 
+class FixtureHandler(SimpleHTTPRequestHandler):
+    # The two checkout/build files can have the same second-resolution mtime.
+    # Do not let Python's fixture HTTP server falsely return 304 for a new worker.
+    # This is not a change to the production service worker or hosting policy.
+    def send_head(self):
+        if self.path.split('?',1)[0].endswith('/sw.js'):
+            if 'If-Modified-Since' in self.headers:
+                del self.headers['If-Modified-Since']
+        return super().send_head()
+
+    def end_headers(self):
+        if self.path.split('?',1)[0].endswith('/sw.js'):
+            self.send_header('Cache-Control','no-store')
+        super().end_headers()
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference',type=Path,required=True)
@@ -36,7 +51,7 @@ def main():
         new=old.replace("breach-offline-v297-","breach-offline-v297-tsfixture-")
         assert new!=old,'fixture cache revision missing'
         worker.write_text(new,encoding='utf-8')
-        handler=partial(SimpleHTTPRequestHandler,directory=str(root))
+        handler=partial(FixtureHandler,directory=str(root))
         with ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
             Thread(target=server.serve_forever,daemon=True).start()
             try:
@@ -61,6 +76,7 @@ def main():
                         next_site=parent/'next'
                         next_site.symlink_to(target,target_is_directory=True)
                         next_site.replace(site)
+                        assert page.evaluate("async()=> (await (await fetch('sw.js',{cache:'no-store'})).text()).includes('tsfixture')")
                         page.evaluate("""async()=> {
                           const r=await navigator.serviceWorker.getRegistration();
                           window.__oldMigrationWorker=navigator.serviceWorker.controller;
