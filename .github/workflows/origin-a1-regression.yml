@@ -1,7 +1,7 @@
-name: Origin A12-L6f Pages subpath rehearsal
+name: Origin A12-L6g release candidate
 on:
   push:
-    branches: ['origin/a12-l6f-pages-preview']
+    branches: ['origin/a12-l6g-release-candidate']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
