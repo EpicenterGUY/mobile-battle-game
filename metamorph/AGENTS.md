@@ -23,3 +23,7 @@
 ## L6a Vite 후보
 - metamorph/에서 Node 22.12+와 npm install 후 npm run build. dist는 생성물이고 공개 main 배포 대상 아님. npm run preview 후 /index.html. npm run dev는 스테이지 스냅샷을 제공하므로 소스 수정 후 재시작한다. 기존 classic script를 무작정 type=module로 바꾸지 않는다.
 - 빌드 결과 byte-identical 검사와 `python tests/a1_regression.py --candidate-dir dist` 브라우저 검사를 먼저 통과해야 한다. Vite 호환 브리지는 번들링/TS 전환 완료가 아니다.
+
+## L6b TypeScript 경계
+- `npm run typecheck`는 core/math.ts만 엄격 검사한다. `npm run build`는 dist/core/math.js에 컴파일된 실제 계산을 넣고 1,692조건 비교한다. 원본 core/math.js는 호환 소스로 보존한다. 수식 변경은 두 소스의 동등성 및 실제 브라우저를 검증해야 한다.
+- TS 실제 적용을 확인할 때는 dev 스냅샷이 아닌 npm run preview의 dist를 사용한다. 나머지 엔진은 아직 classic JS.
