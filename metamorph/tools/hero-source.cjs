@@ -19,7 +19,7 @@ for(let k=0;k<4;k++)console.log(keys[k]+' '+hero.skills[k]+' | '+MUT[id][k].map(
 const escape=s=>s.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');
 const name=new RegExp(escape(hero.name));
 const indexed=new RegExp('\\b(?:C|MUT|ADAPT|OVER|REVERSE|ARMAMENTS|SKILL_CLIPS|MUTATION_CLIPS|BASE_MOTIONS|AI_BUILDS)\\s*\\[\\s*'+id+'\\s*\\]|\\b(?:char|ch)\\s*===?\\s*'+id+'\\b');
-for(const file of [...assets,'index.html','ui/hud.js','ui/combat-input.js','render/weapon-art.js','render/weapon-rig.js','render/character-body.js']){
+for(const file of [...assets,'index.html','ui/hud.js','ui/combat-input.js','render/weapon-art.js','render/weapon-rig.js','render/character-body.js','render/motion-clips.js','render/combat-fx.js']){
  const lines=read(file).split(/\r?\n/);
  const hits=[];
  for(let i=0;i<lines.length;i++){
