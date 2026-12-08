@@ -7,6 +7,11 @@
 - 모션 평가기는 별도 `breach-motion-integration`(`a21f5a2`)에서 최신 코드와 적용 범위를 확인한다. 568개 보행과 1,120개 정지 지원손 표본을 실제 엔진 두 작업 트리에서 비교했다. [최신 모션 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48127829682) [제작실 PR #95](https://github.com/EpicenterGUY/mobile-battle-game/pull/95)는 main에 병합됐다. 고정 시드 1대1은 다음 독립 자동화 과제다.
 - 품질 > 안정성 > 효율 > 경량화 순서. 추가 경량화·대규모 엔진 분할·신규 6인 등록은 동결. `ㄱ`·`ㄱㄱ`·`다음`은 최신 상태를 확인한 뒤 다음 실제 개발·검수를 실행한다. 기존 이력이나 성공한 CI는 해당 SHA의 확인 범위로 읽는다.
 
+## B301 실플레이 피드백 및 자동화
+- 사용자 직접 플레이: 퀴버의 스킬 구성은 만족, 이펙트의 규모감·임팩트 부족. 기믹 유지하고 연출(특히 궁극기) 후속 검수. 후반 51–70번에 이상한 모션이 집중된다는 지적: 공격/시전/파지/관절 포함 실제 연속 프레임 우선 재감사. 자동 보행 통과와 시각 승인 구분.
+- 모션 평가기 PR #98 main 병합 `d9a1dd1`, 후보 CI 48130691071: B301 보행 568/568 screen-pass, 정지·공중 파지 1120개 중 linked 560 screen-pass, no-linked-support-contact 560(해당 접촉 없음; 자연스러움 합격 아님). 통합 후 main CI 별도 확인.
+- 밸런스 1v1 PR #99 후보 `a79035b`, CI 48131258113 성공: 시드 2개×좌우 4회, 동일 조건 재실행 일치, 퀴버 4승/럽처 0승(평지·AI·첫 처치 표본일 뿐 PvP 밸런스 판정 금지). PR base 갱신/mergeability 확인 필요로 병합 보류. 다음은 PR 상태 확인 후 도구 통합 및 시드/거리/역할 표본 확대. 게임 코드 및 수치 변경 없음.
+
 ## 이전 B300 재개 기록
 
 재개 진입점: [루트 AGENTS](../AGENTS.md). 아래는 마지막 확인 기록이며 HEAD/CI는 해당 작업에서만 재확인. 상세 근거·수치·실험 이력은 [압축 전 원본](https://github.com/EpicenterGUY/mobile-battle-game/blob/79b2a7f47d9bb6c400b8c0b992da804e6fec21bf/breach/AI_RESUME.md)과 [이력](./AI_RESUME_HISTORY.md)에 보존.
