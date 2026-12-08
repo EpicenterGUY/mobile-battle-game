@@ -33,6 +33,22 @@ async function compiledMath(){
     "function qualityScale(w,h,dpr,quality=renderQuality){return OriginMath.qualityScale(w,h,dpr,quality,QUALITY_PRESETS)}",
   ].join('\n')+'\n';
 }
+async function compiledInput(){
+  const code=await readFile(join(stage,'input/origin-input.js'),'utf8');
+  let source=await readFile(join(root,'ui/combat-input.js'),'utf8');
+  function replaceExact(from,to){
+    assert.equal(source.split(from).length,2,'input boundary changed: '+from);
+    source=source.replace(from,()=>to);
+  }
+  replaceExact("function dragPoint(p,dx,dy,reach,k=aimTouch?.k??aim){let m=Math.hypot(dx,dy),distance=skillReach(p,k)*Math.min(1,m/Math.max(1,reach));return {x:clamp(p.x+dx/(m||1)*distance,.5,W-.5),y:clamp(p.y+dy/(m||1)*distance,.5,W-.5)}}",
+    "function dragPoint(p,dx,dy,reach,k=aimTouch?.k??aim){return OriginInputGeometry.dragPoint(p,dx,dy,reach,skillReach(p,k),W,clamp)}");
+  replaceExact("function dragIntent(q,dx,dy){const m=Math.hypot(dx,dy);return q.moved?(m<=q.cancel?'cancel':'cast'):m>=q.enter?'cast':'tap'}",
+    "function dragIntent(q,dx,dy){return OriginInputGeometry.dragIntent(q,dx,dy)}");
+  replaceExact("reach:Math.max(48,size*1.05),enter:clamp(size*.13,6,9),cancel:clamp(size*.09,4,6)",
+    "...OriginInputGeometry.dragThresholds(size,clamp)");
+  assert.ok(source.startsWith("'use strict';"));
+  return "'use strict';\n"+code+"\n"+source;
+}
 if(process.argv[2]==='stage'){
   await rm(stage,{recursive:true,force:true});
   await mkdir(pub,{recursive:true});
@@ -42,14 +58,17 @@ if(process.argv[2]==='stage'){
 }else if(process.argv[2]==='install-math'){
   await writeFile(join(dist,'core/math.js'),await compiledMath());
   console.log('L6b installed compiled TypeScript math as the classic-script runtime');
+}else if(process.argv[2]==='install-input'){
+  await writeFile(join(dist,'ui/combat-input.js'),await compiledInput());
+  console.log('L6c installed compiled TypeScript input geometry in the runtime');
 }else if(process.argv[2]==='verify'){
   assert.deepEqual((await files(dist)).sort(),[...assets,'vite-bridge.mjs'].sort(),'unexpected/missing build files');
   let bytes=0;
   for(const p of assets){
-    const a=p==='core/math.js'?Buffer.from(await compiledMath()):await readFile(join(root,p));
+    const a=p==='core/math.js'?Buffer.from(await compiledMath()):p==='ui/combat-input.js'?Buffer.from(await compiledInput()):await readFile(join(root,p));
     const b=await readFile(join(dist,p));assert.deepEqual(b,a,'asset changed '+p);bytes+=b.length;
   }
   const {originBuildStage}=await import(new URL('../dist/vite-bridge.mjs',import.meta.url));
   assert.equal(originBuildStage,'L6a');
-  console.log('L6b verified '+(assets.length-1)+' identical assets + compiled math; '+bytes+' bytes; ESM probe PASS');
-}else throw Error('stage, install-math or verify required');
+  console.log('L6c verified '+(assets.length-2)+' identical assets + compiled math/input; '+bytes+' bytes; ESM probe PASS');
+}else throw Error('stage, install-math, install-input or verify required');
