@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 이동 역할 통제 검증 완료 (미배포)
+
+- [CI 48007059533](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007059533) 성공. 라이멘/바리온 18/18, 자연 18경기. 라이멘 일반/강화 실제 발판→상층 착지, 대체형 한계·적 차단·만료 확인. 바리온 보호막 파괴 시 도약장 종료.
+- 자연 4개 배치별 아군 지원 도약 제공: 릴레이아 0, 업드래프트 1, 라이멘 0, 바리온 5. 수신 및 도달 기여는 추가 검수. [감사 14절](./TEAM_BALANCE_AUDIT.md).
+- 별도 개발 자동화 후보 [breach-dev-automation-b297](https://github.com/EpicenterGUY/mobile-battle-game/tree/breach-dev-automation-b297)와 병행. 공개 main/B298 및 정규 63/70·27/70 유지.
+
 ## B297 릴레이아·업드래프트 통제 검증 통과 및 이동 역할 확장 (미배포)
 
 - [CI 48005345151](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48005345151) 성공: 8개 도약·40개 판단·42개 경기·기존 제작/브라우저 회귀. 건강한 아군 2/2 실제 지원 및 bot 착지 성공(계획 주입). 자연 경기 대응 4쌍은 로그 지표 동일 및 아군 도약 0회. [업드래프트 CI 48005607364](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48005607364) 16/16 통과, 범위·변질·팀·독립 소비·착지 확인.
