@@ -35,3 +35,6 @@
 ## L6e 재현 빌드 및 컨텍스트 측정
 - Node 22.23.5 및 커밋된 package-lock.json으로 `npm ci` 후 `npm run build`. 의존성을 변경하는 작업 외에는 lock을 재생성하지 않는다. CI는 같은 설치에서 두 번 clean build한 dist 파일 해시를 비교한다.
 - `python metamorph/tools/context_probe.py`는 5개 함수 위치 조회 결과 + 해당 JS 파일 전체를 읽는 경우의 문자 수를 A12 전체 HTML 대비 비교한다. 같은 작업 완료에 필요한 실제 토큰, Codex 한도, FPS를 측정한 것이 아니다. TS 수정 시 대응 TS 파일과 실제 빌드 경계도 확인한다.
+
+## L6f Pages 리허설
+- npm run build 이후 `python metamorph/tools/pages_preview.py --report /tmp/origin-pages-preview.json` (Playwright Chromium 설치 필요). 임시 Git snapshot에 dist를 Origin 경로에만 덮고 해시/서브경로/PWA 검증. 실제 Pages 배포 아님. 배포 설정이나 브리치 파일을 임의 변경하지 않는다.
