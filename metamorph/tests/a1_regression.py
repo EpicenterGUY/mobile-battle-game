@@ -46,11 +46,19 @@ def static():
     check(html.count(jtag) == 1 and html.count(jcall) == 1, "joystick load and bind")
     restored = restored.replace(jtag, "").replace(jcall, "".join(parts))
     subprocess.run(["node", "--check", str(ROOT / "ui/joystick.js")], check=True)
+    controls = (ROOT / "ui/combat-input.js").read_text()
+    cparts = [controls.split(f"// L3B BEGIN {i}\n", 1)[1].split(f"// L3B END {i}\n", 1)[0] for i in range(3)]
+    ctag = '<script src="./ui/combat-input.js"></script>\n'
+    cmark = '// L3B: skill input functions in ui/combat-input.js\n'
+    ccall = 'bindOriginCombatControls(); // L3B combat registration\n'
+    check(html.count(ctag) == 1 and html.count(cmark) == 1 and html.count(ccall) == 1, "combat controls load and bind")
+    restored = restored.replace(ctag, "").replace(cmark, cparts[0]).replace(ccall, cparts[1] + cparts[2])
+    subprocess.run(["node", "--check", str(ROOT / "ui/combat-input.js")], check=True)
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
-    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw, "offline CSS/math/joystick precache")
+    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw, "offline CSS/math/input precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -154,6 +162,7 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('ui/game.css',location.href).href))"""), "stylesheet not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('core/math.js',location.href).href))"""), "math not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('ui/joystick.js',location.href).href))"""), "joystick not cached")
+                check(page.evaluate("""async () => !!(await caches.match(new URL('ui/combat-input.js',location.href).href))"""), "combat input not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
                 page.reload(wait_until="load")
