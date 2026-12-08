@@ -1,7 +1,7 @@
-name: Origin A12-L1 integration
+name: Origin A12-L2 candidate
 on:
   push:
-    branches: ['origin/a12-l1-integrated']
+    branches: ['origin/a12-l2-candidate']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
@@ -21,6 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: python metamorph/tests/a1_regression.py --static-only
+      - run: node metamorph/tests/l2-math-audit.cjs
       - name: A1-A12 engine and art QA regression
         run: |
           set -e
