@@ -1,10 +1,10 @@
-# Origin 경량화 계획 — L1 / A12 통합 후보
+# Origin 경량화 계획 — L2 / A12 통합 후보
 
 기준 A12 70e81632b5b09340acbc83338da08712ebad038d (origin-revival-01), 경량화 원본 c2353583363287d88360e721975acde59c728a8a (origin/lightweight-a1). 새 통합 후보 origin/a12-l1-integrated. 공개 main은 유지. 캐릭터 버전 A13+, 경량화 L1/L2+로 구분.
 
 ## 현황
 - A12 index.html: 1,249,377 문자 → L1 1,159,095 문자. CSS 90,311 문자. JS 및 나머지 HTML 원본 복원 일치.
-- L1: CSS를 ui/game.css로 이동, 같은 위치의 link로 연결. 원본 복원과 JS 문자열 동일성 확인. SW precache에 CSS 등록 및 후보 캐시 이름 분리. 실제 Chromium, CSS URL/계산 스타일, 오프라인 동작, 모바일 FPS는 미검증.
+- L1: CSS를 ui/game.css로 이동, 같은 위치의 link로 연결. 원본 복원과 JS 문자열 동일성 확인. SW precache에 CSS 등록 및 후보 캐시 이름 분리. Chromium 3개 화면 및 오프라인 CI 통과; 실제 모바일 FPS 미검증.
 - source_slice.py: 전체 소스의 모델 출력 없이 통계와 제한된 검색/범위 조회를 위한 도구. 런타임과 무관.
 - README 첫 제목은 0.10.51.0으로 현재 런타임 0.10.67.0과 불일치. 과거 기록은 보존하고 별도 문서 정리에서 수정한다.
 
@@ -25,5 +25,10 @@
 ## L1 검증 자동화
 - `python metamorph/tests/a1_regression.py --static-only`: 기준 A12의 원본 복원, CSS URL 의존성, SW 자산, Node 구문, 부분 조회 도구 검증.
 - `python metamorph/tests/a1_regression.py`: 실제 Chromium PC/Fold 커버/내부 크기에서 기준/후보 계산 스타일, 로비, 빌드랩 시작, 입력 스모크, 전원 3개 포즈, 캐시 후 오프라인 재시작 검사. 실제 전투 판정/실기 FPS/육안 품질의 완전 검수는 아님.
-- 기존 L1 후보의 정적 CI 통과; 브라우저 설치 오류 대응으로 Ubuntu 24.04 고정. 통합 후보의 CI는 A12 기준 정적/기존 13개 CJS/Chromium 및 오프라인 검사를 수행하도록 설정. 통합 결과 미확인.
-- 다음: 통합 CI 결과 확인, 실패 수정, 일반 경기 진입 및 실기 회귀. L2는 통합 기준 통과 후 별도 커밋. A13 품질 개선은 REWORK_HANDOFF.md 참고. 공개 병합 전 검증 필수.
+- 기존 L1 후보의 정적 CI 통과; 브라우저 설치 오류 대응으로 Ubuntu 24.04 고정. 통합 후보의 CI는 A12 기준 정적/기존 13개 CJS/Chromium 및 오프라인 검사를 수행하도록 설정. 통합 CI 48059674976 성공: 기존 13개 CJS, 기준/후보 720 포즈, PC/Fold 두 화면 및 오프라인.
+- L1 통과 기준: fe6b6b47bc4b2cb63e3ce8ed93ae11c661da3111. 공개 main 미병합.
+
+## L2 후보
+- origin/a12-l2-candidate: 기존 조이스틱 벡터, 벽 이동, 해상도 계산 함수 3개를 core/math.js (971자)로 그대로 이동. 전역 상수 및 clamp 의존성 유지, 외부 classic script 선로드. 기존 소스 복원 검증 및 모의 엔진 외부 스크립트 로더 수정, 서비스워커 A12-L2 캐시.
+- L2 비교 테스트 1,692조건(조이스틱/충돌/해상도), 기존 13개 CJS와 Chromium/PWA 회귀를 CI에 등록. 실행 결과 미확인.
+- 다음: L2 CI 및 실패 수정, 통과 후 입력/HUD L3, A13 품질 작업의 최신 기준 확정. 실제 실기/장기 경기 별도. 공개 병합 전 검증 필수.
