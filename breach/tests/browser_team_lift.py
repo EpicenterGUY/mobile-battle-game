@@ -13,10 +13,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", required=True)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--baseline", action="store_true", help="Expect original destination rejection")
     args = parser.parse_args()
     rows = []
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with serve(ROOT) as url, sync_playwright() as pw:
+    with serve(args.root) as url, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.browser)
         for hero, expected in ((3, "aegis"), (12, "vantage")):
             for assisted in (False, True):
@@ -27,7 +29,8 @@ def main():
                     page.goto(url)
                     page.locator("#btEnter").click()
                     assert page.evaluate("HERO[29].id") == "relaya"
-                    row = page.evaluate(PROBE, {"recipient": hero, "assisted": assisted})
+                    row = page.evaluate(PROBE, {"recipient": hero, "assisted": assisted,
+                                                "expectedPlan": not args.baseline})
                     assert row["hero"] == expected and not errors, (row, errors)
                     rows.append(row)
                     args.out.write_text(json.dumps(rows, indent=2, allow_nan=False))
