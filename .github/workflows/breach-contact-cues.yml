@@ -7,6 +7,8 @@ on:
       - 'breach/sw.js'
       - 'breach/effects/contact-cues.js'
       - 'breach/tests/browser_contact_cues.py'
+      - 'breach/tools/bundle_compare.py'
+      - 'breach/tools/dev.py'
       - '.github/workflows/breach-contact-cues.yml'
   workflow_dispatch:
 permissions:
@@ -39,6 +41,9 @@ jobs:
         run: |
           git worktree add --detach /tmp/breach-b297 18ebf3f4f4482b9b2b970a1891f07c48a9e73852
           python breach/tests/browser_contact_cues.py --reference /tmp/breach-b297 --out /tmp/breach-contact-evidence.json
+      - name: Static bundle measurement
+        if: ${{ !cancelled() }}
+        run: python breach/tools/bundle_compare.py --reference /tmp/breach-b297 --out /tmp/breach-bundle-evidence.json
       - name: Full existing regression
         if: ${{ !cancelled() }}
         run: python breach/tools/dev.py verify --profile full --out /tmp/breach-full
@@ -48,5 +53,6 @@ jobs:
           name: breach-contact-cue-evidence
           path: |
             /tmp/breach-contact-evidence.json
+            /tmp/breach-bundle-evidence.json
             /tmp/breach-full/
           if-no-files-found: ignore
