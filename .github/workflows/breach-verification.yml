@@ -1,0 +1,60 @@
+name: Breach browser verification
+
+on:
+  pull_request:
+    paths:
+      - 'breach/**'
+      - '.github/workflows/breach-verification.yml'
+  workflow_dispatch:
+    inputs:
+      b297_comparison:
+        description: Run the B297 integration gate against c32a9e8
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser and validators
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0 jsonschema==4.25.1
+          python -m playwright install --with-deps chromium
+          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          if [ ! -e /usr/bin/chromium ]; then
+            sudo ln -s "$browser" /usr/bin/chromium
+          fi
+      - name: Roster, browser and release notes
+        run: |
+          python breach/tests/check_hero_standard.py
+          python breach/tests/browser_regression.py
+          python breach/tests/browser_release_notes.py
+      - name: B297 integration comparison
+        if: inputs.b297_comparison
+        run: |
+          git worktree add --detach /tmp/breach-b296 c32a9e8af4241258028a5013ad1cba18aac9dd41
+          mkdir -p breach-evidence
+          node breach/tests/team_mark_trace.cjs
+          python breach/tests/browser_b297.py --reference /tmp/breach-b296
+          python breach/tests/browser_gait_roster.py --root /tmp/breach-b296 --report breach-evidence/baseline.json
+          python breach/tests/browser_gait_roster.py --report breach-evidence/roster.json
+          python breach/tests/compare_gait_reports.py breach-evidence/{baseline,roster}.json
+          python breach/tests/browser_gait_visual_review.py --reference /tmp/breach-b296 --out breach-evidence/gait
+          python breach/tests/browser_gait_special_forms.py --reference /tmp/breach-b296 --out breach-evidence/forms
+          python breach/tests/browser_gait_special_forms.py --activation --out breach-evidence/form-input
+          python breach/tests/browser_b294.py --match-only
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.b297_comparison
+        with:
+          name: breach-integration-evidence
+          path: breach-evidence/
+          if-no-files-found: ignore
