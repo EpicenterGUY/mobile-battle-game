@@ -55,9 +55,10 @@ def main():
                 draft["stats"]["health"]=175
                 assert result==draft
                 bad={**draft,"identity":{**draft["identity"],"legacyIndex":1}}
-                path.write_text(json.dumps(bad),encoding="utf-8")
+                bad_path=work/"wrong-slot.json"
+                bad_path.write_text(json.dumps(bad),encoding="utf-8")
                 page.once("dialog",lambda d:d.accept())
-                page.locator("#file").set_input_files(str(path))
+                page.locator("#file").set_input_files(str(bad_path))
                 expect(page.locator("#status")).to_contain_text("가져오기 실패")
                 assert not errors,errors
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
