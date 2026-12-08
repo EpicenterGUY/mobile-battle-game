@@ -103,3 +103,8 @@
 - L6a 880b76e000d161fc0bfc87ce4e58ddaf9715e3a9 CI 48081797228 전체 통과: Vite 8.4.1 빌드, 자산 바이트 동등성, dist Chromium/PWA, lock artifact 생성. lockfile 소스 커밋은 아직 안 됨.
 - origin/a12-l6b-ts-candidate: TypeScript 5.9.3 strict/noEmit, core/math.ts의 joystickVector/directSlide/qualityScale에 명시적 타입·의존성을 부여. Vite IIFE로 빌드하고 기존 classic-script API 래퍼로 dist/core/math.js를 실제 교체. 소스 index.html 및 core/math.js는 그대로 보존(원본 복원 및 Pages 호환). 나머지 dist 파일 바이트 동일 검증, 빌드된 math에 기존 A12 1692조건 재검사. dev 스테이지는 기존 JS, preview는 실제 TS 컴파일 dist. 전체 TS/ESM 번들화는 아님.
 - CI 대기. npm install --package-lock-only + npm ci 및 lock artifact 유지; lock 소스 반영 별도. 실기 FPS·Codex 소모 미측정. 공개 main 미변경.
+
+## L6c 입력 기하 TypeScript 후보
+- L6b f9c7a3af9dd73fedfaa66e7d8a7f5260eff358c2 CI 48084185718 전체 성공: strict TS 컴파일, 1,692조건, 실제 dist Chromium/PWA, lock artifact. 소스 lockfile 미확정.
+- origin/a12-l6c-input-candidate: ui/input-geometry.ts의 dragPoint/dragIntent/dragThresholds를 Vite IIFE로 빌드해 dist/ui/combat-input.js의 3개 정확한 경계에 적용. 기존 JS와 index는 그대로, 이벤트 캡처·시전·예약·실제 판정은 이전 코드 유지. 나머지 자산 동일성 검사. 컴파일된 실제 입력 1,601조건(좌표 1,200, 의도 392, 임계값 9), 기존 10개 모의 입력 상태 및 1,692 계산 검수, Chromium/PWA CI 추가. 실제 물리 멀티터치와 FPS, Codex 소모 미측정. main 미변경.
+- 다음: 입력 CI 및 lock 확정, HUD의 순수 계산 경계 검토. 전체 전투 엔진 ESM/TS는 미완료.
