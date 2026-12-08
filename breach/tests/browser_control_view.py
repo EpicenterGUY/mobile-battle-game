@@ -49,6 +49,23 @@ HUD_PROBE = """() => {
   sample('repeat',65.8,[{owner:'0',label:'아군 → 12'},{owner:'contest',label:'경합'},{owner:'',label:'공성'}],[{color:'#ff0000',text:'첫 처치'},{color:'#00ff00',text:'지원'}]);
   sample('clear',600,[],[]);
   if(rows[0].clock!=='00:00'||rows[1].clock!=='01:05'||rows[3].clock!=='10:00')throw Error('HUD clock');
+  const vitals=(label,ratio,charge,capped)=>{
+   if(capped)me.level=b71bCap(me);
+   me.hp=maxHP(me)*ratio;me.ult=charge;me.xp=capped?0:Math.floor(xpNeed(me.level,me)/2);
+   updateHUD();
+   const hpRatio=clamp(me.hp/maxHP(me),0,1),panel=$('hp').closest('.status');
+   const row={label,hp:$('hp').style.width,ult:$('ult').style.width,low:panel.classList.contains('lowHP'),critical:panel.classList.contains('criticalHP'),hpText:$('hpReadout').textContent,ultText:$('ultReadout').textContent,growth:$('growthFill').style.width,growthText:$('growthText').textContent};
+   if(row.low!==(hpRatio<=.35)||row.critical!==(hpRatio<=.18))throw Error('HP threshold '+label);
+   if(Math.abs(parseFloat(row.hp)-clamp(me.hp/maxHP(me)*100,0,100))>.001||parseFloat(row.ult)!==charge)throw Error('vital bars '+label);
+   if(row.hpText!=='HP '+Math.max(0,Math.ceil(me.hp))+' / '+Math.ceil(maxHP(me))||row.ultText!==(ultReady(me)?'ULT · 사용 가능':'ULT '+ultStatus(me)))throw Error('vital readout '+label);
+   if(capped?(row.growth!=='100%'||row.growthText!=='LV MAX'):(Math.abs(parseFloat(row.growth)-clamp(me.xp/xpNeed(me.level,me)*100,0,100))>.001||row.growthText!=='XP '+Math.floor(me.xp)+'/'+xpNeed(me.level,me)+' · '+b511Unlock(me)))throw Error('growth '+label);
+   rows.push(row);
+  };
+  vitals('full HP',1,0,false);
+  vitals('low HP',.35,42,false);
+  vitals('critical HP',.18,99,false);
+  vitals('zero HP',0,100,false);
+  vitals('level cap',.7,100,true);
   return rows;
  }finally{hudObjectives=original;}
 }"""
@@ -70,7 +87,7 @@ def collect(browser, root):
                 assert not errors,(name,errors)
                 select_hero(page,0)
                 hud=page.evaluate(HUD_PROBE)
-                assert len(hud)==4,(name,hud)
+                assert len(hud)==9,(name,hud)
                 assert not errors,(name,errors)
                 rows.append(dict(name=name,checkpoints=result,hud=hud))
     return rows
@@ -95,7 +112,7 @@ def offline(browser):
         context.set_offline(True)
         response=page.reload()
         assert response and response.ok and response.from_service_worker
-        assert page.evaluate("typeof breachShowSettings==='function'")
+        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function'")
         assert len(page.evaluate(PROBE))==18
         assert not errors,errors
 
@@ -111,7 +128,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('54 control and 12 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
+    print('54 control and 27 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()

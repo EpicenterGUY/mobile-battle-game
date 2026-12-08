@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 HUD 체력·궁극기·성장 표현 분리 (미배포)
+
+- 직전 3ddc3f9 [CI 48038000865](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48038000865) 전체 성공 확인: 54 조작 UI + 12 HUD DOM 표본, 입력·저장·음향·전투·정적 묶음·full 회귀. 공개 main 18ebf3f 및 후보 기준 65341b7 동일 확인.
+- updateHUD의 체력/궁극기 막대, 위험 클래스, 수치 문구와 성장 막대/문구를 기존 ui/control-view.js의 breachHUDVitals/breachHUDGrowth로 추출. 엔진이 기존 maxHP/clamp/ultReady/ultStatus/레벨 상한/XP/해금 조회를 전달하며, 호출 순서 및 syncResourceHUD 위치 유지. 역변환 문자열 일치. 로더/SW 불변.
+- 실제 updateHUD 비교에 화면별 5개 상태(정상/저체력/위험/0 HP/레벨 상한)를 추가하여 54 조작 + 27 HUD = 81 표본을 요청. 새 오프라인 함수 가용성 확인. 새 CI 실제 결론 전 승인 금지.
+- UTF-16 정적 길이 변화: HTML -567, control-view +908, 합계 341. AI 조회 범위 개선이며 실제 토큰/전송량/FPS 절감 측정 아님.
+- 다음: 새 CI 확인/실패 수정 → 스킬 쿨타임/준비 상태 HUD 표현 경계 검토. 실기기, 실제 포인터/스킬 연쇄, 기존 설치 마이그레이션, B298 충돌 미검증. 공개판/신캐/정규 리워크 불변.
+
 ## B297 HUD 표현 1차 분리 (미배포)
 
 - 자유 배치 검증 f1d1819 [CI 48036863594](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48036863594) 전체 성공: 54 UI DOM 비교, 입력·저장·음향·접촉/전투·묶음 측정·full 회귀. 공개 main 18ebf3f 유지.

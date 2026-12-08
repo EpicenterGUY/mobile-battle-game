@@ -15,3 +15,7 @@ function breachFreeSettingsHTML(o,t,p,w,h,FREE_NAMES,freeSelected,buttonRect){re
 function breachHUDObjectivesHTML(objectives){return objectives.map(o=>'<span class="objChip" data-owner="'+o.owner+'">'+o.label+'</span>').join('');}
 function breachHUDClockText(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
 function breachHUDFeedHTML(feed){return feed.map(f=>'<div style="color:'+f.color+'">'+f.text+'</div>').join('');}
+
+// Vitals and growth presentation; caller supplies engine queries without transferring state ownership.
+function breachHUDVitals($,me,maxHP,clamp,ultReady,ultStatus){$('hp').style.width=clamp(me.hp/maxHP(me)*100,0,100)+'%';$('ult').style.width=me.ult+'%';const hpRatio=clamp(me.hp/maxHP(me),0,1),statusPanel=$('hp').closest('.status');statusPanel?.classList.toggle('lowHP',hpRatio<=.35);statusPanel?.classList.toggle('criticalHP',hpRatio<=.18);$('hpReadout').textContent='HP '+Math.max(0,Math.ceil(me.hp))+' / '+Math.ceil(maxHP(me));$('ultReadout').textContent=ultReady(me)?'ULT · 사용 가능':'ULT '+ultStatus(me);}
+function breachHUDGrowth($,me,b71bCap,clamp,xpNeed,b511Unlock){$('growthFill').style.width=(me.level>=b71bCap(me)?100:clamp(me.xp/xpNeed(me.level,me)*100,0,100))+'%';$('growthText').textContent=me.level>=b71bCap(me)?'LV MAX':'XP '+Math.floor(me.xp)+'/'+xpNeed(me.level,me)+' · '+b511Unlock(me);}
