@@ -63,6 +63,14 @@
 - 모의 DOM의 실제 skill→tick→execute 및 선택/비용 검사 10/10: {"lockFallback":true,"adaptChoice":true,"aim":true,"start":true,"release":true,"pactChoice":true,"overloadReject":true,"pactStart":true,"pactRelease":true,"cost":true}. 8초 LV5 40Hz seed21 비교(궁 ready): [{"left":[0],"right":[1],"geometry":"open","unchanged":false,"damageBefore":870,"damageAfter":830},{"left":[0],"right":[3],"geometry":"open","unchanged":false,"damageBefore":514,"damageAfter":522},{"left":[0,1,2],"right":[3,4,5],"geometry":"open","unchanged":false,"damageBefore":741,"damageAfter":603},{"left":[0],"right":[2],"geometry":"cover","unchanged":false,"damageBefore":873,"damageAfter":955},{"left":[4],"right":[5],"geometry":"open","unchanged":true,"damageBefore":213,"damageAfter":213}]. 작은 표본으로 균형 승인 불가. 비용 함수 직접 검사와 실제 R 실행은 분리된 증거. 연속 모션/전체 변질 시전·장기 밸런스/픽셀/Fold7/팀 FX는 미검증. A1~A6 회귀 및 아트 QA 재실행 통과: FX 960, rig 1280, 아트 640, 변질 FX 240, 연결선 15, 아트 UI 9조건 및 각 전투 함수 검사. JS V8에서 기존 테스트 소스 실행(모의 fs/assert/DOM/Canvas); 실제 Node CI/브라우저는 미실행. PR #93 후보, main 미병합.
 - A8: A7 전투 회귀 확장, 4인 연속 공격 모션·무기 동작 및 시야/팀 이펙트 검증, 종합 판정 후 다음 4인(오르비스/바스티온/이그니스/네미아).
 
+
+## A8 — 연속 공격 모션 및 팀 이펙트 (후보)
+- 첫 4인만 성공한 평타/엄폐 공격 시작 때 0/1 비트를 교대. 카이른 검격 방향 및 준비/회복 리듬 교대, 크로벨 마도서·엘리시아 지팡이·베르녹 분사기의 후속 자세와 자유 팔 제스처 분화. 발사/적중 시점, 사거리, 피해, CD 유지. 평타 준비·발동·회복 내부의 움직임만 변경. 아트 QA API 마지막 선택 인자 basicBeat=0/1 추가(UI 제어 미추가).
+- 첫 4인 hit/state/move 큐에 아군/자기 공격 마름모 청록, 적 삼각형 주황, 자기 주변 state 원형 황금색 표시. 카이른 부채꼴 팀 테두리. 기존 시야 필터 유지. 자기 state 분류는 소유자 위치 근접 휴리스틱이며 명시적 효과 대상 ID는 아님. 실제 픽셀 가독성·전체 효과 확대 미검증.
+- tests/a8-motion-team-audit.cjs: {"samples":1792,"distinct":384,"boundary":256,"grip":1792,"live":8,"team":5,"badges":48}. 4인×16방향×2단계×7시점×2비트, 좌표·파지·두 비트 경계 비교, 8회 실제 basic 시작 및 거부 시 비트 유지. 모의 Canvas 팀 표식 48조건. A1~A7 및 아트 QA 9조건 포함 9개 테스트 소스 V8 모의 fs/assert/DOM 실행 통과. 실제 Node CI·Chromium·Fold7 미실행.
+- A7→A8 5대진×3시드 15/15 원시 결과 동일(LV5,8초,40Hz,궁 ready); 팀전 6조건 포함. [{"left":[0],"right":[1],"geometry":"open","seed":21,"same":true,"damage":830},{"left":[0],"right":[1],"geometry":"open","seed":37,"same":true,"damage":790},{"left":[0],"right":[1],"geometry":"open","seed":59,"same":true,"damage":870},{"left":[2],"right":[3],"geometry":"cover","seed":21,"same":true,"damage":361},{"left":[2],"right":[3],"geometry":"cover","seed":37,"same":true,"damage":350},{"left":[2],"right":[3],"geometry":"cover","seed":59,"same":true,"damage":350},{"left":[0,1,2],"right":[3,4,5],"geometry":"open","seed":21,"same":true,"damage":603},{"left":[0,1,2],"right":[3,4,5],"geometry":"open","seed":37,"same":true,"damage":642},{"left":[0,1,2],"right":[3,4,5],"geometry":"open","seed":59,"same":true,"damage":603},{"left":[0,2,3],"right":[1,4,5],"geometry":"cover","seed":21,"same":true,"damage":526},{"left":[0,2,3],"right":[1,4,5],"geometry":"cover","seed":37,"same":true,"damage":489},{"left":[0,2,3],"right":[1,4,5],"geometry":"cover","seed":59,"same":true,"damage":499},{"left":[4],"right":[5],"geometry":"open","seed":21,"same":true,"damage":213},{"left":[4],"right":[5],"geometry":"open","seed":37,"same":true,"damage":177},{"left":[4],"right":[5],"geometry":"open","seed":59,"same":true,"damage":204}]. A7 궁극기 팀전 약화에 대한 장기 균형 승인 아님. 별도 장기·변질·장비·엄폐 실전, 실제 무기 접촉 거리 및 픽셀 검수 필요.
+- A9: 첫 4인 12항목 종합 재평가, 변질 AI 분기 및 실제 팀/벽/시야 회귀, 시각 QA 보강. 완료 등급 유보 후 다음 4인. main 미병합, 브리치 변경 없음.
+
 ## 캐릭터 검수 규격 (각 항목별 증거 기록)
 1. 실루엣, 갑주, 무기군별 고유 디자인과 다른 캐릭터 중복.
 2. 360도 이동/조준/급반전/정지, 좌우 파지 및 자유 팔, 레이어.
@@ -80,7 +88,7 @@
 정적 자료, 모의 DOM/Canvas, 실제 엔진 시뮬레이션, Chromium 실제 픽셀, 실기기, 전체 경기 통계는 별도 근거로 구분한다. 미실행은 미검증. 브리치의 팀·범위 FX/공격 동작 원칙은 참고하되 사이드뷰 하체·층간 이동은 그대로 복제하지 않는다.
 
 ## 순서
-- 현재: 01~04 카이른/크로벨/엘리시아/베르녹. A1~A7 후보, 종합 검수 미완. A8에서 위 보류 항목 및 이전 회귀 보강.
+- 현재: 01~04 카이른/크로벨/엘리시아/베르녹. A1~A8 후보, 종합 검수 미완. A9에서 위 보류 항목 및 이전 회귀 보강.
 - 이후 로스터 순서 4명씩; 이전 배치 및 공용 시스템 회귀 병행. 모션/FX 공통 분리와 테스트를 점진 적용.
 - QA-067의 40/780 고유 대진 이후 분할 시험(40Hz), 궁 ready 별도, 장비/변질/팀/성장 보강. 전체 대진을 이미 완료했다고 표시하지 않는다.
 - 장비/변질 고유성, 전장/파밍/AI, 모바일 최적화 및 안정화. 신규 4인 추가는 기존 품질 안정화 후.
