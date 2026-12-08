@@ -8,7 +8,7 @@
 
 ## B300 출시 확인 및 다음 작업
 
-- B300 인수인계 기록 커밋은 `46211dc672d1a9458acce0820ef9a4ffbbad6673`. [Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498274) 성공 확인. [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498752)는 브라우저 설치 중 취소되어 동일 실행의 취소된 작업을 재실행했다. 실제 최신 시도 결과를 확인하기 전 출시 승인으로 간주하지 않는다.
-- CI 조회·검수 자료 목록·보고서 자동화의 후보 검증은 [48095824882](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48095824882)에서 성공했다. 후보 통합 여부와 현재 원격 HEAD를 별도 확인한다.
+- B300 인수인계 기록 커밋은 `46211dc672d1a9458acce0820ef9a4ffbbad6673`. [Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498274) 성공 확인. [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498752)는 브라우저 설치 중 취소된 작업을 재실행하여 전체 단계 성공을 확인했다. 최신 원격 실행과 공개 게임은 작업 시작 시 확인한다.
+- CI 조회·검수 자료 목록·보고서 자동화의 후보 검증은 [48095824882](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48095824882)에서 성공했다. 통합 요약 도구 `release_packet.py`의 최종 후보 검증 및 main 반영은 별도 확인한다.
 - 다음 배치: 1차 글리프, 2차 램파트·캘리버·텍톤. B300을 불필요하게 다시 수행하지 않되 필요한 실패 검사와 기존 회귀는 모두 수행한다. 이전 12개 품질 기준과 미검증 사항은 유지한다.
 - 코덱스 한도는 사용자 화면에서 실제 잔여율을 확인한다. 추가 재설정권을 가정하지 않는다. 클로드 이전 절차는 [AI_PORTABILITY.md](./AI_PORTABILITY.md), 이전 재개 카드와 경량화 증거는 [AI_RESUME_HISTORY.md](./AI_RESUME_HISTORY.md) 참조.
