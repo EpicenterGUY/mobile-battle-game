@@ -7,6 +7,9 @@ on:
       - 'breach/tests/browser_team_audit.py'
       - '.github/workflows/breach-team-audit.yml'
   workflow_dispatch:
+concurrency:
+  group: breach-team-audit-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -27,9 +30,9 @@ jobs:
           node --check breach/tests/team_audit_probe.js
           python -m py_compile breach/tests/browser_team_audit.py
           browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          python breach/tests/browser_team_audit.py --browser "$browser" --seconds 90 --repeat --out breach-evidence/opening.json
-          python breach/tests/browser_team_audit.py --browser "$browser" --seconds 600 --seed 297 --seed 811 --out breach-evidence/midgame.json
-          python breach/tests/browser_team_audit.py --browser "$browser" --scenario contact --seconds 90 --seed 297 --seed 811 --repeat --out breach-evidence/contact.json
+          python breach/tests/browser_team_audit.py --browser "$browser" --case balanced_vs_ranged --case mobility_vs_healing --seconds 90 --repeat --out breach-evidence/opening.json
+          python breach/tests/browser_team_audit.py --browser "$browser" --case balanced_vs_ranged --case mobility_vs_healing --seconds 600 --seed 297 --seed 811 --out breach-evidence/midgame.json
+          python breach/tests/browser_team_audit.py --browser "$browser" --scenario contact --seconds 90 --seed 297 --rotate --repeat --out breach-evidence/contact.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
