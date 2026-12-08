@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 개발 자동화 후보 4차 — 작업 단위 추천·인수인계 (미배포)
+
+- [CI 48008836168](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008836168) 성공: 실제 70인/191개 소스 파일 인덱싱, 스위치백 한글명/릴레이아 ID/바리온 슬롯 검색 및 full 회귀. [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008836168/artifacts/16143054845).
+- `bef6fe2`·`f06e303`: 최신 인덱스 공통 검증·이름 해석, 다중 캐릭터/관심 영역의 집중 회귀 명령 추천 및 로컬 작업 스냅샷/재개 도구. 기준/현재 SHA·dirty·HTML SHA256·변경 파일·검수 결과·사용자/작업자 명시 변경/미검증/다음 단계 저장. dirty 또는 다른 HEAD의 기록은 동일 증거로 간주하지 않는다. 기존 필수 검사와 수동 승인 유지. 자동 GitHub 반영, 실제 코드 수정, 등급 부여는 없음.
+- `0daa98a`: [CI 48009577402](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48009577402)에서 2인 추천·실제 full 검증 결과 기반 스냅샷 및 재개 확인. 결과 미확인. [경량 시작점](./DEV_START.md).
+- 다음: 신규 CI 결과 확인 → 재사용 가능한 캐릭터 제작 입력/검사 규격 연결, 중복 CI 정리, 독립 FX 모듈 추출 후보. 실제 인게임 시각/실기기/팀전 품질과 AI 사용량 절감률 미확인. 공개 B297/Codex B298·정규 진행률 불변.
+
 ## B297 개발 자동화 후보 3차 — 캐릭터 인덱스 (미배포)
 
 - [CI 48008343138](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008343138)의 변경 파일 추천·구문·full 기존 회귀 단계 모두 성공 확인.
