@@ -5,6 +5,8 @@ on:
     paths:
       - 'breach/tests/team_audit_probe.js'
       - 'breach/tests/browser_team_audit.py'
+      - 'breach/tests/team_lift_probe.js'
+      - 'breach/tests/browser_team_lift.py'
       - '.github/workflows/breach-team-audit.yml'
   workflow_dispatch:
 concurrency:
@@ -28,8 +30,10 @@ jobs:
       - name: Check syntax and run opening, midgame and contact samples
         run: |
           node --check breach/tests/team_audit_probe.js
+          node --check breach/tests/team_lift_probe.js
           python -m py_compile breach/tests/browser_team_audit.py
           browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python breach/tests/browser_team_lift.py --browser "$browser" --out breach-evidence/lift.json
           python breach/tests/browser_team_audit.py --browser "$browser" --case balanced_vs_ranged --case mobility_vs_healing --seconds 90 --repeat --out breach-evidence/opening.json
           python breach/tests/browser_team_audit.py --browser "$browser" --case balanced_vs_ranged --case mobility_vs_healing --seconds 600 --seed 297 --seed 811 --out breach-evidence/midgame.json
           python breach/tests/browser_team_audit.py --browser "$browser" --scenario contact --seconds 90 --seed 297 --rotate --repeat --out breach-evidence/contact.json
