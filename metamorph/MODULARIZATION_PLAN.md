@@ -71,3 +71,5 @@
 - origin/a12-l5e-candidate: 변질 및 Wave9/10 스킬 모션 등록을 render/mutation-clips.js (26866자)로 이동. 기존 순서에서 한 번만 초기화하며 기존 MUT 이름/설명 보정과 SKILL_CLIPS 인덱스/후속 참조 유지. render/skill-fx.js (71948자)로 캐릭터별/변질/궁/팀 큐/적중 시각 효과 이동. SKILL_FX_PROFILES 생성 및 전투 판정, HUD hit-chain 렌더는 기존 위치 유지.
 - index.html 809,700 → 712,242자. L5d 원본 복원 일치. 자동 복원/모의 로더/캐시/제한 조회 갱신, Chromium 실제 전체 스킬 및 변질 클립 픽셀 비교 추가(화면별 클립당 1조건, 품질·종류·시점 교대). 기존 회귀 및 새 CI 결과 대기. 실기 성능 및 한도 절감률 미측정.
 - 다음: L5f 투사체 시각 렌더와 조준 예고 분리(실제 궤도/피해와 분리), L5g 맵/지형/물리/AI 및 성장 경계. main 충돌 확인 및 A13 품질 작업은 별도.
+
+- L5e CI 48074718468: 정적 복원/구문과 L2~L4c 통과. A1 mock Canvas 테스트가 이동된 originPhase1Finish를 index.html에서 찾다가 실패. 테스트의 소스 위치만 script tag 기준으로 전환(기존 단일 HTML도 지원), 960조건/16종 구별 검증 그대로. Chromium은 해당 실행에서 미실행. 수정 CI 재검증 후 L5f 진행.
