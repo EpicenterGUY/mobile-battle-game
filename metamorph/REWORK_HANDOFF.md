@@ -56,6 +56,13 @@
 - 타이틀/QA/가이드/SW A6, tests/a6-visual-audit.cjs. 브라우저 실제 픽셀, Fold7, 렌더 성능, 전 캐릭터 종합 완료 미검증. PR #93 초안/main 미병합. 
 - A7 우선: 실제 시전 경로·변질 AI·과잉 비용, 카이른 궁 방향 밸런스, 연속 무기 모션 및 팀/시야/엄폐 검사. 이전 네 캐릭터 종합 판정 후 다음 4인.
 
+
+## A7 — 변질 선택 및 실제 시전 후보
+- 첫 4인에 한해 변질 선택을 기존 ID 규칙 대신 해금/역할/현재 아군 상태 기반으로 변경. 카이른 적응 Q 우선, 크로벨 R 인과 봉쇄·베르녹 R 전염 사슬은 해당 빌드 또는 fallback에서 우선, 엘리시아는 10분 이후 자신의 HP65% 이상 및 6단위 아군 HP70% 미만일 때 공동 성약 우선. 그 외 빌드와 유효한 일반 변질 fallback 유지. 다른 36인 선택 규칙 유지.
+- 카이른 기본 R AI: 시야 및 엄폐, 실제 부채꼴 적중 여부 검사. 기본 R 시전 .75→.60초, 피해/범위/CD/변질 유지. 엘리시아 공동 성약 AI는 HP45% 이상, 6단위 아군 HP65% 미만일 때 전투/비전투 지원 시전.
+- 모의 DOM의 실제 skill→tick→execute 및 선택/비용 검사 10/10: {"lockFallback":true,"adaptChoice":true,"aim":true,"start":true,"release":true,"pactChoice":true,"overloadReject":true,"pactStart":true,"pactRelease":true,"cost":true}. 8초 LV5 40Hz seed21 비교(궁 ready): [{"left":[0],"right":[1],"geometry":"open","unchanged":false,"damageBefore":870,"damageAfter":830},{"left":[0],"right":[3],"geometry":"open","unchanged":false,"damageBefore":514,"damageAfter":522},{"left":[0,1,2],"right":[3,4,5],"geometry":"open","unchanged":false,"damageBefore":741,"damageAfter":603},{"left":[0],"right":[2],"geometry":"cover","unchanged":false,"damageBefore":873,"damageAfter":955},{"left":[4],"right":[5],"geometry":"open","unchanged":true,"damageBefore":213,"damageAfter":213}]. 작은 표본으로 균형 승인 불가. 비용 함수 직접 검사와 실제 R 실행은 분리된 증거. 연속 모션/전체 변질 시전·장기 밸런스/픽셀/Fold7/팀 FX는 미검증. 기존 회귀 전체 재실행 별도. PR #93 후보, main 미병합.
+- A8: A7 전투 회귀 확장, 4인 연속 공격 모션·무기 동작 및 시야/팀 이펙트 검증, 종합 판정 후 다음 4인(오르비스/바스티온/이그니스/네미아).
+
 ## 캐릭터 검수 규격 (각 항목별 증거 기록)
 1. 실루엣, 갑주, 무기군별 고유 디자인과 다른 캐릭터 중복.
 2. 360도 이동/조준/급반전/정지, 좌우 파지 및 자유 팔, 레이어.
@@ -73,7 +80,7 @@
 정적 자료, 모의 DOM/Canvas, 실제 엔진 시뮬레이션, Chromium 실제 픽셀, 실기기, 전체 경기 통계는 별도 근거로 구분한다. 미실행은 미검증. 브리치의 팀·범위 FX/공격 동작 원칙은 참고하되 사이드뷰 하체·층간 이동은 그대로 복제하지 않는다.
 
 ## 순서
-- 현재: 01~04 카이른/크로벨/엘리시아/베르녹. A1~A6 후보, 종합 검수 미완. A7에서 위 보류 항목 및 이전 회귀 보강.
+- 현재: 01~04 카이른/크로벨/엘리시아/베르녹. A1~A7 후보, 종합 검수 미완. A8에서 위 보류 항목 및 이전 회귀 보강.
 - 이후 로스터 순서 4명씩; 이전 배치 및 공용 시스템 회귀 병행. 모션/FX 공통 분리와 테스트를 점진 적용.
 - QA-067의 40/780 고유 대진 이후 분할 시험(40Hz), 궁 ready 별도, 장비/변질/팀/성장 보강. 전체 대진을 이미 완료했다고 표시하지 않는다.
 - 장비/변질 고유성, 전장/파밍/AI, 모바일 최적화 및 안정화. 신규 4인 추가는 기존 품질 안정화 후.
