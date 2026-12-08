@@ -20,7 +20,7 @@ EXPECTED = {3: "aegis", 12: "vantage", 2: "seraph", 0: "rupture",
 # name checked to avoid silently testing the wrong support hero.
 
 
-def run(browser, url, name, teams, seed, seconds):
+def run(browser, url, name, teams, seed, seconds, scenario):
     with browser.new_context(viewport={"width": 1280, "height": 800},
                              service_workers="block") as context:
         page = context.new_page()
@@ -33,18 +33,23 @@ def run(browser, url, name, teams, seed, seconds):
         assert all(roster[i]["id"] == h for i, h in EXPECTED.items()), roster
         assert roster[29]["ko"] == "릴레이아", roster[29]
         result = page.evaluate(PROBE, {"teams": teams, "seed": seed,
-                                        "seconds": seconds})
+                                        "seconds": seconds, "scenario": scenario})
         # Reject NaN/Infinity serialized by Playwright as null for numeric metrics.
         final = result["final"]
         for player in final["players"]:
             assert all(isinstance(player[k], (int, float)) for k in
                        ("hp", "x", "y", "pvpDamage", "pveDamage", "level", "botTicks"))
             assert player["auxSpeedSamples"] <= player["aliveSamples"]
+            assert player["enemyNearSamples"] <= player["aliveSamples"]
+        assert final["elapsed"] > 0 and len(final["players"]) == 6
+        if scenario == "contact":
+            assert sum(p["pvpDamage"] for p in final["players"]) > 0, "no actual contact"
         assert not errors, errors
         result["case"] = name
-        print(name, seed, final["elapsed"], final["score"], final["progress"],
+        print(scenario, name, seed, final["elapsed"], final["score"], final["progress"],
               [(p["hero"], round(p["pvpDamage"]), round(p["pveDamage"]),
-                round(p["contrib"]["healing"]), round(p["contrib"]["blocked"]))
+                round(p["contrib"]["healing"]), round(p["contrib"]["blocked"]),
+                p["directAllySpeed"], p["directSelfSpeed"], p["unknownSpeed"], p["enemyNearSamples"])
                for p in final["players"]], flush=True)
         return result
 
@@ -54,12 +59,13 @@ def main():
     cli.add_argument("--browser", default="/usr/bin/chromium")
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--seconds", type=int, default=90)
+    cli.add_argument("--scenario", choices=("native", "contact"), default="native")
     cli.add_argument("--seed", type=int, action="append")
     cli.add_argument("--case", choices=CASES, action="append")
     cli.add_argument("--repeat", action="store_true", help="repeat first fixture for determinism check")
     args = cli.parse_args()
-    if not 10 <= args.seconds <= 180:
-        cli.error("opening-window audit supports 10–180 simulated seconds")
+    if not 10 <= args.seconds <= 1500:
+        cli.error("audit supports 10–1500 simulated seconds")
     rows = []
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with serve(ROOT) as url, sync_playwright() as pw:
@@ -69,7 +75,7 @@ def main():
                 teams = CASES[name]
                 for swap in (False, True):
                     ordered = teams[::-1] if swap else teams
-                    row = run(browser, url, name, ordered, seed, args.seconds)
+                    row = run(browser, url, name, ordered, seed, args.seconds, args.scenario)
                     row["swapped"] = swap
                     rows.append(row)
                     args.out.write_text(json.dumps(rows, ensure_ascii=False, indent=2,
@@ -77,7 +83,7 @@ def main():
         if args.repeat:
             first = rows[0]
             again = run(browser, url, first["case"], first["teams"],
-                        first["seed"], first["seconds"])
+                        first["seed"], first["seconds"], first["scenario"])
             # Native engine may have residual nondeterminism; report it, never hide it.
             same = first["final"] == again["final"] and first["checkpoints"] == again["checkpoints"]
             again["repeatMatches"] = same
