@@ -70,13 +70,7 @@ jobs:
               if not (after/path.name).is_file():
                   continue
               name=path.name
-              group=name.split('-pose-')[0]+'-pose' if '-pose-' in name else re.sub(r'-[0-9]+\\.png
-        if: always()
-        with:
-          name: quiver-quality-baseline
-          path: /tmp/quiver-quality
-          if-no-files-found: warn
-, '', name)
+              group=name.split('-pose-')[0]+'-pose' if '-pose-' in name else name.rsplit('-',1)[0]
               groups[group].append(name)
           manifest=[]
           for group,names in sorted(groups.items()):
