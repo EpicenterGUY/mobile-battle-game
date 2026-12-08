@@ -5,6 +5,7 @@ on:
     paths:
       - 'breach/tools/motion_assess.py'
       - 'breach/tools/motion_review_queue.py'
+      - 'breach/tests/browser_motion_grip.py'
       - '.github/workflows/breach-motion-assessment.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +25,7 @@ jobs:
         run: |
           python breach/tools/motion_assess.py --self-test
           python breach/tools/motion_review_queue.py --self-test
+          python breach/tests/browser_motion_grip.py --self-test
       - name: Browser setup
         run: |
           python -m pip install playwright==1.56.0 pillow==11.3.0
@@ -37,6 +39,8 @@ jobs:
           python -c 'import json; d=json.load(open("/tmp/breach-motion-assessment.json")); assert d["expected_cases"]==d["covered_cases"]==568; assert not d["missing"] and not d["missing_baseline"] and not d["unexpected"]; print(json.dumps({k:d[k] for k in ("expected_cases","covered_cases","candidate_status_counts","flag_counts")}))'
       - name: Compact review queue from actual roster report
         run: python breach/tools/motion_review_queue.py /tmp/breach-motion-assessment.json > /tmp/breach-motion-queue.json
+      - name: Full roster support-hand contact screen
+        run: python breach/tests/browser_motion_grip.py --out /tmp/breach-grip-screen.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -45,4 +49,5 @@ jobs:
             /tmp/breach-gait.json
             /tmp/breach-motion-assessment.json
             /tmp/breach-motion-queue.json
+            /tmp/breach-grip-screen.json
           if-no-files-found: ignore
