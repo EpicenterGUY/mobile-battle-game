@@ -349,7 +349,10 @@ def browser():
                                         const s={muzzle:m,style,visualChar:12,x:ux*4,y:uy*4,prevX:ux*2,prevY:uy*2,tx:ux*9,ty:uy*9,t:.11,life:.4};
                                         if(mode!=='ray')s[mode]=true;
                                         const before=JSON.stringify(s),v=shotVisual(s);
-                                        if(!v||![v.x,v.y,v.angle,v.travel,v.fade].every(Number.isFinite)||JSON.stringify(s)!==before)throw Error('invalid or mutated shot visual');
+                                        const finite=!!v&&[v.x,v.y,v.angle,v.travel,v.fade].every(Number.isFinite);
+                                        const unchanged=JSON.stringify(s)===before;
+                                        if(!finite||!unchanged)throw Error('shot visual '+JSON.stringify({url:location.pathname,angle,alpha,style,mode,renderAlpha,finite,unchanged,input:s,output:v}));
+                                        if(v.travel<0||v.fade<0||v.fade>1)throw Error('shot visual range '+JSON.stringify({angle,alpha,style,mode,v}));
                                         out.push([angle,alpha,style,mode,v]);
                                     }
                                 }
