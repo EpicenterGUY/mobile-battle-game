@@ -27,3 +27,5 @@
 ## L6b TypeScript 경계
 - `npm run typecheck`는 core/math.ts만 엄격 검사한다. `npm run build`는 dist/core/math.js에 컴파일된 실제 계산을 넣고 1,692조건 비교한다. 원본 core/math.js는 호환 소스로 보존한다. 수식 변경은 두 소스의 동등성 및 실제 브라우저를 검증해야 한다.
 - TS 실제 적용을 확인할 때는 dev 스냅샷이 아닌 npm run preview의 dist를 사용한다. 나머지 엔진은 아직 classic JS.
+
+- L6c: ui/input-geometry.ts의 세 순수 함수를 dist/ui/combat-input.js에만 적용. 기존 DOM/시전 코드는 유지. `npm run build`로 1,601조건과 기존 입력 10 스냅샷 비교. dev 스테이지는 호환 JS, preview는 컴파일 적용 dist.
