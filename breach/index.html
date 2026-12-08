@@ -6783,7 +6783,14 @@ function drawActor(a,alpha,presentation=null,previewRig=null){
   drawB291Effect(ctx,{style:'b291CounterGuard',x:0,y:-28,r:32,angle:b291Duel(a).angle,
    team:a.team,life:1,max:1},me?.team,reduceMotion||visualDensity===2);
  }
- function leg(offset,c){const {ax,hip,j,p}=!presentation&&!previewRig&&b266Mounted(a)?b266RideLeg(a,rig,offset):b66d1gLegPose(a,rig,offset,bike);drawSilhouetteLeg(a,ax,hip,j,p,c,offset===1);drawWardrobeBoot(a,p,j,offset===1);if(forge)b653Leg(a,rig,{x:ax,y:hip},j,p,offset===1);}
+ const forgeLegs=forge?[b66d1gLegPose(a,rig,0),b66d1gLegPose(a,rig,1)]:null;
+ const armorOverlap=forgeLegs?b653LegOverlap(a,forgeLegs[0],forgeLegs[1]):0;
+ function leg(offset,c){
+  const pose=forgeLegs?.[offset]||(!presentation&&!previewRig&&b266Mounted(a)?b266RideLeg(a,rig,offset):b66d1gLegPose(a,rig,offset,bike));
+  const {ax,hip,j,p}=pose,far=offset===1;
+  drawSilhouetteLeg(a,ax,hip,j,p,c,far);drawWardrobeBoot(a,p,j,far);
+  if(forge)b653Leg(a,{x:ax,y:hip},j,p,far,armorOverlap);
+ }
  if(!presentation&&(!previewRig||a.b142LabBeast)&&b143BeastArt(a)){b133DrawBeast(a,rig,ink);}else if(bike){b652rRider(a,rig,ink,far);}else{drawWardrobeBack(a,rig);if(a.hero>=64)b134Costume(a,rig,true);else{drawIdentityBack(a,rig);b66dBack(a,rig);drawB38Kit(a,rig);}if(forge)b653Back(a,rig);if(a.hero===58)b293DrawSheath(rig);
  if(a.hero===59&&!presentation&&!previewRig){
   const base=b293MonolithBase(a);
@@ -8626,10 +8633,21 @@ function b653Segment(p,q,w,fill,edge){
  poly([[1,-w*.65],[d*.26,-w],[d*.78,-w],[d-1,-w*.55],[d-1,w*.55],[d*.26,w],[1,w*.65]],fill,edge,1);
  line(d*.24,-w*.62,d*.74,-w*.62,'#a7c5ce',.8);line(d*.28,w*.46,d*.72,w*.46,'#e4bd78',1.2);ctx.restore();
 }
-function b653Leg(a,r,p,j,q,far){
- const o=b653Open(a),w=3+o*2.5,c=far?'#51626b':'#8196a0',e=far?'#849ba5':'#d3e7e9';
- b653Segment(p,j,w,c,e);b653Segment(j,q,w+.7,c,e);circle(j.x,j.y,3+o*1.5,'#23303a',e,1);circle(j.x,j.y,1.5,'#efc679');
- const f=q.boot?.toe||r.flip;line(q.x-f*4,q.y-3,q.x+f*6,q.y-3,e,2);
+function b653LegOverlap(a,near,far){
+ if(!a.ground||a.crouch)return 0;
+ const retreat=clamp(a.retreatPose||0,0,1)*clamp((Math.abs(a.vx)-18)/82,0,1);
+ const gap=Math.hypot((near.j.x+near.p.x-far.j.x-far.p.x)*.5,
+  (near.j.y+near.p.y-far.j.y-far.p.y)*.5);
+ return retreat*clamp((14-gap)/10,0,1);
+}
+function b653Leg(a,p,j,q,far,overlap){
+ const o=b653Open(a),w=3+o*2.5,taper=1-overlap*(far?.20:.31);
+ const c=far?'#51626b':'#8196a0',e=far?'#849ba5':'#d3e7e9';
+ b653Segment(p,j,w*taper,c,e);b653Segment(j,q,(w+.7)*taper,c,e);
+ circle(j.x,j.y,(3+o*1.5)*taper,'#23303a',e,1);circle(j.x,j.y,1.5,'#efc679');
+ // The armor rail follows the boot's own facing and pitch through the turn.
+ const {f,angle}=q.boot,dx=Math.cos(angle)*f,dy=Math.sin(angle)*f,span=1-overlap*.24;
+ line(q.x-dx*4*span,q.y-3-dy*4*span,q.x+dx*6*span,q.y-3+dy*6*span,e,2);
 }
 function b653Back(a,r){
  const b=r.body,o=b653Open(a),f=r.flip||1,c=HERO[8].color;
