@@ -30,6 +30,9 @@ def main():
                 page.on("pageerror",lambda exc:errors.append(str(exc)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/breach/tools/hero-editor.html")
                 expect(page.locator("#file")).to_be_enabled()
+                for target in ("motion-lab.html","fx-lab.html","ultimate-lab.html"):
+                    expect(page.locator(f'a[href="../{target}"]')).to_have_count(1)
+                    assert (ROOT/"breach"/target).is_file()
                 page.locator("#file").set_input_files(str(path))
                 expect(page.locator("#identity")).to_contain_text("rupture")
                 expect(page.locator('[data-field="stats.health"]')).to_have_value("")
@@ -61,6 +64,9 @@ def main():
                 page.locator("#file").set_input_files(str(bad_path))
                 expect(page.locator("#status")).to_contain_text("가져오기 실패")
                 assert not errors,errors
+                page.once("dialog",lambda d:d.accept())
+                page.locator("#file").set_input_files(str(path))
+                expect(page.locator('[data-field="stats.health"]')).to_have_value("")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 print("PASS editor: incomplete input, locked identity/status, invalid JSON, exact round-trip, rejected slot, mobile width")
             finally:
