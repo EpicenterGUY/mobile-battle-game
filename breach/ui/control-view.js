@@ -10,3 +10,8 @@ function breachKeySettingsHTML(KEY_DEFAULT,KEY_NAMES,captureKey,keys){return '<p
 
 // Free-layout preview markup; geometry and state are owned by the caller.
 function breachFreeSettingsHTML(o,t,p,w,h,FREE_NAMES,freeSelected,buttonRect){return '<div class="settingTabs"><button data-orientation="portrait" class="'+(o==='portrait'?'on':'')+'">세로</button><button data-orientation="landscape" class="'+(o==='landscape'?'on':'')+'">가로</button></div><label class="sub"><input id="freeEnable" type="checkbox" '+(t.free?'checked':'')+'> 개별 배치 사용</label><div id="freePreview" class="freePreview" style="aspect-ratio:'+w+'/'+h+'">'+Object.keys(FREE_NAMES).map(k=>{const r=buttonRect(k,p[k],w,h,o);return '<button data-free="'+k+'" class="'+(k===freeSelected?'on':'')+'" style="left:'+r.x/w*100+'%;top:'+r.y/h*100+'%;width:'+r.w/w*100+'%;height:'+r.h/h*100+'%">'+FREE_NAMES[k]+'</button>';}).join('')+'</div><label class="settingLine">'+FREE_NAMES[freeSelected]+' 크기<input id="freeSize" type="range" min="80" max="125" value="'+p[freeSelected].size+'"><output>'+p[freeSelected].size+'%</output></label><p class="sub">버튼을 끌어 옮기고 선택한 버튼의 크기를 조절한다. 다른 버튼과 겹치면 변경을 거부한다. 가로·세로 별도 저장. 특수한 화면 비율에서 겹칠 경우 기본 묶음 배치로 돌아간다.</p>';}
+
+// HUD formatting only; objective selection, timer arithmetic and feed state remain engine-owned.
+function breachHUDObjectivesHTML(objectives){return objectives.map(o=>'<span class="objChip" data-owner="'+o.owner+'">'+o.label+'</span>').join('');}
+function breachHUDClockText(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+function breachHUDFeedHTML(feed){return feed.map(f=>'<div style="color:'+f.color+'">'+f.text+'</div>').join('');}
