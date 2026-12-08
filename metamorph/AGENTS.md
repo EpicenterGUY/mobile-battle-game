@@ -11,3 +11,7 @@
 - 대량 테스트는 파일에 저장하고 요약과 실패 사례만 출력한다. 테스트 생략이나 시각 품질 하향으로 사용량을 줄이지 않는다.
 - 작업 마무리: 변경 파일, 후보 커밋, 검사 결과 및 미검증, 다음 작업을 MODULARIZATION_PLAN.md에 짧게 갱신. 다른 대화에서도 이어갈 수 있게 한다.
 - 공개 반영은 최신 main과 후보의 충돌 및 필수 회귀 확인 이후. 강제 push 금지. 실제 모바일과 배포 미확인 시 명시.
+
+## 캐릭터 소스 조회 (L4c 이후)
+- `node metamorph/tools/hero-source.cjs 카이른` 또는 0 기반 ID로 초기 등록 및 변질 모드와 직접 참조 위치를 먼저 조회. 결과는 파일당 8개 히트로 제한되며 간접 참조/후속 보정은 완전하지 않다. 이어서 `python metamorph/tools/source_slice.py --file data/mutations.js --find 'cairn' --limit 8`처럼 범위를 제한해 읽는다.
+- data/roster.js, data/mutations.js, data/equipment.js에서 정의를 확인하고 실제 전투 처리 및 최종 덮어쓰기를 별도로 확인한다.
