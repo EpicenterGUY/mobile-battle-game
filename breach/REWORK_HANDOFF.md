@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 자유 배치 UI 표현 분리 (미배포)
+
+- 직전 기준 4211b29의 [CI 48036156122](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48036156122) 전체 성공 확인: 36개 UI DOM 비교, 입력·저장·음향·접촉/전투·정적 묶음·full 회귀. 공개 main 18ebf3f 유지.
+- 18c0782/b601a10: renderFree의 HTML 표현을 기존 ui/control-view.js의 breachFreeSettingsHTML로 이동. 엔진이 방향/선택/위치 및 buttonRect를 전달한다. 좌표, 충돌, 드래그, 캡처, 저장, 리사이즈 이벤트는 원래 위치 유지. 역변환 HTML 문자 일치 확인. 신규 파일/캐시 변경 없음.
+- f1d1819: PC/Fold 커버·내부 모사에서 자유 배치 활성화·크기·가로세로·선택·초기화 6개씩을 추가해 54개 DOM 상태 및 신규 오프라인 비교를 요청. 신규 CI 성공 전 승인 금지.
+- UTF-8 정적 원문 비교(4211b29 대비): index.html 2,332,437→2,331,379 B (-1,058), control-view.js 2,725→4,015 B (+1,290), 두 파일 합계 +232 B. 이는 분리 및 호출 비용이며 gzip/전송량/FPS/AI 토큰 절감률은 아니다. 기존 CI bundle_compare로 시작·오프라인 묶음 재측정. AI 조회 범위를 관련 모듈로 좁히되 실측 전 절감률 주장 금지.
+- 다음: 새 후보 CI 확인/실패 수정 → HUD 표시 경계 검토. 실기기·실제 포인터 캡처/스킬 연쇄·기존 설치 마이그레이션·B298 충돌은 미검증. 공개 배포·정규 리워크·신캐 불변.
+
 ## B297 설정 화면 표현 분리 (미배포)
 
 - 기준 `7662a57`의 [CI 48034474507](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48034474507) 성공 확인(24개 UI DOM 및 기존 full 검증). 공개 main `18ebf3f` 유지.
