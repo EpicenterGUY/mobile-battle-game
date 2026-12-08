@@ -75,6 +75,11 @@ jobs:
           git fetch --depth=1 origin 18ebf3f4f4482b9b2b970a1891f07c48a9e73852
           git worktree add --detach /tmp/breach-public-b297 18ebf3f4f4482b9b2b970a1891f07c48a9e73852
           PYTHONDONTWRITEBYTECODE=1 python migration_check.py --reference /tmp/breach-public-b297
+      - name: Versioned title-update release fixture (never published)
+        if: ${{ !cancelled() && matrix.typed_input == '1' }}
+        run: |
+          test -d /tmp/breach-public-b297/breach
+          PYTHONDONTWRITEBYTECODE=1 python release_fixture.py --reference /tmp/breach-public-b297
       - uses: actions/upload-artifact@v4
         if: always()
         with:
