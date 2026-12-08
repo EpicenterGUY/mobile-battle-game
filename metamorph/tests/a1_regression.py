@@ -39,11 +39,18 @@ def static():
     tag = '<script src="./core/math.js"></script>\n'
     check(html.count(tag) == 1, "math script link")
     restored = html.replace(tag, "").replace("// L2: joystickVector and directSlide in core/math.js\n", motion).replace("// L2: qualityScale in core/math.js\n", quality)
+    joystick = (ROOT / "ui/joystick.js").read_text()
+    parts = [joystick.split(f"// L3 BEGIN {i}\n", 1)[1].split(f"// L3 END {i}\n", 1)[0] for i in range(6)]
+    jtag = '<script src="./ui/joystick.js"></script>\n'
+    jcall = 'bindOriginJoystick(); // L3 joystick registration\n'
+    check(html.count(jtag) == 1 and html.count(jcall) == 1, "joystick load and bind")
+    restored = restored.replace(jtag, "").replace(jcall, "".join(parts))
+    subprocess.run(["node", "--check", str(ROOT / "ui/joystick.js")], check=True)
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
-    check("'ui/game.css'" in sw and "'core/math.js'" in sw, "offline CSS/math precache")
+    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw, "offline CSS/math/joystick precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -146,6 +153,7 @@ def browser():
                 page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
                 check(page.evaluate("""async () => !!(await caches.match(new URL('ui/game.css',location.href).href))"""), "stylesheet not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('core/math.js',location.href).href))"""), "math not cached")
+                check(page.evaluate("""async () => !!(await caches.match(new URL('ui/joystick.js',location.href).href))"""), "joystick not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
                 page.reload(wait_until="load")
