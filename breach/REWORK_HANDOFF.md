@@ -3,6 +3,11 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 도약 검증기 착지 회귀 수정 (미배포)
+
+- [CI 48001833460](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48001833460) 실패는 원본 이지스 지원 착지 y500 기록 이후 재진입용 a.y=750 초기화 값을 착지로 검사한 검증기 오류였다. 후보 및 밴티지는 미실행. `c1c88bf`에서 result.landing을 검사하도록 수정; 물리·경로·적군 및 동일 생명 재사용 제한 조건 유지. [새 CI 48002384488](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48002384488) 확인 후 진행.
+- [협동전 감사 10절](./TEAM_BALANCE_AUDIT.md#10-착지-검증기-회귀-수정-및-릴레이아-의사결정-분리)에 건강한 아군 상층 목표의 지원 판단, 대조군, 실전 도약 입력·착지 기준 기록. 릴레이아의 실제 AI 시전 판단 변경은 아직 미실시. main 및 B298 보호, 정규 진행률 유지.
+
 ## B297 이동 지원 AI 경로 결함 후보 수정 (미배포)
 
 - [CI 48001330936](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48001330936) 실패로 이지스의 실제 지원 도약(179.629→328.854px, y500 착지, 보호 성공)과 AI 경로 거부를 분리했다. 밴티지는 아직 미실행.
