@@ -2,7 +2,7 @@
 // Canvas call trace only; not pixel or actual combat approval.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-new Function(html.match(/<script\b[^>]*>([\s\S]*?)<\/script>/i)[1]);
+new Function([...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].find(m=>m[1].trim())[1]);
 const start=html.indexOf('function originPhase1Finish('),end=html.indexOf('// Distinct mutation tier marks',start);
 assert.ok(start>=0&&end>start);
 const src=html.slice(start,end),unique=new Set();let samples=0;
