@@ -56,7 +56,6 @@ def excerpt(line, at, width):
 def find_hits(query, paths, limit=12, width=180):
     if not query:
         raise ValueError("empty query")
-    needle = query.casefold()
     hits = []
     total = 0
     for p in paths:
@@ -116,11 +115,15 @@ class Scripts(HTMLParser):
         self.active = False
         self.chunks = []
         self.blocks = []
+        self.sources = []
 
     def handle_starttag(self, tag, attrs):
         if tag == "script":
             a = dict(attrs)
-            self.active = "src" not in a and a.get("type", "") in ("", "text/javascript", "application/javascript")
+            classic = a.get("type", "") in ("", "text/javascript", "application/javascript")
+            if classic and "src" in a:
+                self.sources.append(a["src"])
+            self.active = "src" not in a and classic
             self.chunks = []
 
     def handle_data(self, data):
@@ -143,6 +146,12 @@ def commands(profile, tmp):
         p = Path(tmp) / f"inline-{i}.js"
         p.write_text(block, encoding="utf-8")
         out.append((f"inline-{i}", ["node", "--check", str(p)]))
+    for src in [*parser.sources, "sw.js"]:
+        p = (BREACH / src.split("?")[0].split("#")[0]).resolve()
+        if not p.is_relative_to(BREACH.resolve()) or not p.is_file():
+            raise RuntimeError(f"unresolved local script: {src}")
+        name = "js-" + p.relative_to(BREACH).as_posix().replace("/", "__")
+        out.append((name, ["node", "--check", str(p)]))
     for cmd in PROFILES[profile]:
         out.append((Path(cmd[1]).stem, [sys.executable, *cmd[1:]]))
     return out
@@ -150,10 +159,10 @@ def commands(profile, tmp):
 
 def verify(profile, output):
     output = output.resolve()
-    output.mkdir(parents=True, exist_ok=True)
     report = {"head": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain")),
               "index_sha256": hashlib.sha256((BREACH / "index.html").read_bytes()).hexdigest(),
               "profile": profile, "steps": [], "passed": False}
+    output.mkdir(parents=True, exist_ok=True)
     def save():
         (output / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     save()
@@ -193,7 +202,7 @@ def self_test():
         assert find_hits("foo(", [p], 5, 60)[0] == 2
         q = Scripts()
         q.feed('<script src="x.js"></script><script>let a=1;</script><script type="application/json">{}</script>')
-        assert q.blocks == ["let a=1;"]
+        assert q.blocks == ["let a=1;"] and q.sources == ["x.js"]
     print("PASS dev helper unit tests")
 
 
