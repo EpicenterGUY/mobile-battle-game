@@ -60,6 +60,7 @@ $("file").disabled=true;
 $("file").addEventListener("change",async()=>{
  const token=++generation,file=$("file").files[0];
  if(!file)return;
+ $("file").value="";
  if(draft&&!confirm("현재 편집 내용을 새 파일로 교체할까요?")){$("file").value="";return}
  try{
  if(file.size>262144)throw Error("256KB 이하 JSON 파일만 허용합니다.");
