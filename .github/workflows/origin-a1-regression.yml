@@ -1,7 +1,7 @@
-name: Origin A12-L6e integration rehearsal
+name: Origin A12-L6f Pages subpath rehearsal
 on:
   push:
-    branches: ['origin/a12-l6e-integration']
+    branches: ['origin/a12-l6f-pages-preview']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
@@ -54,12 +54,15 @@ jobs:
         run: python metamorph/tools/context_probe.py "$RUNNER_TEMP/origin-context.json"
       - name: Vite dist Chromium and PWA regression
         run: python metamorph/tests/a1_regression.py --candidate-dir metamorph/dist
+      - name: Origin Pages subpath and compiled runtime offline rehearsal (no deployment)
+        run: python metamorph/tools/pages_preview.py --report "$RUNNER_TEMP/origin-pages-preview.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: origin-l6e-repro-report
+          name: origin-l6f-pages-preview-report
           path: |
             metamorph/package-lock.json
             ${{ runner.temp }}/origin-dist-first.sha256
             ${{ runner.temp }}/origin-dist-second.sha256
             ${{ runner.temp }}/origin-context.json
+            ${{ runner.temp }}/origin-pages-preview.json
           if-no-files-found: error
