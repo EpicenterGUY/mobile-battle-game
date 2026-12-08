@@ -43,6 +43,14 @@ jobs:
           if [ ! -e /usr/bin/chromium ]; then
             sudo ln -s "$browser" /usr/bin/chromium
           fi
+      - name: Validate design-only hero drafts
+        run: |
+          python breach/tools/hero_draft.py self-test
+          python breach/tools/hero_draft.py review breach/standards/hero.template.json
+          python breach/tools/hero_draft.py init --id automation-fixture --name Fixture --ko 검증용 --role 'test only' --out /tmp/breach-new-draft.json
+          rc=0
+          python breach/tools/hero_draft.py review /tmp/breach-new-draft.json || rc=$?
+          test "$rc" = 1
       - name: Generate actual roster source index
         run: |
           python breach/tools/hero_index.py build --out /tmp/breach-hero-index.json
@@ -50,6 +58,8 @@ jobs:
           python breach/tools/hero_index.py hero relaya --index /tmp/breach-hero-index.json --group ai
           python breach/tools/hero_index.py hero 65 --index /tmp/breach-hero-index.json --group combat
           python breach/tools/work_session.py hero-plan --index /tmp/breach-hero-index.json --hero 스위치백 --hero 65 --focus all
+          python breach/tools/hero_draft.py init --hero 릴레이아 --index /tmp/breach-hero-index.json --out /tmp/breach-rework-draft.json
+          python -c 'import json; d=json.load(open("/tmp/breach-rework-draft.json")); assert d["identity"]["legacyIndex"]==29 and d["identity"]["id"]=="relaya"; assert d["stats"]["health"] is None and d["evidence"]["status"]=="draft"'
       - name: Full existing regression via compact runner
         run: |
           python breach/tools/dev.py verify --profile full --out /tmp/breach-full
@@ -68,4 +78,6 @@ jobs:
             /tmp/breach-full/
             /tmp/breach-hero-index.json
             /tmp/breach-handoff.json
+            /tmp/breach-new-draft.json
+            /tmp/breach-rework-draft.json
           if-no-files-found: ignore
