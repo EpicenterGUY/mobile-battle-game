@@ -18,6 +18,12 @@ PROBE = """() => {
  for(const orientation of ['portrait','landscape']){const button=$('settingBody').querySelector('[data-orientation="'+orientation+'"]');check(!!button,'orientation button');button.click();s=sample(orientation);check(s.orientation===orientation&&!!$('settingPreview'),'orientation preview');}
  const range=$('settingBody').querySelector('[data-setting]');check(!!range,'range');const key=range.dataset.setting;range.value=range.value===range.min?range.max:range.min;range.dispatchEvent(new Event('input',{bubbles:true}));s=sample('range input');check(controlSettings[settingOrientation][key]===Number(range.value)&&$('val_'+key).textContent.startsWith(range.value),'range state');
  $('settingsFree').click();s=sample('free layout');check(s.tab==='free'&&!!$('freePreview'),'free layout');
+ $('freeEnable').click();s=sample('free enable');check(controlSettings[settingOrientation].free&&$('freeEnable').checked,'free enabled');
+ const size=$('freeSize');size.value='80';size.dispatchEvent(new Event('input',{bubbles:true}));s=sample('free resize');check(size.nextElementSibling.textContent===size.value+'%'&&freePositions()[freeSelected].size===Number(size.value),'size result');
+ $('settingBody').querySelector('[data-orientation="portrait"]').click();s=sample('free portrait');check(s.orientation==='portrait'&&!!$('freePreview'),'free portrait');
+ freeSelected='jump';renderSettings();s=sample('free selected jump');check($('freePreview').querySelector('[data-free="jump"]').classList.contains('on'),'jump selected');
+ $('settingsReset').click();s=sample('free reset');check(!controlSettings[settingOrientation].free&&!$('freeEnable').checked&&Number($('freeSize').value)===100,'free reset');
+ $('settingBody').querySelector('[data-orientation="landscape"]').click();s=sample('free landscape');check(s.orientation==='landscape'&&!!$('freePreview'),'free landscape');
  $('settingsKeys').click();const bind=$('settingBody').querySelector('[data-bind]');check(!!bind,'key bind');bind.click();s=sample('capture');check(!!s.capture,'capture');
  esc();s=sample('escape cancels capture');check(!s.panel&&s.capture===null,'escape capture');
  esc();s=sample('escape closes');check(s.panel&&!s.menu&&s.opener==='⚙ 조작 설정','close saved');
@@ -40,7 +46,7 @@ def collect(browser, root):
                 page.goto(url+'index.html')
                 page.wait_for_function("typeof syncSound==='function' && typeof $('settingsOpen').onclick==='function'")
                 result=page.evaluate(PROBE)
-                assert len(result)==12,(name,result)
+                assert len(result)==18,(name,result)
                 assert not errors,(name,errors)
                 rows.append(dict(name=name,checkpoints=result))
     return rows
@@ -66,7 +72,7 @@ def offline(browser):
         response=page.reload()
         assert response and response.ok and response.from_service_worker
         assert page.evaluate("typeof breachShowSettings==='function'")
-        assert len(page.evaluate(PROBE))==12
+        assert len(page.evaluate(PROBE))==18
         assert not errors,errors
 
 def main():
@@ -81,7 +87,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('36 control DOM checkpoints identical; fresh offline module passed. No installed migration or hardware claim.')
+    print('54 control DOM checkpoints identical; fresh offline module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()
