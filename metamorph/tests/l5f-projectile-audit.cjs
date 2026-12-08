@@ -1,10 +1,10 @@
-// Compare the exact extracted shotVisual with A12, independent of browser globals.
+// Compare the retained inline shotVisual with A12, independent of browser globals.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const original=execFileSync('git',['show','70e81632b5b09340acbc83338da08712ebad038d:metamorph/index.html'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024});
-const candidate=fs.readFileSync(path.join(root,'render/projectile-art.js'),'utf8');
-function extract(s){const a=s.indexOf('function shotVisual(s){'),b=s.indexOf('// Compact screen-space projectile signatures',a);assert.ok(a>=0&&b>a);return s.slice(a,b)}
+const candidate=fs.readFileSync(path.join(root,'index.html'),'utf8');
+function extract(s){const a=s.indexOf('function shotVisual(s){'),b=s.indexOf(s.includes('// L5F: projectile visual rendering')?'// L5F: projectile visual rendering':'// Compact screen-space projectile signatures',a);assert.ok(a>=0&&b>a);return s.slice(a,b)}
 function make(s){return new Function('let renderAlpha=1;const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));'+extract(s)+'return (s,alpha)=>{renderAlpha=alpha;return shotVisual(s)};')()}
 const base=make(original),next=make(candidate);
 let count=0;
@@ -21,4 +21,4 @@ for(const angle of [0,.8,2.5,-1.4])for(const alpha of [0,.5,1])for(const style o
  }
 }
 assert.equal(count,360);
-console.log('L5f: '+count+' isolated original/extracted shot interpolation cases PASS');
+console.log('L5f: '+count+' isolated original/candidate shot interpolation cases PASS');
