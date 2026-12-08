@@ -1,0 +1,67 @@
+name: Breach settings storage candidate
+on:
+  push:
+    branches: [breach-settings-candidate-b297]
+    paths:
+      - 'breach/index.html'
+      - 'breach/sw.js'
+      - 'breach/settings/**'
+      - 'breach/tests/browser_storage.py'
+      - '.github/workflows/breach-settings-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0 jsonschema==4.25.1
+          python -m playwright install --with-deps chromium
+          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          if [ ! -e /usr/bin/chromium ]; then
+            sudo ln -s "$browser" /usr/bin/chromium
+          fi
+      - name: Prepare exact reference trees
+        run: |
+          git worktree add --detach /tmp/breach-pre-settings 0de048b1fb8ab775ebc50f186c28e65155feac18
+          git worktree add --detach /tmp/breach-pre-audio ab3c1f947d2d733e10ed775435fed898989999b0
+          git worktree add --detach /tmp/breach-b297 18ebf3f4f4482b9b2b970a1891f07c48a9e73852
+      - name: Compare settings storage and offline persistence
+        run: python breach/tests/browser_storage.py --reference /tmp/breach-pre-settings --out /tmp/breach-storage-evidence.json
+      - name: Compare instrumented audio schedules and fresh offline load
+        if: ${{ !cancelled() }}
+        run: python breach/tests/browser_tone_scheduler.py --reference /tmp/breach-pre-audio --out /tmp/breach-audio-evidence.json
+      - name: Prior contact cue and combat comparison
+        if: ${{ !cancelled() }}
+        run: python breach/tests/browser_contact_cues.py --reference /tmp/breach-b297 --out /tmp/breach-contact-evidence.json
+      - name: Static bundle measurement
+        if: ${{ !cancelled() }}
+        run: python breach/tools/bundle_compare.py --reference /tmp/breach-pre-settings --out /tmp/breach-settings-bundle.json
+      - name: Full existing regression
+        if: ${{ !cancelled() }}
+        run: python breach/tools/dev.py verify --profile full --out /tmp/breach-full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breach-settings-candidate-evidence
+          path: |
+            /tmp/breach-audio-evidence.json
+            /tmp/breach-contact-evidence.json
+            /tmp/breach-storage-evidence.json
+            /tmp/breach-settings-bundle.json
+            /tmp/breach-full/
+          if-no-files-found: ignore
