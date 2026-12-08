@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breach 제작실 · 캐릭터 설계 초안</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#101722;color:#e7edf7}
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:24px}
+header{border-bottom:1px solid #35445a;margin-bottom:24px}h1{font-size:1.65rem}h2{font-size:1.1rem}
+p{line-height:1.6;color:#b9c7d9}button,input,textarea,select{font:inherit;color:inherit;background:#1c293a;border:1px solid #53647b;border-radius:7px;padding:9px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button.primary{background:#2b639e}
+nav,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav button[aria-pressed=true]{background:#2b639e;border-color:#8abef4}
+section{background:#172231;border:1px solid #35445a;border-radius:12px;padding:20px}
+label{display:block;margin:12px 0}label span{display:block;margin-bottom:6px;color:#b9c7d9;font-size:.9rem}
+input,textarea,select{width:100%}textarea{min-height:110px;resize:vertical}textarea.json{font:14px ui-monospace,monospace;min-height:170px}
+small{color:#b9c7d9}.warn{color:#ffce92}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 16px}
+fieldset{border:1px solid #53647b;border-radius:8px;margin:12px 0;padding:12px}
+#status{overflow-wrap:anywhere;white-space:pre-wrap}a{color:#9acaff}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #9acaff}
+@media(max-width:480px){body{padding:12px}section{padding:12px}}
+</style></head>
+<body>
+<header><small>METAMORPH / BREACH · DESIGN WORKSPACE</small><h1>캐릭터 제작실</h1><p>기존 캐릭터의 설계 초안을 불러와 편집합니다. 실제 게임 등록·수치 적용·품질 승인은 수행하지 않습니다.</p></header>
+<section><h2>01. 초안 가져오기</h2><label><span>hero_draft.py로 생성한 JSON 파일</span><input id="file" type="file" accept=".json,application/json"></label><p id="identity">파일을 선택하세요.</p><p class="warn" id="status" role="status">미완성 항목은 비워 두어도 됩니다. 예시 수치는 자동으로 채우지 않습니다.</p></section>
+<nav id="tabs" aria-label="설계 분류"></nav>
+<section id="panel" hidden><h2 id="heading"></h2><div id="fields"></div></section>
+<div class="actions"><button id="export" class="primary" disabled>설계 초안 JSON 내보내기</button><a href="../motion-lab.html" target="_blank" rel="noopener">모션 연구소 열기 (직접 대상 선택)</a></div>
+<p>내보낸 파일은 <code>python breach/tools/hero_draft.py review &lt;draft.json&gt;</code>로 재검사하세요. 화면 편집 가능 여부는 스키마 검사 통과나 구현 완료를 의미하지 않습니다.</p>
+<script src="hero-editor.js" defer></script>
+</body></html>
