@@ -55,7 +55,7 @@ jobs:
             sha=$(jq -r .head_sha "evidence/$kind.json")
             [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
             git fetch --no-tags origin "$sha"
-            git ls-tree -r "$sha" -- breach | python -c 'import sys; print("".join(l for l in sys.stdin if not l.split("\\t",1)[-1].strip().endswith(".md") and not l.split("\\t",1)[-1].startswith("breach/tests/")),end="")' > "evidence/$kind.tree"
+            git ls-tree -r "$sha" -- breach | python -c 'import sys; print("".join(l for l in sys.stdin if not l.split(chr(9),1)[-1].strip().endswith(".md") and not l.split(chr(9),1)[-1].startswith("breach/tests/")),end="")' > "evidence/$kind.tree"
             for batch in representative late-20; do
               gh run download "$id" --repo "$GITHUB_REPOSITORY" --name "$artifact-$batch" --dir "evidence/$kind-$batch"
             done
