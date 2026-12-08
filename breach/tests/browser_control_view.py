@@ -66,6 +66,30 @@ HUD_PROBE = """() => {
   vitals('critical HP',.18,99,false);
   vitals('zero HP',0,100,false);
   vitals('level cap',.7,100,true);
+
+  const oldState=abilityState,oldReady=ultReady,oldMotion=reduceMotion,oldActor=ultReadyActor,oldWas=ultWasReady;
+  const slots=['desktopSkill1','desktopSkill2','desktopUlt','desktopMob'], touch=['touchSkill1','touchSkill2','touchUlt','touchMob'], labels=['tc1','tc2','tcUlt','mobCD'];
+  const buttons=(label,states,charge,motion,arrival)=>{
+   abilityState=(_a,k)=>states[k];ultReady=()=>charge;reduceMotion=motion;
+   syncAbilityState(me);
+   const row={label,buttons:slots.map((d,k)=>[d,touch[k]].map(id=>{const b=$(id);return [b.dataset.state,b.style.getPropertyValue('--skill-tone'),b.classList.contains('ultArrival')];})),labels:slots.map((d,k)=>[$(labels[k]).textContent,$(d+'State').textContent])};
+   for(let k=0;k<4;k++){
+    const [s,v]=states[k],value=s==='ready'?(['연계','캔슬','폭발'].includes(v)?v:'준비'):v;
+    if(row.buttons[k].some(b=>b[0]!==s||b[1]!==(k===2?'#e9c184':HERO[me.hero].color))||row.labels[k].some(t=>t!==value))throw Error('ability state '+label+' '+k);
+   }
+   if(row.buttons[2].some(b=>b[2]!==arrival))throw Error('ult arrival '+label);
+   rows.push(row);
+  };
+  try{
+   const base=[['ready',''],['cooldown','2s'],['charging','42%'],['locked','대기']];
+   buttons('charging',base,false,false,false);
+   const ready=[['ready','연계'],['ready','캔슬'],['ready','폭발'],['ready','']];
+   buttons('arrival',ready,true,false,true);
+   buttons('repeat ready',ready,true,false,true);
+   buttons('reduced motion',ready,true,true,false);
+   buttons('offline',Array.from({length:4},()=>['offline','—']),false,false,false);
+   buttons('normal ready',Array.from({length:4},()=>['ready','READY']),true,false,true);
+  }finally{abilityState=oldState;ultReady=oldReady;reduceMotion=oldMotion;ultReadyActor=oldActor;ultWasReady=oldWas;}
   return rows;
  }finally{hudObjectives=original;}
 }"""
@@ -87,7 +111,7 @@ def collect(browser, root):
                 assert not errors,(name,errors)
                 select_hero(page,0)
                 hud=page.evaluate(HUD_PROBE)
-                assert len(hud)==9,(name,hud)
+                assert len(hud)==15,(name,hud)
                 assert not errors,(name,errors)
                 rows.append(dict(name=name,checkpoints=result,hud=hud))
     return rows
@@ -112,7 +136,7 @@ def offline(browser):
         context.set_offline(True)
         response=page.reload()
         assert response and response.ok and response.from_service_worker
-        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function'")
+        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function'")
         assert len(page.evaluate(PROBE))==18
         assert not errors,errors
 
@@ -128,7 +152,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('54 control and 27 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
+    print('54 control and 45 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()

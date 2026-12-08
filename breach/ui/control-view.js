@@ -19,3 +19,12 @@ function breachHUDFeedHTML(feed){return feed.map(f=>'<div style="color:'+f.color
 // Vitals and growth presentation; caller supplies engine queries without transferring state ownership.
 function breachHUDVitals($,me,maxHP,clamp,ultReady,ultStatus){$('hp').style.width=clamp(me.hp/maxHP(me)*100,0,100)+'%';$('ult').style.width=me.ult+'%';const hpRatio=clamp(me.hp/maxHP(me),0,1),statusPanel=$('hp').closest('.status');statusPanel?.classList.toggle('lowHP',hpRatio<=.35);statusPanel?.classList.toggle('criticalHP',hpRatio<=.18);$('hpReadout').textContent='HP '+Math.max(0,Math.ceil(me.hp))+' / '+Math.ceil(maxHP(me));$('ultReadout').textContent=ultReady(me)?'ULT · 사용 가능':'ULT '+ultStatus(me);}
 function breachHUDGrowth($,me,b71bCap,clamp,xpNeed,b511Unlock){$('growthFill').style.width=(me.level>=b71bCap(me)?100:clamp(me.xp/xpNeed(me.level,me)*100,0,100))+'%';$('growthText').textContent=me.level>=b71bCap(me)?'LV MAX':'XP '+Math.floor(me.xp)+'/'+xpNeed(me.level,me)+' · '+b511Unlock(me);}
+
+// Skill button presentation only; readiness queries and arrival history stay in the engine.
+function breachHUDAbilityButtons($,a,abilityState,HERO,ready,flash,reduceMotion){
+ for(const [k,m,d,label] of [[0,'touchSkill1','desktopSkill1','tc1'],[1,'touchSkill2','desktopSkill2','tc2'],[2,'touchUlt','desktopUlt','tcUlt'],[3,'touchMob','desktopMob','mobCD']]){
+  const [state,value]=abilityState(a,k),tone=k===2?'#e9c184':HERO[a.hero].color;
+  for(const id of [m,d]){const b=$(id);if(b.dataset.state!==state)b.dataset.state=state;if(b.style.getPropertyValue('--skill-tone')!==tone)b.style.setProperty('--skill-tone',tone);if(k===2){if(!ready||reduceMotion)b.classList.remove('ultArrival');else if(flash)b.classList.add('ultArrival');}}
+  const v=state==='ready'?(value==='연계'||value==='캔슬'||value==='폭발'?value:'준비'):value;$(label).textContent=v;$(d+'State').textContent=v;
+ }
+}

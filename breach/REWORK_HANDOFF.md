@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 스킬 버튼 쿨타임·준비 HUD 표현 분리 (미배포)
+
+- 직전 b960a97 [CI 48039057612](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48039057612) 성공, 공개 main 18ebf3f 및 후보 HEAD 확인.
+- syncAbilityState의 4개 슬롯 PC/터치 버튼 표시 루프를 기존 ui/control-view.js의 breachHUDAbilityButtons로 추출. abilityState 판정, 궁극기 준비 이력/도착 플래시 산출, 공격 버튼/재장전, 실제 스킬·전투·입력은 엔진 소유 유지. 호출 순서 유지 및 원문 역변환 일치.
+- 기존 브라우저 비교에 화면별 6개 통제된 상태(충전/연계·캔슬·폭발/준비 반복/모션 감소/오프라인/일반 준비)를 추가. 54 조작 + 45 HUD = 99 DOM 표본 및 신규 함수 오프라인 가용성 검증 요청. 이 검사는 엔진 판정 결과를 주입하는 표현 검증이며 실전 발동 검증과 구분. CI 실제 성공 전 승인 금지.
+- 정적 변화: HTML -625, control-view 877, 합계 252 UTF-16 코드 단위. 실제 토큰/전송량/FPS 절감률 아님. 로더 및 SW 불변.
+- 다음: 신규 CI 확인/실패 수정 → 공격 버튼·탄약/재장전 표시 경계 검토. 실기기/실제 포인터·스킬 연쇄/기존 설치 마이그레이션/B298 충돌 미검증. 공개판·신캐·정규 리워크 불변.
+
 ## B297 HUD 체력·궁극기·성장 표현 분리 (미배포)
 
 - 직전 3ddc3f9 [CI 48038000865](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48038000865) 전체 성공 확인: 54 조작 UI + 12 HUD DOM 표본, 입력·저장·음향·전투·정적 묶음·full 회귀. 공개 main 18ebf3f 및 후보 기준 65341b7 동일 확인.
