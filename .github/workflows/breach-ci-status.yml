@@ -1,0 +1,27 @@
+name: Breach compact CI status candidate
+on:
+  push:
+    branches: [breach-ci-efficiency-b300]
+    paths:
+      - 'breach/tools/ci_status.py'
+      - '.github/workflows/breach-ci-status.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  status:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Status fixtures
+        run: python3 breach/tools/ci_status.py --self-test
+      - name: Read actual B300 release run once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 breach/tools/ci_status.py --run 48090498752 --head 46211dc672d1a9458acce0820ef9a4ffbbad6673 > /tmp/breach-ci-status.json
+          python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/breach-ci-status.json"); d=json.loads(p.read_text()); assert d["recorded_head"]==d["expected_head"] and d["jobs"]; print(json.dumps(dict(state=d["state"],jobs=len(d["jobs"]),summary_bytes=p.stat().st_size)))'
