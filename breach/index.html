@@ -323,6 +323,7 @@
 <script src="./effects/follow-art-dispatch.js"></script>
 <script src="./effects/team-cues.js"></script>
 <script src="./effects/contact-cues.js"></script>
+<script src="./audio/tone-scheduler.js"></script>
 <script defer src="./ui/release-notes.js"></script>
 <script>
 'use strict';
@@ -366,7 +367,7 @@ addEventListener('resize',resize);resize();
 function verticalCamera(y){const view=vh/scale,anchor=vw<vh?.54:.61;return clamp(y-view*anchor,Math.min(AIR_TOP-view*.15,90-view*anchor),750-view*anchor);}
 let hitStop=0,lastStop=-10,reduceMotion=false;try{reduceMotion=localStorage.getItem('breach.reduced')==='on';}catch(e){}let fireQueued=false,fireQueueUntil=0,firePointer=null;let soundEnabled=true,audio=null,sfxGain=null,lastImpactSound=-10,lastReceivedSound=-10,activeVoices=0;try{soundEnabled=localStorage.getItem('breach.sfx')!=='off';}catch(e){}
 function audioUnlock(){if(!soundEnabled)return;try{if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();sfxGain=audio.createGain();sfxGain.gain.value=soundEnabled?.18:0;const limiter=audio.createDynamicsCompressor();limiter.threshold.value=-18;limiter.knee.value=18;limiter.ratio.value=5;limiter.attack.value=.003;limiter.release.value=.12;sfxGain.connect(limiter);limiter.connect(audio.destination);}if(audio.state==='suspended')audio.resume().catch(()=>{});}catch(e){}}
-function tone(freq,end,dur,vol,type='triangle',delay=0){if(!soundEnabled||!audio||audio.state!=='running'||activeVoices>=20)return;try{const t=audio.currentTime+delay,osc=audio.createOscillator(),g=audio.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+dur);g.gain.setValueAtTime(Math.max(.001,vol),t);g.gain.exponentialRampToValueAtTime(.001,t+dur);osc.connect(g);g.connect(sfxGain);osc.start(t);osc.stop(t+dur+.01);activeVoices++;osc.onended=()=>{activeVoices=Math.max(0,activeVoices-1);osc.disconnect();g.disconnect();};}catch(e){}}
+function tone(freq,end,dur,vol,type='triangle',delay=0){if(!soundEnabled||!audio||audio.state!=='running'||activeVoices>=20)return;try{breachToneArt.schedule(audio,sfxGain,freq,end,dur,vol,type,delay,()=>{activeVoices++;},()=>{activeVoices=Math.max(0,activeVoices-1);});}catch(e){}}
 // B11: short mechanical input buffer, not a cooldown reservation.
 // B30: short input buffers and per-input aim snapshots.
 // B42.4: short input snapshots, per-action aim, and bounded landing buffer.
