@@ -8,8 +8,9 @@ import hashlib
 import json
 import re
 import sys
+import subprocess
 from pathlib import Path
-from dev import ROOT, BREACH, tracked_paths, excerpt
+from dev import ROOT, BREACH, excerpt
 
 LOCK = BREACH / "standards/roster-order.json"
 GROUPS = ("registration", "combat", "motion", "fx", "ai", "tests", "other")
@@ -24,15 +25,16 @@ def roster_lock():
 
 
 def source_files():
-    paths = set(tracked_paths("runtime") + tracked_paths("tests"))
-    return sorted(p for p in paths if p.suffix in (".js", ".html", ".py", ".cjs", ".mjs")
+    raw = subprocess.check_output(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "breach"], cwd=ROOT)
+    paths = {ROOT / p.decode("utf-8") for p in raw.split(b"\0") if p}
+    return sorted(p for p in paths if p.is_file() and p.suffix in (".js", ".html", ".py", ".cjs", ".mjs")
                   and p.relative_to(BREACH).parts[0] not in ("tools", "standards"))
 
 
 def digest(paths):
     h = hashlib.sha256()
     for p in [LOCK, *paths]:
-        h.update(str(p.relative_to(ROOT)).encode("utf-8"))
+        h.update(p.relative_to(ROOT).as_posix().encode("utf-8"))
         h.update(b"\0")
         h.update(hashlib.sha256(p.read_bytes()).digest())
     return h.hexdigest()
@@ -74,7 +76,7 @@ def patterns(hero):
     i, hid = hero["index"], hero["id"]
     # exact string ID, named symbols (e.g. b297RelayMoveTarget not always
     # detectable), explicit numeric hero tests and indexed known hero tables.
-    named = re.compile(r"\b(?:[a-zA-Z_$][\w$]*?)?" + re.escape(hid) + r"[\w$]*\b", re.I)
+    named = re.compile(re.escape(hid), re.I)
     exact = re.compile(r"""['"]""" + re.escape(hid) + r"""['"]""", re.I)
     slot = re.compile(r"\b(?:\w+\.)?hero\s*={2,3}\s*" + str(i) + r"(?!\d)|"
                       r"\b(?:HERO|MOTION_BY_HERO|MOTION_HANDS|RIGS|BOT_STYLE|SKILL_INFO|AUX_SKILLS|PASSIVES|FX_CAST|FX_FAMILY|MUTATIONS|ALT_MUTATIONS|ASCEND|IDENTITIES|TOUCH_REACH)\[" + str(i) + r"\]")
@@ -101,7 +103,11 @@ def scan(heroes, paths):
                     m = slot.search(line)
                     kind, rank = "explicit slot", 1
                 if not m:
-                    m = named.search(line)
+                    # Named-function declaration or file-name hints only; avoid arbitrary prose fragments.
+                    if decl and named.search(decl.group(1)):
+                        m = named.search(line, decl.start(1))
+                    elif n == 1 and named.search(p.stem):
+                        m = named.search(line)
                     kind, rank = "name fragment (heuristic)", 2
                 if not m:
                     continue
