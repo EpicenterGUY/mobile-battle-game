@@ -60,7 +60,18 @@ def classify(row):
             return "invalid-arm-coordinate"
         if p["linked"] and (type(p["grip"]) not in (int,float) or not math.isfinite(p["grip"]) or p["grip"]<0):
             return "invalid-linked-grip"
+    if any(p["linked"] and p["grip"]>=0.25 for p in row["poses"]):
+        return "linked-grip-review"
     return "observed-not-approved"
+
+
+def classification_self_test():
+    pose={"coordinates":[1,2,3,4],"linked":True,"grip":0.1}
+    assert classify({"poses":[pose]})=="observed-not-approved"
+    assert classify({"poses":[{**pose,"grip":0.25}]})=="linked-grip-review"
+    assert classify({"poses":[{**pose,"linked":False,"grip":None}]})=="observed-not-approved"
+    assert classify({"poses":[{**pose,"grip":None}]})=="invalid-linked-grip"
+    assert classify({"poses":[]})=="no-observed-arm"
 
 
 def save_case(data,out):
@@ -92,6 +103,7 @@ def main():
     p.add_argument("--all",action="store_true")
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
+    classification_self_test()
     if sum((bool(a.hero),a.late,a.all))>1:
         p.error("choose one roster selection")
     order=json.loads((ROOT/"breach/standards/roster-order.json").read_text(encoding="utf-8"))["order"]
@@ -117,10 +129,18 @@ def main():
                         if len(data["rows"])!=expected:raise ValueError("frame coverage mismatch")
                         cases.append(save_case(data,a.out))
     counts=Counter(row["status"] for c in cases for row in c["rows"])
-    report={"builds":sorted(set(c["build"] for c in cases)),"heroes":list(ids),"cases":len(cases),
+    review_queue=[]
+    for hero in ids:
+        own=[c for c in cases if c["id"]==hero]
+        flags=[{"side":c["side"],"action":c["action"],"sheet":c["sheet"],
+                "frames":[r["frame"] for r in c["rows"] if r["status"]!="observed-not-approved"],
+                "accepted":c["accepted"]} for c in own
+               if not c["accepted"] or any(r["status"]!="observed-not-approved" for r in c["rows"])]
+        if flags:review_queue.append({"hero":hero,"cases":flags})
+    report={"review_queue":review_queue,"builds":sorted(set(c["build"] for c in cases)),"heroes":list(ids),"cases":len(cases),
             "accepted":sum(c["accepted"] for c in cases),"rejected":[[c["id"],c["side"],c["action"]] for c in cases if not c["accepted"]],
             "frames":sum(len(c["rows"]) for c in cases),"status_counts":dict(counts),"rows":cases,
-            "limits":"Actor-local renderer crop, fixed direction and base loadout at level 10; nine post-action sample times through 144 ticks. No FX or world displacement assessment; rejected casts need tailored fixtures. Human review required for naturalness."}
+            "limits":"Actor-local renderer crop, fixed direction and base loadout at level 10; nine post-action sample times through 144 ticks. No FX or world displacement assessment; rejected casts need tailored fixtures. Linked support contact >=0.25px is a review flag, not automatic failure. Human review required for naturalness."}
     (a.out/"report.json").write_text(json.dumps(report,ensure_ascii=False,allow_nan=False,indent=2),encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="rows"},ensure_ascii=False))
     if not report["accepted"] or any(k.startswith("invalid") for k in counts):
