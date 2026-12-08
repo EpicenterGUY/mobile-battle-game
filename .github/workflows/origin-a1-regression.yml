@@ -1,0 +1,26 @@
+name: Origin A1 regression
+on:
+  push:
+    branches: ['origin/lightweight-a1']
+    paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python metamorph/tests/a1_regression.py --static-only
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python metamorph/tests/a1_regression.py
