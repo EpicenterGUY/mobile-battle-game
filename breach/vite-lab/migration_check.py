@@ -11,6 +11,8 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 from threading import Thread
 import sys
+from threading import Event
+import socket
 from playwright.sync_api import sync_playwright
 
 LAB=Path(__file__).resolve().parent
@@ -19,18 +21,29 @@ from browser_b296 import SAVE_PROFILE, READ_SAVE
 from browser_regression import select_hero
 
 class FixtureHandler(SimpleHTTPRequestHandler):
-    # The two checkout/build files can have the same second-resolution mtime.
-    # Do not let Python's fixture HTTP server falsely return 304 for a new worker.
-    # This is not a change to the production service worker or hosting policy.
+    # Disable HTTP validators for the temporary symlink-swapped fixture.
+    # Playwright's offline emulation may not block service worker network I/O.
+    # A server-side cut also proves that cached execution is genuinely offline.
+    offline = Event()
+
+    def do_GET(self):
+        if self.offline.is_set():
+            self.close_connection=True
+            try:
+                self.connection.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            self.connection.close()
+            return
+        super().do_GET()
+
     def send_head(self):
-        if self.path.split('?',1)[0].endswith('/sw.js'):
-            if 'If-Modified-Since' in self.headers:
-                del self.headers['If-Modified-Since']
+        if 'If-Modified-Since' in self.headers:
+            del self.headers['If-Modified-Since']
         return super().send_head()
 
     def end_headers(self):
-        if self.path.split('?',1)[0].endswith('/sw.js'):
-            self.send_header('Cache-Control','no-store')
+        self.send_header('Cache-Control','no-store')
         super().end_headers()
 
 def main():
@@ -92,6 +105,7 @@ def main():
                           return !!(await cache.match(new URL('input/rules.js',location.href).href));
                         }""")
                         page.reload()
+                        page.wait_for_function("navigator.serviceWorker.controller && navigator.serviceWorker.controller.state==='activated'")
                         assert page.evaluate(READ_SAVE)==saved
                         assert page.evaluate("async()=> (await fetch('input/rules.js')).text()")==expected
                         assert page.evaluate("""async()=> {
@@ -102,6 +116,7 @@ def main():
                           if(!match)throw Error('Missing input in '+names[0]+': '+(await cache.keys()).map(r=>r.url).join(','));
                           return await match.text();
                         }""")==expected
+                        FixtureHandler.offline.set()
                         context.set_offline(True)
                         response=page.reload()
                         assert response and response.ok and response.from_service_worker
@@ -113,6 +128,7 @@ def main():
                         print('Subpath B297 installed-cache fixture: old cache replaced, saved profile preserved, typed input bytes online/offline and practice entry passed',flush=True)
                     browser.close()
             finally:
+                FixtureHandler.offline.clear()
                 server.shutdown()
 
 if __name__=='__main__':
