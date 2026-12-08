@@ -145,15 +145,25 @@ def build(out):
     print(out)
 
 
-def lookup(index, name, group=None):
+def load_current(index):
     data = json.loads(index.read_text(encoding="utf-8"))
     if data["source_digest"] != digest(source_files()):
         raise ValueError("stale index: regenerate with build")
+    if [[h["index"], h["id"]] for h in data["heroes"]] != roster_lock():
+        raise ValueError("index roster mismatch")
+    return data
+
+
+def resolve_hero(data, name):
     q = name.strip().casefold()
     matches = [h for h in data["heroes"] if q in {h["id"].casefold(),h["name"].casefold(),h["ko"].casefold(),str(h["index"])}]
     if len(matches) != 1:
         raise ValueError("hero not found or ambiguous: use exact ID, displayed name or slot")
-    h = matches[0]
+    return matches[0]
+
+
+def lookup(index, name, group=None):
+    h = resolve_hero(load_current(index), name)
     print(f'{h["index"]} {h["id"]} / {h["ko"]} / {h["name"]} | {h["role"]}')
     for g in ([group] if group else GROUPS):
         rows = h["hits"][g]
