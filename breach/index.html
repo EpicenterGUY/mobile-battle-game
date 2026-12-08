@@ -12717,7 +12717,10 @@ function b134Pose(a,p){
 }
 function b134Projectile(s){const h=s.a.hero,c=s.color,l=IDENTITIES[h]?.[2]||'#fff3df';if(h===64){line(-18,0,-4,0,c,2.5);b134Star(1,0,6,2.8,l,c);line(-11,-4,-5,-2,l,1);line(-11,4,-5,2,l,1);return true;}if(h===68){if(s.bQReturnPhase!==undefined){const back=s.bQReturnPhase===1,tone=back?'#ffd4a0':l;line(-52,0,10,0,c,6);line(-42,0,9,0,tone,2.8);for(const d of [-1,1]){line(-34,d*9,-7,d*3,c,2);line(-22,d*7,9,0,tone,1.4);}poly([[-8,-5],[3,-7],[12,0],[3,7],[-8,5]],tone,c,1.5);// Keep one projectile head; its phase is expressed by a tapered wake.
  const low=reduceMotion||visualDensity>=2;
- poly([[-64,0],[-23,-5],[-8,-3],[3,0],[-8,3],[-23,5]],back?'#b2753b44':'#4bcfcb44',tone,1.3);
+ // Large, tapered kinetic wake: decorative silhouette behind a single collision head.
+ const tail=back?88:76,span=back?10:8;
+ poly([[-tail,0],[-38,-span],[-15,-span*.65],[5,0],[-15,span*.65],[-38,span]],back?'#69422e':'#183f49',tone,2.2);
+ line(-tail+10,0,-8,0,tone,3.2);
  for(const d of [-1,1]){
   line(-46,d*5,-19,d*3,tone,1.8);
   if(!low)line(-60,d*8,-37,d*6,c,1.2);
@@ -12957,7 +12960,12 @@ function b134DrawFX(f){const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,c=f.colo
   const back=f.type==='quiverReturnHit',major=back||f.type==='quiverOutboundHit',precision=f.type==='quiverPrecisionHit',tone=f.team===me?.team?'#bdf5ec':'#ffb6a0',low=reduceMotion||visualDensity>=2,flash=Math.max(0,1-q*4),spread=r*(.32+.68*q);
   ctx.rotate(a);ctx.globalAlpha*=1-q;
   if(flash>0){ctx.save();ctx.globalAlpha*=flash;poly([[-r*.42,0],[0,-r*.16],[r*.62,0],[0,r*.16]],tone,l,1.4);line(-r*.2,0,r*.45,0,'#ffffff',major?3:2);ctx.restore();}
-  if(major){for(const d of [-1,1]){const x=(back?-1:1)*spread*.56;poly([[x,d*spread*.68],[x+(back?1:-1)*spread*.32,d*spread*.35],[x+(back?1:-1)*spread*.55,d*spread*.14]],'#ffffff00',tone,2.2);if(!low)line(-x,d*spread*.72,-x*.6,d*spread*.36,l,1.2);}A(spread,back?2.2:-.95,back?4.08:.95,tone,2.5);}
+  if(major){
+   // Contact-only directional fracture, never a radial damage boundary.
+   const reach=r*(.65+.85*q),wing=r*(.28+.42*q);
+   poly([[-reach,0],[-reach*.28,-wing],[reach*.48,0],[-reach*.28,wing]],'#172a35',tone,2.8);
+   line(-reach*.85,0,reach*.42,0,l,3.2);
+   for(const d of [-1,1]){const x=(back?-1:1)*spread*.56;poly([[x,d*spread*.68],[x+(back?1:-1)*spread*.32,d*spread*.35],[x+(back?1:-1)*spread*.55,d*spread*.14]],'#ffffff00',tone,3.2);if(!low){line(-x,d*spread*.72,-x*.6,d*spread*.36,l,1.5);line(-reach*.55,d*wing*.8,-reach*.95,d*wing*1.3,tone,2);}}A(spread,back?2.2:-.95,back?4.08:.95,tone,3); }
   else if(precision){for(const d of [-1,1]){line(-spread*.7,d*spread*.54,spread*.32,d*spread*.16,tone,2.2);line(spread*.32,d*spread*.16,spread*.65,0,l,1.7);}}
   else{const stage=Math.min(2,f.stage||0);for(let i=0;i<=stage;i++){const x=-spread*.5-i*5;line(x,-spread*.28,x+spread*.24,0,tone,1.8);line(x,spread*.28,x+spread*.24,0,tone,1.8);}}
   ctx.restore();return;
@@ -12992,10 +13000,10 @@ function b134DrawFX(f){const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,c=f.colo
   if(major){
    // A single axial discharge with a brief compression wave and rearward recoil.
    // Decorative rails remain parallel to the muzzle axis; no extra damaging rays.
-   const energy=Math.max(0,1-q*2.8),reach=r*(.78+.22*energy),rim=w*(1+.65*q);
+   const energy=Math.max(0,1-q*2.1),reach=r*(.95+.35*energy),rim=w*(1.35+.70*q);
    ctx.save();ctx.globalAlpha*=energy;
-   poly([[0,0],[r*.20,-rim],[reach,0],[r*.20,rim]],'#193f4940',tone,2.6);
-   line(0,0,reach*.96,0,'#f3ffff',4.6);
+   poly([[0,0],[r*.20,-rim],[reach,0],[r*.20,rim]],'#193f49',tone,3.2);
+   line(0,0,reach*.96,0,'#f3ffff',5.4);
    for(const d of [-1,1]){
     const y=d*(rim+3);
     line(-r*.36,y,-r*.12,y,tone,3);
