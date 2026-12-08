@@ -1,0 +1,40 @@
+// L6a: byte-preserving bridge, not a game bundle yet.
+import {readFile,writeFile,copyFile,mkdir,rm,readdir,lstat} from 'node:fs/promises';
+import {resolve,dirname,join,relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const stage=join(root,'.vite-stage'),pub=join(stage,'public'),dist=join(root,'dist');
+const sw=await readFile(join(root,'sw.js'),'utf8');
+const raw=sw.match(/const ASSETS=\[([^\]]+)\]\.map\(/)?.[1];
+assert.ok(raw,'precache list format changed');
+assert.match(raw,/^\s*'[A-Za-z0-9_./-]+'(?:\s*,\s*'[A-Za-z0-9_./-]+')*\s*$/);
+const assets=[...raw.matchAll(/'([^']+)'/g)].map(m=>m[1]).concat('sw.js');
+assert.equal(new Set(assets).size,assets.length,'duplicate asset');
+for(const p of assets){
+  assert.ok(!p.startsWith('/')&&!p.split('/').some(x=>!x||x==='.'||x==='..'),'invalid asset '+p);
+  assert.ok((await lstat(join(root,p))).isFile(),'non-file asset '+p);
+}
+async function files(dir,base=dir){
+  const out=[];
+  for(const e of await readdir(dir,{withFileTypes:true})){
+    const p=join(dir,e.name);
+    if(e.isDirectory())out.push(...await files(p,base));
+    else {assert.ok(e.isFile(),'unexpected file type '+p);out.push(relative(base,p).replaceAll('\\','/'))}
+  }
+  return out;
+}
+if(process.argv[2]==='stage'){
+  await rm(stage,{recursive:true,force:true});
+  await mkdir(pub,{recursive:true});
+  for(const p of assets){const dst=join(pub,p);await mkdir(dirname(dst),{recursive:true});await copyFile(join(root,p),dst)}
+  await writeFile(join(stage,'bridge.mjs'),"export const originBuildStage = 'L6a';\n");
+  console.log('L6a staged '+assets.length+' runtime assets, no source rewrite');
+}else if(process.argv[2]==='verify'){
+  assert.deepEqual((await files(dist)).sort(),[...assets,'vite-bridge.mjs'].sort(),'unexpected/missing build files');
+  let bytes=0;
+  for(const p of assets){const a=await readFile(join(root,p)),b=await readFile(join(dist,p));assert.deepEqual(b,a,'asset changed '+p);bytes+=a.length}
+  const {originBuildStage}=await import(new URL('../dist/vite-bridge.mjs',import.meta.url));
+  assert.equal(originBuildStage,'L6a');
+  console.log('L6a verified '+assets.length+' identical runtime assets; '+bytes+' bytes; ESM probe PASS');
+}else throw Error('stage or verify required');
