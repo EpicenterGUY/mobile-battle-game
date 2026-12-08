@@ -8,13 +8,15 @@ const game = resolve(lab, '..');
 const names = runtimeFiles();
 let bytes = 0;
 let unchanged = 0;
-const typed = process.env.BREACH_TYPED_INPUT === '1';
+const typed = process.env.BREACH_TYPED_INPUT !== '0';
 for (const name of names) {
   const original = readFileSync(resolve(game, name));
   const result = readFileSync(resolve(lab, 'dist', name));
   if (typed && name === 'input/rules.js') {
     assert.deepEqual(result, readFileSync(resolve(lab, '.typed/input-rules.js')), 'typed runtime not staged');
-    assert.notDeepEqual(result, original, 'candidate did not actually replace input rules');
+    assert.deepEqual(result, original, 'generated input JS drift: npm run sync-input');
+    unchanged++;
+    bytes += result.length;
   } else {
     assert.deepEqual(result, original, name + ': classic runtime changed');
     unchanged++;

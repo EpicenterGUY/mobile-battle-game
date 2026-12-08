@@ -17,7 +17,7 @@ export function runtimeFiles() {
   if (!names.includes('index.html') || names.some(name => name.startsWith('/') || name.split('/').includes('..'))) throw Error('Invalid runtime paths');
   return names;
 }
-const typedEnabled = () => process.env.BREACH_TYPED_INPUT === '1';
+const typedEnabled = () => process.env.BREACH_TYPED_INPUT !== '0';
 const typedSource = resolve(lab, 'typed/input-rules.ts');
 const typedConfig = resolve(lab, 'tsconfig.input.json');
 const typedOutput = resolve(lab, '.typed/input-rules.js');
@@ -87,6 +87,7 @@ export default defineConfig(({command, isPreview}) => {
   if (!isPreview) stageRuntime();
   return {
     root: lab,
+    define: {__BREACH_BUILD__: JSON.stringify(readFileSync(resolve(game,'index.html'),'utf8').match(/name="breach-build" content="(B[0-9.]+)"/)[1])},
     plugins: [scopeRoot(), refreshLegacyOnRequest()],
     publicDir: stage,
     base: './',

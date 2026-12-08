@@ -7,7 +7,7 @@ from time import perf_counter
 from playwright.sync_api import sync_playwright
 
 LAB=Path(__file__).resolve().parent
-TYPED=os.environ.get('BREACH_TYPED_INPUT')=='1'
+TYPED=os.environ.get('BREACH_TYPED_INPUT')!='0'
 SOURCE=LAB/'typed/input-rules.ts' if TYPED else LAB.parent/'input/rules.js'
 URL='http://127.0.0.1:5175/'
 MARK='__breachDevRefreshProbe'

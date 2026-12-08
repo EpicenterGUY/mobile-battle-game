@@ -10,7 +10,8 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort",
     "check": "node verify.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync-input": "tsc -p tsconfig.input.json && node -e \"require('node:fs').copyFileSync('.typed/input-rules.js','../input/rules.js')\""
   },
   "devDependencies": {
     "vite": "8.4.1",

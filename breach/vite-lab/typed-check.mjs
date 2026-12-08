@@ -6,7 +6,7 @@ const load = path => {
   vm.runInContext(readFileSync(new URL(path, import.meta.url),'utf8'),context);
   return context;
 };
-const legacy=load('../input/rules.js'), typed=load('./.typed/input-rules.js');
+const legacy=load('./typed/legacy-input-rules.fixture.js'), typed=load('./.typed/input-rules.js');
 const canon=x=>JSON.stringify(x);
 let samples=0;
 function eq(name,args) {

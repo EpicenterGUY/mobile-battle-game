@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from pathlib import Path
 import json
 import os
+import re
 import sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tests'))
@@ -16,7 +17,8 @@ def fixed_server(base):
 def main():
     dev = 'http://127.0.0.1:5175/'
     prod = 'http://127.0.0.1:4175/'
-    typed = os.environ.get('BREACH_TYPED_INPUT') == '1'
+    typed = os.environ.get('BREACH_TYPED_INPUT') != '0'
+    build = re.search(r'name="breach-build" content="(B[0-9.]+)"', (Path(__file__).resolve().parents[1] / 'index.html').read_text(encoding='utf-8')).group(1)
     expected = (Path(__file__).resolve().parent / '.typed/input-rules.js' if typed else Path(__file__).resolve().parents[1] / 'input/rules.js').read_text(encoding='utf-8')
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -29,10 +31,10 @@ def main():
                     page = context.new_page()
                     page.goto(url + 'probe.html')
                     page.wait_for_function("document.querySelector('#probe').textContent==='Vite TypeScript ready'")
-                    assert page.locator('#probe').get_attribute('data-build') == 'B297'
+                    assert page.locator('#probe').get_attribute('data-build') == build
                     page.goto(url + 'index.html')
                     page.wait_for_function("typeof HERO!=='undefined' && HERO.length===70")
-                    assert page.evaluate("BREACH_BUILD") == 'B297'
+                    assert page.evaluate("BREACH_BUILD") == build
                     assert page.evaluate("async () => (await fetch('input/rules.js')).text()") == expected
                     assert page.evaluate("typeof physicalKey==='function' && physicalKey({code:'KeyA'})==='a' && typeof breachSetMove==='function'")
                     assert page.evaluate("Array.from(document.scripts).some(s=>s.src.endsWith('/input/rules.js'))")
