@@ -23,7 +23,9 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
   ctx.globalAlpha*=warn?.86:Math.pow(1-q,.53);
   if(warn||k==='b291DeckImpact'){
    arc(r,0,Math.PI*2,dark,5);
-   if(warn)ctx.setLineDash(f.team===viewerTeam?[7,4]:[4,5]);
+   if(art.stack){
+    if(f.team!==viewerTeam)ctx.setLineDash([5,5]);
+   }else if(warn)ctx.setLineDash(f.team===viewerTeam?[7,4]:[4,5]);
    arc(r,0,Math.PI*2,team,2.5);ctx.setLineDash([]);
    const half=r*(.22+q*.59),foot=r*.29;
    for(const d of [-1,1]){
@@ -39,8 +41,13 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
     line(-half,foot,half,foot,light,art.stack?4:3);
    }
    if(art.stack){
-    const marks=Math.min(4,(art.stage||0)+1);
-    for(let i=0;i<marks;i++)line(-11+i*7,-r*.23,-11+i*7,-r*.38,light,low?2:3);
+    const step=Math.min(3,art.stage||0),w=16+step*5,y=r*.62;
+    for(let i=0;i<=step;i++){
+     const x=(i-step*.5)*13;
+     line(x-4,y,x+4,y,dark,7);
+     line(x-4,y,x+4,y,light,low?2.6:3.2);
+    }
+    line(-w,y+5,w,y+5,team,2);
    }
   }else if(k==='b291CounterReady'||k==='b291CounterGuard'||k==='b291CounterHit'){
    const impact=k==='b291CounterHit',length=r*(impact?.7+q*.45:.85);

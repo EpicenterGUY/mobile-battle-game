@@ -170,11 +170,11 @@ def decode(data):
     return Image.open(BytesIO(b64decode(data.split(',', 1)[1]))).convert('RGB')
 
 
-def paired_frames(before, after, label):
+def paired_frames(before, after, label, versions=('B298', 'B299')):
     frames = []
     for tick, (old, new) in enumerate(zip(before, after, strict=True)):
         frame = Image.new('RGB', (960, 298), '#0d1720')
-        for column, data, version in ((0, old, 'B298'), (480, new, 'B299')):
+        for column, data, version in ((0, old, versions[0]), (480, new, versions[1])):
             image = decode(data)
             image.thumbnail((480, 269))
             frame.paste(image, (column, 27))
@@ -240,18 +240,18 @@ def motion(browser, root, out):
 
 
 
-def live_input(browser, out):
+def live_input(browser, out, roster=tuple(zip((63,64,65,27,28,29),HEROES,strict=True))):
     with serve(ROOT) as url:
         for width,height in VIEWPORTS:
             mobile=width!=1280
             with browser.new_context(viewport={'width':width,'height':height},is_mobile=mobile,
                                      has_touch=mobile,service_workers='block') as context:
-                for hero,name in zip((63,64,65,27,28,29),HEROES,strict=True):
+                for hero,name in roster:
                     page=context.new_page()
                     errors=[]
                     page.on('pageerror',lambda error:errors.append(str(error)))
                     page.set_default_timeout(9000)
-                    page.goto(url)
+                    page.goto(url, wait_until='domcontentloaded', timeout=45000)
                     select_hero(page,hero)
                     page.evaluate(OBSERVE)
                     page.evaluate(PREPARE,dict(id=name,dist=75,charge=3))
