@@ -14,14 +14,18 @@
 
 ```sh
 python breach/tools/dev.py status
+python breach/tools/dev_plan.py plan --base <previous-commit> --focus motion
 python breach/tools/dev.py locate b168LiftReach
 python breach/tools/dev.py locate updraft --scope tests
 python breach/tools/dev.py show index.html 3480 3500
 python breach/tools/dev.py verify --profile syntax --out /tmp/breach-syntax
 python breach/tools/dev.py verify --profile full --out /tmp/breach-full
+python breach/tools/dev_plan.py report /tmp/breach-full/summary.json
 ```
 
 locate는 기본 최대 12개 줄의 짧은 발췌, show는 기본 6,000문자/최대 100줄로 제한한다. 필요한 범위는 명시적으로 확대한다. verify는 단계별 PASS/FAIL, 실제 HEAD·작업트리 변경 여부·HTML 해시·실행 시간·종료 코드를 summary.json으로 남기고 전체 로그는 파일에 저장한다. 로그와 캡처는 증거가 필요한 경우에만 읽는다. syntax는 index의 classic inline/외부 JS와 SW 구문만, full은 이에 더해 기존 roster/browser/release-notes 검사를 실행한다. 특정 리워크/모션/AI 비교 및 기기/시각/밸런스 검증은 별도 필수이며 full 이름이 전체 품질 승인을 뜻하지 않는다.
+
+plan은 명시한 로컬 기준 커밋 대비 변경 파일(추적 파일의 삭제·수정·스테이징과 비추적 파일)을 분류하고 검수 명령을 추천한다. index.html 변경은 전투·모션·FX·팀전·배포 전부를 추천하며, --focus는 항목을 추가할 뿐 줄이지 않는다. report는 예정 단계 목록과 실제 종료 코드가 일치하는 기록만 통과로 표시하고 실패·미완료는 별도로 표시한다. 이전 기록과 현재 작업트리의 일치 또는 시각 품질은 보증하지 않는다.
 
 ## 작업 레인 (B297 기준, 변경 전 재조회)
 - main B297 `18ebf3f` — 공개 안정판. B298 Codex 작업을 덮어쓰지 않는다.
@@ -30,8 +34,8 @@ locate는 기본 최대 12개 줄의 짧은 발췌, show는 기본 6,000문자/�
 - 정규 리워크 63/70·27/70, 궁극기 구조 분석 70/70, 신캐 6인 동결. 실제 최신 진행표 및 재개 조건을 확인한다.
 
 ## 다음 자동화 순서
-1. 경량 탐색/검증 도구 실사용과 CI 증거.
-2. 변경 파일과 캐릭터 ID별 회귀 추천(추천일 뿐 필수 검사 축소 금지), 중복 CI 정리.
+1. 경량 탐색/검증 도구 실사용 및 [CI 48007728698](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007728698) 통과: 구문 17개, full 총 20개 단계.
+2. 변경 파일별 회귀 추천 및 검증 기록 요약 구현, 신규 CI 결과 확인 필요. 캐릭터 ID별 추천과 중복 CI 정리는 다음 단계.
 3. 자동 생성 심볼/캐릭터 인덱스 및 현재 작업 상태 파일의 일관성 검사.
 4. [MODULARIZATION_PLAN.md](./MODULARIZATION_PLAN.md) 순서의 FX 등 독립 모듈 추출. 비교 검증 없이 대규모 분할 금지.
 
