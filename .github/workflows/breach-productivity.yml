@@ -1,0 +1,42 @@
+name: Breach productivity candidate
+on:
+  push:
+    branches: [breach-dev-productivity-b299]
+    paths:
+      - 'breach/tools/batch_draft.py'
+      - '.github/workflows/breach-productivity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: breach-productivity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Draft safety and existing session fixtures
+        run: |
+          python breach/tools/work_session.py self-test
+          python breach/tools/batch_draft.py --self-test
+      - name: Actual syntax evidence and draft
+        run: |
+          python breach/tools/dev.py verify --profile syntax --out /tmp/breach-draft-evidence
+          python breach/tools/work_session.py snapshot --base HEAD --task 'Automation smoke test' --change 'Draft renderer tested' --blocker 'Full regression and manual review separate' --next 'Review before publishing' --evidence /tmp/breach-draft-evidence/summary.json --out /tmp/breach-draft-snapshot.json
+          python breach/tools/batch_draft.py /tmp/breach-draft-snapshot.json > /tmp/breach-review-draft.md
+          grep -F 'NOT APPROVED' /tmp/breach-review-draft.md
+          grep -F 'Remote CI and deployment: UNVERIFIED' /tmp/breach-review-draft.md
+          grep -F 'current clean match: True' /tmp/breach-review-draft.md
+          grep -F 'Full regression and manual review separate' /tmp/breach-review-draft.md
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
