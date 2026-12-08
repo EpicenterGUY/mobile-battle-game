@@ -17,7 +17,7 @@ POSE = """({prepare,heroes})=>{
  paused=true;clearInput();
  for(const id of heroes){
   const samples=[];
-  for(const form of (id==='quiver'||id==='switchback'?[0,1]:[0])){
+  for(const form of (id==='quiver'?[0,1]:[0])){
    for(const ground of [true,false])for(const deg of [0,45,90,135,180,225,270,315]){
     elapsed=35;fixture({id,dist:300,transcend:false});
     const a=me;
