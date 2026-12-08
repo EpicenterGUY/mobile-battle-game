@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 입력 이벤트 경계 검증 (미배포)
+
+- [입력 규칙 CI 48015758451](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48015758451) 전체 성공: 입력 규칙 516개 대조/신규 오프라인, 설정, 음향, 접촉/전투, 용량 측정, full 회귀. [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48015758451/artifacts/16148080571).
+- 39f84d5, e1a4e80: 실제 DOM 핸들러에 합성 키/포인터 이벤트를 전달하는 17개 상태 체크포인트와 CI 추가. 키보드/터치 우선순위, 공유 키 소유권, blur 및 반복키, 마우스/터치 발사 소유권과 취소를 기존 c1395db와 비교. 신규 CI 결과 확인 전 통과로 간주하지 않는다. 물리 기기 입력, 스킬 조준/슬라이드의 실제 이벤트 연쇄, 설치 업그레이드 및 B298 충돌은 별도 검증이다.
+- 다음: 신규 CI 결과 확인 및 실패 수정 → 입력 상태/이벤트 책임 분리 후보. 이번 작업은 테스트·문서만 추가했으며 공개 main/게임 런타임/정규 리워크 상태 불변.
+
 ## B297 입력 규칙 분리 1차 후보 (미배포)
 
 - 설정·저장 CI [48014548455](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48014548455) 성공 확인: 저장/오프라인, 음향, 접촉/전투, 용량 측정, full 회귀 단계 모두 성공.
