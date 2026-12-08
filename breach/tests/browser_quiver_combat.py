@@ -51,6 +51,24 @@ CASES = """prepare=>{
  const round=shots.find(s=>s.bQReturnPhase===0);let hpSteps=0,lastHP=foe.hp;
  advance(100,()=>{if(foe.hp<lastHP)hpSteps++;lastHP=foe.hp;});
  assert(hpSteps===2&&!shots.includes(round),'one contact per pass; no extra rebound');
+ // Burst reserves once, reads each new aim, and prevents action overlap.
+ setup(1,4,900);assert(skill(me,1),'burst E rejected');
+ assert(me.ammo===1&&shots.length===1&&bQVolleyActive(me),'burst reservation');
+ assert(!skill(me,0)&&!skill(me,2)&&!basic(me)&&!mobility(me,1),'burst action lock');
+ const count=shots.length;reload(me);assert(me.reload===0,'burst reload lock');
+ elapsed+=.10;b132Tick(me);assert(shots.length===count,'no premature second shot');
+ me.angle=-.35;elapsed+=.03;b132Tick(me);
+ assert(shots.length===2&&shots.at(-1).vy<0&&me.ammo===1,'second round follows aim');
+ me.angle=.35;elapsed+=.13;b132Tick(me);
+ assert(shots.length===3&&shots.at(-1).vy>0&&!bQVolleyActive(me)&&me.ammo===1,'third round follows aim');
+ assert(shots.map(s=>s.bQVolleyStage).join(',')==='0,1,2','one projectile per beat');
+ assert(fx.filter(f=>f.kind==='b134'&&f.type==='quiverVolley').length===3,'one FX per muzzle');
+ render(1,0);
+ setup(1,2,900);assert(!skill(me,1)&&me.ammo===2&&!shots.length,'insufficient burst ammo');
+ setup(1,4,900);assert(skill(me,1),'death burst');me.hp=0;
+ elapsed+=.3;b132Tick(me);assert(!b132State(me).volley&&shots.length===1,'death cancels reserved shots');
+ setup(1,4,900);assert(skill(me,1),'respawn burst');resetIdentity(me);
+ elapsed+=.3;b132Tick(me);assert(!b132State(me).volley&&shots.length===1,'reset cancels reserved shots');
  return result;
 }"""
 
