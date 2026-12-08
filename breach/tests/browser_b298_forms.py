@@ -37,10 +37,10 @@ PROBE = """({prepare,capture})=>{
   const read=(label)=>{
    camX=a.x-vw/scale*.5;camY=a.y-vh/scale*.68;shake=0;
    render(1,0);
-   const grips=qa.poses.at(-1)?.coordinates;
+   const grips=qa.poses.at(-1)?.coordinates??null;
    if(grips&&!grips.every(Number.isFinite))throw Error('grip '+id);
    trace.push({label,hp:a.hp,knock:a.knock,form:form(),x:a.x,y:a.y,vx:a.vx,vy:a.vy,ground:a.ground,face:a.face,
-    ballasted:!!b651Companion(a)});
+    grips,ballasted:!!b651Companion(a)});
    if(capture&&side===1&&!low&&id==='forge')images.push(cv.toDataURL().split(',')[1]);
   };
   advance(36,-side);read('retreat');
@@ -93,7 +93,7 @@ def main():
         for label,data in (("before",before),("after",after)):
             for i,png in enumerate(data["forge/false/1"]["images"]):
                 (args.out/f"forge-{label}-{i:02}.png").write_bytes(b64decode(png))
-    print("20 special-form damage, turn and landing trajectories match B297.")
+    print("20 special-form damage, turn, grip and landing trajectories match the reference.")
 
 
 if __name__=="__main__":

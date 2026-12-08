@@ -36,6 +36,8 @@ jobs:
           if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$browser" /usr/bin/chromium; fi
       - name: Full runtime regression
         run: PYTHONDONTWRITEBYTECODE=1 python breach/tools/dev.py verify --profile full --out /tmp/breach-release-ready
+      - name: Motion lab and offline loading
+        run: PYTHONDONTWRITEBYTECODE=1 python breach/tests/browser_b298_lab.py
       - name: Vite browser compatibility
         working-directory: breach/vite-lab
         run: |

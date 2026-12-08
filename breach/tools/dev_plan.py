@@ -15,6 +15,8 @@ RULES = {
            "python breach/tests/browser_b297.py --reference <previous-checkout> --focused-only"),
     "motion": ("pose, gait, muzzle/grip, facing, special forms and visual frames",
                "python breach/tests/browser_gait_roster.py --report /tmp/breach-gait.json"),
+    "motion-lab": ("paired engine instances, rewind, mobile layout, storage and offline cache",
+                   "python breach/tests/browser_b298_lab.py"),
     "team": ("team combat, skill use, objectives, route and support; use actual candidate tests",
              "python breach/tests/browser_b294.py --match-only"),
     "release": ("build, manual, resource list, upgrade/offline and release notes",
@@ -60,6 +62,8 @@ def classify(paths, focus):
             elif rel == "index.html":
                 # The monolith contains all of these, so no narrow approval.
                 tags.update(("runtime", "fx", "motion", "team", "release"))
+            elif rel in ("motion-lab.html", "motion-lab.js"):
+                tags.update(("runtime", "motion", "motion-lab", "release"))
             elif rel.startswith("effects/") or rel.endswith("-fx.js"):
                 tags.update(("runtime", "fx", "release"))
             elif rel.startswith(("animation/", "render/")) or rel == "b289-switchback.js":
@@ -141,6 +145,7 @@ def self_test():
     assert classify(["breach/tools/dev.py", ".github/workflows/breach-dev-helper.yml"], [])[0] == ["tests", "tooling"]
     assert classify(["other/file"], ["motion"])[0] == ["motion", "unknown"]
     assert classify([], ["team"])[0] == ["team"]
+    assert classify(["breach/motion-lab.js"], [])[0] == ["motion", "motion-lab", "release", "runtime"]
     good = {"passed": True, "expected_steps": ["a"], "steps": [{"name":"a","exit":0}]}
     assert report_summary(good) == ("PROFILE PASSED (recorded)",1,0,1)
     assert report_summary({**good, "steps":[]})[0].startswith("INCOMPLETE")
