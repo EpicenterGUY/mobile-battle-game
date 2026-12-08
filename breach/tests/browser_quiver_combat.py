@@ -10,7 +10,20 @@ from browser_regression import PREPARE, OBSERVE, ROOT, select_hero
 CASES = """prepare=>{
  const fixture=eval(prepare), result=[];
  const assert=(v,msg)=>{if(!v)throw Error(msg)};
+ // Inspect scheduled tone parameters without depending on browser autoplay.
+ const signatures=[];
+ for(const [kind,stage] of [['outbound',0],['return',0],['precision',0],['volley',0],['volley',1],['volley',2]]){
+  const calls=[];bQImpactSound(kind,40,false,stage,(...args)=>calls.push(args));
+  assert(calls.length===2&&calls.every(a=>a[0]>0&&a[1]>0&&a[2]>0&&a[3]>0&&a[3]<=.36),'bounded two-voice sound');
+  signatures.push(JSON.stringify(calls));
+ }
+ assert(new Set(signatures).size===6,'distinct impact sound signatures');
+ const soundEvents=[], feedbackEvents=[];
+ const originalImpact=bQImpactSound,originalFeedback=bQFeedback;
+ bQImpactSound=(kind,n,received,stage)=>{soundEvents.push({kind,received,stage});originalImpact(kind,n,received,stage);};
+ bQFeedback=(actor,kind)=>{if(actor===me)feedbackEvents.push(kind);originalFeedback(actor,kind);};
  function setup(form=0,ammo=4,dist=120){
+  soundEvents.length=feedbackEvents.length=0;lastImpactSound=lastReceivedSound=-10;
   elapsed=35;paused=true;clearInput();fixture({id:'quiver',dist});
   platforms=[{x:0,y:750,w:W}];me.arrivalAt=-100;me.ammo=ammo;
   me.angle=0;syncFacing(me);b132State(me).form=form;me.ult=100;
@@ -36,7 +49,10 @@ CASES = """prepare=>{
   advance(3);assert(s.bQReturnPhase===1&&s.vx<0&&s.n===ammo*12.5,'reverse phase');
   render(1,0);advance(55);assert(target.hp<after,'return contact');
   assert(impacts('quiverReturnHit').length===1,'return cue once');render(1,0);
-  assert(!shots.includes(s),'return ends');result.push({form,ammo,outbound:hp-after,return:after-target.hp});
+  assert(!shots.includes(s),'return ends');
+  assert(soundEvents.map(e=>e.kind).join(',')==='outbound,return','one local impact sound per pass');
+  assert(feedbackEvents.join(',')==='turn','one return transition cue');
+  result.push({form,ammo,outbound:hp-after,return:after-target.hp});
  }
  setup(0,4,900);assert(skill(me,2),'aim change Q');const moving=shots.at(-1);
  advance(38);me.y=me.py=640;advance(5);
@@ -44,15 +60,15 @@ CASES = """prepare=>{
  const vx=moving.vx,vy=moving.vy;me.y=700;advance(3);assert(moving.vx===vx&&moving.vy===vy,'no homing after turn');
  setup(0,4);walls=[{id:999,x:me.x+80,y:630,w:12,h:120,hp:2000,max:2000}];
  assert(skill(me,2),'wall Q');const hp=actors[1].hp;advance(90);
- assert(actors[1].hp===hp&&!shots.length,'wall blocks Q');assert(!impacts('quiverOutboundHit').length&&!impacts('quiverReturnHit').length,'wall is not a confirmed actor hit');
+ assert(actors[1].hp===hp&&!shots.length,'wall blocks Q');assert(!impacts('quiverOutboundHit').length&&!impacts('quiverReturnHit').length,'wall is not a confirmed actor hit');assert(!soundEvents.length,'wall is not a confirmed impact sound');
  setup(0,4,900);assert(skill(me,2),'death Q');me.hp=0;advance(90);assert(!shots.length,'death cancels turnaround');
  setup(0,4,120);assert(skill(me,1),'precision E');assert(me.ammo===3,'E cost');
  muzzleCue(shots.at(-1),'quiverPrecisionLaunch');render(1,0);
  advance(25);assert(me.ammo===4,'E actual hit refunds once');
  assert(fx.filter(f=>f.kind==='b134'&&f.type==='quiverRecover').length===1,'one recovery cue');
- assert(impacts('quiverPrecisionHit').length===1,'precision impact once');render(1,0);
- setup(0,4,900);actors[1].y=actors[1].py=490;assert(skill(me,1),'miss E');advance(100);assert(me.ammo===3,'miss cannot refund');assert(!impacts('quiverPrecisionHit').length,'miss has no confirmed cue');
- setup(0,4,120);actors[1].protect=10;assert(skill(me,1),'protected E');advance(100);assert(me.ammo===3,'protected cannot refund');assert(!impacts('quiverPrecisionHit').length,'protected has no confirmed cue');
+ assert(impacts('quiverPrecisionHit').length===1,'precision impact once');assert(soundEvents.map(e=>e.kind).join(',')==='precision'&&feedbackEvents.join(',')==='recover','precision hit and recovery audio');render(1,0);
+ setup(0,4,900);actors[1].y=actors[1].py=490;assert(skill(me,1),'miss E');advance(100);assert(me.ammo===3,'miss cannot refund');assert(!impacts('quiverPrecisionHit').length,'miss has no confirmed cue');assert(!soundEvents.length&&!feedbackEvents.length,'miss has no confirmed audio');
+ setup(0,4,120);actors[1].protect=10;assert(skill(me,1),'protected E');advance(100);assert(me.ammo===3,'protected cannot refund');assert(!impacts('quiverPrecisionHit').length,'protected has no confirmed cue');assert(!soundEvents.length&&!feedbackEvents.length,'protection has no confirmed audio');
  // Multiple enemy contacts must not mint extra ammunition.
  setup(0,2,120);const first=actors[1],second=make(0,1,me.x+240);
  resetIdentity(second);second.y=second.py=750;second.ground=true;second.protect=0;
@@ -68,7 +84,7 @@ CASES = """prepare=>{
  // Actual burst damage and per-round confirmed cues.
  setup(1,4,120);assert(skill(me,1),'burst hit setup');
  for(let i=0;i<70;i++){elapsed+=1/120;b132Tick(me);simulateShots(1/120);}
- const hitCues=impacts('quiverVolleyHit');assert(hitCues.map(f=>f.stage).join(',')==='0,1,2','one impact for each damaging volley round');render(1,0);
+ const hitCues=impacts('quiverVolleyHit');assert(hitCues.map(f=>f.stage).join(',')==='0,1,2','one impact for each damaging volley round');assert(soundEvents.map(e=>e.kind+e.stage).join(',')==='volley0,volley1,volley2','distinct audio on each volley beat');render(1,0);
  // Burst reserves once, reads each new aim, and prevents action overlap.
  setup(1,4,900);assert(skill(me,1),'burst E rejected');
  assert(me.ammo===1&&shots.length===1&&bQVolleyActive(me),'burst reservation');
@@ -96,6 +112,7 @@ CASES = """prepare=>{
   const cues=fx.filter(f=>f.kind==='b134'&&f.type==='quiverSwitch');
   assert(cues.length===1&&cues[0].form===1-form&&!shots.length,'switch depicts new stance without firing');render(1,0);
  }
+ bQImpactSound=originalImpact;bQFeedback=originalFeedback;
  return result;
 }"""
 
