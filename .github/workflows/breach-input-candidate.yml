@@ -8,6 +8,7 @@ on:
       - 'breach/settings/**'
       - 'breach/input/**'
       - 'breach/tests/browser_input_rules.py'
+      - 'breach/tests/browser_input_events.py'
       - 'breach/tests/browser_storage.py'
       - '.github/workflows/breach-input-candidate.yml'
   workflow_dispatch:
@@ -45,6 +46,9 @@ jobs:
           git worktree add --detach /tmp/breach-b297 18ebf3f4f4482b9b2b970a1891f07c48a9e73852
       - name: Compare input policy and fresh offline cache
         run: python breach/tests/browser_input_rules.py --reference /tmp/breach-pre-input --out /tmp/breach-input-evidence.json
+      - name: Compare DOM input ownership sequences
+        if: ${{ !cancelled() }}
+        run: python breach/tests/browser_input_events.py --reference /tmp/breach-pre-input --out /tmp/breach-input-events-evidence.json
       - name: Compare settings storage and offline persistence
         if: ${{ !cancelled() }}
         run: python breach/tests/browser_storage.py --reference /tmp/breach-pre-settings --out /tmp/breach-storage-evidence.json
@@ -70,5 +74,6 @@ jobs:
             /tmp/breach-storage-evidence.json
             /tmp/breach-input-evidence.json
             /tmp/breach-input-bundle.json
+            /tmp/breach-input-events-evidence.json
             /tmp/breach-full/
           if-no-files-found: ignore
