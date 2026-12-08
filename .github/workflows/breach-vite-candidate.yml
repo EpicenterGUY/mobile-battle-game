@@ -43,7 +43,7 @@ jobs:
           dev_pid=$!
           npm run preview > /tmp/breach-vite-preview.log 2>&1 &
           preview_pid=$!
-          trap 'kill "$dev_pid" "$preview_pid" 2>/dev/null || true' EXIT
+          trap 'status=$?; if [ "$status" -ne 0 ]; then cat /tmp/breach-vite-dev.log /tmp/breach-vite-preview.log; fi; kill "$dev_pid" "$preview_pid" 2>/dev/null || true' EXIT
           for port in 5175 4175; do
             base="http://127.0.0.1:$port"
             curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 "$base/probe.html" >/tmp/breach-probe.html
