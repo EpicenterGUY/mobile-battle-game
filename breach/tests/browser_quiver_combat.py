@@ -15,6 +15,13 @@ CASES = """prepare=>{
   platforms=[{x:0,y:750,w:W}];me.arrivalAt=-100;me.ammo=ammo;
   me.angle=0;syncFacing(me);b132State(me).form=form;me.ult=100;
  }
+ function muzzleCue(s,type){
+  const cues=fx.filter(f=>f.kind==='b134'&&f.hero===68&&f.type===type);
+  assert(cues.length===1,'exactly one launch cue: '+type);
+  const f=cues[0];assert(Math.hypot(f.x-s.launchX,f.y-s.launchY)<1e-6,'muzzle origin: '+type);
+  assert(Math.abs(Math.sin(f.angle-Math.atan2(s.vy,s.vx)))<1e-6&&Math.cos(f.angle-Math.atan2(s.vy,s.vx))>.999,'muzzle direction: '+type);
+  assert(!fx.some(f=>f.kind==='b134'&&f.hero===68&&(f.type==='ult'||f.type==='e')),'no obsolete cast fan');return f;
+ }
  function advance(n,hook){
   for(let i=0;i<n;i++){elapsed+=1/120;if(hook)hook(i);simulateShots(1/120);}
  }
@@ -22,6 +29,7 @@ CASES = """prepare=>{
   setup(form,ammo);const target=actors[1],hp=target.hp;
   assert(skill(me,2),'Q rejected');const s=shots.find(s=>s.bQReturnPhase===0);
   assert(s&&me.ammo===0&&s.n===ammo*10.5,'outbound Q ammo/damage');
+  assert(muzzleCue(s,'quiverQLaunch').stage===ammo,'charge reflects ammunition, not projectile count');render(1,0);
   advance(40);assert(target.hp<hp,'outbound contact');const after=target.hp;
   advance(3);assert(s.bQReturnPhase===1&&s.vx<0&&s.n===ammo*12.5,'reverse phase');
   render(1,0);advance(55);assert(target.hp<after,'return contact');
@@ -36,7 +44,9 @@ CASES = """prepare=>{
  assert(actors[1].hp===hp&&!shots.length,'wall blocks Q');
  setup(0,4,900);assert(skill(me,2),'death Q');me.hp=0;advance(90);assert(!shots.length,'death cancels turnaround');
  setup(0,4,120);assert(skill(me,1),'precision E');assert(me.ammo===3,'E cost');
+ muzzleCue(shots.at(-1),'quiverPrecisionLaunch');render(1,0);
  advance(25);assert(me.ammo===4,'E actual hit refunds once');
+ assert(fx.filter(f=>f.kind==='b134'&&f.type==='quiverRecover').length===1,'one recovery cue');
  setup(0,4,900);actors[1].y=actors[1].py=490;assert(skill(me,1),'miss E');advance(100);assert(me.ammo===3,'miss cannot refund');
  setup(0,4,120);actors[1].protect=10;assert(skill(me,1),'protected E');advance(100);assert(me.ammo===3,'protected cannot refund');
  // Multiple enemy contacts must not mint extra ammunition.
@@ -62,13 +72,22 @@ CASES = """prepare=>{
  me.angle=.35;elapsed+=.13;b132Tick(me);
  assert(shots.length===3&&shots.at(-1).vy>0&&!bQVolleyActive(me)&&me.ammo===1,'third round follows aim');
  assert(shots.map(s=>s.bQVolleyStage).join(',')==='0,1,2','one projectile per beat');
- assert(fx.filter(f=>f.kind==='b134'&&f.type==='quiverVolley').length===3,'one FX per muzzle');
+ const volley=fx.filter(f=>f.kind==='b134'&&f.type==='quiverVolley');
+ assert(volley.length===3,'one FX per muzzle');
+ for(const [i,s] of shots.entries())assert(Math.hypot(volley[i].x-s.launchX,volley[i].y-s.launchY)<1e-6&&Math.cos(volley[i].angle-Math.atan2(s.vy,s.vx))>.999,'volley FX tracks aim');
+ assert(fx.filter(f=>f.kind==='b134'&&f.type==='quiverReserve').length===1,'one reservation cue');
  render(1,0);
  setup(1,2,900);assert(!skill(me,1)&&me.ammo===2&&!shots.length,'insufficient burst ammo');
  setup(1,4,900);assert(skill(me,1),'death burst');me.hp=0;
  elapsed+=.3;b132Tick(me);assert(!b132State(me).volley&&shots.length===1,'death cancels reserved shots');
  setup(1,4,900);assert(skill(me,1),'respawn burst');resetIdentity(me);
  elapsed+=.3;b132Tick(me);assert(!b132State(me).volley&&shots.length===1,'reset cancels reserved shots');
+ // Both stance-switch directions retain the speed benefit and show the resulting stance.
+ for(const form of [0,1]){setup(form,4,900);assert(skill(me,0),'switch rejected');
+  assert(b132State(me).form===1-form&&me.auxSpeedT>0&&me.auxSpeedValue>=.10,'stance and speed');
+  const cues=fx.filter(f=>f.kind==='b134'&&f.type==='quiverSwitch');
+  assert(cues.length===1&&cues[0].form===1-form&&!shots.length,'switch depicts new stance without firing');render(1,0);
+ }
  return result;
 }"""
 
