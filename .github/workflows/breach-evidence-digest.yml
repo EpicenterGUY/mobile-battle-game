@@ -6,6 +6,7 @@ on:
       - 'breach/tools/evidence_digest.py'
       - 'breach/tools/hero_batch.py'
       - 'breach/tools/hero_batch_compare.py'
+      - 'breach/tools/gait_digest.py'
       - '.github/workflows/breach-evidence-digest.yml'
   workflow_dispatch:
 permissions:
@@ -32,6 +33,8 @@ jobs:
         run: |
           python breach/tools/hero_index.py self-test
           python breach/tools/hero_batch.py --self-test
+      - name: Gait comparison fixtures
+        run: python breach/tools/gait_digest.py --self-test
       - name: Real syntax evidence and digest
         run: |
           python breach/tools/dev.py verify --profile syntax --out /tmp/breach-evidence
@@ -46,3 +49,7 @@ jobs:
         run: |
           python breach/tools/hero_index.py build --out /tmp/breach-hero-index.json
           python breach/tools/hero_batch_compare.py --index /tmp/breach-hero-index.json --hero 레반트 --hero 녹스 --hero 퀴버 --hero 메리디언 --hero 업드래프트 --hero 래티스
+      - name: Actual gait report format and equality guard
+        run: |
+          python breach/tests/browser_gait_roster.py --hero switchback --report /tmp/breach-gait.json
+          python breach/tools/gait_digest.py /tmp/breach-gait.json /tmp/breach-gait.json --require-equal
