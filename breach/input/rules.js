@@ -20,3 +20,7 @@ function breachSetMove(id,k,el,pointers,keyboard,held,nextOrder){
  const old=pointers.get(id);if(old?.k===k)return false;pointers.delete(id);if(k)pointers.set(id,{k,el,order:nextOrder()});else if(old)pointers.set(id,{k:null,el:old.el,order:0});
  if(old?.k&&!keyboard.has(old.k)&&![...pointers.values()].some(v=>v.k===old.k))held.delete(old.k);if(k)held.add(k);return true;
 }
+
+// Keyboard and input-owner cleanup; scalar state, aim cancellation, feedback and actual capture release stay in the engine.
+function breachReleaseKeyboard(k,keyboardHeld,keyboardMoveOrder,movePointers,keys){keyboardHeld.delete(k);keyboardMoveOrder.delete(k);if(![...movePointers.values()].some(v=>v.k===k))keys.delete(k);}
+function breachClearInputOwners(movePointers,firePointer,fireOwner,keyboardHeld,keyboardMoveOrder,actionPointers){const captures=[...movePointers.entries()].map(([id,v])=>[id,v.el]);if(firePointer!==null&&fireOwner)captures.push([firePointer,fireOwner]);movePointers.clear();keyboardHeld.clear();keyboardMoveOrder.clear();for(const [id,v] of actionPointers){captures.push([id,v.el]);v.el.classList.remove('held');}actionPointers.clear();return captures;}
