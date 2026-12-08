@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -24,8 +26,30 @@ jobs:
           python -m playwright install --with-deps chromium
           executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
           if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
-      - name: Capture reference poses and combat
-        run: python breach/tests/browser_quiver_quality.py --out /tmp/quiver-quality
+      - name: Capture original and candidate poses and combat
+        run: |
+          git worktree add --detach /tmp/quiver-reference 1811d2ab3b78d933cbd2f31d7e760cc773868ad2
+          (cd /tmp/quiver-reference && python breach/tests/browser_quiver_quality.py --out /tmp/quiver-quality/before)
+          python breach/tests/browser_quiver_quality.py --out /tmp/quiver-quality/after
+      - name: Verify unchanged combat and stance, changed skill art
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('/tmp/quiver-quality')
+          a,b=root/'before',root/'after'
+          old,new=[json.loads((p/'baseline.json').read_text()) for p in (a,b)]
+          assert old==new, 'controlled combat or pose coverage changed'
+          files={p.name for p in a.glob('*.png')}
+          assert files=={p.name for p in b.glob('*.png')}
+          changed=sorted(n for n in files if (a/n).read_bytes()!=(b/n).read_bytes())
+          assert changed, 'no changed rendered images'
+          assert not any('-pose-' in n for n in changed), 'unexpected stance change in FX-only candidate'
+          assert any('-q-' in n for n in changed), 'ultimate art unchanged'
+          assert any('-e-' in n for n in changed), 'special shot art unchanged'
+          print('MATCH combat and pose cases; changed frames:', len(changed))
+          (root/'comparison.json').write_text(json.dumps({'changed_frames':changed,'combat_cases':len(new['combat']),'pose_cases':sum(map(len,new['pose_cases'].values()))}))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
