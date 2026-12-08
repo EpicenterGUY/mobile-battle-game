@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 개발 자동화 후보 2차 (미배포)
+
+- [CI 48007728698](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007728698) 성공: helper 단위 검사, 구문 17개, full 20단계(기존 roster/browser/release-notes 포함). 실제 코드 탐색 `b168LiftReach`는 관련 3줄을 258문자로 반환(줄바꿈 포함, 결과 요약 줄 제외); 전체 index 2,336,570바이트와 목적이 다르므로 토큰 절감률로 환산하지 않는다. [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007728698/artifacts/16143633321).
+- `67fb939` 변경 파일 기반 검수 추천/검증 요약 도구, `b7b0dfc` 예정 단계·설정 실패 기록, `433edba` CI 연결. [CI 48008343138](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008343138) 실행 결과 미확인. [DEV_START.md](./DEV_START.md)에서 짧은 명령 확인. 추천은 기존 12개 기준을 축소하지 않는다.
+- 다음은 CI 확인 및 캐릭터 ID 인덱스/범위 탐색 보강, 변경 상태의 자동 기록, 중복 검증 정리와 독립 FX 추출. 별도 협동전 브랜치 결과는 그 브랜치의 최신 문서 참조. 공개 main B297, Codex B298, 게임 런타임·정규 63/70·27/70 불변.
+
 ## B297 공용 FX·후진 보행·업데이트 기록 통합
 
 - 원격 기준 `c32a9e8` B296. 조회 시 원격 후보 9개는 모두 같은 공통 조상과 인수인계의 HEAD를 갖고 있었다. 실제 코드 커밋은 공용 팀·범위 FX `43c491d`, 3차 보행 `c9d67eb`, 업데이트 기록 UI `99f533e`로 분리했다.
