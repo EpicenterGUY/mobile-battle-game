@@ -1,14 +1,10 @@
-# BREACH AI 재개 카드 — 입력 후보
+# BREACH AI 재개 카드 — Vite 독립 후보
 
-- 활성 브랜치: `breach-input-candidate-b297`
-- 공개 main 기준: B297 `18ebf3f` (재조회 필수)
-- 최근 런타임/검증: 설정·경기 HUD·전투 HUD 파일 분할, 207 DOM 비교 유지 및 신규 오프라인 자원 검사 요청.
-- 검증: 직전 9e92267 CI 48054840792 전체 성공. 신규 HEAD CI 실제 결론 확인 필요.
-- 측정: control-view 12427 → 3461 / 3035 / 5931 UTF-16 코드 단위; 합계 동일. 실제 토큰/전송량/FPS 실측 아님.
-- 다음: 신규 CI 확인/실패 수정 → 별도 Vite 실험 후보, [VITE_CANDIDATE.md](./VITE_CANDIDATE.md).
-- 미검증: 물리 기기, 실제 포인터 캡처/스킬 이벤트 연쇄, 기존 설치 마이그레이션, B298 충돌.
-- 범위: 후보 브랜치만. 공개 배포, 신캐, 정규 리워크 진척 변경 금지. 강제 push 금지.
-- 정규 리워크: 63/70 · 27/70; 궁극기 코드 분석 70/70.
-- 상세 규칙: [AGENTS.md](./AGENTS.md), [DEV_START.md](./DEV_START.md), [REWORK_HANDOFF.md](./REWORK_HANDOFF.md) 최신 절.
-- 조회 규칙: HEAD/CI를 먼저 확인하고 수정 대상 함수와 호출부만 읽는다. 전체 자동 회귀는 그대로 실행한다.
-- 종료 시 재개 카드와 상세 인수인계를 갱신. 카드와 HEAD/CI가 충돌하면 최신 GitHub 증거 우선.
+- 활성 브랜치: `breach-vite-candidate-b297`; 기준 입력 후보 `cd77d233` (CI 48055665238 성공).
+- 공개 main: B297 `18ebf3f` (이번 변경 없음; 재조회 필수).
+- Vite 8.4.1 / Node 22.12+ 독립 실험: `breach/vite-lab/`. SW precache 목록과 sw.js를 원본 그대로 별도 .stage에 복사, probe.html만 모듈 번들링; dist 원본 바이트 비교. 개발/미리보기 포트 5175/4175로 공개 서비스와 격리.
+- CI 요청 커밋 `5ba4d4b`: 빌드·원본 비교·HTTP 응답/MIME 검사 및 lockfile 증거 생성. 결과 확인 전 성공 처리 금지. lockfile 저장소 고정 및 실제 브라우저 실행 아직 미완료.
+- 다음: CI 확인/실패 수정, lockfile 검토 후 고정, 실제 70인/207 DOM/오프라인·실전 및 기존 전체 회귀. 개발 변경 반영 시간과 AI 조회 범위는 별도로 계측.
+- 기존 게임 코드, SW, 공개 배포, 신캐/정규 리워크 변경 없음. 정규 63/70 · 27/70, 궁극기 코드 분석 70/70.
+- 관련 규칙: [VITE_CANDIDATE.md](./VITE_CANDIDATE.md), [AGENTS.md](./AGENTS.md), [REWORK_HANDOFF.md](./REWORK_HANDOFF.md).
+- 이 단계는 보존 baseline 실험이며 게임 코드 자체 ESM 전환, HMR, 실제 FPS·AI 사용량 개선 증거가 아님.
