@@ -26,6 +26,14 @@ def manifest(run,head,artifacts,expected):
             "limits":"Metadata only. No archive contents, digest integrity, test coverage or approval verified."}
 
 
+def read_artifacts(repo,run):
+    r=subprocess.run(["gh","api","--paginate","--slurp",f"repos/{repo}/actions/runs/{run}/artifacts?per_page=100"],
+                     capture_output=True,text=True,encoding="utf-8",timeout=45,check=True)
+    pages=json.loads(r.stdout)
+    artifacts=[x for page in pages for x in page["artifacts"]]
+    return artifacts
+
+
 def self_test():
     sha="a"*40
     a={"id":2,"name":"report","expired":False,"workflow_run":{"id":1,"head_sha":sha}}
@@ -50,10 +58,7 @@ if __name__=="__main__":
         run=read_run(a.repo,a.run)
         if run.get("headSha")!=a.head:
             raise SystemExit("run SHA mismatch")
-        r=subprocess.run(["gh","api","--paginate","--slurp",f"repos/{a.repo}/actions/runs/{a.run}/artifacts?per_page=100"],
-                         capture_output=True,text=True,encoding="utf-8",timeout=45,check=True)
-        pages=json.loads(r.stdout)
-        artifacts=[x for page in pages for x in page["artifacts"]]
+        artifacts=read_artifacts(a.repo,a.run)
         result=manifest(a.run,a.head,artifacts,a.expect)
         result["run_status"]=run.get("status")
         result["run_conclusion"]=run.get("conclusion")
