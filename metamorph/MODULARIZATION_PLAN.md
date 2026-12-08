@@ -44,5 +44,7 @@
 
 ## L4 1차 후보
 - origin/a12-l4-candidate: data/roster.js 38,860자에 40인 초기 정의, WAVE9/10, 초기 보정 및 팀 스킬 문구 등록을 원문 그대로 이동. 기존 ID/순서/초기 패치 유지. index.html 1,138,406 → 1,099,682자. SW A12-L4 및 모의 엔진 로더 갱신. 원본 재구성 일치.
-- L4 Node 비교: 초기 데이터 전체 동등성, 40명 및 QWER 160슬롯 구조. Chromium 실제 런타임 C/MUT/ARMAMENTS/SKILL_CLIPS/MUTATION_CLIPS 전체 비교 및 캐시 검증. L4 CI 결과 미확인.
-- 다음: L4 CI 확인, 변질 테이블/장비 데이터 의존성 및 중복 패치 조사 후 단계적으로 분리. 이후 캐릭터별 소스 경로 안내. A13은 검증 후보 기반 별도 커밋. 공개 main 미병합.
+- L4 Node 비교: 초기 데이터 전체 동등성, 40명 및 QWER 160슬롯 구조. Chromium 실제 런타임 C/MUT/ARMAMENTS/SKILL_CLIPS/MUTATION_CLIPS 전체 비교 및 캐시 검증. L4 CI 48063155047 전체 성공.
+- L4b 후보: origin/a12-l4b-candidate. data/mutations.js 60,954자에 기본 변질, 적응·과잉·역변·소환, 등록/보정 및 WAVE9/10 확장 데이터를 원문 그대로 이동. 기존 순서 유지, 원본 복원 일치. index.html 1,099,682 → 1,039,029자. SW A12-L4b 및 모의 엔진 로더 갱신.
+- L4b 등록 전후 전체 데이터 비교, 40명/160슬롯/1,000변질 및 소환 인덱스 검사 추가. Chromium 실제 데이터/오프라인 비교 확장. CI 결과 미확인.
+- 다음: L4b CI 확인, 무기·장비 데이터 분리 및 캐릭터 소스 위치 안내. 이후 L5 전투·모션·FX. A13은 검증 후보 기준 별도 커밋. 공개 main 미병합.
