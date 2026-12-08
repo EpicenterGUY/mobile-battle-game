@@ -1,3 +1,12 @@
+# BREACH AI 재개 카드 — B304
+
+- 최신 main 및 Pages를 먼저 확인한다. [B304 세 영웅 검증](./REWORK_HANDOFF.md#b304-램파트캘리버텍톤-정규-2차) · [12개 기준](./AGENTS.md)
+- 퀴버 PR #105는 B303 `02c46d6`에서 공개됐다. B304는 램파트 실제 분담 경로, 캘리버 실제 산개 탄도, 텍톤 지면 파쇄와 여진을 구분했다. [재현](./tests/browser_b304.py) · [출시·Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Amain)
+- 정규 1차 **70/70**, 정규 2차 **36/70**, 궁극기 분석 **70/70**. 수처·글레이셔·이너시아를 다음 정규 2차에서 검수한다. 후반 51–70 종합 재감사는 증거별로 별도 관리한다. 특정 영웅을 공통 합격선으로 사용하지 않는다.
+- 실제 기기, 직접 청취와 장기 PvP는 후속이다. 기존 경량 도구와 자동 검수 근거를 사용한다. 신규 6인 및 추가 경량화는 동결한다.
+
+## B303 이전 기록
+
 # BREACH AI 재개 카드 — B303
 
 - 퀴버 [PR #105](https://github.com/EpicenterGUY/mobile-battle-game/pull/105) 최종 `6bd1d3d`를 검수했다. [CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48180983830) · [인수인계](./REWORK_HANDOFF.md#b303-퀴버-역행-궤도-최종-연출)

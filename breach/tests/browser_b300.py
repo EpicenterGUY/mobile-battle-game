@@ -175,7 +175,7 @@ def aim_rows(browser, root):
         page.evaluate('window.qaManualFrames=true')
         return page.evaluate("""({prepare,heroes})=>{
          const result={},fixture=eval(prepare),draw=b170BeginArms;
-         paused=true;
+         paused=true;elapsed=35;
          let rows;
          b170BeginArms=function(a,p,preview){
           if(a===me&&!preview){

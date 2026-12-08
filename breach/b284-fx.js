@@ -74,6 +74,16 @@ function drawB284Effect(ctx, effect, ownTeam, low = false) {
    if (rampart) {
     crest(r*(kind === 'Absorb' ? .60+.27*q : .82),kind === 'Intercept' ? support : color);
     if (kind === 'Absorb') for (const d of sides) line(d*r*.65,-r*.48,d*r*.30,r*.05,light,3);
+    if(kind==='Intercept'&&!enemy&&Number.isFinite(a.guardianX+a.guardianY)){
+     const d=Math.hypot(a.guardianX,a.guardianY);
+     if(d>14){
+      const ux=a.guardianX/d,uy=a.guardianY/d;
+      line(ux*r*.68,uy*r*.68,a.guardianX,a.guardianY,dark,5);
+      line(ux*r*.68,uy*r*.68,a.guardianX,a.guardianY,support,2.2);
+      const at=(.2+.7*q)*d;
+      for(const sign of sides)line(ux*(at-7)-sign*uy*5,uy*(at-7)+sign*ux*5,ux*at,uy*at,light,2);
+     }
+    }
    } else if (kind === 'Speed') {
     for (const d of sides) plate([[d*6,7],[d*12,0],[d*6,-9],[d*16,0]],dark,support);
    } else {
@@ -86,8 +96,20 @@ function drawB284Effect(ctx, effect, ownTeam, low = false) {
    if (kind === 'Launch') {
     plate([[0,-width*.45],[size*.4,-width],[size,0],[size*.4,width],[0,width*.45]],dark,color);
     line(0,0,size*.88,0,light,k === 1 ? 3.5 : 2.4);
-    if (k === 2) for (let i = 0, n = a.count || 3; i < n; i++) {
-     line(size*.28,0,size,(i-(n-1)/2)*5,i%2 ? light : color,2);
+    if(k===2){
+     const count=a.count||3;
+     const rays=a.rays||Array.from({length:count},(_,i)=>[0,0,(i-(count-1)*.5)*.07]);
+     for(const [x0,y0,heading] of rays){
+      const length=size*(1+.72*q),ux=Math.cos(heading),uy=Math.sin(heading);
+      line(x0,y0,x0+ux*length,y0+uy*length,dark,3.8);
+      line(x0+ux*size*.25,y0+uy*size*.25,x0+ux*length,y0+uy*length,light,1.8);
+     }
+     const plateX=-size*(.24+.36*q);
+     line(plateX,-width*.9,plateX,width*.9,color,2.5);
+     for(let i=0;i<count;i++){
+      const y=(i-(count-1)*.5)*5;
+      line(plateX-6,y,plateX-2,y,light,1.7);
+     }
     }
     else if (a.twin) for (const d of sides) line(size*.18,d*5,size*.75,d*4,light,1.8);
    } else {
@@ -102,23 +124,34 @@ function drawB284Effect(ctx, effect, ownTeam, low = false) {
    const echo = a.stage === 2;
    boundary(Math.PI,false);
    ctx.beginPath(); ctx.arc(0,0,r,0,tau); ctx.clip();
-   const reach = r*(kind === 'Warning' ? .78 : .40+.60*q);
-   const spokes = low ? 5 : rampart ? 8 : 10;
-   for (let i = 0; i < spokes; i++) {
-    ctx.save(); ctx.rotate(i*tau/spokes + (echo ? .22 : 0));
-    if (rampart) {
-     plate([[reach*.54,-10],[reach*.87,-15],[reach,0],[reach*.87,15],[reach*.54,10]],'#456b79',color,3);
-     line(reach*.61,-8,reach*.84,-12,light,2.6);
-     line(reach*.84,12,reach*.61,8,light,2.6);
-     line(reach*.67,0,reach*.93,0,light,2.2);
-    } else {
-     const d = i%2 ? -1 : 1;
-     plate([[0,0],[reach*.29,d*11],[reach*.54,d*-10],[reach*.80,d*7],[reach,0],[reach*.76,d*15],[reach*.51,d*-1],[reach*.26,d*17]],dark,color,echo ? 2 : 3);
-     line(reach*.54,d*-10,reach*.80,d*7,light,2.5);
+   if(rampart){
+    const reach=r*(.46+.54*q),width=r*(.16+.035*q);
+    for(let i=0;i<4;i++){
+     ctx.save();ctx.rotate(i*tau/4);
+     plate([[reach*.62,-width],[reach*.89,-width],[reach,0],[reach*.89,width],[reach*.62,width],[reach*.71,0]],'#274553',color,3);
+     line(reach*.79,-width*.78,reach*.92,0,light,2.7);
+     line(reach*.92,0,reach*.79,width*.78,light,2.7);
+     if(!low)line(reach*.85,-width*.53,reach*.85,width*.53,support,1.6);
+     ctx.restore();
     }
-    ctx.restore();
+   }else{
+    const warning=kind==='Warning',reach=r*(warning?.73:.34+.61*q),y=r*.27;
+    for(const d of sides){
+     const tip=d*reach;
+     line(0,y,tip*.43,y-7,dark,warning?4:9);
+     line(tip*.43,y-7,tip*.65,y+8,dark,warning?4:9);
+     line(tip*.65,y+8,tip,y,dark,warning?4:9);
+     line(0,y,tip*.43,y-7,warning?edge:light,warning?2:3);
+     line(tip*.43,y-7,tip*.65,y+8,color,2.4);
+     line(tip*.65,y+8,tip,y,warning?edge:light,2.3);
+     if(!warning){
+      plate([[tip*.36,y-8],[tip*.58,y-24],[tip*.73,y-14],[tip*.60,y-7]],dark,color,2.4);
+      if(!low)line(tip*.52,y+8,tip*.59,y+22,color,2);
+     }
+    }
+    if(warning)arc(r*.91,-Math.PI/2,-Math.PI/2+tau*q,light,3);
+    else if(!echo)line(-r*.08,y-r*.5,0,y,light,3.5);
    }
-   if (kind === 'Warning') arc(r*.91,-Math.PI/2,-Math.PI/2+tau*q,light,3);
    if (!rampart && a.count > 1) label(echo ? '여진 2/2' : '파쇄 1/2');
   } else {
    ctx.rotate(angle);
