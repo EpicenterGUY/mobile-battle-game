@@ -92,3 +92,9 @@
 - L5f strict 모드 보정 CI 48079092062에서 동일한 Chromium NaN 재발. 원인 미확정. L5g의 안전한 대안: shotVisual 좌표 보간 함수만 원래 index.html의 위치로 복귀(1614자), 나머지 투사체 아트/조준 모듈 유지. 전체 원문 재구성 일치; 독립 360조건 테스트를 유지하고 인라인 후보를 읽도록 변경. HTML 617,977 → 619,591자(원본 대비 50.41% 감소). 전체 Chromium CI 재검증 필요. 공개 main 미변경.
 
 - L5g 안정화 CI 48080352113에서 정적·L2~L4c·A1~A12·독립 360조건 통과, Chromium 진행 중 확인. 추가 작업은 런타임 미변경: source_slice.py --all --stats/--all --find 지원. 실제 index.html 연결 모듈만 검색하며 모든 파일 합산 출력 제한 적용, 파일별 히트 요약. 기존 명령 유지 및 정적 회귀 추가. AGENTS.md 갱신. 실제 Codex 한도 절감률은 미측정.
+
+## L6a Vite 호환 브리지 (별도 후보)
+- L5g 기준 eefb97d30eccd06bd104e2907c77c3990469d15c: CI 48080352113 및 48080882305 전체 성공(Chromium 포함). shotVisual 선택적 인라인 복귀 및 AI 검색 검증 완료. main 미병합.
+- origin/a12-l6a-vite-candidate: Vite 8.4.1 정확 버전, Node >=22.12. 기존 classic script 전역/실행 순서와 PWA 상대 경로를 유지하는 호환 빌드. SW precache에서 허용 목록을 추출하고 sw.js 포함, 임시 public에 복사, Vite 라이브러리 모드의 별도 ESM probe 빌드. dist 모든 런타임 파일 바이트 동등성/파일 목록 확인. 실제 게임 코드의 ESM 번들링·TS 전환은 아직 아님.
+- CI: 소스 정적/기존 엔진 및 브라우저 검증에 더해 Vite 빌드, dist 대상 동일 Chromium/PWA 회귀 추가. lockfile 아직 없음: CI에서 npm install로 생성 후 npm ci; 확인된 lockfile 별도 반영 필요. 공개 Pages 배포 설정 및 breach 미변경. dev는 스테이지 스냅샷이며 변경 시 재스테이지 필요.
+- 다음 L6b: 빌드 CI와 잠금 파일 확인, 저결합 순수 모듈부터 명시적 import/export 및 TypeScript 후보 전환. 기존 실제 전투/모션/FX 개선은 A13+ 별도 진행. 모바일 FPS·Codex 절감률 미측정.
