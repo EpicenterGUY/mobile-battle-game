@@ -1,0 +1,34 @@
+name: Breach bounded source navigation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'breach/tools/symbol_packet.py'
+      - 'breach/tools/symbol_nav.py'
+      - 'breach/tools/source_packet.py'
+      - 'breach/tools/hero_index.py'
+      - 'breach/tools/dev.py'
+      - '.github/workflows/breach-symbol-packet.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Navigation and packet checks
+        run: |
+          python breach/tools/symbol_nav.py --self-test
+          python breach/tools/source_packet.py --self-test
+          python breach/tools/symbol_packet.py --self-test
+      - name: Real source smoke test
+        run: |
+          python breach/tools/symbol_packet.py --symbol HERO --limit 2 --radius 2 --plan-only > /tmp/plan.json
+          python -c 'import json; p=json.load(open("/tmp/plan.json")); assert p["spans"]; assert len(p["spans"]) <= 8; print("PASS real source plan", len(p["spans"]))'
+          python breach/tools/symbol_packet.py --symbol HERO --limit 1 --radius 1 --budget 60000 > /tmp/packet.json
+          python -c 'import json; p=json.load(open("/tmp/packet.json")); assert p["packet"]["unique_lines"] > 0; print("PASS real source packet", p["packet"]["unique_lines"])'
