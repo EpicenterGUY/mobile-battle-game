@@ -7,6 +7,7 @@ on:
       - 'breach/tools/hero_batch.py'
       - 'breach/tools/hero_batch_compare.py'
       - 'breach/tools/gait_digest.py'
+      - 'breach/tools/source_packet.py'
       - '.github/workflows/breach-evidence-digest.yml'
   workflow_dispatch:
 permissions:
@@ -33,6 +34,11 @@ jobs:
         run: |
           python breach/tools/hero_index.py self-test
           python breach/tools/hero_batch.py --self-test
+      - name: Source packet fixtures and repository spans
+        run: |
+          python breach/tools/source_packet.py --self-test
+          python breach/tools/source_packet.py --span tools/dev.py:1:20 --span tools/dev.py:15:30 > /tmp/breach-source-packet.json
+          python -c 'import json; p=json.load(open("/tmp/breach-source-packet.json")); assert p["requested_lines"]==36 and p["unique_lines"]==30 and p["duplicates_removed"]==6'
       - name: Gait comparison fixtures
         run: python breach/tools/gait_digest.py --self-test
       - name: Real syntax evidence and digest
