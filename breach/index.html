@@ -3495,7 +3495,10 @@ function b168LiftReach(a,p,tx,boost){
  const land=clamp(tx,p.x+18,p.x+p.w-18),near=clamp(a.x,p.x+18,p.x+p.w-18),speed=b66m1Speed(HERO[a.hero],rig)*rig.speed*(a.slow>0?.68:1);
  const reach=Math.max(0,speed*(flight-.23)*.62),x=clamp(land,a.x-reach,a.x+reach);
  if(Math.abs(near-a.x)>reach||x<p.x+18-1e-6||x>p.x+p.w-18+1e-6)return null;
- if(!clearLine(a.x,a.y-28,x,p.y-28))return null;
+ // The destination is a one-way landing surface, not a solid obstruction.
+ // Preserve all wall and unrelated platform checks in the conservative route test.
+ for(const w of walls)if(w.hp>0&&segRect(a.x,a.y-28,x,p.y-28,w)!==Infinity)return null;
+ for(const q of platforms)if(q!==p&&segRect(a.x,a.y-28,x,p.y-28,{x:q.x,y:q.y,w:q.w,h:9})!==Infinity)return null;
  return {land:x,flight};
 }
 function b164LiftPlan(a,tx,ty){
