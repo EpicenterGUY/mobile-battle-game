@@ -1,0 +1,73 @@
+"""Browser round-trip for the local, design-only hero editor."""
+import functools
+import http.server
+import json
+import tempfile
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[2]
+
+
+def main():
+    handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
+    server=http.server.ThreadingHTTPServer(("127.0.0.1",0),handler)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
+            work=Path(tmp)
+            draft=json.loads((ROOT/"breach/standards/hero.template.json").read_text(encoding="utf-8"))
+            draft["identity"].update(id="rupture",legacyIndex=0,name="Fixture",localizedName="검수용",difficulty="unverified")
+            draft["stats"]["health"]=None
+            path=work/"draft.json"
+            path.write_text(json.dumps(draft),encoding="utf-8")
+            browser=pw.chromium.launch()
+            try:
+                page=browser.new_page(viewport={"width":390,"height":844},accept_downloads=True)
+                errors=[]
+                page.on("pageerror",lambda exc:errors.append(str(exc)))
+                page.goto(f"http://127.0.0.1:{server.server_port}/breach/tools/hero-editor.html")
+                expect(page.locator("#file")).to_be_enabled()
+                page.locator("#file").set_input_files(str(path))
+                expect(page.locator("#identity")).to_contain_text("rupture")
+                expect(page.locator('[data-field="stats.health"]')).to_have_value("")
+                page.locator('[data-field="stats.health"]').fill("175")
+                page.get_by_role("button",name="기본 정보",exact=True).click()
+                expect(page.locator('[data-field="identity.id"]')).to_be_disabled()
+                expect(page.locator('[data-field="identity.legacyIndex"]')).to_be_disabled()
+                page.get_by_role("button",name="전투·스킬",exact=True).click()
+                actions=page.locator('[data-field="combat.actions"]')
+                actions.fill("[")
+                expect(page.locator("#export")).to_be_disabled()
+                page.get_by_role("button",name="능력치",exact=True).click()
+                expect(page.locator("#heading")).to_have_text("전투·스킬")
+                actions.fill(json.dumps(draft["combat"]["actions"]))
+                expect(page.locator("#export")).to_be_enabled()
+                page.get_by_role("button",name="검수 기록",exact=True).click()
+                expect(page.locator('[data-field="evidence.status"]')).to_be_disabled()
+                with page.expect_download() as info:
+                    page.locator("#export").click()
+                output=work/"export.json"
+                info.value.save_as(output)
+                result=json.loads(output.read_text(encoding="utf-8"))
+                draft["stats"]["health"]=175
+                assert result==draft
+                bad={**draft,"identity":{**draft["identity"],"legacyIndex":1}}
+                path.write_text(json.dumps(bad),encoding="utf-8")
+                page.once("dialog",lambda d:d.accept())
+                page.locator("#file").set_input_files(str(path))
+                expect(page.locator("#status")).to_contain_text("가져오기 실패")
+                assert not errors,errors
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                print("PASS editor: incomplete input, locked identity/status, invalid JSON, exact round-trip, rejected slot, mobile width")
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+if __name__=="__main__":
+    main()
