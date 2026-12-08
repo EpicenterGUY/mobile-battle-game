@@ -70,6 +70,22 @@ python breach/tools/evidence_inventory.py /tmp/breach-full/summary.json
 
 6인 탐색 벤치마크는 14,329→6,757바이트, 선택 위치는 68회→51개 고유 위치였다. 코드 발췌문을 제외한 탐색 출력 비교이며 AI 토큰·한도 감소율은 아니다. [검증 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48078510052) · [증거 관리 검증](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48079088759).
 
+## 경량화 3차 후보 도구
+
+B300 대상 배치는 최신 로컬 인덱스에서 한 번에 준비한다. 아래 출력은 탐색 및 검사 계획이며 실제 테스트 결과가 아니다.
+
+```sh
+python breach/tools/hero_index.py build --out /tmp/breach-hero-index.json
+python breach/tools/batch_prepare.py --index /tmp/breach-hero-index.json --hero 레반트 --hero 녹스 --hero 퀴버 --hero 메리디언 --hero 업드래프트 --hero 래티스
+python breach/tools/symbol_nav.py --symbol b168KeepRelay --symbol b168UpperGoal
+python breach/tools/failure_digest.py /tmp/breach-full/summary.json
+python breach/tools/failure_inventory.py /tmp/breach-full/summary.json
+```
+
+함수 탐색은 리터럴 위치 힌트이고 실제 호출 그래프가 아니다. 정의와 재할당, 호출부 및 공유 코드를 직접 확인한다. 실패 로그 발췌는 오류 신호와 마지막 줄을 우선하며 생략 수를 표시한다. 중복 실패 기록은 로그 바이트 해시만으로 묶으며 서로 다른 실행 상태와 출처를 보존한다. 같은 로그가 같은 원인이라는 뜻은 아니다. 실제 수정 전 원본 로그 및 소스를 읽고 필수 검수를 다시 수행한다.
+
+[3차 함수·실패 발췌 검증](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48082944994)에서 모의 실패 로그 54,041→940바이트. 실제 계정 한도 절감률은 아직 측정하지 않았다.
+
 ## 실제 AI 사용량 기록 (코덱스 재개 후)
 
 작업 시작·종료 시 같은 사용량 화면에서 5시간/주간 잔여율, 다음 리셋 시각, 기록 시각을 남긴다. 추론 수준, 작업 시작/종료 커밋, 대상 캐릭터와 검수 범위, 다른 세션의 동시 사용, 완료/실패/중단도 기록한다. 리셋을 가로지르거나 다른 작업이 혼입되면 직접 비교 불가로 표시한다.
