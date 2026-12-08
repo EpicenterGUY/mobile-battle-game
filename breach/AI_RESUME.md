@@ -13,6 +13,8 @@
 - AI 협업 기획실·고급 편집기·검토용 변경안 및 요청서 검사: 후보 CI [48101978347](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48101978347) 성공, [PR #95](https://github.com/EpicenterGUY/mobile-battle-game/pull/95) main 통합. [사용법](./tools/HERO_EDITOR.md). 실제 AI 자동 호출/엔진 적용 없음. 통합 후 CI·공개 접근은 별도 확인.
 - 모션 평가 후보 `breach-motion-assessment-b300`: 보행·검수 큐·파지. 의존성 설치 순서 수정 후 실제 CI 재검증 필요. 퀴버 후보 `breach-quiver-quality-b300`: [B300 기준 캡처 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48103303991) 성공, 전투 15·비교 자세 96. 실제 시각 평가 및 리워크는 미완료. 리퍼·오르빗·오로라 품질 비교 방향은 ROADMAP 참조.
 
+- 퀴버 FX-only 전후 비교 CI [48104989002](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48104989002) 성공: 통제 전투·자세 자료 동일, E/Q 렌더 변경 조건 통과. 후보 `dd505b75337ab3a33c53e25ff84deddcf614ec6e`에 전후 이미지 병렬 검수 시트·목록 생성 추가(새 CI 미확인). 정밀/연사 모두 피해·탄수 중심인 구조는 별도 역할 재설계 대상으로 유지하며, FX 변경과 판정 변경을 분리해 검증한다. 자세 변경과 주관적 승인, main 통합은 미완료.
+
 ## B300 출시 확인 및 다음 작업
 
 - B300 인수인계 기록 커밋은 `46211dc672d1a9458acce0820ef9a4ffbbad6673`. [Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498274) 성공 확인. [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498752)는 브라우저 설치 중 취소된 작업을 재실행하여 전체 단계 성공을 확인했다. 최신 원격 실행과 공개 게임은 작업 시작 시 확인한다.
