@@ -1,3 +1,4 @@
+'use strict';
 // L5F BEGIN AIM
 const PREVIEW_AREA=new Set('adaptiveConsume adaptiveDisrupt adaptiveFinish arachMark bastionAdapt bloodCut bloodDrain bloodMark bloodRite breakShield burstSelf cairnAdapt cairnDuel cairnOver cairnPursuit chronoAdapt chronoEcho chronoOver delay disrupt double elysiaAdapt elysiaOver elysiaReverse elysiaSeal field fieldSelf healField healHit hunt ignisFlare ignisNova ignisRecycle ignisTrail nemiaAdapt nemiaCut nemiaLure nemiaMark nemiaNight orbisCapture orbisMark orbisOver orbisPredict orbisVerdict overBurst overField reverseBurst reverseDelay reverseHealField rewindBlast shatter slowBurst slowField venomAdapt vernokBurst vernokFeast vernokOver voltAdapt voltBurst voltChain voltMark voltReverse'.split(' '));
 const PREVIEW_SELECT=new Set('adaptiveConsume adaptiveFinish cairnDuel duel healHit markBomb vernokFeast voltChain'.split(' '));
