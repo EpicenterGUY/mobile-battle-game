@@ -63,18 +63,29 @@ def main():
                         next_site.replace(site)
                         page.evaluate("""async()=> {
                           const r=await navigator.serviceWorker.getRegistration();
+                          window.__oldMigrationWorker=navigator.serviceWorker.controller;
                           await r.update();
                         }""")
                         page.wait_for_function("""async()=> {
                           const r=await navigator.serviceWorker.getRegistration();
                           if(r.waiting)r.waiting.postMessage({type:'BREACH_SKIP_WAITING'});
                           const names=(await caches.keys()).filter(k=>k.startsWith('breach-offline-'));
-                          return navigator.serviceWorker.controller && names.length===1 && names[0].includes('tsfixture');
+                          if (!r.active || r.active.state!=='activated' || !navigator.serviceWorker.controller || navigator.serviceWorker.controller===window.__oldMigrationWorker) return false;
+                          if (names.length!==1 || !names[0].includes('tsfixture')) return false;
+                          const cache=await caches.open(names[0]);
+                          return !!(await cache.match(new URL('input/rules.js',location.href).href));
                         }""")
                         page.reload()
                         assert page.evaluate(READ_SAVE)==saved
                         assert page.evaluate("async()=> (await fetch('input/rules.js')).text()")==expected
-                        assert page.evaluate("async()=> (await (await caches.match(new URL('input/rules.js',location.href))).text())")==expected
+                        assert page.evaluate("""async()=> {
+                          const names=(await caches.keys()).filter(k=>k.startsWith('breach-offline-'));
+                          if(names.length!==1 || !names[0].includes('tsfixture')) throw Error('Unexpected caches: '+names);
+                          const cache=await caches.open(names[0]);
+                          const match=await cache.match(new URL('input/rules.js',location.href).href);
+                          if(!match)throw Error('Missing input in '+names[0]+': '+(await cache.keys()).map(r=>r.url).join(','));
+                          return await match.text();
+                        }""")==expected
                         context.set_offline(True)
                         response=page.reload()
                         assert response and response.ok and response.from_service_worker
