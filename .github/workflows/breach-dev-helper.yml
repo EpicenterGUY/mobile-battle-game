@@ -26,6 +26,7 @@ jobs:
         run: |
           python breach/tools/dev.py self-test
           python breach/tools/dev_plan.py self-test
+          python breach/tools/hero_index.py self-test
           python breach/tools/dev_plan.py plan --base 18ebf3f4f4482b9b2b970a1891f07c48a9e73852 --focus motion
           python breach/tools/dev.py status
           python breach/tools/dev.py locate b168LiftReach
@@ -39,6 +40,12 @@ jobs:
           if [ ! -e /usr/bin/chromium ]; then
             sudo ln -s "$browser" /usr/bin/chromium
           fi
+      - name: Generate actual roster source index
+        run: |
+          python breach/tools/hero_index.py build --out /tmp/breach-hero-index.json
+          python breach/tools/hero_index.py hero 스위치백 --index /tmp/breach-hero-index.json --group motion
+          python breach/tools/hero_index.py hero relaya --index /tmp/breach-hero-index.json --group ai
+          python breach/tools/hero_index.py hero 65 --index /tmp/breach-hero-index.json --group combat
       - name: Full existing regression via compact runner
         run: |
           python breach/tools/dev.py verify --profile full --out /tmp/breach-full
@@ -50,4 +57,5 @@ jobs:
           path: |
             /tmp/breach-syntax/
             /tmp/breach-full/
+            /tmp/breach-hero-index.json
           if-no-files-found: ignore
