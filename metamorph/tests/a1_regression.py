@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""L1 A12 CSS extraction regression: static, real Chromium and offline smoke."""
+import argparse
+import functools
+import http.server
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+BASE = "70e81632b5b09340acbc83338da08712ebad038d"
+LINK = '<link rel="stylesheet" href="./ui/game.css">'
+SELECTORS = ["#titleScreen", "#titlePlay", "#titleLab", "#menu", "#chars",
+             "#selectedOverview", "#labEditor", "#labLaunch", "#world",
+             "#hud", "#attack", "#joy", "#skills"]
+PROPS = ["display", "position", "width", "height", "backgroundColor", "color",
+         "fontSize", "fontFamily", "borderRadius", "padding", "overflow",
+         "pointerEvents", "touchAction", "visibility", "flexDirection"]
+
+def check(value, message):
+    if not value:
+        raise AssertionError(message)
+
+def original(relative):
+    return subprocess.check_output(["git", "show", f"{BASE}:metamorph/{relative}"], cwd=ROOT).decode("utf-8")
+
+def static():
+    html = (ROOT / "index.html").read_bytes().decode("utf-8")
+    css = (ROOT / "ui/game.css").read_bytes().decode("utf-8")
+    old = original("index.html")
+    check(html.count(LINK) == 1, "stylesheet link")
+    check(html.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
+    check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
+    sw = (ROOT / "sw.js").read_text()
+    check("'ui/game.css'" in sw, "offline CSS precache")
+    with tempfile.TemporaryDirectory() as temp:
+        js = pathlib.Path(temp) / "game.js"
+        js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
+        subprocess.run(["node", "--check", str(js)], check=True)
+        subprocess.run(["node", "--check", str(ROOT / "sw.js")], check=True)
+    tool = [sys.executable, str(ROOT / "tools/source_slice.py")]
+    stats = subprocess.check_output(tool + ["--stats"], text=True)
+    check("inline script:" in stats and "inline style:" not in stats, "source stats")
+    found = subprocess.check_output(tool + ["--find", "joystickVector", "--limit", "1"], text=True)
+    check("joystickVector" in found and len(found.splitlines()) == 2, "bounded search")
+    bounded = subprocess.check_output(tool + ["--lines", "1", "1"], text=True)
+    check(bounded.startswith("1: "), "bounded line read")
+    bad = subprocess.run(tool + ["--file", "../README.md", "--stats"], capture_output=True)
+    check(bad.returncode != 0, "reject paths outside Origin")
+    print("Static: exact reconstruction, CSS URLs, precache, JS syntax, source utility PASS")
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+def browser():
+    from playwright.sync_api import sync_playwright
+    with tempfile.TemporaryDirectory() as temp:
+        root = pathlib.Path(temp)
+        for name in ("base", "candidate"):
+            dest = root / name
+            shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns("tests", "tools", "__pycache__"))
+            if name == "base":
+                for file in ("index.html", "sw.js"):
+                    (dest / file).write_bytes(original(file).encode("utf-8"))
+                (dest / "ui/game.css").unlink()
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(root)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_port}"
+        try:
+            with sync_playwright() as p:
+                chromium = p.chromium.launch(args=["--no-sandbox"])
+                for label, w, h, touch in (("PC", 1280, 720, False), ("Fold cover", 960, 411, True), ("Fold inner", 900, 800, True)):
+                    results = []
+                    for variant in ("base", "candidate"):
+                        context = chromium.new_context(viewport={"width": w, "height": h}, has_touch=touch, service_workers="block")
+                        page = context.new_page()
+                        errors = []
+                        page.on("pageerror", lambda error: errors.append(str(error)))
+                        page.goto(f"{url}/{variant}/index.html?artqa=1", wait_until="load")
+                        page.locator("#titlePlay").wait_for()
+                        page.evaluate("document.fonts.ready")
+                        def styles():
+                            return page.evaluate("""([selectors, props]) => selectors.map(s => {
+                                const n = document.querySelector(s); const style = getComputedStyle(n);
+                                return [s, ...props.map(p => style[p])];
+                            })""", [SELECTORS, PROPS])
+                        title = styles()
+                        page.locator("#titlePlay").click()
+                        page.locator("#chars").wait_for()
+                        select = styles()
+                        page.locator("#stageBack").click()
+                        page.locator("#titleLab").click()
+                        page.locator("#labLaunch").wait_for()
+                        check(page.locator("#labLaunch").is_enabled(), f"{label} {variant} lab disabled")
+                        lab = styles()
+                        qa = page.evaluate("""() => {
+                            const api = window.metamorphArtQA;
+                            const canvas = document.createElement('canvas');
+                            canvas.width = canvas.height = 192;
+                            const g = canvas.getContext('2d');
+                            const names = api.names();
+                            let count = 0;
+                            for (let c = 0; c < names.length; c++) {
+                                for (const [a,k,phase] of [[0,-1,'idle'],[Math.PI,-1,'walk'],[0,0,'release']]) {
+                                    const q = api.sample(g,c,a,k,-1,phase,.5,19);
+                                    const points = [q.tip,q.rig.main,q.rig.off,q.rig.weapon].filter(Boolean);
+                                    if (!points.every(v => Number.isFinite(v.x+v.y))) throw Error('invalid pose '+c);
+                                    if (!g.getImageData(0,0,192,192).data.some((v,i)=>i%4===3&&v)) throw Error('blank pose '+c);
+                                    count++;
+                                }
+                            }
+                            return {names,count};
+                        }""")
+                        page.locator("#labLaunch").click()
+                        page.locator("#labBar").wait_for(timeout=30000)
+                        check(page.locator("#labBar").is_visible(), "training failed")
+                        page.wait_for_timeout(500)
+                        if touch:
+                            box = page.locator("#attack").bounding_box()
+                            check(box is not None, "attack button missing")
+                            page.touchscreen.tap(box["x"] + box["width"]/2, box["y"] + box["height"]/2)
+                        else:
+                            page.keyboard.press("q")
+                        page.wait_for_timeout(300)
+                        check(not errors, f"{label} {variant}: {errors[:3]}")
+                        results.append((title, select, lab, qa))
+                        context.close()
+                    check(results[0] == results[1], f"{label} computed styles or QA roster mismatch")
+                    print(f"{label}: computed styles, lobby, training, input smoke, {results[0][3]['count']} poses per build PASS")
+                context = chromium.new_context()
+                page = context.new_page()
+                page.goto(f"{url}/candidate/index.html", wait_until="load")
+                page.evaluate("navigator.serviceWorker.register('./sw.js', {scope: './'})")
+                page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
+                check(page.evaluate("""async () => !!(await caches.match(new URL('ui/game.css',location.href).href))"""), "stylesheet not cached")
+                before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
+                context.set_offline(True)
+                page.reload(wait_until="load")
+                page.locator("#titlePlay").wait_for()
+                check(page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor") == before, "offline CSS differs")
+                page.locator("#titleLab").click()
+                check(page.locator("#labLaunch").is_enabled(), "offline lab editor")
+                context.close()
+                chromium.close()
+                print("Offline: service-worker cache, reload, computed style, lab editor PASS")
+        finally:
+            server.shutdown()
+            server.server_close()
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--static-only", action="store_true")
+    args = parser.parse_args()
+    static()
+    if not args.static_only:
+        browser()
