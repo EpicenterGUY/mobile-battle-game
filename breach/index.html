@@ -6384,14 +6384,18 @@ function b144GripRig(a,p){
  if(active||!a.ground||a.crouch||Math.abs(yaw)<.80||!g&&!r.def.front)return r;
  const view=p.b437r?.view??a.angle,faceAim=Math.abs(Math.cos(view)),w=clamp((faceAim-.78)/.22,0,1)*clamp((Math.abs(yaw)-.80)/.20,0,1);
  if(w<.001)return r;
- const base=Math.atan2(r.uy,r.ux*f),aim=Math.atan2(Math.sin(view),Math.cos(view)*f),target=g?.pitch??.12,ready=clamp(r.ready||0,0,1),pitch=lerp(base,lerp(target,aim,ready*.75),w);
+ // Quiver: precision holds the fore-end farther forward; burst uses a compact brace.
+ // Blend only grounded, inactive carry; preserve the painted trigger socket and active aim.
+ const quiver=a.hero===68,burst=quiver&&b132State(a).form===1;
+ const base=Math.atan2(r.uy,r.ux*f),aim=Math.atan2(Math.sin(view),Math.cos(view)*f),target=quiver?(burst?.19:.02):(g?.pitch??.12),ready=clamp(r.ready||0,0,1),pitch=lerp(base,lerp(target,aim,ready*.75),w);
+ const carryFront=quiver&&r.def.front?[lerp(r.def.front[0],burst?11.5:14,w),lerp(r.def.front[1],burst?5:4.5,w)]:r.def.front;
  const shape=[[0,-6],[0,7],[r.def.tip,-6],[r.def.tip,6]],oldHead=pointSegmentDistance(b.headX,b.head,r.point(0).x,r.point(0).y,r.ux*r.def.tip,r.uy*r.def.tip);
  for(const blend of [1,.75,.5,.25]){
   const ang=lerp(base,pitch,blend),ux=Math.cos(ang)*f,uy=Math.sin(ang),[rx,ry]=r.def.rear;
   const hand=r.rear,ox=hand.x-ux*rx+uy*side*ry,oy=hand.y-uy*rx-ux*side*ry;
-  const point=(x,y=0)=>({x:ox+ux*x-uy*side*y,y:oy+uy*x+ux*side*y}),front=r.def.front?point(...r.def.front):r.front;
+  const point=(x,y=0)=>({x:ox+ux*x-uy*side*y,y:oy+uy*x+ux*side*y}),front=carryFront?point(...carryFront):r.front;
   if(r.def.front&&!valid(front,true)||a.ground&&shape.some(v=>point(...v).y>-.5)||pointSegmentDistance(b.headX,b.head,ox,oy,ux*r.def.tip,uy*r.def.tip)<Math.min(10,oldHead)-.001)continue;
-  return {...r,ox,oy,point,front,ux,uy,angle:Math.atan2(uy,ux),recoil:0,b144Carry:true};
+  return {...r,...(quiver&&carryFront?{def:{...r.def,front:carryFront}}:{}),ox,oy,point,front,ux,uy,angle:Math.atan2(uy,ux),recoil:0,b144Carry:true};
  }return r;
 }
 // A firearm sprite has a stable limb silhouette, while the hands remain at the rig anchors.
