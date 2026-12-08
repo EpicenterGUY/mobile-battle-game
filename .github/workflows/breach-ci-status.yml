@@ -7,6 +7,10 @@ on:
       - 'breach/tools/ci_release_pair.py'
       - 'breach/tools/ci_artifacts.py'
       - 'breach/tools/batch_draft.py'
+      - 'breach/tools/release_packet.py'
+      - 'breach/AI_RESUME.md'
+      - 'breach/AI_RESUME_HISTORY.md'
+      - 'breach/DEV_START.md'
       - 'breach/AI_PORTABILITY.md'
       - '.github/workflows/breach-ci-status.yml'
   workflow_dispatch:
@@ -60,3 +64,9 @@ jobs:
           grep -F 'current clean match: True' /tmp/breach-review-draft.md
           git diff --exit-code
           test -z "$(git status --porcelain)"
+      - name: Verify complete B300 release packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 breach/tools/release_packet.py --head 46211dc672d1a9458acce0820ef9a4ffbbad6673 --release 48090498752 --pages 48090498274 > /tmp/breach-release-packet.json
+          python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/breach-release-packet.json"); d=json.loads(p.read_text()); assert d["ci"]["state"]=="BOTH_RUNS_SUCCESS_RECORDED"; assert d["artifact_metadata"]["state"]=="EXPECTED_ARTIFACTS_PRESENT"; print(json.dumps(dict(state=d["ci"]["state"],artifact_state=d["artifact_metadata"]["state"],summary_bytes=p.stat().st_size)))'
