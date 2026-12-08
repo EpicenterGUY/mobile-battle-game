@@ -22,12 +22,14 @@ jobs:
         run: |
           python -m pip install playwright==1.56.0 pillow==11.3.0
           python -m playwright install --with-deps chromium
-      - name: Check syntax and run native opening-window samples
+      - name: Check syntax and run opening, midgame and contact samples
         run: |
           node --check breach/tests/team_audit_probe.js
           python -m py_compile breach/tests/browser_team_audit.py
           browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          python breach/tests/browser_team_audit.py --browser "$browser" --seconds 90 --repeat --out breach-evidence/team-audit.json
+          python breach/tests/browser_team_audit.py --browser "$browser" --seconds 90 --repeat --out breach-evidence/opening.json
+          python breach/tests/browser_team_audit.py --browser "$browser" --seconds 600 --seed 297 --seed 811 --out breach-evidence/midgame.json
+          python breach/tests/browser_team_audit.py --browser "$browser" --scenario contact --seconds 90 --seed 297 --seed 811 --repeat --out breach-evidence/contact.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
