@@ -27,7 +27,7 @@ def roster_lock():
 def source_files():
     raw = subprocess.check_output(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "breach"], cwd=ROOT)
     paths = {ROOT / p.decode("utf-8") for p in raw.split(b"\0") if p}
-    return sorted(p for p in paths if p.is_file() and p.suffix in (".js", ".html", ".py", ".cjs", ".mjs")
+    return sorted(p for p in paths if p.is_file() and p.suffix in (".js", ".html", ".py", ".cjs", ".mjs", ".ts", ".tsx", ".mts", ".cts")
                   and p.relative_to(BREACH).parts[0] not in ("tools", "standards"))
 
 
