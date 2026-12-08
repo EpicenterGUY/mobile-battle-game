@@ -65,6 +65,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--browser", default="/usr/bin/chromium")
     cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--root", type=Path, default=ROOT, help="serve an independent baseline checkout using the same audit probe")
     cli.add_argument("--seconds", type=int, default=90)
     cli.add_argument("--scenario", choices=("native", "contact"), default="native")
     cli.add_argument("--seed", type=int, action="append")
@@ -76,7 +77,7 @@ def main():
         cli.error("audit supports 10–1500 simulated seconds")
     rows = []
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with serve(ROOT) as url, sync_playwright() as pw:
+    with serve(args.root.resolve()) as url, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.browser)
         for name in args.case or CASES:
             for seed in args.seed or [297]:
