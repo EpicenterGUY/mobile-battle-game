@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 입력 규칙 분리 1차 후보 (미배포)
+
+- 설정·저장 CI [48014548455](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48014548455) 성공 확인: 저장/오프라인, 음향, 접촉/전투, 용량 측정, full 회귀 단계 모두 성공.
+- 입력 독립 브랜치 `breach-input-candidate-b297`, 기준 c1395db. f11c87f/d2dd954/480d508: physicalKey, b126eAcceptKey, b126eCanResume, b66h4ResizeChanged, b66MoveDirection 다섯 함수의 원문을 input/rules.js로 이동, classic loader/SW 연결. 키·포인터 이벤트 등록, 이동·발사 상태, 입력 우선순위, 스킬 호출 소유권은 엔진에 유지.
+- 9f05eae/6cb9502: Chromium 규칙 516개 결과 대조, 신규 오프라인, 기존 저장·음향·접촉/전투·full 회귀 CI 연결. 결과 확인 전 입력 승인 금지. 실제 포인터 이벤트 소유권과 상태 분리는 후속 작업이며 기존 설치의 캐시 갱신 및 실기기 검증도 미완료.
+- 공개 main B297 유지, B298 로컬 변경 충돌 미검증. 다음: CI 결과 확인, 입력 이벤트 경계의 실제 키/터치/마우스 시퀀스 비교 후 상태 분리 검토. 신캐·정규 리워크 진행표 불변. AI 대화는 최신 절과 필요한 심볼, CI 요약만 출력하고 전체 소스·로그는 반복 출력하지 않는다.
+
 ## B297 설정·저장 접근 분리 후보 (미배포)
 
 - 기준 0de048b, 독립 작업 브랜치 `breach-settings-candidate-b297`. 선행 [음향 CI 48014022535](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48014022535) 전체 성공 확인: 44개 음향 비교·오프라인, 접촉/전투 비교, 용량 측정, full 회귀 성공.
