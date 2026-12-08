@@ -12715,7 +12715,15 @@ function b134Pose(a,p){
  else track=[[0,[0,0,0]],[.25,[-3,-6,-.5]],[.52,[5,-3,.2]],[.75,[2,-2,.1]],[1,[0,0,0]]];
  const e=sampleHeavy(track,q);return b61Turn(a,b61Shift(p,f*e[0],e[1],Math.min(.85,Math.abs(e[0])/11)),e[2]);
 }
-function b134Projectile(s){const h=s.a.hero,c=s.color,l=IDENTITIES[h]?.[2]||'#fff3df';if(h===64){line(-18,0,-4,0,c,2.5);b134Star(1,0,6,2.8,l,c);line(-11,-4,-5,-2,l,1);line(-11,4,-5,2,l,1);return true;}if(h===68){if(s.bQReturnPhase!==undefined){const back=s.bQReturnPhase===1,tone=back?'#ffd4a0':l;line(-52,0,10,0,c,6);line(-42,0,9,0,tone,2.8);for(const d of [-1,1]){line(-34,d*9,-7,d*3,c,2);line(-22,d*7,9,0,tone,1.4);}poly([[-8,-5],[3,-7],[12,0],[3,7],[-8,5]],tone,c,1.5);if(back)arcLine(-4,0,10,-1.3,1.3,tone,2);return true;}const ult=s.b138Ult,burst=s.b135Burst,w=s.b139Focus?5:ult?4:burst?1.8:3;line(ult?-38:burst?-14:-29,0,-3,0,c,w);line(ult?-25:burst?-8:-19,0,5,0,l,1);poly([[-4,-2.5],[4,-2.5],[8,0],[4,2.5],[-4,2.5]],'#dfefdf',c,1);if(ult){line(-16,-5,-4,-2,l,1.2);line(-16,5,-4,2,l,1.2);if(s.b139Focus){line(-42,-3,4,-3,c,1.3);line(-42,3,4,3,c,1.3);}}return true;}if(h===69){
+function b134Projectile(s){const h=s.a.hero,c=s.color,l=IDENTITIES[h]?.[2]||'#fff3df';if(h===64){line(-18,0,-4,0,c,2.5);b134Star(1,0,6,2.8,l,c);line(-11,-4,-5,-2,l,1);line(-11,4,-5,2,l,1);return true;}if(h===68){if(s.bQReturnPhase!==undefined){const back=s.bQReturnPhase===1,tone=back?'#ffd4a0':l;line(-52,0,10,0,c,6);line(-42,0,9,0,tone,2.8);for(const d of [-1,1]){line(-34,d*9,-7,d*3,c,2);line(-22,d*7,9,0,tone,1.4);}poly([[-8,-5],[3,-7],[12,0],[3,7],[-8,5]],tone,c,1.5);// Keep one projectile head; its phase is expressed by a tapered wake.
+ const low=reduceMotion||visualDensity>=2;
+ poly([[-64,0],[-23,-5],[-8,-3],[3,0],[-8,3],[-23,5]],back?'#b2753b44':'#4bcfcb44',tone,1.3);
+ for(const d of [-1,1]){
+  line(-46,d*5,-19,d*3,tone,1.8);
+  if(!low)line(-60,d*8,-37,d*6,c,1.2);
+ }
+ if(back){arcLine(-4,0,10,-1.3,1.3,tone,2.5);for(const d of [-1,1])line(-15,d*7,-6,d*3,tone,2);}
+ return true;}const ult=s.b138Ult,burst=s.b135Burst,w=s.b139Focus?5:ult?4:burst?1.8:3;line(ult?-38:burst?-14:-29,0,-3,0,c,w);line(ult?-25:burst?-8:-19,0,5,0,l,1);poly([[-4,-2.5],[4,-2.5],[8,0],[4,2.5],[-4,2.5]],'#dfefdf',c,1);if(ult){line(-16,-5,-4,-2,l,1.2);line(-16,5,-4,2,l,1.2);if(s.b139Focus){line(-42,-3,4,-3,c,1.3);line(-42,3,4,3,c,1.3);}}return true;}if(h===69){
  if(s.bGlyphHeat){
   line(-29,0,0,0,'#472845',5);line(-24,0,8,0,'#ffd18c',2.4);
   for(const d of [-1,1])line(-15,d*6,3,d*2,'#f8ab8d',2);
@@ -12954,7 +12962,17 @@ function b134DrawFX(f){const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,c=f.colo
   else{const stage=Math.min(2,f.stage||0);for(let i=0;i<=stage;i++){const x=-spread*.5-i*5;line(x,-spread*.28,x+spread*.24,0,tone,1.8);line(x,spread*.28,x+spread*.24,0,tone,1.8);}}
   ctx.restore();return;
  }
- if(h===68&&f.type==='quiverTurn'){ctx.rotate(a);const tone=f.team===me?.team?'#bdf5ec':'#ffb6a0',fade=1-q;ctx.globalAlpha*=fade;for(const d of [-1,1]){poly([[-r*.8,d*r*.38],[-r*.25,d*r*.13],[r*.64*q,0],[-r*.05,d*r*.27]],'#ffffff18',tone,2.4);line(-r*.7,d*r*.44,-r*.24,d*r*.24,tone,2);}A(r*(.25+.65*q),0,TAU,tone,3);A(r*(.15+.45*q),-.95,.95,l,2);ctx.restore();return;}
+ if(h===68&&f.type==='quiverTurn'){ctx.rotate(a);const tone=f.team===me?.team?'#bdf5ec':'#ffb6a0',fade=1-q;ctx.globalAlpha*=fade;for(const d of [-1,1]){poly([[-r*.8,d*r*.38],[-r*.25,d*r*.13],[r*.64*q,0],[-r*.05,d*r*.27]],'#ffffff18',tone,2.4);line(-r*.7,d*r*.44,-r*.24,d*r*.24,tone,2);}// Reversal is a directional mechanical fold, not a circular damage field.
+ const snap=Math.max(0,1-q*2.5),low=reduceMotion||visualDensity>=2;
+ for(const d of [-1,1]){
+  const y=d*r*(.20+.28*q);
+  line(-r*.56,y,-r*.26,y,'#14252e',5);
+  line(-r*.56,y,-r*.26,y,tone,3);
+  line(-r*.26,y,-r*.08,d*r*.11,l,2);
+  if(!low)line(r*.05,y,r*.28,y,tone,1.5);
+ }
+ ctx.save();ctx.globalAlpha*=snap;poly([[-r*.38,0],[-r*.08,-r*.12],[r*.16,0],[-r*.08,r*.12]],tone,l,1.5);ctx.restore();
+ A(r*(.15+.45*q),-.95,.95,l,2);ctx.restore();return;}
  if(h===68&&f.type==='quiverReturnPoint'){
   const tone=f.team===me?.team?'#bdf5ec':'#ffb6a0';
   ctx.rotate(a);ctx.globalAlpha*=1-q;
@@ -12971,7 +12989,23 @@ function b134DrawFX(f){const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,c=f.colo
   // One axial discharge; paired mechanical rails are not additional projectiles.
   if(flash>0){ctx.save();ctx.globalAlpha*=flash;poly([[0,0],[r*.23,-w],[r,0],[r*.23,w]],tone,l,1.7);line(0,0,r*.93,0,'#ffffff',major?3.5:2);ctx.restore();}
   for(const d of [-1,1]){const y=d*(w+q*11);poly([[-r*.25,y],[-r*.07,y-d*3],[r*.15,y-d*3],[r*.26,y]],'#17343c',tone,major?2.4:1.6);if(major&&!low)line(-r*.35,y,r*.05,y,tone,1.4);}
-  if(major){for(let i=0;i<Math.min(4,f.stage||1);i++){const x=-5-i*7-12*q;line(x,-w*.65,x,w*.65,l,2.1);}arcLine(0,0,12+q*18,-1.1,1.1,tone,2.2);}
+  if(major){
+   // A single axial discharge with a brief compression wave and rearward recoil.
+   // Decorative rails remain parallel to the muzzle axis; no extra damaging rays.
+   const energy=Math.max(0,1-q*2.8),reach=r*(.78+.22*energy),rim=w*(1+.65*q);
+   ctx.save();ctx.globalAlpha*=energy;
+   poly([[0,0],[r*.20,-rim],[reach,0],[r*.20,rim]],'#193f4940',tone,2.6);
+   line(0,0,reach*.96,0,'#f3ffff',4.6);
+   for(const d of [-1,1]){
+    const y=d*(rim+3);
+    line(-r*.36,y,-r*.12,y,tone,3);
+    line(-r*.12,y,r*.12,d*rim*.45,l,2.2);
+    if(!low){line(-r*.60,d*rim*.65,-r*.32,d*rim*.38,tone,1.6);line(-r*.24,d*(rim+7),-r*.04,d*(rim+7),l,1.3);}
+   }
+   ctx.restore();
+   for(let i=0;i<Math.min(4,f.stage||1);i++){const x=-5-i*7-12*q;line(x,-w*.65,x,w*.65,l,2.1);}
+   arcLine(0,0,12+q*18,-1.1,1.1,tone,2.2);
+  }
   ctx.restore();return;
  }
  if(h===68&&f.type==='quiverVolley'){
