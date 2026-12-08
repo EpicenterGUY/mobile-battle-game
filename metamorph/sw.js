@@ -1,5 +1,5 @@
-const VERSION='metamorph-v0.10.67.0', ROOT=new URL('./',self.location.href);
-const ASSETS=['index.html','guide.html','art-qa.html','manifest.webmanifest','icon.svg','icon-maskable.svg'].map(p=>new URL(p,ROOT).href);
+const VERSION='metamorph-vA12-L5g', ROOT=new URL('./',self.location.href);
+const ASSETS=['index.html','ui/game.css','core/math.js','ui/joystick.js','ui/combat-input.js','ui/hud.js','data/roster.js','data/mutations.js','data/equipment.js','render/weapon-art.js','render/weapon-rig.js','render/character-body.js','render/motion-clips.js','render/combat-fx.js','render/mutation-clips.js','render/skill-fx.js','render/aim-preview.js','render/projectile-art.js','render/battlefield-art.js','render/scene-cache.js','guide.html','art-qa.html','manifest.webmanifest','icon.svg','icon-maskable.svg'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(VERSION);await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('metamorph-v')&&name!==VERSION)await caches.delete(name);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
