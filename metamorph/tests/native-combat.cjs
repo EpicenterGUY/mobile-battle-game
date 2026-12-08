@@ -6,7 +6,14 @@ function createQA(html){
  const env={document,window,localStorage:{getItem:()=>null,setItem:noop},navigator:{onLine:true},location:{search:'',protocol:'file:'},requestAnimationFrame:noop,cancelAnimationFrame:noop,matchMedia:()=>({matches:false,addEventListener:noop}),performance:{now:()=>0},innerWidth:960,innerHeight:540,devicePixelRatio:1,addEventListener:noop,Option:function(){},URLSearchParams:function(){this.has=()=>false;this.get=()=>null},setTimeout:noop,clearTimeout:noop};
  const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].filter(m=>m[1].trim());
  if(scripts.length!==1)throw Error('unexpected script count');
- const code=scripts[0][1].replace("menu();loadoutDesc();bindSfx();bindImpactMotion();","");
+ let code=scripts[0][1].replace("menu();loadoutDesc();bindSfx();bindImpactMotion();","");
+ for(const asset of ['render/scene-cache.js','render/battlefield-art.js','render/projectile-art.js','render/aim-preview.js','render/skill-fx.js','render/mutation-clips.js','render/combat-fx.js','render/motion-clips.js','render/character-body.js','render/weapon-rig.js','render/weapon-art.js','data/equipment.js','data/mutations.js','data/roster.js','ui/hud.js','ui/combat-input.js','ui/joystick.js','core/math.js'])if(html.includes('<script src="./'+asset+'"></script>')){
+  const fs=process.getBuiltinModule('node:fs'),path=process.getBuiltinModule('node:path');
+  const roots=[path.join(process.cwd(),'metamorph'),process.cwd(),path.resolve(path.dirname(process.argv[1]||'.'),'..')];
+  const file=roots.map(root=>path.join(root,asset)).find(file=>fs.existsSync(file));
+  if(!file)throw Error('Origin module not found: '+asset+'; run from repository root');
+  code=fs.readFileSync(file,'utf8')+'\n'+code;
+ }
  return new Function(...Object.keys(env),code+"\n"+engine.toString()+"\nreturn engine();")(...Object.values(env));
 }
 function engine(){

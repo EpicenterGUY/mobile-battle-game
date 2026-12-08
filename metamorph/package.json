@@ -1,0 +1,20 @@
+{
+  "name": "metamorph-origin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "stage": "node tools/vite-bridge.mjs stage",
+    "build": "npm run stage && npm run typecheck && vite build && vite build --config vite.math.config.mjs && vite build --config vite.input.config.mjs && vite build --config vite.hud.config.mjs && node tools/vite-bridge.mjs install-math && node tools/vite-bridge.mjs install-input && node tools/vite-bridge.mjs install-hud && node tools/vite-bridge.mjs verify && node tests/l2-math-audit.cjs dist/core/math.js && node tests/l3b-combat-input-audit.cjs dist/ui/combat-input.js && node tests/l6c-input-geometry-audit.cjs && node tests/l6d-hud-math-audit.cjs",
+    "dev": "npm run stage && vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "vite": "8.4.1",
+    "typescript": "5.9.3"
+  }
+}
