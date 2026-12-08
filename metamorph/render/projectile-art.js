@@ -1,3 +1,4 @@
+'use strict';
 // L5F BEGIN PROJECTILE
 function shotVisual(s){
  const m=s.muzzle;if(!m)return null;
