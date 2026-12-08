@@ -1,0 +1,29 @@
+name: Breach evidence digest candidate
+on:
+  push:
+    branches: [breach-ai-budget-b299]
+    paths:
+      - 'breach/tools/evidence_digest.py'
+      - '.github/workflows/breach-evidence-digest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing planner checks
+        run: python breach/tools/dev_plan.py self-test
+      - name: Compact evidence checks
+        run: python breach/tools/evidence_digest.py --self-test
+      - name: Real syntax evidence and digest
+        run: |
+          python breach/tools/dev.py verify --profile syntax --out /tmp/breach-evidence
+          python breach/tools/evidence_digest.py /tmp/breach-evidence/summary.json
