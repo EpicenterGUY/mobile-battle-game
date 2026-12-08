@@ -1,7 +1,7 @@
 name: Breach compact CI status candidate
 on:
   push:
-    branches: [breach-ci-efficiency-b300]
+    branches: [breach-ci-efficiency-b300, main]
     paths:
       - 'breach/tools/ci_status.py'
       - 'breach/tools/ci_release_pair.py'
