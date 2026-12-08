@@ -5,6 +5,8 @@ on:
     paths:
       - 'breach/tools/hero-editor.html'
       - 'breach/tools/hero-editor.js'
+      - 'breach/tools/hero-brief.html'
+      - 'breach/tools/hero-brief.js'
       - 'breach/tools/hero_proposal.py'
       - 'breach/tools/HERO_EDITOR.md'
       - 'breach/DEV_START.md'
@@ -30,6 +32,7 @@ jobs:
       - name: Syntax and existing draft schema fixtures
         run: |
           node --check breach/tools/hero-editor.js
+          node --check breach/tools/hero-brief.js
           python -m pip install playwright==1.56.0 jsonschema==4.25.1
           python breach/tools/hero_draft.py self-test
           python breach/tools/hero_proposal.py --self-test
