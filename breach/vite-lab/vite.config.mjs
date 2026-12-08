@@ -22,7 +22,9 @@ function stageRuntime() {
   for (const name of runtimeFiles()) {
     const dest = resolve(stage, name);
     mkdirSync(dirname(dest), {recursive:true});
-    copyFileSync(resolve(game, name), dest);
+    const input = process.env.BREACH_TYPED_INPUT === '1' && name === 'input/rules.js'
+      ? resolve(lab, '.typed/input-rules.js') : resolve(game, name);
+    copyFileSync(input, dest);
   }
 }
 // The legacy service worker precaches both scope root and index.html.
