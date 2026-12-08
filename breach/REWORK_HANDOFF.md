@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 상태 칩·기본 스킬 장식 분리 (미배포)
+
+- 직전 eb0098d [CI 48047711098](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48047711098)의 compare job 전체 단계 성공 확인(132 DOM 표본, 입력·저장·음향·전투·정적 묶음·full 회귀). 공개 main 18ebf3f 유지.
+- syncResourceHUD의 상태 칩 HTML을 breachHUDStatusHTML, updateHUD의 기본 스킬 막대·이름·변질·초월/궁 준비 표시를 breachHUDSkillDecorations로 기존 ui/control-view.js에 추출. 상태 선택/우선순위/이스케이프 함수, 고유 자원 산출, 실제 쿨타임/변질/초월 판정, 재시전 및 추가 스킬, 보급/기동 후속 표시는 엔진 유지. 원문 역변환 일치. 로더/SW 불변.
+- 화면별 6개 통제 상태 추가: 빈/혼합 상태 칩, 이스케이프, 쿨타임, 변질·초월, 상태 제거, 부활/탈락. 54 조작 + 96 HUD = 150 DOM 표본 및 오프라인 함수 검사 요청. 신규 CI 실제 성공 전 승인 금지. 실제 전투 시전 및 고유 자원 전원 검수와 별개.
+- 정적 UTF-16 코드 단위: HTML -1271, control-view 1771, 합계 500. 토큰/전송량/FPS 실측 아님.
+- 다음: 신규 CI 확인/실패 수정 → 고유 자원/추가·보조 스킬 표시 경계 검토. 실기기·실제 포인터/스킬 연쇄·이전 설치 마이그레이션·B298 충돌 미검증. 공개판·정규 리워크·신캐 불변.
+
 ## B297 공격 버튼·탄약/재장전 HUD 표현 분리 (미배포)
 
 - 직전 b039040 [CI 48043143408](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48043143408) 성공; 공개 main 18ebf3f 및 후보 HEAD 확인.
