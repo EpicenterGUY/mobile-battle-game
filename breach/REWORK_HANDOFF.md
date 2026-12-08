@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 재시전 HUD 표현 분리 (미배포)
+
+- 직전 84880c4 [CI 48053059521](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48053059521) compare 전체 단계 성공. 공개 main 18ebf3f 유지.
+- b56HUD의 이름/쿨타임 막대/버튼 DOM 표현을 기존 ui/control-view.js의 breachHUDRecast로 추출. 재시전 창, b56Ready 판정 및 B56_RULES 조회, 호출 순서, 실제 시전은 엔진 유지. 원문 역변환 일치, 로더/SW 불변.
+- 화면별 4개 통제 상태(창 없음, 준비 전, 첫 슬롯, 둘째 슬롯)를 추가하여 54 조작 + 132 HUD = 186 DOM 표본 및 신규 오프라인 함수 검사 요청. 실제 스킬 시전 연쇄 검증과 구분. 신규 CI 성공 전 승인 금지.
+- 정적 HTML -296, control-view +353, 합계 57 UTF-16 코드 단위. AI 작업 재개 카드·선택 조회는 사용 가능, 전체 HTML 접근 감소는 부분적, 실제 채팅/코덱스 한도·FPS·전송량 절감 미측정.
+- 다음: 신규 CI 확인/실패 수정 → 장비/훈련 HUD 경계 및 모듈 크기 검토. 실기기/실제 포인터·스킬 연쇄/기존 설치 마이그레이션/B298 충돌 미검증. 공개판·정규 리워크·신캐 불변.
+
 ## B297 고유 자원·추가/보조 스킬 HUD 표현 분리 (미배포)
 
 - 직전 e70f47f [CI 48048428084](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48048428084) compare 전체 단계 성공. 공개 main 18ebf3f 확인.

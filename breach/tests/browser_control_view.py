@@ -188,6 +188,27 @@ HUD_PROBE = """() => {
    auxSample('aux cooldown and reload',2.5,.5,{type:Object.keys(DEVICE_LABEL)[0]});
    auxSample('aux recovered',0,0,null);
   }finally{me.mobCD=oldAux.mobCD;me.reload=oldAux.reload;nearbyDevice=oldAux.device;}
+  const oldRecastReady=b56Ready;
+  const recastSample=(label,slot,window,ready)=>{
+   const rule=Object.entries(B56_RULES).find(([,d])=>d.slot===slot);
+   if(!rule)throw Error('missing recast slot '+slot);
+   const [hero,d]=rule;
+   const names=slot===0?['s1','ts1']:['s2','ts2'],buttons=slot===0?['touchSkill1','desktopSkill1']:['touchSkill2','desktopSkill2'],bar=$(slot===0?'c1':'c2');
+   for(const id of names)$(id).textContent='baseline';
+   for(const id of buttons){$(id).classList.add('cooling');$(id).style.setProperty('--cd','42%');$(id).dataset.state='cooldown';}
+   bar.style.width='42%';
+   b56Ready=()=>ready;
+   b56HUD({hero:Number(hero),b56Window:window?{slot}:null});
+   const active=window&&ready,row={label,names:names.map(id=>$(id).textContent),buttons:buttons.map(id=>[$(id).classList.contains('cooling'),$(id).style.getPropertyValue('--cd'),$(id).dataset.state]),bar:bar.style.width};
+   if(row.names.some(x=>x!==(active?d.name:'baseline'))||row.buttons.some(x=>x[0]===active||x[1]!==(active?'0%':'42%')||x[2]!==(active?'ready':'cooldown'))||row.bar!==(active?'0%':'42%'))throw Error('recast DOM '+label);
+   rows.push(row);
+  };
+  try{
+   recastSample('recast no window',0,false,true);
+   recastSample('recast not ready',0,true,false);
+   recastSample('recast first slot',0,true,true);
+   recastSample('recast second slot',1,true,true);
+  }finally{b56Ready=oldRecastReady;updateHUD();}
   return rows;
  }finally{hudObjectives=original;}
 }"""
@@ -209,7 +230,7 @@ def collect(browser, root):
                 assert not errors,(name,errors)
                 select_hero(page,0)
                 hud=page.evaluate(HUD_PROBE)
-                assert len(hud)==40,(name,hud)
+                assert len(hud)==44,(name,hud)
                 assert not errors,(name,errors)
                 rows.append(dict(name=name,checkpoints=result,hud=hud))
     return rows
@@ -234,7 +255,7 @@ def offline(browser):
         context.set_offline(True)
         response=page.reload()
         assert response and response.ok and response.from_service_worker
-        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function' && typeof breachHUDFire==='function' && typeof breachHUDAmmo==='function' && typeof breachHUDStatusHTML==='function' && typeof breachHUDSkillDecorations==='function' && typeof breachHUDResourceText==='function' && typeof breachHUDAux==='function' && typeof breachHUDExtraSlot==='function'")
+        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function' && typeof breachHUDFire==='function' && typeof breachHUDAmmo==='function' && typeof breachHUDStatusHTML==='function' && typeof breachHUDSkillDecorations==='function' && typeof breachHUDResourceText==='function' && typeof breachHUDAux==='function' && typeof breachHUDExtraSlot==='function' && typeof breachHUDRecast==='function'")
         assert len(page.evaluate(PROBE))==18
         assert not errors,errors
 
@@ -250,7 +271,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('54 control and 120 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
+    print('54 control and 132 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()
