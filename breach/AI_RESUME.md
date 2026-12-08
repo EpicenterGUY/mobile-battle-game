@@ -1,4 +1,12 @@
-# BREACH AI 재개 카드 — B301 퀴버
+# BREACH AI 재개 카드 — B302 글리프
+
+- 최신 원격 main과 Pages를 다시 확인한다. [루트 지침](../AGENTS.md) · [12개 기준](./AGENTS.md) · [B302 글리프 검수](./REWORK_HANDOFF.md#b302-글리프-정규-1차-완료)
+- 글리프 정규 1차로 `cccc13e`에 기존 인장 후보 `df8b3dd`를 통합했다. 열각 총구와 탄도, 결각 범위, 홀 룬 형태, Q의 0.24초 고정 예고와 네 인장, 넉백·사망·리스폰 취소를 확인했다. 공개 상태는 [main 출시·Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Amain)의 실제 SHA를 사용한다.
+- 정규 1차 **70/70**, 2차 **33/70**, 궁극기 분석 **70/70**. 다음 정규 2차는 램파트·캘리버·텍톤이다. 후반 51–70 재감사는 모션뿐 아니라 스킬·타격감·FX를 함께 보고, 부족한 경우 스킬·기믹·고유 연출 재설계까지 검토한다. 리퍼·오르빗·오로라가 비교 기준이다.
+- 퀴버의 스킬 구성은 사용자 긍정 평가를 보존한다. 기믹은 유지하고 연출 규모감과 임팩트를 다음 별도 검수에서 다룬다. 신규 6인 동결, 추가 경량화 동결. 모션·1대1 도구를 재사용하고 자동화 확장은 일반 GPT의 독립 작업이다.
+- B302 전후 실제 288개 조준, 표적 모션 32/64, 252개 모션 연구소 시점, 비대상 전투 77개, 1대1 고정 시드 12경기씩과 네 인장 비교를 기록했다. 실제 단말·직접 청취·장기 PvP는 후속이다. [글리프 전투 검사](./tests/browser_glyph_review.py)
+
+## B301 재개·실플레이 기록
 
 - 최신 원격 main, 활성 후보 및 Pages를 다시 확인한다. [루트 지침](../AGENTS.md) · [12개 필수 기준](./AGENTS.md) · [B301 검수 및 인수인계](./REWORK_HANDOFF.md#b301-퀴버-특별-리워크와-후반-재감사-시작)
 - 퀴버 특별 리워크 런타임 `4ff00ca`, 비교 main `da8f168`, 후보 분기 `breach-quiver-integration`. 일반 GPT의 자세 `0114e43`과 전투·발사·피격·음향 `073686b`를 통합했다. 반전점과 귀환 목표, Q 단일 반동, 터치·AI 사거리를 맞췄다. 공개 배포는 [GitHub Actions](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Amain)에서 실제 SHA와 확인한다.
