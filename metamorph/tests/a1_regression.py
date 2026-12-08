@@ -54,11 +54,19 @@ def static():
     check(html.count(ctag) == 1 and html.count(cmark) == 1 and html.count(ccall) == 1, "combat controls load and bind")
     restored = restored.replace(ctag, "").replace(cmark, cparts[0]).replace(ccall, cparts[1] + cparts[2])
     subprocess.run(["node", "--check", str(ROOT / "ui/combat-input.js")], check=True)
+    hud = (ROOT / "ui/hud.js").read_text()
+    htag = '<script src="./ui/hud.js"></script>\n'
+    check(html.count(htag) == 1, "HUD load")
+    restored = restored.replace(htag, "")
+    for i in range(3):
+        part = hud.split(f"// L3C BEGIN {i}\n", 1)[1].split(f"// L3C END {i}\n", 1)[0]
+        restored = restored.replace(f"// L3C: HUD function {i} in ui/hud.js\n", part)
+    subprocess.run(["node", "--check", str(ROOT / "ui/hud.js")], check=True)
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
-    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw, "offline CSS/math/input precache")
+    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw, "offline CSS/math/input/HUD precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -150,10 +158,34 @@ def browser():
                             page.keyboard.press("q")
                         page.wait_for_timeout(300)
                         check(not errors, f"{label} {variant}: {errors[:3]}")
-                        results.append((title, select, lab, qa))
+                        hud = page.evaluate("""() => {
+                            labPaused=true;
+                            elapsed=12.25; me.hp=stats(me).max*.75; me.credits=1;
+                            me.cd=[elapsed,elapsed+3,elapsed,elapsed+5];
+                            aim=-1; me.inputGrace=null;
+                            const snap=()=>({
+                                clock:$('clock').textContent, name:$('name').textContent,
+                                hp:$('hp').firstChild.style.width, gear:$('gear').textContent,
+                                evolution:$('evoNotice').hidden,
+                                skills:[0,1,2,3].map(i=>{
+                                    const b=$('skill'+i);
+                                    return [b.firstChild.textContent,b.lastChild.textContent,
+                                        b.getAttribute('aria-disabled'),b.getAttribute('aria-label'),
+                                        b.classList.contains('aiming'),b.classList.contains('waiting'),
+                                        b.classList.contains('cooling'),b.style.getPropertyValue('--cool')];
+                                })
+                            });
+                            ui(); const ready=snap();
+                            aim=2; me.inputGrace={k:0,x:me.x,y:me.y,expires:elapsed+.1,version:me.mut[0]};
+                            ui(); const queued=snap();
+                            if(ready.clock!=='00:12'||ready.skills[1][0]!=='3.0'||ready.skills[3][0]!=='5.0'
+                                ||!queued.skills[2][4]||!queued.skills[0][5])throw Error('HUD state mismatch');
+                            return {ready,queued};
+                        }""")
+                        results.append((title, select, lab, qa, hud))
                         context.close()
-                    check(results[0] == results[1], f"{label} computed styles or QA roster mismatch")
-                    print(f"{label}: computed styles, lobby, training, input smoke, {results[0][3]['count']} poses per build PASS")
+                    check(results[0] == results[1], f"{label} computed styles, HUD or QA roster mismatch")
+                    print(f"{label}: computed styles, lobby, training, input/HUD smoke, {results[0][3]['count']} poses per build PASS")
                 context = chromium.new_context()
                 page = context.new_page()
                 page.goto(f"{url}/candidate/index.html", wait_until="load")
@@ -163,6 +195,7 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('core/math.js',location.href).href))"""), "math not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('ui/joystick.js',location.href).href))"""), "joystick not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('ui/combat-input.js',location.href).href))"""), "combat input not cached")
+                check(page.evaluate("""async () => !!(await caches.match(new URL('ui/hud.js',location.href).href))"""), "HUD not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
                 page.reload(wait_until="load")
