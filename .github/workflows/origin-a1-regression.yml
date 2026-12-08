@@ -35,6 +35,7 @@ jobs:
             node "$test"
             echo "::endgroup::"
           done
+      - run: node metamorph/tests/l5f-projectile-audit.cjs
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python metamorph/tests/a1_regression.py
