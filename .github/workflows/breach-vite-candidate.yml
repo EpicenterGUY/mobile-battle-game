@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   baseline:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     defaults:
       run:
@@ -20,10 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install pinned Vite
-        run: npm install --no-audit --no-fund
-      - name: Capture generated lockfile
-        run: node -e 'console.log("BREACH_LOCK_BEGIN"+JSON.stringify(require("./package-lock.json"))+"BREACH_LOCK_END")'
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
       - name: TypeScript check
         run: npm run typecheck
       - uses: actions/setup-python@v5
