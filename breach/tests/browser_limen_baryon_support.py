@@ -71,9 +71,10 @@ PROBE=r"""({provider,recipient,variant,charge})=>{
     a.lifeStart+=.001;
     row.freshBoost=b163JumpBoost(a,false);
     check(row.freshBoost>1,'field still live');
-    hit(enemy,s,z.shield/(1-s.armor)+5);row.shieldAfter=z.shield;
+    for(let i=0;i<20&&z.shield>0;i++)hit(enemy,s,20);
+    row.shieldAfter=z.shield;row.sourceAlive=b47Live(s);
     row.afterBreak=b163JumpBoost(a,false);
-    check(row.shieldAfter===0&&row.afterBreak===1,'shield break removes field');
+    check(row.sourceAlive&&row.shieldAfter===0&&row.afterBreak===1,'shield break removes field');
   }
   return row;
 }"""
