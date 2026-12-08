@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 릴레이아 건강한 아군 이동 지원 AI 후보 (미배포)
+
+- [CI 48002384488](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48002384488) 전체 성공. 이지스·밴티지 지원 도약 2/2 원본 경로 거부→후보 경로 유효, 실제 y500 착지·보호·적 차단·동일 생명 재사용 제한 및 기존 38경기/70인 제작/브라우저 회귀 유지.
+- `674fb85`: 부상 아군 우선, 활성 링크 및 상태 제한, 기존 지원 배율로 도달 가능한 상층 memory와 실제 조준 대상 일치를 확인하는 botSupport 경로 추가. 스킬 수치/FX/물리/플레이어 조작 변경 없음. `0182e8b`·`42bfd7b`: 경로 수정 단독 대 새 AI 후보 40개 표본 및 실제 bot 도약 입력 확인을 [CI 48003480384](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48003480384)에 연결. 결과 미확인, 공개 main B297·B298 보호. [감사 11절](./TEAM_BALANCE_AUDIT.md#11-경로-후보-통과와-건강한-아군-이동-지원-ai-후보).
+- 다음은 신규 CI 로그 및 실제 경기 funnel 비교, 업드래프트·라이멘·바리온 순차 검수. 정규 63/70·27/70, 신규 6인 동결 유지.
+
 ## B297 도약 검증기 착지 회귀 수정 (미배포)
 
 - [CI 48001833460](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48001833460) 실패는 원본 이지스 지원 착지 y500 기록 이후 재진입용 a.y=750 초기화 값을 착지로 검사한 검증기 오류였다. 후보 및 밴티지는 미실행. `c1c88bf`에서 result.landing을 검사하도록 수정; 물리·경로·적군 및 동일 생명 재사용 제한 조건 유지. [새 CI 48002384488](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48002384488) 확인 후 진행.
