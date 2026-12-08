@@ -5,6 +5,10 @@
 
 ## B297 음향 스케줄러 독립 추출 후보 (미배포)
 
+- [CI 48013524549](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48013524549): 44개 tone trace/voice lifecycle 동등성 단언을 모두 지난 뒤 디렉터리 URL의 오프라인 reload에서 ERR_INTERNET_DISCONNECTED로 실패. 이전 접촉/전투 비교, 정적 용량, full 회귀는 성공. 오프라인 원인이 주소 또는 활성화 타이밍인지는 미확정. 실제 음향 후보의 최종 승인은 보류한다.
+- 6563b86: 비교 증거 JSON을 오프라인 단계 전에 저장하고 canonical index.html의 활성 SW 제어·문서/음향 모듈 캐시를 확인한 뒤 오프라인 navigation과 reload를 모두 검증하도록 강화. 새 CI 결과 확인 전 통과로 기록하지 않는다.
+- 다음 설정·저장 추출 사전 조사: index.html의 localStorage 직접 접근 14개, 고유 키 6개(breach.reduced, breach.sfx, breach.lobby.v1, breach.controls.v1, breach.lab.v1, breach.net.endpoint). 저장소 접근만 분리하고 기존 키·직렬화·기본값·예외 처리·UI와 상태 소유권은 유지. lab.v1의 세 복원 구간과 controls의 키 마이그레이션을 합치거나 변경하지 않는다. 정상/누락/손상 JSON/저장소 접근 거부/쓰기 실패 및 기존 설치 업그레이드 비교가 필요. 음향 CI와 B298 충돌 확인 이전 런타임 추출은 보류.
+
 - 기준 FX/자동화 후보 ab3c1f9, 독립 브랜치 `breach-audio-candidate-b297`. [CI 48012363606](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48012363606) 통과: 접촉·탄두 568/568, full 21/21, 정적 용량 측정. B297 대비 HTML -358 B, 시작 파일 +522 B/gzip +401 B, 오프라인 +548 B/gzip +409 B. AI 토큰/FPS 변화 아님.
 - 177f3ba, 9ddc34c, e1a0e82: Web Audio oscillator/gain 예약과 연결·해제만 audio/tone-scheduler.js로 추출. 활성화/볼륨/20개 동시 재생 상한/voice count/예외 처리 및 전투 음향 결정은 기존 엔진 소유. classic script 및 SW 자원 연결. 공개 버전과 캐시명은 후보에서 변경하지 않음.
 - 6081da9, c18e300: 기존 엔진 tone 진입점의 44개 모의 Web Audio 호출·voice count 전후 비교, 신규 설치 오프라인, 기존 568개 FX/전투 비교, 정적 용량 및 full 회귀 CI 연결. 실제 청감/기기별 재생/기존 설치 업그레이드는 미검증이며 CI 결과도 별도 확인 전에는 승인하지 않는다.
