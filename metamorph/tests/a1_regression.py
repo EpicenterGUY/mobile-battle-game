@@ -189,13 +189,14 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-def browser():
+def browser(candidate_dir=None):
     from playwright.sync_api import sync_playwright
     with tempfile.TemporaryDirectory() as temp:
         root = pathlib.Path(temp)
         for name in ("base", "candidate"):
             dest = root / name
-            shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns("tests", "tools", "__pycache__"))
+            source = candidate_dir if name == "candidate" and candidate_dir is not None else ROOT
+            shutil.copytree(source, dest, ignore=shutil.ignore_patterns("tests", "tools", "__pycache__", "node_modules", ".vite-stage", "dist", ".git"))
             if name == "base":
                 for file in ("index.html", "sw.js"):
                     (dest / file).write_bytes(original(file).encode("utf-8"))
@@ -441,7 +442,10 @@ def browser():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--static-only", action="store_true")
+    parser.add_argument("--candidate-dir", type=pathlib.Path, help="Optional built runtime directory for browser comparison")
     args = parser.parse_args()
+    if args.candidate_dir is not None and not (args.candidate_dir / "index.html").is_file():
+        parser.error("candidate-dir must contain index.html")
     static()
     if not args.static_only:
-        browser()
+        browser(args.candidate_dir)
