@@ -29,3 +29,5 @@
 - TS 실제 적용을 확인할 때는 dev 스냅샷이 아닌 npm run preview의 dist를 사용한다. 나머지 엔진은 아직 classic JS.
 
 - L6c: ui/input-geometry.ts의 세 순수 함수를 dist/ui/combat-input.js에만 적용. 기존 DOM/시전 코드는 유지. `npm run build`로 1,601조건과 기존 입력 10 스냅샷 비교. dev 스테이지는 호환 JS, preview는 컴파일 적용 dist.
+
+- L6d: ui/hud-math.ts의 5개 표시 계산 함수만 dist/ui/hud.js에 적용. DOM 갱신 및 캐릭터별 수치는 기존 JS. npm run build로 4658개 표시 계산 비교 및 기존 테스트 유지.
