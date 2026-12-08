@@ -143,6 +143,15 @@ def static():
         source = (ROOT / file).read_text()
         restored = restored.replace(tag, "").replace(marker, source.split(f"// L5F BEGIN {section}\n", 1)[1].split(f"// L5F END {section}\n", 1)[0])
         subprocess.run(["node", "--check", str(ROOT / file)], check=True)
+    for file, marker, section in (
+        ("render/battlefield-art.js", "// L5G: battlefield material and geometry art in render/battlefield-art.js\n", "ART"),
+        ("render/scene-cache.js", "// L5G: static scene cache and map renderer in render/scene-cache.js\n", "CACHE"),
+    ):
+        tag = f'<script src="./{file}"></script>\n'
+        check(html.count(tag) == 1 and html.count(marker) == 1, f"L5g load {file}")
+        source = (ROOT / file).read_text()
+        restored = restored.replace(tag, "").replace(marker, source.split(f"// L5G BEGIN {section}\n", 1)[1].split(f"// L5G END {section}\n", 1)[0])
+        subprocess.run(["node", "--check", str(ROOT / file)], check=True)
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
@@ -151,6 +160,7 @@ def static():
     check("'render/motion-clips.js'" in sw and "'render/combat-fx.js'" in sw, "L5d precache")
     check("'render/mutation-clips.js'" in sw and "'render/skill-fx.js'" in sw, "L5e precache")
     check("'render/aim-preview.js'" in sw and "'render/projectile-art.js'" in sw, "L5f precache")
+    check("'render/battlefield-art.js'" in sw and "'render/scene-cache.js'" in sw, "L5g precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -360,11 +370,34 @@ def browser():
                             return out;
                         }""")
                         check(len(projectile_samples) == 480, "projectile visual samples")
+                        terrain_samples = artpage.evaluate("""() => {
+                            const out=[],prior=renderQuality;
+                            FIELD_CACHE.clear();
+                            try{
+                                for(const quality of ['low','standard','high']){
+                                    renderQuality=quality;
+                                    for(let z=0;z<16;z++){
+                                        const cv=fieldAtlas(z,quality);
+                                        if(!cv||cv.width<=0||cv.height<=0||fieldAtlas(z,quality)!==cv)throw Error('atlas cache miss '+z);
+                                        const bytes=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+                                        let a=2166136261,b=0;for(const byte of bytes){a=Math.imul(a^byte,16777619);b=(b+byte)>>>0}
+                                        if(!b||FIELD_CACHE.size>FIELD_CACHE_LIMIT)throw Error('blank or unbounded atlas '+z);
+                                        out.push([z,quality,cv.width,cv.height,a>>>0,b,[...FIELD_CACHE.keys()]]);
+                                    }
+                                }
+                                const keys=[...FIELD_CACHE.keys()];
+                                if(keys.length!==6||keys[0]!=='10:high'||keys[5]!=='15:high')throw Error('atlas eviction order '+keys);
+                                clearSceneCache();
+                                if(SCENE_CACHE.size||MAP_BASE_CACHE.size||scenePixels||sceneHits||sceneMisses||sceneDraws)throw Error('scene cache reset');
+                            } finally {renderQuality=prior;FIELD_CACHE.clear()}
+                            return out;
+                        }""")
+                        check(len(terrain_samples) == 48, "terrain atlas pixel samples")
                         artpage.close()
-                        results[-1] = (*results[-1], weapon_samples, fx_samples, projectile_samples)
+                        results[-1] = (*results[-1], weapon_samples, fx_samples, projectile_samples, terrain_samples)
                         context.close()
                     check(results[0] == results[1], f"{label} computed styles, HUD or QA roster mismatch")
-                    print(f"{label}: computed styles, lobby, training, input/HUD smoke, {results[0][3]['count']} poses and {len(results[0][-2])} FX pixel and {len(results[0][-1])} projectile samples per build PASS")
+                    print(f"{label}: computed styles, lobby, training, input/HUD smoke, {results[0][3]['count']} poses and {len(results[0][-3])} FX pixel, {len(results[0][-2])} projectile, and {len(results[0][-1])} terrain samples per build PASS")
                 context = chromium.new_context()
                 page = context.new_page()
                 page.goto(f"{url}/candidate/index.html", wait_until="load")
@@ -381,7 +414,7 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-art.js',location.href).href))"""), "weapon art not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-rig.js',location.href).href))"""), "weapon rig not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/character-body.js',location.href).href))"""), "character body not cached")
-                for file in ("render/motion-clips.js", "render/combat-fx.js", "render/mutation-clips.js", "render/skill-fx.js", "render/aim-preview.js", "render/projectile-art.js"):
+                for file in ("render/motion-clips.js", "render/combat-fx.js", "render/mutation-clips.js", "render/skill-fx.js", "render/aim-preview.js", "render/projectile-art.js", "render/battlefield-art.js", "render/scene-cache.js"):
                     check(page.evaluate("async file => !!(await caches.match(new URL(file,location.href).href))", file), f"{file} not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
