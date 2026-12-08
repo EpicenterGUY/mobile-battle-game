@@ -106,11 +106,26 @@ def static():
     bpart = body.split("// L5C BEGIN BODY\n", 1)[1].split("// L5C END BODY\n", 1)[0]
     restored = restored.replace(btag, "").replace(bmark, bpart)
     subprocess.run(["node", "--check", str(ROOT / "render/character-body.js")], check=True)
+    motion_clips = (ROOT / "render/motion-clips.js").read_text()
+    combat_fx = (ROOT / "render/combat-fx.js").read_text()
+    for file in ("render/motion-clips.js", "render/combat-fx.js"):
+        tag = f'<script src="./{file}"></script>\n'
+        check(html.count(tag) == 1, f"L5d load {file}")
+        restored = restored.replace(tag, "")
+        subprocess.run(["node", "--check", str(ROOT / file)], check=True)
+    for i, marker in enumerate(("// L5D: base motion and skill clip catalog in render/motion-clips.js\n", "// L5D: weapon recovery clip catalog in render/motion-clips.js\n")):
+        part = motion_clips.split(f"// L5D BEGIN {i}\n", 1)[1].split(f"// L5D END {i}\n", 1)[0]
+        check(html.count(marker) == 1, "L5d motion marker")
+        restored = restored.replace(marker, part)
+    marker = "// L5D: shared combat visual FX in render/combat-fx.js\n"
+    check(html.count(marker) == 1, "L5d FX marker")
+    restored = restored.replace(marker, combat_fx.split("// L5D BEGIN FX\n", 1)[1].split("// L5D END FX\n", 1)[0])
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
     check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw and "'data/equipment.js'" in sw and "'render/weapon-art.js'" in sw and "'render/weapon-rig.js'" in sw and "'render/character-body.js'" in sw, "offline CSS/math/input/HUD/roster/mutations/equipment/weapon art/rig/body precache")
+    check("'render/motion-clips.js'" in sw and "'render/combat-fx.js'" in sw, "L5d precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -231,6 +246,8 @@ def browser():
                             weapons, cores, marks, frames:FRAMES, synergies:SYNERGIES.map(({name,bonus,desc})=>({name,bonus,desc})),
                             adapt:ADAPT, over:OVER, reverse:REVERSE, summonTypes:SUMMON_TYPES, summonSlots:SUMMON_SKILLS,
                             clips:SKILL_CLIPS, mutationClips:MUTATION_CLIPS,
+                            baseMotions:BASE_MOTIONS, weaponClips:WEAPON_CLIPS, motionModes:MOTION_MODES,
+                            fxQuality:COMBAT_FX_QUALITY, fxThemes:COMBAT_FX_THEME,
                             identities:OPERATIVE_IDENTITIES, hair:HAIR_STYLES, body:READABLE_OPERATIVES
                         })""")
                         results.append((title, select, lab, qa, hud, roster))
@@ -274,6 +291,8 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-art.js',location.href).href))"""), "weapon art not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-rig.js',location.href).href))"""), "weapon rig not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/character-body.js',location.href).href))"""), "character body not cached")
+                for file in ("render/motion-clips.js", "render/combat-fx.js"):
+                    check(page.evaluate("async file => !!(await caches.match(new URL(file,location.href).href))", file), f"{file} not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
                 page.reload(wait_until="load")
