@@ -1,0 +1,71 @@
+"""Isolated Quiver Q/precision E runtime candidate checks, plus non-target combat comparisons."""
+import argparse, json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from browser_b293 import FREEZE_LOOP
+from browser_b300 import COMBAT
+from browser_quality import serve
+from browser_regression import PREPARE, OBSERVE, ROOT, select_hero
+
+CASES = """prepare=>{
+ const fixture=eval(prepare), result=[];
+ const assert=(v,msg)=>{if(!v)throw Error(msg)};
+ function setup(form=0,ammo=4,dist=120){
+  elapsed=35;paused=true;clearInput();fixture({id:'quiver',dist});
+  platforms=[{x:0,y:750,w:W}];me.arrivalAt=-100;me.ammo=ammo;
+  me.angle=0;syncFacing(me);b132State(me).form=form;me.ult=100;
+ }
+ function advance(n,hook){
+  for(let i=0;i<n;i++){elapsed+=1/120;if(hook)hook(i);simulateShots(1/120);}
+ }
+ for(const form of [0,1])for(const ammo of [1,2,4]){
+  setup(form,ammo);const target=actors[1],hp=target.hp;
+  assert(skill(me,2),'Q rejected');const s=shots.find(s=>s.bQReturnPhase===0);
+  assert(s&&me.ammo===0&&s.n===ammo*10.5,'outbound Q ammo/damage');
+  advance(40);assert(target.hp<hp,'outbound contact');const after=target.hp;
+  advance(3);assert(s.bQReturnPhase===1&&s.vx<0&&s.n===ammo*12.5,'reverse phase');
+  render(1,0);advance(55);assert(target.hp<after,'return contact');
+  assert(!shots.includes(s),'return ends');result.push({form,ammo,outbound:hp-after,return:after-target.hp});
+ }
+ setup(0,4,900);assert(skill(me,2),'aim change Q');const moving=shots.at(-1);
+ advance(38);me.y=me.py=640;advance(5);
+ assert(moving.bQReturnPhase===1&&moving.vy<0,'return samples relocated owner');
+ const vx=moving.vx,vy=moving.vy;me.y=700;advance(3);assert(moving.vx===vx&&moving.vy===vy,'no homing after turn');
+ setup(0,4);walls=[{id:999,x:me.x+80,y:630,w:12,h:120,hp:2000,max:2000}];
+ assert(skill(me,2),'wall Q');const hp=actors[1].hp;advance(90);
+ assert(actors[1].hp===hp&&!shots.length,'wall blocks Q');
+ setup(0,4,900);assert(skill(me,2),'death Q');me.hp=0;advance(90);assert(!shots.length,'death cancels turnaround');
+ setup(0,4,120);assert(skill(me,1),'precision E');assert(me.ammo===3,'E cost');
+ advance(25);assert(me.ammo===4,'E actual hit refunds once');
+ setup(0,4,900);actors[1].y=actors[1].py=490;assert(skill(me,1),'miss E');advance(100);assert(me.ammo===3,'miss cannot refund');
+ setup(0,4,120);actors[1].protect=10;assert(skill(me,1),'protected E');advance(100);assert(me.ammo===3,'protected cannot refund');
+ return result;
+}"""
+
+def capture(browser, root, candidate):
+    with serve(root) as url, browser.new_context(viewport={"width":1280,"height":800},service_workers="block") as context:
+        page=context.new_page()
+        errors=[]
+        page.on("pageerror", lambda e:errors.append(str(e)))
+        page.add_init_script(FREEZE_LOOP)
+        page.goto(url)
+        select_hero(page,68)
+        page.evaluate(OBSERVE)
+        page.evaluate("window.qaManualFrames=true")
+        result=page.evaluate(COMBAT,dict(prepare=PREPARE,heroes=["vark","nox","meridian","updraft","lattice"],capture=False,current=True))
+        if candidate:
+            print(json.dumps(page.evaluate(CASES,PREPARE)),flush=True)
+        assert not errors,errors
+        return result
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--reference",type=Path,required=True)
+    args=p.parse_args()
+    with sync_playwright() as pw, pw.chromium.launch(executable_path="/usr/bin/chromium") as browser:
+        before=capture(browser,args.reference,False)
+        after=capture(browser,ROOT,True)
+        assert before==after,"non-target combat changed"
+        print("Matched non-target timelines:",len(after))
+if __name__=="__main__":
+    main()
