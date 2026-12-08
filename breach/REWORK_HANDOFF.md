@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 HUD 표현 1차 분리 (미배포)
+
+- 자유 배치 검증 f1d1819 [CI 48036863594](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48036863594) 전체 성공: 54 UI DOM 비교, 입력·저장·음향·접촉/전투·묶음 측정·full 회귀. 공개 main 18ebf3f 유지.
+- 320a94a/ba70ede: updateHUD의 목표 칩 HTML, 시간 문자열, 전투 피드 HTML 표현을 기존 ui/control-view.js로 이동. 목표 산출·시간 산술·피드 상태·DOM 갱신 순서·체력/자원/스킬 판정은 기존 엔진에 유지. 원문 역변환 문자 일치. 기존 로더/SW 그대로.
+- 3ddc3f9: 기존 54 조작 UI 표본에 PC/Fold 커버·내부 모사 3개 화면×4 HUD 상태(빈 상태, 복수 목표/피드, 반복, 제거) 12개를 추가. 목표 배열과 피드를 통제한 실제 updateHUD 출력 비교이며 실경기 모드별 목표 산출 검증과 구별한다. 신규 CI 결과 전 승인 금지. 오프라인은 기존 조작 UI 확인 유지.
+- 정적 문자열 길이 변화: index.html -160, control-view.js +477 JS UTF-16 코드 단위. 합계 +317이며 전송량·FPS·AI 토큰 절감 실측이 아니다. 조회 범위 축소가 목적.
+- 다음: 신규 CI 확인/실패 수정 → HUD 체력/궁극기/성장 표시와 상태 계산 경계 검토. 실기기, 실제 포인터/스킬 연쇄, 설치 마이그레이션, B298 충돌 미검증. 정규 리워크·신캐·공개 배포 불변.
+
 ## B297 자유 배치 UI 표현 분리 (미배포)
 
 - 직전 기준 4211b29의 [CI 48036156122](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48036156122) 전체 성공 확인: 36개 UI DOM 비교, 입력·저장·음향·접촉/전투·정적 묶음·full 회귀. 공개 main 18ebf3f 유지.
