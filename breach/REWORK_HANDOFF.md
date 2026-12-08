@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 개발 자동화 후보 5차 — 제작 설계 규격 연결 (미배포)
+
+- 이전 [CI 48009577402](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48009577402)에서 70인 인덱스·다중 캐릭터 추천 및 full 20/20 성공. 인수인계 단계는 7개 생성 Python bytecode 파일로 dirty=true가 되어 clean 증거 단언에서 실패. 기록 도구는 올바르게 불일치 경고. `bf53ade`로 CI의 PYTHONDONTWRITEBYTECODE=1 설정, dirty 검사 완화하지 않음.
+- `abd76e9` 기존 JSON 제작 규격 기반 설계용 초안 생성·검토 도구: 기존 캐릭터는 실제 ID/순번/표시명/역할을 가져오고, 신캐 초안은 미등록/null 슬롯을 강제한다. 구현되지 않은 수치·핸들러는 null/빈 배열, 기본 행동 슬롯 6개와 검증 분류 6개를 제공. 구조·순번·행동 참조·중복·승인 상태 검사. 기존 설계 템플릿과 스키마는 변경하지 않음. 게임 등록·구현·품질 승인 없음.
+- `4d4cf09`: [CI 48010159036](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48010159036)에서 정상 템플릿/미완성 초안 거부/릴레이아 초안 ID 유지/인수인계 clean 증거 재검사. 결과 미확인. [사용법](./DEV_START.md).
+- 다음: CI 확인 및 실제 모듈화 첫 독립 후보(b88Boundary 접촉 호, b88ProjectileCue 탄두/꼬리)의 기존 함수·의존성·비교 테스트 경계 조사. 공개 main B297, Codex B298, 신캐 동결, 기존 12개 검수와 정규 진행률 불변. AI 절감률 미측정.
+
 ## B297 개발 자동화 후보 4차 — 작업 단위 추천·인수인계 (미배포)
 
 - [CI 48008836168](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008836168) 성공: 실제 70인/191개 소스 파일 인덱싱, 스위치백 한글명/릴레이아 ID/바리온 슬롯 검색 및 full 회귀. [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008836168/artifacts/16143054845).
