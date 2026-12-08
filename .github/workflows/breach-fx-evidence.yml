@@ -12,6 +12,14 @@ jobs:
   evidence:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - batch: representative
+            args: ''
+          - batch: late-20
+            args: '--late'
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -25,11 +33,11 @@ jobs:
           python -m playwright install --with-deps chromium
           executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
           if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
-      - name: Representative real-engine FX timeline
-        run: python breach/tests/browser_fx_evidence.py --out /tmp/breach-fx-evidence
+      - name: Real-engine FX timeline (${{ matrix.batch }})
+        run: python breach/tests/browser_fx_evidence.py ${{ matrix.args }} --out /tmp/breach-fx-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: breach-fx-evidence
+          name: breach-fx-evidence-${{ matrix.batch }}
           path: /tmp/breach-fx-evidence
           if-no-files-found: error
