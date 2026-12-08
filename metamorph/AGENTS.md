@@ -38,3 +38,7 @@
 
 ## L6f Pages 리허설
 - npm run build 이후 `python metamorph/tools/pages_preview.py --report /tmp/origin-pages-preview.json` (Playwright Chromium 설치 필요). 임시 Git snapshot에 dist를 Origin 경로에만 덮고 해시/서브경로/PWA 검증. 실제 Pages 배포 아님. 배포 설정이나 브리치 파일을 임의 변경하지 않는다.
+
+## A12-L6g 이후
+- 짧은 재개 요청에서는 AI_RESUME.md의 현재 작업·검증 SHA부터 확인. 필요할 때만 REWORK_HANDOFF.md의 해당 배치와 MODULARIZATION_PLAN.md의 세부 근거를 조회. 컨텍스트 절감은 검수 생략을 정당화하지 않는다.
+- A13 의도적 품질 변경은 A12의 exact reconstruction/픽셀 동등성 테스트와 구별한다. 기존 검증 SHA 및 검사 보존, 승인된 변경만 새 회귀 기대값에 반영. 실제 공개 TS 배포와 소스 호환 배포를 구분한다.
