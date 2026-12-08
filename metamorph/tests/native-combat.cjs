@@ -7,11 +7,11 @@ function createQA(html){
  const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].filter(m=>m[1].trim());
  if(scripts.length!==1)throw Error('unexpected script count');
  let code=scripts[0][1].replace("menu();loadoutDesc();bindSfx();bindImpactMotion();","");
- if(html.includes('<script src="./core/math.js"></script>')){
+ for(const asset of ['ui/joystick.js','core/math.js'])if(html.includes('<script src="./'+asset+'"></script>')){
   const fs=process.getBuiltinModule('node:fs'),path=process.getBuiltinModule('node:path');
   const roots=[path.join(process.cwd(),'metamorph'),process.cwd(),path.resolve(path.dirname(process.argv[1]||'.'),'..')];
-  const file=roots.map(root=>path.join(root,'core/math.js')).find(file=>fs.existsSync(file));
-  if(!file)throw Error('L2 math module not found; run from repository root');
+  const file=roots.map(root=>path.join(root,asset)).find(file=>fs.existsSync(file));
+  if(!file)throw Error('Origin module not found: '+asset+'; run from repository root');
   code=fs.readFileSync(file,'utf8')+'\n'+code;
  }
  return new Function(...Object.keys(env),code+"\n"+engine.toString()+"\nreturn engine();")(...Object.values(env));
