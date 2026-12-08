@@ -27,6 +27,7 @@ jobs:
           python breach/tools/dev.py self-test
           python breach/tools/dev_plan.py self-test
           python breach/tools/hero_index.py self-test
+          python breach/tools/work_session.py self-test
           python breach/tools/dev_plan.py plan --base 18ebf3f4f4482b9b2b970a1891f07c48a9e73852 --focus motion
           python breach/tools/dev.py status
           python breach/tools/dev.py locate b168LiftReach
@@ -46,10 +47,16 @@ jobs:
           python breach/tools/hero_index.py hero 스위치백 --index /tmp/breach-hero-index.json --group motion
           python breach/tools/hero_index.py hero relaya --index /tmp/breach-hero-index.json --group ai
           python breach/tools/hero_index.py hero 65 --index /tmp/breach-hero-index.json --group combat
+          python breach/tools/work_session.py hero-plan --index /tmp/breach-hero-index.json --hero 스위치백 --hero 65 --focus all
       - name: Full existing regression via compact runner
         run: |
           python breach/tools/dev.py verify --profile full --out /tmp/breach-full
           python breach/tools/dev_plan.py report /tmp/breach-full/summary.json
+      - name: Generate and resume a compact handoff
+        run: |
+          python breach/tools/work_session.py snapshot --base 18ebf3f4f4482b9b2b970a1891f07c48a9e73852 --task 'Automation candidate CI' --change 'Helper verification and source lookup' --blocker 'No manual quality or release approval' --next 'Review evidence before integration' --evidence /tmp/breach-full/summary.json --out /tmp/breach-handoff.json
+          python breach/tools/work_session.py resume /tmp/breach-handoff.json
+          python -c 'import json; d=json.load(open("/tmp/breach-handoff.json")); assert d["quality_approval"]=="not assigned"; assert d["evidence"][0]["status"]=="PROFILE PASSED (recorded)"; assert d["evidence"][0]["same_clean_head_and_html"], d'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,4 +65,5 @@ jobs:
             /tmp/breach-syntax/
             /tmp/breach-full/
             /tmp/breach-hero-index.json
+            /tmp/breach-handoff.json
           if-no-files-found: ignore
