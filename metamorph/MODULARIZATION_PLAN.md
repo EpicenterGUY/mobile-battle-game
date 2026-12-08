@@ -113,3 +113,8 @@
 - L6c 4e39b235cbd12fd98e016cec7e6348ab99544500 CI 48090254905 전체 성공: 1,601 입력 기하 조건, 기존 1,692 계산 조건, 모의 전투 입력 및 실제 dist Chromium/PWA. lock artifact 생성; 소스 lock 미확정.
 - origin/a12-l6d-hud-candidate: ui/hud-math.ts의 경기 시간, HP 바, 쿨다운 비율/숫자, 연구소 DPS 5개 순수 표시 함수를 Vite IIFE 빌드해 dist/ui/hud.js에 실제 연결. 원본 JS/HTML/전투 수치와 캐릭터 고유 표시 보존. 정확한 문자열 경계 및 나머지 자산 동등성 검사. 신규 4,658조건과 기존 검사 유지. CI 대기.
 - 다음: HUD CI 후 의존성 잠금 확정 및 실제 컨텍스트/성능 측정, main 통합 충돌 검토. 전체 엔진 TS 전환 미완료. 물리 멀티터치/FPS/Codex 실측 미완료. 공개 main 미변경.
+
+## L6e 재현성 및 소스 조회 측정 후보
+- L6d 23c065c3a002742c9fcea1deb58a6c25abe5f1a2 CI 48101824712 전체 통과: TS HUD 4,658 + 입력 1,601 + 공통 1,692조건(합 7,951), dist Chromium/PWA 성공. Node v22.23.5/npm 10.9.9, 런타임 자산 23개 동일 + 3개 컴파일 적용, 빌드 런타임 자산 2,170,698바이트.
+- origin/a12-l6e-repro-candidate: L6d CI artifact 16187771726에서 실제 package-lock.json 확보(44 패키지 항목, 루트 포함), Git blob 7b02222b54aaea0447815e763cff2bd47d90785f 원본 일치 확인 후 c0af606d9b394cfc66c291e5aa6a0329e93cad0f 커밋. SHA256 44b7e1e8cd0186c140793c8851a7d529d6f55b57b5dec481414e92a200139a71. CI에서 동일 Node 버전, npm ci, lock 체크 및 동일 설치 두 번의 clean build dist 전체 파일 SHA256 비교. 재현성 검사 CI 대기.
+- context_probe.py 5개 대표 함수에 대해 통합 검색 출력 + 실제 대상 JS 파일 전체의 문자 수를 원본 HTML 전체 읽기와 비교. 현재 파일 크기 직접 확인: math 971, combat-input 8,052, HUD 10,179, battlefield-art 36,172, 인라인 shotVisual의 HTML 619,591자. 원본 1,249,377자. 이 비교는 위치 조회/파일 읽기 비용이지 동일 작업 완료나 토큰/한도 실측이 아니다. 실제 FPS·Codex 소모 미측정. 공개 main 변경 없음. 최신 main 06f7d712c91b71c8a76e376d82822aa406aa4263 확인, 통합 충돌 검토 필요.
