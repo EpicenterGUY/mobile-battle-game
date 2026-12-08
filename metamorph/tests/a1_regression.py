@@ -134,6 +134,15 @@ def static():
         marker = f"// L5E: skill FX section {i} in render/skill-fx.js\n"
         check(html.count(marker) == 1, "L5e FX marker")
         restored = restored.replace(marker, skill_fx.split(f"// L5E BEGIN {i}\n", 1)[1].split(f"// L5E END {i}\n", 1)[0])
+    for file, marker, section in (
+        ("render/aim-preview.js", "// L5F: skill aim and cast preview in render/aim-preview.js\n", "AIM"),
+        ("render/projectile-art.js", "// L5F: projectile visual rendering in render/projectile-art.js\n", "PROJECTILE"),
+    ):
+        tag = f'<script src="./{file}"></script>\n'
+        check(html.count(tag) == 1 and html.count(marker) == 1, f"L5f load {file}")
+        source = (ROOT / file).read_text()
+        restored = restored.replace(tag, "").replace(marker, source.split(f"// L5F BEGIN {section}\n", 1)[1].split(f"// L5F END {section}\n", 1)[0])
+        subprocess.run(["node", "--check", str(ROOT / file)], check=True)
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
@@ -141,6 +150,7 @@ def static():
     check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw and "'data/equipment.js'" in sw and "'render/weapon-art.js'" in sw and "'render/weapon-rig.js'" in sw and "'render/character-body.js'" in sw, "offline CSS/math/input/HUD/roster/mutations/equipment/weapon art/rig/body precache")
     check("'render/motion-clips.js'" in sw and "'render/combat-fx.js'" in sw, "L5d precache")
     check("'render/mutation-clips.js'" in sw and "'render/skill-fx.js'" in sw, "L5e precache")
+    check("'render/aim-preview.js'" in sw and "'render/projectile-art.js'" in sw, "L5f precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -266,7 +276,21 @@ def browser():
                             fxProfiles:SKILL_FX_PROFILES, skillIdCount:Object.keys(SKILL_BY_ID).length,
                             identities:OPERATIVE_IDENTITIES, hair:HAIR_STYLES, body:READABLE_OPERATIVES
                         })""")
-                        results.append((title, select, lab, qa, hud, roster))
+                        aim_samples = page.evaluate("""() => {
+                            const out=[];
+                            for(const ch of [2,6,7]){
+                                const p={...me,x:75,y:80,char:ch,weapon:ARMAMENTS[ch].family,mut:[],hist:[],heat:80,shadowAnchor:null,teamId:null,facing:0};
+                                const at={x:78,y:82};
+                                for(let k=0;k<4;k++){
+                                    if(ch!==2&&k!==3)continue;
+                                    out.push([ch,k,-1,previewGeometry(p,k,at)]);
+                                }
+                                if(ch===6||ch===7){p.mut[3]=0;out.push([ch,3,0,previewGeometry(p,3,at)]);}
+                            }
+                            return out;
+                        }""")
+                        check(len(aim_samples) == 8, "aim preview samples")
+                        results.append((title, select, lab, qa, hud, roster, aim_samples))
                         # Additional deterministic weapon/rig sample hashes from actual Canvas.
                         # Run before launch in a separate page for a fixed visual clock.
                         artpage = context.new_page()
@@ -306,11 +330,38 @@ def browser():
                             return out;
                         }""")
                         check(len(fx_samples) >= 1160, "all base and mutation FX sampled")
+                        projectile_samples = artpage.evaluate("""() => {
+                            const canvas=document.createElement('canvas');canvas.width=canvas.height=96;
+                            const g=canvas.getContext('2d'),out=[],prior=renderAlpha;
+                            const styles=['arrow','bullet','sniper','orb','rune'];
+                            try{
+                                for(let ch=0;ch<40;ch++)for(const quality of ['low','standard','high']){
+                                    const style=styles[ch%styles.length],col=C[ch].color,hot=fxTheme(ch)[1];
+                                    g.clearRect(0,0,96,96);g.save();g.translate(48,48);
+                                    flightDetail(g,ch,style,col,hot,22,.2,ch%2===0,quality,ch%3);g.restore();
+                                    let a=2166136261,b=0;for(const byte of g.getImageData(0,0,96,96).data){a=Math.imul(a^byte,16777619);b=(b+byte)>>>0}
+                                    out.push([ch,quality,a>>>0,b]);
+                                }
+                                for(const angle of [0,.8,2.5,-1.4])for(const alpha of [0,.5,1])for(const style of styles){
+                                    renderAlpha=alpha;const ux=Math.cos(angle),uy=Math.sin(angle);
+                                    const m={x:ux-uy*.3,y:uy+ux*.3,sx:0,sy:0,ux,uy,advance:1};
+                                    for(const mode of ['projectile','straightArrow','cassianStraight','physicalBasic','cassianClose','ray']){
+                                        const s={muzzle:m,style,visualChar:12,x:ux*4,y:uy*4,prevX:ux*2,prevY:uy*2,tx:ux*9,ty:uy*9,t:.11,life:.4};
+                                        if(mode!=='ray')s[mode]=true;
+                                        const before=JSON.stringify(s),v=shotVisual(s);
+                                        if(!v||![v.x,v.y,v.angle,v.travel,v.fade].every(Number.isFinite)||JSON.stringify(s)!==before)throw Error('invalid or mutated shot visual');
+                                        out.push([angle,alpha,style,mode,v]);
+                                    }
+                                }
+                            }finally{renderAlpha=prior}
+                            return out;
+                        }""")
+                        check(len(projectile_samples) == 480, "projectile visual samples")
                         artpage.close()
-                        results[-1] = (*results[-1], weapon_samples, fx_samples)
+                        results[-1] = (*results[-1], weapon_samples, fx_samples, projectile_samples)
                         context.close()
                     check(results[0] == results[1], f"{label} computed styles, HUD or QA roster mismatch")
-                    print(f"{label}: computed styles, lobby, training, input/HUD smoke, {results[0][3]['count']} poses and {len(results[0][-1])} FX pixel samples per build PASS")
+                    print(f"{label}: computed styles, lobby, training, input/HUD smoke, {results[0][3]['count']} poses and {len(results[0][-2])} FX pixel and {len(results[0][-1])} projectile samples per build PASS")
                 context = chromium.new_context()
                 page = context.new_page()
                 page.goto(f"{url}/candidate/index.html", wait_until="load")
@@ -327,7 +378,7 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-art.js',location.href).href))"""), "weapon art not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-rig.js',location.href).href))"""), "weapon rig not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/character-body.js',location.href).href))"""), "character body not cached")
-                for file in ("render/motion-clips.js", "render/combat-fx.js", "render/mutation-clips.js", "render/skill-fx.js"):
+                for file in ("render/motion-clips.js", "render/combat-fx.js", "render/mutation-clips.js", "render/skill-fx.js", "render/aim-preview.js", "render/projectile-art.js"):
                     check(page.evaluate("async file => !!(await caches.match(new URL(file,location.href).href))", file), f"{file} not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
