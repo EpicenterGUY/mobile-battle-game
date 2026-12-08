@@ -118,3 +118,7 @@
 - L6d 23c065c3a002742c9fcea1deb58a6c25abe5f1a2 CI 48101824712 전체 통과: TS HUD 4,658 + 입력 1,601 + 공통 1,692조건(합 7,951), dist Chromium/PWA 성공. Node v22.23.5/npm 10.9.9, 런타임 자산 23개 동일 + 3개 컴파일 적용, 빌드 런타임 자산 2,170,698바이트.
 - origin/a12-l6e-repro-candidate: L6d CI artifact 16187771726에서 실제 package-lock.json 확보(44 패키지 항목, 루트 포함), Git blob 7b02222b54aaea0447815e763cff2bd47d90785f 원본 일치 확인 후 c0af606d9b394cfc66c291e5aa6a0329e93cad0f 커밋. SHA256 44b7e1e8cd0186c140793c8851a7d529d6f55b57b5dec481414e92a200139a71. CI에서 동일 Node 버전, npm ci, lock 체크 및 동일 설치 두 번의 clean build dist 전체 파일 SHA256 비교. 재현성 검사 CI 대기.
 - context_probe.py 5개 대표 함수에 대해 통합 검색 출력 + 실제 대상 JS 파일 전체의 문자 수를 원본 HTML 전체 읽기와 비교. 현재 파일 크기 직접 확인: math 971, combat-input 8,052, HUD 10,179, battlefield-art 36,172, 인라인 shotVisual의 HTML 619,591자. 원본 1,249,377자. 이 비교는 위치 조회/파일 읽기 비용이지 동일 작업 완료나 토큰/한도 실측이 아니다. 실제 FPS·Codex 소모 미측정. 공개 main 변경 없음. 최신 main 06f7d712c91b71c8a76e376d82822aa406aa4263 확인, 통합 충돌 검토 필요.
+
+## L6e 공개판 통합 리허설
+- 재현성 CI 48106780757 전체 성공. 최신 main 2ca9866e6963cb1f83583495f1ad121e6c8349e6과 경량화 후보 a706639121b84d1c495b326c5b36fd1adf35bfd6의 공통 조상 18ebf3f4f4482b9b2b970a1891f07c48a9e73852. main 변경 103개 경로, 후보 66개 경로, 교집합 0. 후보는 metamorph/ 및 Origin CI만 변경.
+- main 기반 별도 origin/a12-l6e-integration 생성 후 PR #96에서 검증된 후보 병합(기준 A12의 git show 테스트용 조상 보존). 병합 63e70b761d18d82c9be3103db0acf7f29170259c, main 대비 변경 66개 경로, 범위 밖 파일 0. 공개 main 미병합. 통합 브랜치 CI를 다시 통과해야 공개 반영 검토 가능. Pages에서 실제 TS dist 배포 여부 별도 검토(현재 소스 호환 경로와 빌드 결과는 구별). 실기 FPS·Codex 한도 미측정.
