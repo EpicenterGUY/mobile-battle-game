@@ -1,0 +1,48 @@
+name: Breach development helper candidate
+on:
+  push:
+    branches: [breach-dev-automation-b297]
+    paths:
+      - 'breach/tools/**'
+      - '.github/workflows/breach-dev-helper.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  helper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bounded lookup and syntax profile
+        run: |
+          python breach/tools/dev.py self-test
+          python breach/tools/dev.py status
+          python breach/tools/dev.py locate b168LiftReach
+          python breach/tools/dev.py verify --profile syntax --out /tmp/breach-syntax
+      - name: Install browser and validators
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0 jsonschema==4.25.1
+          python -m playwright install --with-deps chromium
+          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          if [ ! -e /usr/bin/chromium ]; then
+            sudo ln -s "$browser" /usr/bin/chromium
+          fi
+      - name: Full existing regression via compact runner
+        run: python breach/tools/dev.py verify --profile full --out /tmp/breach-full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breach-dev-helper-evidence
+          path: |
+            /tmp/breach-syntax/
+            /tmp/breach-full/
+          if-no-files-found: ignore
