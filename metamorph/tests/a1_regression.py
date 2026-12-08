@@ -84,11 +84,18 @@ def static():
     epart = equipment.split("// L4C BEGIN EQUIPMENT\n", 1)[1].split("// L4C END EQUIPMENT\n", 1)[0]
     restored = restored.replace(etag, "").replace(emark, epart)
     subprocess.run(["node", "--check", str(ROOT / "data/equipment.js")], check=True)
+    weapon_art = (ROOT / "render/weapon-art.js").read_text()
+    watag = '<script src="./render/weapon-art.js"></script>\n'
+    wamark = '// L5: weapon art in render/weapon-art.js\n'
+    check(html.count(watag) == 1 and html.count(wamark) == 1, "weapon art load")
+    wapart = weapon_art.split("// L5 BEGIN WEAPON ART\n", 1)[1].split("// L5 END WEAPON ART\n", 1)[0]
+    restored = restored.replace(watag, "").replace(wamark, wapart)
+    subprocess.run(["node", "--check", str(ROOT / "render/weapon-art.js")], check=True)
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
-    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw and "'data/equipment.js'" in sw, "offline CSS/math/input/HUD/roster/mutations/equipment precache")
+    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw and "'data/equipment.js'" in sw and "'render/weapon-art.js'" in sw, "offline CSS/math/input/HUD/roster/mutations/equipment/weapon art precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -211,6 +218,27 @@ def browser():
                             clips:SKILL_CLIPS, mutationClips:MUTATION_CLIPS
                         })""")
                         results.append((title, select, lab, qa, hud, roster))
+                        # Additional deterministic weapon/rig sample hashes from actual Canvas.
+                        # Run before launch in a separate page for a fixed visual clock.
+                        artpage = context.new_page()
+                        artpage.goto(f"{url}/{variant}/index.html?artqa=1", wait_until="load")
+                        weapon_samples = artpage.evaluate("""() => {
+                            const api=window.metamorphArtQA, canvas=document.createElement('canvas');
+                            canvas.width=canvas.height=192;
+                            const g=canvas.getContext('2d'), out=[];
+                            const hash=bytes=>{let a=2166136261,b=0;for(let i=0;i<bytes.length;i++){a=Math.imul(a^bytes[i],16777619);b=(b+bytes[i])>>>0}return [a>>>0,b]};
+                            for(let char=0;char<api.names().length;char++){
+                                for(const ang of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
+                                    for(const [slot,phase,age] of [[-1,'idle',0],[-1,'basicWindup',.4],[-1,'basicRelease',.25],[0,'windup',.6],[3,'release',.35]]){
+                                        const q=api.sample(g,char,ang,slot,-1,phase,age,19);
+                                        out.push([char,ang,slot,phase,hash(g.getImageData(0,0,192,192).data),q.tip,q.rig.main,q.rig.off]);
+                                    }
+                                }
+                            }
+                            return out;
+                        }""")
+                        artpage.close()
+                        results[-1] = (*results[-1], weapon_samples)
                         context.close()
                     check(results[0] == results[1], f"{label} computed styles, HUD or QA roster mismatch")
                     print(f"{label}: computed styles, lobby, training, input/HUD smoke, {results[0][3]['count']} poses per build PASS")
@@ -227,6 +255,7 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('data/roster.js',location.href).href))"""), "roster not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('data/mutations.js',location.href).href))"""), "mutations not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('data/equipment.js',location.href).href))"""), "equipment not cached")
+                check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-art.js',location.href).href))"""), "weapon art not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
                 page.reload(wait_until="load")
