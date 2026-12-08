@@ -22,7 +22,10 @@ def profile():
 
 INIT = """({seed,deny,keys})=>{
  const store=window.localStorage, get=Storage.prototype.getItem, set=Storage.prototype.setItem;
- for(const [k,v] of Object.entries(seed))set.call(store,k,v);
+ if(!sessionStorage.getItem('__storage_probe_seeded')){
+  for(const [k,v] of Object.entries(seed))set.call(store,k,v);
+  sessionStorage.setItem('__storage_probe_seeded','1');
+ }
  const trace=[];
  window.__storageProbe={trace,snapshot:()=>Object.fromEntries(keys.map(k=>[k,get.call(store,k)]))};
  Storage.prototype.getItem=function(k){trace.push(['read',k]);return get.call(this,k);};
@@ -80,10 +83,13 @@ def collect(browser, root):
                     assert writes["saved"] is False and writes["raw"]=={k:seed.get(k) for k in KEYS},(name,writes)
                 else:
                     assert writes["saved"] is True,(name,writes)
-                    page.reload()
-                    # Init script reseeds fixture on reload, so compare initial and written raw
-                    # bytes here; actual persistent same-origin upgrade is a separate release gate.
-                rows.append(dict(name=name,before=before,writes=writes,trace=trace))
+                page.reload()
+                page.wait_for_function("typeof restoreLobby==='function' && typeof $('labSave').onclick==='function'")
+                after=page.evaluate(READ)
+                raw=page.evaluate("__storageProbe.snapshot()")
+                assert raw==writes["raw"],(name,raw,writes)
+                assert not errors,(name,errors)
+                rows.append(dict(name=name,before=before,writes=writes,trace=trace,after=after,raw=raw))
     return rows
 
 def offline(browser):
