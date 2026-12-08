@@ -1,7 +1,7 @@
-name: Origin A12-L6a Vite candidate
+name: Origin A12-L6b TypeScript candidate
 on:
   push:
-    branches: ['origin/a12-l6a-vite-candidate']
+    branches: ['origin/a12-l6b-ts-candidate']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
@@ -39,7 +39,7 @@ jobs:
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python metamorph/tests/a1_regression.py
-      - name: Vite compatibility build (exact assets)
+      - name: Vite TypeScript math build and deterministic audit
         working-directory: metamorph
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
@@ -49,6 +49,6 @@ jobs:
         run: python metamorph/tests/a1_regression.py --candidate-dir metamorph/dist
       - uses: actions/upload-artifact@v4
         with:
-          name: origin-l6a-lock
+          name: origin-l6b-lock
           path: metamorph/package-lock.json
           if-no-files-found: error
