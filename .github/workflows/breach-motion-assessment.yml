@@ -25,7 +25,6 @@ jobs:
         run: |
           python breach/tools/motion_assess.py --self-test
           python breach/tools/motion_review_queue.py --self-test
-          python breach/tests/browser_motion_grip.py --self-test
       - name: Browser setup
         run: |
           python -m pip install playwright==1.56.0 pillow==11.3.0
@@ -40,7 +39,9 @@ jobs:
       - name: Compact review queue from actual roster report
         run: python breach/tools/motion_review_queue.py /tmp/breach-motion-assessment.json > /tmp/breach-motion-queue.json
       - name: Full roster support-hand contact screen
-        run: python breach/tests/browser_motion_grip.py --out /tmp/breach-grip-screen.json
+        run: |
+          python breach/tests/browser_motion_grip.py --self-test
+          python breach/tests/browser_motion_grip.py --out /tmp/breach-grip-screen.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
