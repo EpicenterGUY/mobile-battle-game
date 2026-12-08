@@ -113,10 +113,10 @@ COMBAT = """({prepare,heroes,capture,current})=>{
       fields:heroFields.map(f=>[f.type,f.x,f.y,f.r,f.next]),
       projectiles:shots.map(s=>[s.x,s.y,s.vx,s.vy,s.life])};
      timeline.push(row);
-     if(capture&&['q','e'].includes(action)){
+     if(capture&&(['q','e'].includes(action)||id==='updraft'&&action==='shift')){
       if(side<0){me=b;try{images.push(snapshot());}finally{me=a;}}
       else images.push(snapshot());
-     }else render(1,0);
+     }else if(frame===0||frame===28||frame===76)render(1,0);
     }
     const expect=id==='meridian'&&action==='q'?'b291DeckImpact':
       id==='updraft'&&action==='q'?'b252WindUlt':
