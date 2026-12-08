@@ -289,7 +289,7 @@ def live_input(browser, out, roster=tuple(zip((63,64,65,27,28,29),HEROES,strict=
                         page.screenshot(path=out/f'input-{width}-{name}.png')
                     assert not errors,(width,name,errors)
                     page.close()
-            print(f'Live input {width}×{height}: six roster selections, basic, SHIFT, E and Q',flush=True)
+            print(f'Live input {width}×{height}: {len(roster)} roster selections, basic, SHIFT, E and Q',flush=True)
 
 
 def main():

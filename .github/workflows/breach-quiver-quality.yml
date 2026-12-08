@@ -1,0 +1,112 @@
+name: Breach Quiver quality baseline
+on:
+  push:
+    branches: [breach-quiver-quality-b300]
+    paths:
+      - 'breach/tests/browser_quiver_quality.py'
+      - '.github/workflows/breach-quiver-quality.yml'
+      - 'breach/index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser and existing QA dependencies
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0
+          python -m playwright install --with-deps chromium
+          executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
+      - name: Capture original and candidate poses and combat
+        run: |
+          git worktree add --detach /tmp/quiver-reference 1811d2ab3b78d933cbd2f31d7e760cc773868ad2
+          (cd /tmp/quiver-reference && python breach/tests/browser_quiver_quality.py --out /tmp/quiver-quality/before)
+          python breach/tests/browser_quiver_quality.py --out /tmp/quiver-quality/after
+      - name: Verify unchanged combat, isolated grounded carry and changed skill art
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('/tmp/quiver-quality')
+          a,b=root/'before',root/'after'
+          old,new=[json.loads((p/'baseline.json').read_text()) for p in (a,b)]
+          assert old==new, 'controlled combat or pose coverage changed'
+          files={p.name for p in a.glob('*.png')}
+          assert files=={p.name for p in b.glob('*.png')}
+          changed=sorted(n for n in files if (a/n).read_bytes()!=(b/n).read_bytes())
+          assert changed, 'no changed rendered images'
+          # The candidate now includes a Quiver-only grounded carry adjustment.
+          # Retain the strict byte-identical controls for other heroes and air poses.
+          pose_changed=[n for n in changed if '-pose-' in n]
+          allowed={f'quiver-pose-{form}-1-{deg}.png' for form in (0,1) for deg in (0,180)}
+          unexpected=set(pose_changed)-allowed
+          assert not unexpected, f'unexpected pose changes: {sorted(unexpected)}'
+          for form in (0,1):
+              assert any(n.startswith(f'quiver-pose-{form}-1-') for n in pose_changed), f'no grounded carry change for form {form}'
+          assert any('-q-' in n for n in changed), 'ultimate art unchanged'
+          assert any('-e-' in n for n in changed), 'special shot art unchanged'
+          print('MATCH combat and pose cases; changed frames:', len(changed))
+          (root/'comparison.json').write_text(json.dumps({'changed_frames':changed,'combat_cases':len(new['combat']),'pose_cases':sum(map(len,new['pose_cases'].values())),'changed_pose_frames':pose_changed,'unchanged_pose_frames':sum(map(len,new['pose_cases'].values()))-len(pose_changed)}))
+          PY
+      - name: Assemble labeled side-by-side review sheets
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, re
+          from collections import defaultdict
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          root=Path('/tmp/quiver-quality')
+          before,after=root/'before',root/'after'
+          if not before.is_dir() or not after.is_dir():
+              print('Both capture directories are required; no review sheet generated')
+              raise SystemExit(0)
+          out=root/'review'
+          out.mkdir(exist_ok=True)
+          groups=defaultdict(list)
+          for path in sorted(before.glob('*.png')):
+              if not (after/path.name).is_file():
+                  continue
+              name=path.name
+              group=name.split('-pose-')[0]+'-pose' if '-pose-' in name else name.rsplit('-',1)[0]
+              groups[group].append(name)
+          manifest=[]
+          for group,names in sorted(groups.items()):
+              for offset in range(0,len(names),8):
+                  batch=names[offset:offset+8]
+                  w,h=360,240
+                  canvas=Image.new('RGB',(2*w,len(batch)*(h+40)+42),'#111c29')
+                  draw=ImageDraw.Draw(canvas)
+                  draw.text((12,12),'BEFORE',fill='white')
+                  draw.text((w+12,12),'CANDIDATE',fill='white')
+                  for i,name in enumerate(batch):
+                      y=42+i*(h+40)
+                      changed=(before/name).read_bytes()!=(after/name).read_bytes()
+                      draw.text((12,y),name[:76],fill='white')
+                      draw.text((w+12,y),'changed' if changed else 'identical PNG',fill='#8ee0bf' if changed else '#a6b4c4')
+                      for col,folder in enumerate((before,after)):
+                          with Image.open(folder/name) as source:
+                              img=source.convert('RGB')
+                              img.thumbnail((w-12,h),Image.Resampling.LANCZOS)
+                              canvas.paste(img,(col*w+(w-img.width)//2,y+22+(h-img.height)//2))
+                  target=f'{group}-{offset//8+1:02}.png'
+                  canvas.save(out/target)
+                  manifest.append({'sheet':target,'frames':batch})
+          (out/'manifest.json').write_text(json.dumps({'sheets':manifest,'limits':'Byte changes are not aesthetic ratings; images are scaled for review. Inspect original PNGs for details.'},indent=2))
+          print('Review sheets:',len(manifest),'paired frames:',sum(len(x['frames']) for x in manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quiver-quality-baseline
+          path: /tmp/quiver-quality
+          if-no-files-found: warn
