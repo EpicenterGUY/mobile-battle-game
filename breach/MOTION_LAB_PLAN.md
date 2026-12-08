@@ -1,6 +1,6 @@
 # 모션 비교 연구소 설계 · B295
 
-향후 진입점은 `motion-lab.html`이다. 이번 배치의 동작 비교는 [Chromium 검사](./tests/check_hero_standard.py)의 실제 게임 캔버스로 생성한다. 게임 화면에 디버그 코드가 필요하지 않은 독립 도구부터 검증한다.
+[B298 모션 비교 연구소](./motion-lab.html)는 사전 시나리오를 두 iframe의 실제 `physics`·`drawActor`로 재생한다. `index.html?motionStudy=1`은 iframe에서만 비교 인터페이스를 열며 로비·온라인·입력 UI 초기화와 분리된다. 실제 120 Hz 스텝, 되감기와 1틱 이동, 동일 배율, 70인·포지 외골격, 이동 및 지면 가이드를 제공한다. 상세 파지·발사·피격 사건과 특수형의 실제 플레이는 후속 시나리오에서 검수한다. [PC·Fold·오프라인 검사](./tests/browser_b298_lab.py)
 
 ## 재사용하는 경계
 
