@@ -1,5 +1,5 @@
 // Controlled test-only route. No runtime mutation outside a disposable page.
-({recipient, assisted})=>{
+({recipient, assisted, expectedPlan=true})=>{
   deckMode='ascension';start();paused=true;
   elapsed=30;uid=0;actors=[];shots=[];fx=[];feed=[];mapInit();resetTactics();
   const x=6000,ground=750,upper=500;
@@ -19,6 +19,14 @@
   const boost=b163JumpBoost(a,false), enemyBoost=b163JumpBoost(enemy,false);
   const plan=b164LiftPlan(a,x,upper);
   const valid=!!plan&&b168LiftValid(a,plan);
+  // Preserve rejection of genuinely blocked routes; obstacles are inserted
+  // after the support cast so the test isolates navigation, not link targeting.
+  walls=[{x:x-20,y:585,w:40,h:40,hp:100}];
+  const wallBlocked=!b164LiftPlan(a,x,upper);
+  walls=[];
+  platforms.push({x:x-100,y:620,w:200});
+  const otherPlatformBlocked=!b164LiftPlan(a,x,upper);
+  platforms.pop();
   const trajectory=[];let minY=a.y,landed=false,launch=null,consumed=null;
   for(let i=0;i<240;i++){
     elapsed+=STEP;
@@ -29,10 +37,13 @@
     if(i>0&&a.ground){landed=true;break;}
   }
   const result={hero:HERO[a.hero].id,assisted,accepted,boost,enemyBoost,valid,
-    launch,consumed,apex:ground-minY,landing:a.y,landed,
+    launch,consumed,apex:ground-minY,landing:a.y,landed,wallBlocked,otherPlatformBlocked,
     after:b163JumpBoost(a,false),ward:a.wardBy===source.id,trajectory};
-  if(!landed||enemyBoost!==1||result.after!==1)throw Error(JSON.stringify(result));
-  if(assisted&&(!consumed||!valid||boost<=1||Math.abs(a.y-upper)>.01||!result.ward))throw Error(JSON.stringify(result));
+  // Re-enter the original valid link location without starting a new life.
+  a.x=a.px=x;a.y=a.py=ground;a.ground=true;
+  result.reenterBoost=b163JumpBoost(a,false);
+  if(!landed||enemyBoost!==1||result.after!==1||result.reenterBoost!==1||!wallBlocked||!otherPlatformBlocked)throw Error(JSON.stringify(result));
+  if(assisted&&(!consumed||valid!==expectedPlan||boost<=1||Math.abs(a.y-upper)>.01||!result.ward))throw Error(JSON.stringify(result));
   if(!assisted&&(boost!==1||consumed||valid||Math.abs(a.y-ground)>.01))throw Error(JSON.stringify(result));
   return result;
 }
