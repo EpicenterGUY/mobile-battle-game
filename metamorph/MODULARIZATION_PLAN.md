@@ -127,3 +127,8 @@
 - 기준 e87d8d265962dd37e65414e10a66e8bba77f9e95, 통합 CI 48110100495에서 정적/엔진/독립 투사체 검사 성공, Chromium 이후 진행 중. main 44e7fba10598e50000ca9a8b5928534c53653265의 이후 변경은 breach/AI_RESUME.md만 확인.
 - origin/a12-l6f-pages-preview: tools/pages_preview.py. HEAD의 추적 파일을 임시 /mobile-battle-game/ 사이트에 복사하고 dist를 metamorph/에만 덮는다. 빌드 해시 기반으로 임시 Origin SW 캐시 이름 분리(소스/원본 dist 변경 금지). 해시 비교로 변경 허용 범위 제한 및 Breach index 동일성 확인. Chromium 실제 하위 경로, 3개 컴파일 런타임 호출, Breach 형제 경로, Origin SW scope, 오프라인 재실행 및 연구소 진입 검사 추가. CI 대기. 결과 JSON만 artifact에 포함. 임시 사이트는 배포 산출물로 제공하지 않음.
 - 저장소 Pages 설정은 직접 조회할 수 없었고 알려진 pages.yml/deploy.yml은 없음. 실제 Pages 설정·공개 주소 및 배포 권한은 별도 확인 필요. root/Breach/Pages 설정·공개 main 변경 없음. 실제 FPS 및 Codex 사용량 미측정.
+
+## L6g 공개판 최종 통합 후보
+- L6f CI 48112322520 전체 성공, 임시 Pages 하위 경로에서 3개 컴파일 자산 온라인/오프라인 검증 성공. 임시 사이트 변경 5개(컴파일 3개, sw.js, probe), 범위 밖 0개. 캐시 metamorph-vA12-L6f-648de468381a0f54.
+- 최신 main da8f168c71f861ed7a4717a88e4b074616c0203c 기준 origin/a12-l6g-release-candidate 생성, PR #97 병합 4436ebd1d49e012bfc93f178336c011d4513c5d5. main 대비 67개 경로, 모두 metamorph/ 또는 Origin CI. 최신 Breach/root 변경 유지. 공개 main 미병합. 통합판 전체 CI 재검증.
+- 공개판 선택지: (1) 검증된 classic 호환 소스 그대로 main 반영(현행 Pages 유지, TS 빌드는 개발용), (2) 별도 사이트 artifact 방식으로 Origin dist만 교체(실제 Pages 설정 및 전체 사이트 배포 경로 확인 필요). 현 단계에서 Pages 설정 변경/실제 공개 배포는 하지 않음. 공개 반영 전 최신 main 재비교, 실기 FPS 및 실제 Codex 소모 측정은 별도.
