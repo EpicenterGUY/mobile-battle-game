@@ -1,7 +1,7 @@
-name: Origin A12-L5b candidate
+name: Origin A12-L5c candidate
 on:
   push:
-    branches: ['origin/a12-l5b-candidate']
+    branches: ['origin/a12-l5c-candidate']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
