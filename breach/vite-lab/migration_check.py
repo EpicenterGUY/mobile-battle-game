@@ -1,0 +1,92 @@
+"""Candidate-only installed-cache upgrade at the GitHub Pages-style subpath.
+
+The cache revision is deliberately a fixture, not a released build number.
+This checks the worker lifecycle and saved data, not the title's build UI.
+"""
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
+from threading import Thread
+import sys
+from playwright.sync_api import sync_playwright
+
+LAB=Path(__file__).resolve().parent
+sys.path.insert(0,str(LAB.parent/'tests'))
+from browser_b296 import SAVE_PROFILE, READ_SAVE
+from browser_regression import select_hero
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reference',type=Path,required=True)
+    args=parser.parse_args()
+    expected=(LAB/'.typed/input-rules.js').read_text(encoding='utf-8')
+    with TemporaryDirectory(prefix='breach-vite-upgrade-') as directory:
+        root=Path(directory)
+        parent=root/'mobile-battle-game'
+        parent.mkdir()
+        site=parent/'breach'
+        site.symlink_to(args.reference.resolve()/'breach',target_is_directory=True)
+        target=root/'candidate'
+        copytree(LAB/'dist',target)
+        worker=target/'sw.js'
+        old=worker.read_text(encoding='utf-8')
+        new=old.replace("breach-offline-v297-","breach-offline-v297-tsfixture-")
+        assert new!=old,'fixture cache revision missing'
+        worker.write_text(new,encoding='utf-8')
+        handler=partial(SimpleHTTPRequestHandler,directory=str(root))
+        with ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
+            Thread(target=server.serve_forever,daemon=True).start()
+            try:
+                url=f'http://127.0.0.1:{server.server_port}/mobile-battle-game/breach/'
+                with sync_playwright() as pw:
+                    browser=pw.chromium.launch()
+                    with browser.new_context() as context:
+                        page=context.new_page()
+                        errors=[]
+                        page.on('pageerror',lambda e:errors.append(str(e)))
+                        page.goto(url)
+                        page.wait_for_function("typeof BREACH_BUILD!=='undefined' && BREACH_BUILD==='B297' && navigator.serviceWorker.controller")
+                        old_caches=page.evaluate("async()=> (await caches.keys()).filter(k=>k.startsWith('breach-offline-'))")
+                        assert len(old_caches)==1,old_caches
+                        page.evaluate(SAVE_PROFILE)
+                        page.reload()
+                        page.wait_for_function("navigator.serviceWorker.controller")
+                        saved=page.evaluate(READ_SAVE)
+                        assert len(saved['roster'])==70 and saved['selected']=='switchback',saved
+                        assert saved['controls']==['u',77] and saved['lab']['transcend'],saved
+                        assert saved['reduced'] and not saved['sound'],saved
+                        next_site=parent/'next'
+                        next_site.symlink_to(target,target_is_directory=True)
+                        next_site.replace(site)
+                        page.evaluate("""async()=> {
+                          const r=await navigator.serviceWorker.getRegistration();
+                          await r.update();
+                        }""")
+                        page.wait_for_function("""async()=> {
+                          const r=await navigator.serviceWorker.getRegistration();
+                          if(r.waiting)r.waiting.postMessage({type:'BREACH_SKIP_WAITING'});
+                          const names=(await caches.keys()).filter(k=>k.startsWith('breach-offline-'));
+                          return navigator.serviceWorker.controller && names.length===1 && names[0].includes('tsfixture');
+                        }""")
+                        page.reload()
+                        assert page.evaluate(READ_SAVE)==saved
+                        assert page.evaluate("async()=> (await fetch('input/rules.js')).text()")==expected
+                        assert page.evaluate("async()=> (await (await caches.match(new URL('input/rules.js',location.href))).text())")==expected
+                        context.set_offline(True)
+                        response=page.reload()
+                        assert response and response.ok and response.from_service_worker
+                        assert page.evaluate(READ_SAVE)==saved
+                        assert page.evaluate("typeof physicalKey==='function' && physicalKey({code:'KeyZ'})==='z'")
+                        assert page.evaluate("async()=> (await fetch('input/rules.js')).text()")==expected
+                        select_hero(page,0)
+                        assert not errors,errors
+                        print('Subpath B297 installed-cache fixture: old cache replaced, saved profile preserved, typed input bytes online/offline and practice entry passed',flush=True)
+                    browser.close()
+            finally:
+                server.shutdown()
+
+if __name__=='__main__':
+    main()
