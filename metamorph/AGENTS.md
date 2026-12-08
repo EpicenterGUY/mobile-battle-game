@@ -15,3 +15,7 @@
 ## 캐릭터 소스 조회 (L4c 이후)
 - `node metamorph/tools/hero-source.cjs 카이른` 또는 0 기반 ID로 초기 등록 및 변질 모드와 직접 참조 위치를 먼저 조회. 결과는 파일당 8개 히트로 제한되며 간접 참조/후속 보정은 완전하지 않다. 이어서 `python metamorph/tools/source_slice.py --file data/mutations.js --find 'cairn' --limit 8`처럼 범위를 제한해 읽는다.
 - data/roster.js, data/mutations.js, data/equipment.js에서 정의를 확인하고 실제 전투 처리 및 최종 덮어쓰기를 별도로 확인한다.
+
+## L5g 이후 통합 조회
+- 모듈 위치가 불명확하면 `python metamorph/tools/source_slice.py --all --find 'function fieldAtlas(' --limit 6`부터 실행. HTML과 실제 연결된 JS/CSS만 내부 탐색하고 전체 파일 합산 최대 6개 발췌(각 240자) 및 파일별 히트 수를 출력한다. 이후 --file/--lines로 필요한 파일만 조회한다.
+- `--all --stats`는 런타임 파일별 문자 수를 확인한다. 전체 코드 출력이나 실제 토큰/한도 측정이 아니다. 전체 렌더 파일을 다시 모델에 붙이지 않는다.
