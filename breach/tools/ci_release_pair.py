@@ -31,7 +31,7 @@ def collect(head, release, pages):
 
 def read_run(repo, run):
     p = subprocess.run(["gh","run","view",str(run),"--repo",repo,"--json",
-                        "databaseId,headSha,status,conclusion,jobs,url,workflowName"],
+                        "databaseId,headSha,status,conclusion,jobs,url,workflowName,workflowDatabaseId"],
                        capture_output=True,text=True,encoding="utf-8",timeout=45,check=True)
     d=json.loads(p.stdout)
     if d.get("databaseId")!=run:
@@ -66,8 +66,8 @@ if __name__=="__main__":
     elif a.head and re.fullmatch(r"[0-9a-f]{40}",a.head) and a.release and a.pages and min(a.release,a.pages)>0 and a.release!=a.pages:
         r=read_run(a.repo,a.release)
         d=read_run(a.repo,a.pages)
-        if r.get("workflowName")!="Breach release readiness" or d.get("workflowName")!="pages build and deployment":
-            raise SystemExit("unexpected workflow identity; verify actual run IDs")
+        if r.get("workflowDatabaseId")!=445506494 or d.get("workflowDatabaseId")!=268929921:
+            raise SystemExit("unexpected workflow IDs: "+str([(x.get("workflowDatabaseId"),x.get("workflowName")) for x in (r,d)]))
         print(json.dumps(collect(a.head,r,d),ensure_ascii=False,separators=(",",":")))
     else:
         p.error("provide full SHA and distinct positive release and Pages run IDs")
