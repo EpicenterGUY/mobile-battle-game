@@ -14102,9 +14102,75 @@ function b294UltimateStudy() {
    voice:FX_CAST[id]?.[2]||FX_FAMILY[id]}))});
 }
 
+// Each motion comparison panel owns a separate engine instance and clock.
+function b298MotionStudy(){
+ const ground=750,startX=1400,frameCount=480;
+ const world=document.createElement('canvas');world.width=560;world.height=290;
+ const canvas=world.getContext('2d');
+ const roster=HERO.map((h,i)=>({id:h.id,name:h.ko,armor:i===8}));
+ let actor,config,frame;
+ function reset(options){
+  const hero=HERO.findIndex(h=>h.id===options.id);
+  if(hero<0||!['idle','forward','retreat','turn','jump'].includes(options.scenario))throw RangeError('Motion preset');
+  config={...options,side:options.side===-1?-1:1};
+  frame=0;elapsed=20;mode='practice';arena='yard';paused=true;running=false;
+  reduceMotion=!!config.low;visualDensity=reduceMotion?2:0;scale=2.6;
+  clearInput();walls=[];shots=[];fx=[];heroFields=[];platforms=[{x:0,y:ground,w:W}];
+  actor=make(hero,0,startX,true);actors=[actor];me=actor;resetIdentity(actor);
+  Object.assign(actor,{x:startX,px:startX,y:ground,py:ground,ground:true,protect:0,arrivalAt:-100,
+   walk:0,moveFace:config.side,angle:config.side===1?0:Math.PI});
+  syncFacing(actor);actor.locomotion=makeLocomotion(actor);
+  if(config.armor&&hero===8)b651Enter(actor,'forgeFrame',5.5);
+  b437rUpdate(actor,STEP);
+ }
+ function seek(next){
+  if(!Number.isInteger(next)||next<0||next>frameCount)throw RangeError('Motion frame');
+  if(next<frame)reset(config);
+  while(frame<next){
+   const reverse=config.scenario==='turn'&&frame>=240;
+   const facing=config.side*(reverse?-1:1);
+   actor.angle=facing===1?0:Math.PI;syncFacing(actor);
+   const drive=config.scenario==='idle'?0:config.side*(config.scenario==='retreat'||reverse?-1:1);
+   const form=b651Motion(actor);
+   const input=config.fixed?drive*220/(b66m1Speed(HERO[actor.hero],form)*form.speed):drive;
+   elapsed+=STEP;
+   physics(actor,STEP,input,config.scenario==='jump'&&frame===100,false);
+   b651Update(actor,STEP);b437rUpdate(actor,STEP);frame++;
+  }
+  return {frame,x:actor.x-startX,y:ground-actor.y,vx:actor.vx,ground:actor.ground,facing:actor.face,
+   armor:b653Frame(actor)};
+ }
+ function paint(guides){
+  const originalContext=ctx,drawLeg=drawSilhouetteLeg,legs=[];
+  if(guides)drawSilhouetteLeg=function(a,x,y,k,p,c,far){
+   if(a===actor)legs.push({x:x+a.x,y:y+a.y,kx:k.x+a.x,ky:k.y+a.y,fx:p.x+a.x,fy:p.boot.soleY+a.y,far});
+   return drawLeg.apply(this,arguments);
+  };
+  ctx=canvas;canvas.save();
+  try{
+   const dx=world.width*.5-actor.x*scale,dy=world.height*.82-ground*scale;
+   canvas.fillStyle='#14222d';canvas.fillRect(0,0,world.width,world.height);
+   canvas.translate(dx,dy);canvas.scale(scale,scale);
+   const span=world.width*.5/scale,first=Math.floor((actor.x-span)/20)*20;
+   for(let x=first;x<actor.x+span;x+=20)line(x,ground-100,x,ground+20,'#293f50',.34);
+   line(first,ground,actor.x+span,ground,'#7295a3',.65);
+   drawActor(actor,1);
+   for(const leg of legs){
+    const {x,y,kx,ky,fx,fy,far}=leg,c=far?'#ffbc8d':'#97f2dc';
+    line(x,y,kx,ky,c,.6);line(kx,ky,fx,fy,c,.6);
+    circle(fx,fy,1.5,c);
+   }
+  }finally{canvas.restore();ctx=originalContext;drawSilhouetteLeg=drawLeg;}
+  return world;
+ }
+ return Object.freeze({roster,frameCount,reset,seek,paint});
+}
+
 // B146: bind title first; unrelated setup failures must not strand the player.
 if(window!==parent&&new URLSearchParams(location.search).get('ultimateStudy')==='1'){
  window.ultimateStudy=b294UltimateStudy();
+}else if(window!==parent&&new URLSearchParams(location.search).get('motionStudy')==='1'){
+ window.motionStudy=b298MotionStudy();
 }else{
 btSetup();for(const [label,fn] of [['조작',setupControls],['연구소',setupLab],['업데이트',setupPWA],['음향',syncSound],['전장',mapInit],['로비 복원',restoreLobby],['온라인',setupOnline],['훈련',b83Setup]])b146Try(label,fn);requestAnimationFrame(frame);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',b131Setup,{once:true});else b131Setup();
