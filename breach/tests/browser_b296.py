@@ -118,7 +118,7 @@ def collect(browser, root):
 
 
 def upgrade(browser, reference, *, previous=("B294", "breach-offline-v295-b294"),
-            target=("B296", "breach-offline-v296-b296"), resources=(MODULE,)):
+            target=("B296", "breach-offline-v296-b296"), resources=(MODULE,), offline_switch=None):
     before_build = previous[0]
     after_build, after_cache = target
     with TemporaryDirectory(prefix="breach-upgrade-") as directory:
@@ -160,6 +160,8 @@ def upgrade(browser, reference, *, previous=("B294", "breach-offline-v295-b294")
             assert page.evaluate(READ_SAVE) == saved
             assert page.evaluate("typeof drawExternalFollowArt") == "function"
 
+            if offline_switch is not None:
+                offline_switch()
             context.set_offline(True)
             page.reload()
             assert page.evaluate("build => BREACH_BUILD===build && typeof drawExternalFollowArt==='function'", after_build)
