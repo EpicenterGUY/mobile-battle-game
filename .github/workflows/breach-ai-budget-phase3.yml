@@ -4,6 +4,7 @@ on:
     branches: [breach-ai-budget-phase3]
     paths:
       - 'breach/tools/failure_digest.py'
+      - 'breach/tools/symbol_nav.py'
       - '.github/workflows/breach-ai-budget-phase3.yml'
   workflow_dispatch:
 permissions:
@@ -23,6 +24,11 @@ jobs:
         run: |
           python breach/tools/evidence_digest.py --self-test
           python breach/tools/failure_digest.py --self-test
+      - name: Symbol navigation checks
+        run: |
+          python breach/tools/symbol_nav.py --self-test
+          python breach/tools/symbol_nav.py --symbol b168KeepRelay --symbol b168UpperGoal --symbol b168LiftReach --limit 8 > /tmp/breach-symbols.json
+          python -c 'import json; d=json.load(open("/tmp/breach-symbols.json")); assert all(s["groups"]["definition_or_assignment"]["total"]>0 and s["groups"]["call_like"]["total"]>0 for s in d["symbols"]); print(json.dumps({s["name"]:{k:v["total"] for k,v in s["groups"].items()} for s in d["symbols"]}))'
       - name: Bounded excerpt benchmark
         run: |
           python -c 'import pathlib,json; p=pathlib.Path("/tmp/breach-failure-demo"); p.mkdir(); (p/"test.log").write_text("ordinary diagnostic output\n"*2000+"Traceback\nAssertionError: sample failure\n"); (p/"summary.json").write_text(json.dumps(dict(head="fixture",dirty=False,profile="full",passed=False,expected_steps=["test"],steps=[dict(name="test",exit=1,log="test.log")])))'
