@@ -135,7 +135,7 @@ def browser():
                 context = chromium.new_context()
                 page = context.new_page()
                 page.goto(f"{url}/candidate/index.html", wait_until="load")
-                page.evaluate("navigator.serviceWorker.ready")
+                page.evaluate("navigator.serviceWorker.register('./sw.js', {scope: './'})")
                 page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
                 check(page.evaluate("""async () => !!(await caches.match(new URL('ui/game.css',location.href).href))"""), "stylesheet not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
