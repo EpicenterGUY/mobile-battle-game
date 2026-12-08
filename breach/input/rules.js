@@ -10,3 +10,13 @@ function b66MoveDirection(x,y,left,right,prev){
  if(!l&&!r&&!bridge)return null;if(!bridge&&l!==r)return l?'a':'d';
  return Math.abs(x-mid)<5&&prev?prev:(x<mid)===(lc<rc)?'a':'d';
 }
+
+// Movement ownership transitions; the engine still owns state, event registration and feedback.
+function breachReleaseMove(id,pointers,keyboard,held){
+ const v=pointers.get(id);if(!v)return false;pointers.delete(id);
+ if(!keyboard.has(v.k)&&![...pointers.values()].some(x=>x.k===v.k))held.delete(v.k);return true;
+}
+function breachSetMove(id,k,el,pointers,keyboard,held,nextOrder){
+ const old=pointers.get(id);if(old?.k===k)return false;pointers.delete(id);if(k)pointers.set(id,{k,el,order:nextOrder()});else if(old)pointers.set(id,{k:null,el:old.el,order:0});
+ if(old?.k&&!keyboard.has(old.k)&&![...pointers.values()].some(v=>v.k===old.k))held.delete(old.k);if(k)held.add(k);return true;
+}

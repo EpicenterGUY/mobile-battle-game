@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 이동 입력 소유권 전이 분리 (미배포)
+
+- [입력 이벤트 CI 48021245404](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48021245404) 전체 성공: 17개 DOM 상태 비교와 기존 full 회귀 포함.
+- 기준 9924381. releaseMove와 b66MoveSet의 Map/Set 상태 전이를 input/rules.js의 breachReleaseMove, breachSetMove로 분리. 엔진이 상태 객체·순번 증가 콜백을 전달하고 기존 이벤트 등록, 전투 상태, 피드백과 조준은 유지. HTML 역변환 문자 일치 확인. 새 파일 또는 SW 변경 없음.
+- DOM 비교를 23개로 확대: 같은 방향 다중 소유, lostpointercapture, 반대 방향 최신 우선, 취소 후 복원, 중복 해제 및 이동 순번까지 비교. 신규 CI 결과 전에는 승인하지 않는다. 실제 포인터 캡처·물리 기기·스킬 이벤트 경계·기존 설치 마이그레이션·B298 충돌 미검증.
+- 다음: 신규 CI 확인 → 키보드 해제/입력 상태 초기화 및 이벤트 경계 추가 검증. 공개 main과 정규 리워크 상태 불변.
+
 ## B297 입력 이벤트 경계 검증 (미배포)
 
 - [입력 규칙 CI 48015758451](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48015758451) 전체 성공: 입력 규칙 516개 대조/신규 오프라인, 설정, 음향, 접촉/전투, 용량 측정, full 회귀. [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48015758451/artifacts/16148080571).

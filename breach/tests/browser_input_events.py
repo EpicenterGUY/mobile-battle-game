@@ -18,7 +18,7 @@ PROBE = """() => {
  };
  const sample=(label)=>{
    const s={label,held:[...keys].sort(),keyboard:[...keyboardHeld].sort(),
-     moves:[...movePointers].map(([id,v])=>[id,v.k]),intent:movementIntent(keys,movePointers),
+     moves:[...movePointers].map(([id,v])=>[id,v.k,v.order]),moveOrder,keyboardOrder:[...keyboardMoveOrder],intent:movementIntent(keys,movePointers),
      actions:[...actionPointers.keys()],firing,queued:fireQueued,firePointer,touchAimHeld,touchAutoAim,
      left:left.classList.contains('held'),right:right.classList.contains('held')};
    out.push(s);return s;
@@ -42,6 +42,13 @@ PROBE = """() => {
  pointer(cv,'pointercancel',32,'mouse');let s=sample('mouse cancel');check(!s.firing&&!s.queued&&s.firePointer===null,'mouse cancel');
  pointer(fire,'pointerdown',34);s=sample('touch fire');check(s.firing&&s.touchAimHeld,'touch fire');
  pointer(fire,'pointerup',34);s=sample('touch release');check(!s.firing&&!s.touchAimHeld&&s.firePointer===null,'touch release');
+ pointer(left,'pointerdown',41);pointer(left,'pointerdown',42);
+ check(sample('two owners same direction').moves.length===2,'two owners');
+ pointer(left,'lostpointercapture',41);check(sample('lost capture retains other owner').intent===-1,'one owner remains');
+ pointer(right,'pointerdown',43);check(sample('new opposing touch').intent===1,'latest touch wins');
+ pointer(right,'pointercancel',43);check(sample('opposing touch canceled').intent===-1,'older touch remains');
+ pointer(left,'pointerup',42);check(sample('all touch owners released').intent===0,'all released');
+ pointer(left,'pointerup',42);check(sample('duplicate release ignored').moves.length===0,'duplicate ignored');
  clearInput();sample('final clear');return out;
 }"""
 
@@ -53,7 +60,7 @@ def probe(browser, root):
         page.goto(url+"index.html")
         select_hero(page,0)
         result=page.evaluate(PROBE)
-        assert len(result)==17
+        assert len(result)==23
         assert not errors,errors
         return result
 
@@ -68,7 +75,7 @@ def main():
         browser.close()
     assert old==new,"DOM handler state diverged"
     args.out.write_text(json.dumps(new,ensure_ascii=False)+"\n",encoding="utf-8")
-    print("17 DOM event state checkpoints identical; synthetic events only.")
+    print("23 DOM event state checkpoints identical; synthetic events only.")
 
 if __name__=="__main__":
     main()
