@@ -19,10 +19,13 @@ python breach/tools/dev.py locate b168LiftReach
 python breach/tools/dev.py locate updraft --scope tests
 python breach/tools/hero_index.py build --out /tmp/breach-hero-index.json
 python breach/tools/hero_index.py hero 스위치백 --index /tmp/breach-hero-index.json --group motion
+python breach/tools/work_session.py hero-plan --index /tmp/breach-hero-index.json --hero 스위치백 --hero 바리온 --focus motion
 python breach/tools/dev.py show index.html 3480 3500
 python breach/tools/dev.py verify --profile syntax --out /tmp/breach-syntax
 python breach/tools/dev.py verify --profile full --out /tmp/breach-full
 python breach/tools/dev_plan.py report /tmp/breach-full/summary.json
+python breach/tools/work_session.py snapshot --base <previous-commit> --task '작업명' --change '실제 변경' --blocker '미검증 항목' --next '다음 작업' --evidence /tmp/breach-full/summary.json --out /tmp/breach-handoff.json
+python breach/tools/work_session.py resume /tmp/breach-handoff.json
 ```
 
 locate는 기본 최대 12개 줄의 짧은 발췌, show는 기본 6,000문자/최대 100줄로 제한한다. 필요한 범위는 명시적으로 확대한다. verify는 단계별 PASS/FAIL, 실제 HEAD·작업트리 변경 여부·HTML 해시·실행 시간·종료 코드를 summary.json으로 남기고 전체 로그는 파일에 저장한다. 로그와 캡처는 증거가 필요한 경우에만 읽는다. syntax는 index의 classic inline/외부 JS와 SW 구문만, full은 이에 더해 기존 roster/browser/release-notes 검사를 실행한다. 특정 리워크/모션/AI 비교 및 기기/시각/밸런스 검증은 별도 필수이며 full 이름이 전체 품질 승인을 뜻하지 않는다.
@@ -30,6 +33,8 @@ locate는 기본 최대 12개 줄의 짧은 발췌, show는 기본 6,000문자/�
 plan은 명시한 로컬 기준 커밋 대비 변경 파일(추적 파일의 삭제·수정·스테이징과 비추적 파일)을 분류하고 검수 명령을 추천한다. index.html 변경은 전투·모션·FX·팀전·배포 전부를 추천하며, --focus는 항목을 추가할 뿐 줄이지 않는다. report는 예정 단계 목록과 실제 종료 코드가 일치하는 기록만 통과로 표시하고 실패·미완료는 별도로 표시한다. 이전 기록과 현재 작업트리의 일치 또는 시각 품질은 보증하지 않는다.
 
 hero_index는 Chromium에서 실제 70인 ID·표시명·역할을 읽고 roster-order.json과 대조한 뒤 소스 참조를 로컬 JSON으로 생성한다. 캐릭터 한글명/영문 표시명/ID/슬롯으로 검색하며 분류별 기본 3개(특정 분류 최대 12개)만 출력한다. 입력 소스의 SHA256이 바뀌면 이전 인덱스를 거부하므로 재생성한다. 명시적 ID·번호·함수명 기반 휴리스틱이며 공유 규칙/간접 호출/숫자 switch case/최종 override까지 완전히 찾는 호출 그래프가 아니다. 빈 분류는 누락이 아닌 미확인으로 취급한다. 실제 수정 전 전체 관련 함수와 호출 경로를 확인한다.
+
+hero-plan은 최신 인덱스로 대상 ID를 해석하고 집중 보행·시각 비교·공용 FX/전투 회귀 및 관련 테스트 후보를 추천한다. 추천은 실제 대상별 스킬 검수를 대체하지 않는다. snapshot은 기준/현재 커밋, 로컬 작업트리 상태, 변경 파일, 기록된 검증 결과, 사람이 명시한 변경/블로커/다음 작업을 저장한다. 저장된 증거와 현재 HEAD 및 HTML 해시가 같고 양쪽 모두 clean일 때만 일치 힌트를 표시한다. dirty 증거는 현재 상태의 증거로 자동 승인하지 않는다. resume은 기록을 압축 출력하고 불일치 경고를 준다. 저장소 밖에 JSON을 생성하며 기존 파일은 --replace 없이는 덮어쓰지 않는다. 보고서에는 원격 상태·시각·실기기·밸런스·품질 승인을 자동 부여하지 않는다. 검토된 핵심 내용만 REWORK_HANDOFF.md에 반영한다.
 
 ## 작업 레인 (B297 기준, 변경 전 재조회)
 - main B297 `18ebf3f` — 공개 안정판. B298 Codex 작업을 덮어쓰지 않는다.
@@ -39,8 +44,8 @@ hero_index는 Chromium에서 실제 70인 ID·표시명·역할을 읽고 roster
 
 ## 다음 자동화 순서
 1. 경량 탐색/검증 도구 실사용 및 [CI 48007728698](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007728698) 통과: 구문 17개, full 총 20개 단계.
-2. 변경 파일별 회귀 추천 및 검증 기록 요약 구현. CI 48008343138의 전체 회귀 단계 통과. 캐릭터 ID별 추천과 중복 CI 정리는 후속 단계.
-3. 실제 로스터 기반 캐릭터 인덱스 구현, 신규 CI 결과 확인 필요. 현재 작업 상태 파일 및 심볼 탐색 보강은 후속 단계.
+2. 변경 파일별 회귀 추천 및 검증 기록 요약 구현. CI 48008343138 통과. 캐릭터별 집중 검수 추천·작업 스냅샷 구현, 신규 CI 결과 확인 필요.
+3. [CI 48008836168](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008836168) 70인/191개 소스 파일 인덱스 및 전체 회귀 통과. 중복 CI 정리 및 심볼 탐색 보강은 후속 단계.
 4. [MODULARIZATION_PLAN.md](./MODULARIZATION_PLAN.md) 순서의 FX 등 독립 모듈 추출. 비교 검증 없이 대규모 분할 금지.
 
 AI 사용량 절감은 탐색/출력/반복의 개선 목표이며 공식 한도나 토큰 절감률을 보장하지 않는다. 실제 비용은 동일 작업 전후 측정 후 기록한다.
