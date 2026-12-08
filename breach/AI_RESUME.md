@@ -7,3 +7,10 @@
 - 견적·탐색은 `dev.py status/locate/show`, `dev_plan.py plan/report`, `hero_index.py`, `work_session.py hero-plan`을 사용한다. [개발 시작점](./DEV_START.md) · [필수 기준](./AGENTS.md)
 - 제작 에디터, 자동 밸런스 시뮬레이터, 자동 모션 평가기는 별도 순서를 따른다. [로드맵](./ROADMAP.md#b298-이후-병행-제작-도구)
 - 경량화 2차 후보의 전체 회귀 `9d457c5` 27/27, [CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48080821236). 실제 6인 탐색 14,329→6,757바이트; [고유 코드 보존 비교](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48082093091) 4,973→2,243바이트. 신규 도구와 사용량 기록 규격은 [DEV_START.md](./DEV_START.md#경량화-2차-후보-도구-b299-기반) 참조. 원격 통합 및 실제 계정 한도 절감은 별도 확인하며 필수 검수는 생략하지 않는다.
+
+## B300 재개 조건 및 경량화 3차
+
+- 공개 main 및 Pages, 3차 후보 전체 회귀와 실제 6인 준비 CI의 성공을 확인한 후 후보를 통합한다. [3차 최종 후보 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48083627171). 이 링크만으로 성공을 가정하지 않는다.
+- B300은 1차 레반트·녹스·퀴버, 2차 메리디언·업드래프트·래티스와 바리온 난전 FX 및 이전 대상 회귀. 신규 6인 동결 유지. 모든 12개 기준과 독립 궁극기·실제 입력·시각 비교·미검증 사항 기록을 유지한다.
+- 최신 clean 인덱스를 한 번 생성하고 `batch_prepare.py`로 배치 탐색과 검수 후보를 준비한다. 필요한 정의·재할당·호출부는 `symbol_nav.py`와 원본 소스로 확인하고, 겹치는 명시적 소스 범위만 `source_packet.py`로 합친다. 실패 시 `failure_digest.py`로 위치를 찾은 뒤 원본 로그를 확인한다.
+- 검수 및 배포 절차는 [AGENTS.md](./AGENTS.md), 실행 예시는 [DEV_START.md](./DEV_START.md#경량화-3차-후보-도구)를 따른다. 코덱스는 High 수준에서 작업 전후 5시간·주간 잔여율과 리셋, 작업량을 기록한다. 15~20%p는 초기 목표이지 절감 보장이나 필수 검수 중단 기준이 아니다.
