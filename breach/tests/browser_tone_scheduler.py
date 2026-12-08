@@ -69,17 +69,37 @@ def collect(browser, root):
 def offline(browser):
     with serve(ROOT) as url, browser.new_context() as context:
         page = context.new_page()
-        page.goto(url)
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        # Use the canonical document URL, not the directory alias.
+        document = url + "index.html"
+        response = page.goto(document)
+        assert response and response.ok, "online document unavailable"
         page.wait_for_function("""async () => {
-          if(!navigator.serviceWorker.controller)return false;
-          for(const key of await caches.keys())
-            if(await (await caches.open(key)).match(new URL('audio/tone-scheduler.js',location.href)))return true;
+          const registration=await navigator.serviceWorker.ready;
+          if(!registration.active||!navigator.serviceWorker.controller)return false;
+          const root=new URL('./',location.href);
+          for(const key of await caches.keys()){
+            const cache=await caches.open(key);
+            if(await cache.match(new URL('index.html',root)) &&
+               await cache.match(new URL('audio/tone-scheduler.js',root)))return true;
+          }
           return false;
         }""")
+        # Confirm the worker controls a completed navigation before losing network.
+        response = page.goto(document)
+        assert response and response.ok and response.from_service_worker, "document not served by active worker"
         context.set_offline(True)
-        page.reload()
+        response = page.goto(document)
+        assert response and response.ok and response.from_service_worker, "offline document not served by worker"
         page.wait_for_function("typeof breachToneArt!=='undefined' && typeof tone==='function'")
         assert page.evaluate("typeof breachToneArt.schedule==='function'")
+        response = page.reload()
+        assert response and response.ok and response.from_service_worker, "offline reload not served by worker"
+        page.wait_for_function("typeof breachToneArt!=='undefined' && typeof tone==='function'")
+        assert not errors, errors
+        print("Canonical document offline navigation and reload served by active worker.")
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -92,11 +112,12 @@ def main():
         assert len(old) == len(new) == 44, (len(old), len(new))
         for x,y in zip(old,new,strict=True):
             assert x == y, y["name"]
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(new, indent=2)+"\n", encoding="utf-8")
+        print(f"{len(new)} identical instrumented tone schedules and voice lifecycles", flush=True)
         offline(browser)
         browser.close()
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(json.dumps(new, indent=2)+"\n", encoding="utf-8")
-    print(f"{len(new)} identical instrumented tone schedules and voice lifecycles; fresh offline load passed. Audible quality not tested.")
+    print("Fresh offline load passed. Audible quality not tested.")
 
 if __name__ == "__main__":
     main()
