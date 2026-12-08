@@ -31,7 +31,13 @@ def summarize(data, expected):
         state = "PENDING"
     elif conclusion != "success":
         state = "NON_SUCCESS"
-    elif rows and all(j["status"]=="completed" and j["conclusion"]=="success" for j in rows):
+    elif rows and all(
+        j["status"] == "completed" and j["conclusion"] == "success"
+        and j["successful_steps"] > 0
+        and all(s["status"] == "completed" and s["conclusion"] == "skipped"
+                for s in j["remaining_or_non_success"])
+        for j in rows
+    ):
         state = "RUN_SUCCESS_RECORDED"
     return {"state":state,"expected_head":expected,"recorded_head":data.get("headSha"),
             "status":status,"conclusion":conclusion,"url":data.get("url"),"jobs":rows,
@@ -52,6 +58,12 @@ def self_test():
         {"name":"build","status":"completed","conclusion":"failure"}]}
     assert summarize({**good,"jobs":[bad]},sha)["state"]=="UNVERIFIED"
     assert summarize({**good,"jobs":[bad]},sha)["jobs"][0]["remaining_or_non_success"][0]["name"]=="build"
+    job = good["jobs"][0]
+    for steps in ([], [{"name":"build","status":"completed","conclusion":"failure"}],
+                  [*job["steps"], {"name":"test","status":"in_progress","conclusion":None}]):
+        assert summarize({**good,"jobs":[{**job,"steps":steps}]},sha)["state"]=="UNVERIFIED"
+    skipped = {**job,"steps":[*job["steps"],{"name":"optional","status":"completed","conclusion":"skipped"}]}
+    assert summarize({**good,"jobs":[skipped]},sha)["state"]=="RUN_SUCCESS_RECORDED"
     print("PASS CI summary: exact commit, pending, failed, cancelled, missing jobs and contradictory evidence")
 
 
