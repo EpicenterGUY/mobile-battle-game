@@ -6,6 +6,7 @@ on:
       - 'breach/tools/failure_digest.py'
       - 'breach/tools/symbol_nav.py'
       - 'breach/tools/batch_prepare.py'
+      - 'breach/tools/failure_inventory.py'
       - '.github/workflows/breach-ai-budget-phase3.yml'
   workflow_dispatch:
 permissions:
@@ -13,7 +14,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 35
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -25,6 +26,8 @@ jobs:
         run: |
           python breach/tools/evidence_digest.py --self-test
           python breach/tools/failure_digest.py --self-test
+      - name: Repeated failure inventory fixtures
+        run: python breach/tools/failure_inventory.py --self-test
       - name: Batch preparation fixtures
         run: python breach/tools/batch_prepare.py --self-test
       - name: Symbol navigation checks
@@ -37,3 +40,21 @@ jobs:
           python -c 'import pathlib,json; p=pathlib.Path("/tmp/breach-failure-demo"); p.mkdir(); (p/"test.log").write_text("ordinary diagnostic output\n"*2000+"Traceback\nAssertionError: sample failure\n"); (p/"summary.json").write_text(json.dumps(dict(head="fixture",dirty=False,profile="full",passed=False,expected_steps=["test"],steps=[dict(name="test",exit=1,log="test.log")])))'
           python breach/tools/failure_digest.py /tmp/breach-failure-demo/summary.json > /tmp/breach-failure-demo/digest.json
           python -c 'import pathlib,json; p=pathlib.Path("/tmp/breach-failure-demo"); d=json.loads((p/"digest.json").read_text()); assert d["status"]=="FAILED"; e=d["failed_steps"][0]["evidence"]; assert any("AssertionError" in x["text"] for x in e["excerpt"]); assert e["omitted_lines"]>0; print(json.dumps(dict(original_log_bytes=e["bytes"],digest_bytes=(p/"digest.json").stat().st_size,retained_lines=len(e["excerpt"]),omitted_lines=e["omitted_lines"])))'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install real roster browser
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0 jsonschema==4.25.1
+          python -m playwright install --with-deps chromium
+          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$browser" /usr/bin/chromium; fi
+      - name: Actual B300 six hero preparation
+        run: |
+          python breach/tools/hero_index.py build --out /tmp/breach-phase3-index.json
+          python breach/tools/batch_prepare.py --index /tmp/breach-phase3-index.json --hero 레반트 --hero 녹스 --hero 퀴버 --hero 메리디언 --hero 업드래프트 --hero 래티스 > /tmp/breach-phase3-batch.json
+          python -c 'import json,pathlib; p=pathlib.Path("/tmp/breach-phase3-batch.json"); d=json.loads(p.read_text()); assert len(d["navigation"]["heroes"])==6 and len(d["navigation"]["locations"])>0; assert len(d["required_review"])==6 and "--profile full" in d["required_baseline"]; print(json.dumps(dict(heroes=[h["id"] for h in d["navigation"]["heroes"]],locations=len(d["navigation"]["locations"]),packet_bytes=p.stat().st_size)))'
+      - name: Full baseline verification
+        run: |
+          python breach/tools/dev.py verify --profile full --out /tmp/breach-phase3-full
+          python breach/tools/evidence_digest.py /tmp/breach-phase3-full/summary.json
