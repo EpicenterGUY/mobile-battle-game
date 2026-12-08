@@ -8,6 +8,7 @@ on:
       - 'breach/tests/browser_team_audit.py'
       - 'breach/tests/team_lift_probe.js'
       - 'breach/tests/browser_team_lift.py'
+      - 'breach/tests/browser_relay_ai.py'
       - '.github/workflows/breach-team-audit.yml'
   workflow_dispatch:
 concurrency:
@@ -39,6 +40,9 @@ jobs:
           git worktree add --detach /tmp/breach-b297 18ebf3f
           python breach/tests/browser_team_lift.py --browser "$browser" --root /tmp/breach-b297 --baseline --out breach-evidence/lift-baseline.json
           python breach/tests/browser_team_lift.py --browser "$browser" --out breach-evidence/lift.json
+          git worktree add --detach /tmp/breach-route-only 0ef40603ce0fbd133eaf2c3501bb824da83871b21
+          python breach/tests/browser_relay_ai.py --browser "$browser" --root /tmp/breach-route-only --baseline --out breach-evidence/relay-ai-baseline.json
+          python breach/tests/browser_relay_ai.py --browser "$browser" --out breach-evidence/relay-ai.json
           python breach/tests/browser_team_audit.py --browser "$browser" --case balanced_vs_ranged --case mobility_vs_healing --seconds 90 --repeat --out breach-evidence/opening.json
           python breach/tests/browser_team_audit.py --browser "$browser" --case balanced_vs_ranged --case mobility_vs_healing --seconds 600 --seed 297 --seed 811 --out breach-evidence/midgame.json
           python breach/tests/browser_team_audit.py --browser "$browser" --scenario contact --seconds 90 --seed 297 --rotate --repeat --out breach-evidence/contact.json
