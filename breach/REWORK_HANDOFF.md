@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 공격 버튼·탄약/재장전 HUD 표현 분리 (미배포)
+
+- 직전 b039040 [CI 48043143408](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48043143408) 성공; 공개 main 18ebf3f 및 후보 HEAD 확인.
+- syncAbilityState의 공격 버튼 DOM과 syncResourceHUD의 탄약 게이지/장전 버튼 DOM을 기존 ui/control-view.js의 breachHUDFire 및 breachHUDAmmo로 추출. fs 판정, hudAmmo 산출, 실제 공격/장전/입력, 상태 칩 및 캐릭터 고유 자원은 엔진 유지. 원문 역변환 일치, 로더/SW 불변.
+- 기존 브라우저 대조에 화면별 11개 통제 상태를 추가(탄약, 장전, 무장 해제, 사망, 조준, 대기, 활 차징 등). 54 조작 + 78 HUD = 132 DOM 표본 및 새 오프라인 함수 검사 요청. 신규 CI 실제 성공 전 승인 금지. 실제 공격/장전 이벤트와 구별.
+- 정적 UTF-16 코드 단위 변화: HTML -792, control-view 1208, 합계 416. 실제 AI 토큰/전송량/FPS 절감률 미측정.
+- 다음: 신규 CI 확인/실패 수정 → 남은 HUD 표현 경계(고유 자원/상태 칩/스킬 표시) 검토. 실기기, 실제 포인터/스킬 연쇄, 기존 설치 마이그레이션, B298 충돌 미검증. 공개판/신캐/정규 리워크 불변.
+
 ## B297 스킬 버튼 쿨타임·준비 HUD 표현 분리 (미배포)
 
 - 직전 b960a97 [CI 48039057612](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48039057612) 성공, 공개 main 18ebf3f 및 후보 HEAD 확인.

@@ -28,3 +28,10 @@ function breachHUDAbilityButtons($,a,abilityState,HERO,ready,flash,reduceMotion)
   const v=state==='ready'?(value==='연계'||value==='캔슬'||value==='폭발'?value:'준비'):value;$(label).textContent=v;$(d+'State').textContent=v;
  }
 }
+
+// Attack and ammunition DOM only; engine retains fire-state, ammo and reload calculation.
+function breachHUDFire(f,a,fs,clamp,reloadDuration,b207Charge,b210ArrowReach,b493Wait,touchAimHeld,touchAutoAim,fireQueued){
+ f.dataset.fireState=fs;f.style.setProperty('--reload-fill',(fs==='reload'?clamp(a.reload/Math.max(.01,reloadDuration(a)),0,1)*100:0)+'%');const hint=f.querySelector('.aimHint');hint.textContent=a.hero===15&&(a.b207DrawAt!=null||a.b207Pending!=null)?Math.round((a.b207Pending??b207Charge(a))*100)+'%\n거리 '+b210ArrowReach(a):fs==='reload'?a.reload.toFixed(1)+(a.hero===15?'s 보충':'s 장전'):fs==='empty'?'탄약 없음':fs==='offline'?'대기':fs==='locked'?'무장 해제':b493Wait(a)>0?'연계 대기':touchAimHeld?(touchAutoAim?'자동 조준':'수동 조준'):fireQueued?'입력 대기':'드래그 조준';
+}
+function breachHUDAmmo($,setMarkup,a,v){const meter=$('ammoMeter');meter.hidden=!v.max;meter.dataset.state=v.state;setMarkup('ammoMeter',v.segments.map(k=>'<i data-load="'+k+'"></i>').join(''));meter.setAttribute('aria-label',v.text);const button=$('touchReload');if(button){button.dataset.state=v.state==='notapplicable'?'notapplicable':v.state==='reload'?'cooldown':a.ammo===v.max?'locked':'ready';button.setAttribute('aria-label',v.text);}
+}

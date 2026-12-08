@@ -90,6 +90,38 @@ HUD_PROBE = """() => {
    buttons('offline',Array.from({length:4},()=>['offline','—']),false,false,false);
    buttons('normal ready',Array.from({length:4},()=>['ready','READY']),true,false,true);
   }finally{abilityState=oldState;ultReady=oldReady;reduceMotion=oldMotion;ultReadyActor=oldActor;ultWasReady=oldWas;}
+
+  const fireOld={ammo:b111Ammo,disarm:b66s2Left,wait:b493Wait,duration:reloadDuration,reach:b210ArrowReach,state:abilityState,ready:ultReady,actor:ultReadyActor,was:ultWasReady,held:touchAimHeld,auto:touchAutoAim,queued:fireQueued};
+  const actorOld={hero:me.hero,hp:me.hp,dead:me.dead,eliminated:me.eliminated,ammo:me.ammo,reload:me.reload,b207DrawAt:me.b207DrawAt,b207Pending:me.b207Pending};
+  const fireSample=(label,opts,expected,hint,fill)=>{
+   Object.assign(me,actorOld,{hp:1,dead:0,eliminated:false,ammo:6,reload:0,b207DrawAt:null,b207Pending:null},opts.actor||{});
+   b111Ammo=()=>opts.max??6;b66s2Left=(a,k)=>k==='disarm'&&opts.disarm?1:0;b493Wait=()=>opts.wait?1:0;reloadDuration=()=>1;b210ArrowReach=()=>320;
+   abilityState=()=>['ready',''];ultReady=()=>false;touchAimHeld=!!opts.held;touchAutoAim=!!opts.auto;fireQueued=!!opts.queued;
+   syncAbilityState(me);
+   const f=$('fire'),row={label,fire:f.dataset.fireState,fill:f.style.getPropertyValue('--reload-fill'),hint:f.querySelector('.aimHint').textContent};
+   if(row.fire!==expected||row.hint!==hint||row.fill!==fill)throw Error('fire HUD '+label+' '+JSON.stringify(row));
+   me.hero=actorOld.hero;
+   const v=hudAmmo(me);syncResourceHUD(me);
+   const meter=$('ammoMeter'),button=$('touchReload');
+   Object.assign(row,{hidden:meter.hidden,meter:meter.dataset.state,segments:Array.from(meter.children,x=>x.dataset.load),aria:meter.getAttribute('aria-label'),reload:button.dataset.state,reloadAria:button.getAttribute('aria-label')});
+   if(row.hidden!==!v.max||row.meter!==v.state||JSON.stringify(row.segments)!==JSON.stringify(v.segments)||row.aria!==v.text||row.reloadAria!==v.text||row.reload!==(v.state==='notapplicable'?'notapplicable':v.state==='reload'?'cooldown':me.ammo===v.max?'locked':'ready'))throw Error('ammo HUD '+label);
+   rows.push(row);
+  };
+  try{
+   fireSample('full magazine',{},'ready','드래그 조준','0%');
+   fireSample('reloading',{actor:{ammo:2,reload:.5}},'reload','0.5s 장전','50%');
+   fireSample('empty',{actor:{ammo:0}},'empty','탄약 없음','0%');
+   fireSample('disarm',{disarm:true},'locked','무장 해제','0%');
+   fireSample('dead',{actor:{dead:2}},'offline','대기','0%');
+   fireSample('no ammo weapon',{max:0,actor:{ammo:0}},'ready','드래그 조준','0%');
+   fireSample('combo wait',{wait:true},'ready','연계 대기','0%');
+   fireSample('automatic aim',{held:true,auto:true},'ready','자동 조준','0%');
+   fireSample('manual aim',{held:true},'ready','수동 조준','0%');
+   fireSample('queued',{queued:true},'ready','입력 대기','0%');
+   fireSample('bow pending',{actor:{hero:15,b207Pending:.5}},'ready','50%\\n거리 320','0%');
+  }finally{
+   Object.assign(me,actorOld);b111Ammo=fireOld.ammo;b66s2Left=fireOld.disarm;b493Wait=fireOld.wait;reloadDuration=fireOld.duration;b210ArrowReach=fireOld.reach;abilityState=fireOld.state;ultReady=fireOld.ready;ultReadyActor=fireOld.actor;ultWasReady=fireOld.was;touchAimHeld=fireOld.held;touchAutoAim=fireOld.auto;fireQueued=fireOld.queued;
+  }
   return rows;
  }finally{hudObjectives=original;}
 }"""
@@ -111,7 +143,7 @@ def collect(browser, root):
                 assert not errors,(name,errors)
                 select_hero(page,0)
                 hud=page.evaluate(HUD_PROBE)
-                assert len(hud)==15,(name,hud)
+                assert len(hud)==26,(name,hud)
                 assert not errors,(name,errors)
                 rows.append(dict(name=name,checkpoints=result,hud=hud))
     return rows
@@ -136,7 +168,7 @@ def offline(browser):
         context.set_offline(True)
         response=page.reload()
         assert response and response.ok and response.from_service_worker
-        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function'")
+        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function' && typeof breachHUDFire==='function' && typeof breachHUDAmmo==='function'")
         assert len(page.evaluate(PROBE))==18
         assert not errors,errors
 
@@ -152,7 +184,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('54 control and 45 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
+    print('54 control and 78 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()
