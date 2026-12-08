@@ -161,13 +161,20 @@ def verify(profile, output):
     output = output.resolve()
     report = {"head": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain")),
               "index_sha256": hashlib.sha256((BREACH / "index.html").read_bytes()).hexdigest(),
-              "profile": profile, "steps": [], "passed": False}
+              "profile": profile, "expected_steps": [], "steps": [], "passed": False}
     output.mkdir(parents=True, exist_ok=True)
     def save():
         (output / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     save()
     with tempfile.TemporaryDirectory() as tmp:
-        steps = commands(profile, tmp)
+        try:
+            steps = commands(profile, tmp)
+        except (OSError, RuntimeError, ValueError) as e:
+            report["setup_error"] = str(e)
+            save()
+            raise
+        report["expected_steps"] = [name for name, _ in steps]
+        save()
         for name, cmd in steps:
             path = output / f"{name}.log"
             t = time.monotonic()
