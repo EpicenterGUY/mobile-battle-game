@@ -1,0 +1,76 @@
+// B297 isolated ASCENSION observation: actual native tick/AI/objective rules.
+// No gameplay function is replaced with a mock; observers forward original calls.
+({teams, seed, seconds}) => {
+  if (teams.length !== 2 || teams.some(t => t.length !== 3 || new Set(t).size !== 3 ||
+      t.some(i => !Number.isInteger(i) || !HERO[i]))) throw Error('invalid roster');
+  const rng = Math.random, oldDamage = damageCredit, oldSkill = skill, oldBot = bot;
+  let state = seed >>> 0;
+  Math.random = () => {
+    state = (Math.imul(1664525,state)+1013904223)>>>0;
+    return state/4294967296;
+  };
+  try {
+    deckMode='ascension';
+    start(); // native map, mode and lifecycle setup; synchronous before next RAF
+    paused=true;
+    if (mode!=='ascension' || !running) throw Error('native start failed');
+    elapsed=0; uid=0; score=[0,0]; actors=[]; shots=[]; fx=[]; feed=[];
+    mapInit(); resetTactics();
+    me=make(0,0,210,true,true); // detached UI observer, NOT one of the six combatants
+    clearInput();
+    const players=[];
+    for(let t=0;t<2;t++) for(const hero of teams[t]){
+      const a=make(hero,t,t?W-210:210);
+      players.push(a); actors.push(a);
+      placeBR(a,deploymentPoint(a,true),2.5);
+    }
+    b71aCreate();
+    const observed=new Map(players.map(a=>[a,{pvpDamage:0,pveDamage:0,
+      accepted:{},rejected:{},botTicks:0,aliveSamples:0,auxSpeedSamples:0}]));
+    damageCredit=function(a,b,n){
+      const out=oldDamage.apply(this,arguments), m=observed.get(a);
+      if(m && n>0 && a.team!==b.team){
+        if(b.b71Neutral)m.pveDamage+=n;
+        else if(observed.has(b))m.pvpDamage+=n;
+      }
+      return out;
+    };
+    skill=function(a,k){
+      const out=oldSkill.apply(this,arguments),m=observed.get(a);
+      if(m){const record=out?m.accepted:m.rejected;record[k]=(record[k]||0)+1;}
+      return out;
+    };
+    bot=function(a,dt){
+      const m=observed.get(a); if(m)m.botTicks++;
+      return oldBot.apply(this,arguments);
+    };
+    const checkpoints=[];
+    const snapshot=()=>({
+      elapsed:+elapsed.toFixed(4), score:[...score], progress:[...b71.progress],
+      hold:[...b71.hold], winner:b71.winner,
+      players:players.map(a=>({id:a.id,hero:HERO[a.hero].id,team:a.team,
+        level:a.level,hp:a.hp,x:a.x,y:a.y,kills:a.kills,deaths:a.deaths,
+        carry:a.b71Carry||0,items:[...a.items],mutations:[...a.mutations],
+        contrib:{...a.contrib},...observed.get(a)}))
+    });
+    for(let i=0;i<Math.round(seconds/STEP)&&running&&!finished;i++){
+      tick(STEP);
+      if((i+1)%120===0){
+        for(const a of players){
+          const m=observed.get(a);
+          if(b47Live(a)&&a.protect<=0){m.aliveSamples++;if(a.auxSpeedT>0&&a.auxSpeedValue>0)m.auxSpeedSamples++;}
+        }
+      }
+      if((i+1)%3600===0)checkpoints.push(snapshot());
+    }
+    const final=snapshot();
+    if(players.some(a=>a.isPlayer||a.dummy||a===me)||players.length!==6||
+       actors.some(a=>a===me)||final.players.some(a=>!a.botTicks))
+      throw Error('not six native AI combatants');
+    if(!finished && Math.abs(final.elapsed-seconds)>.01)throw Error('short run');
+    return {build:BREACH_BUILD,seed,teams,seconds,step:STEP,checkpoints,final};
+  } finally {
+    Math.random=rng;damageCredit=oldDamage;skill=oldSkill;bot=oldBot;
+    paused=true;
+  }
+}
