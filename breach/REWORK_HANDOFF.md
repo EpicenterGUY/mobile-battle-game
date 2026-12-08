@@ -3,6 +3,11 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 협동전 38회 통과·도약 지원 원인 분리 (미배포)
+
+- [CI 47999440924](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47999440924) 성공: 38회(자연 13·통제 25), 아군 도약 소비 0. 템페스트·래티스의 PvP 참여 부족과 배치 편차 관찰. [근거](./TEAM_BALANCE_AUDIT.md#8-6개-조합-검증-및-이동-지원-원인-분리).
+- `8b4a6fb`에서 링크 생성/대상, 실제 지원 가능 표본, 도약 경로 계획 여부 관측. `79d0f27`·`194f2a2`에서 릴레이아 실제 SHIFT와 native physics의 통제 상층 도달 검증을 추가. [CI 48001330936](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48001330936) 결과 대기. 다음은 실제 기회/소비 funnel JSON과 무지원 대조 검사, 필요시 AI 변경을 독립 실험으로 진행. 공개 main/B298 보호, 스킬 수치 불변, 정규 63/70·27/70 및 신규 6인 동결 유지.
+
 ## B297 협동전 확장 관측 성공·조합 확대 (미배포)
 
 - [CI 47998698314](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47998698314) 22회 성공. 자연 600초에서 PvP 발생, 통제 90초에서도 PvP 발생. 두 seed 대응 로그 동일로 독립 표본으로 집계하지 않음. 이지스/릴레이아 교전 동선과 지원 기여의 진영 편차를 추가 조사한다. [자세한 근거 및 한계](./TEAM_BALANCE_AUDIT.md#7-확장-관측-성공-및-역할-조합-확대).
