@@ -9,12 +9,15 @@ from browser_b293 import FREEZE_LOOP
 
 PROBE = """() => {
  const rows=[];
- const sample=label=>{const s={label,sound:$('sound').textContent,pressed:$('sound').getAttribute('aria-pressed'),panel:$('settingsPanel').hidden,menu:$('menu').hidden,notice:$('settingNotice').textContent,opener:$('settingsOpen').textContent,tab:settingTab,capture:captureKey};rows.push(s);return s;};
+ const sample=label=>{const s={label,sound:$('sound').textContent,pressed:$('sound').getAttribute('aria-pressed'),panel:$('settingsPanel').hidden,menu:$('menu').hidden,notice:$('settingNotice').textContent,opener:$('settingsOpen').textContent,tab:settingTab,capture:captureKey,orientation:settingOrientation,body:$('settingBody').innerHTML,values:Array.from($('settingBody').querySelectorAll('input'),x=>[x.id,x.dataset.setting||'',x.value,x.checked])};rows.push(s);return s;};
  const check=(v,label)=>{if(!v)throw Error(label);};
  const esc=()=>window.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',key:'Escape',bubbles:true,cancelable:true}));
  soundEnabled=false;syncSound();let s=sample('sound off');check(s.pressed==='false'&&s.sound==='효과음 OFF','off');
  soundEnabled=true;syncSound();s=sample('sound on');check(s.pressed==='true'&&s.sound==='효과음 ON','on');
  $('settingsOpen').click();s=sample('open settings');check(!s.panel&&s.menu&&s.notice===''&&s.tab==='touch','open');
+ for(const orientation of ['portrait','landscape']){const button=$('settingBody').querySelector('[data-orientation="'+orientation+'"]');check(!!button,'orientation button');button.click();s=sample(orientation);check(s.orientation===orientation&&!!$('settingPreview'),'orientation preview');}
+ const range=$('settingBody').querySelector('[data-setting]');check(!!range,'range');const key=range.dataset.setting;range.value=range.value===range.min?range.max:range.min;range.dispatchEvent(new Event('input',{bubbles:true}));s=sample('range input');check(controlSettings[settingOrientation][key]===Number(range.value)&&$('val_'+key).textContent.startsWith(range.value),'range state');
+ $('settingsFree').click();s=sample('free layout');check(s.tab==='free'&&!!$('freePreview'),'free layout');
  $('settingsKeys').click();const bind=$('settingBody').querySelector('[data-bind]');check(!!bind,'key bind');bind.click();s=sample('capture');check(!!s.capture,'capture');
  esc();s=sample('escape cancels capture');check(!s.panel&&s.capture===null,'escape capture');
  esc();s=sample('escape closes');check(s.panel&&!s.menu&&s.opener==='⚙ 조작 설정','close saved');
@@ -37,7 +40,7 @@ def collect(browser, root):
                 page.goto(url+'index.html')
                 page.wait_for_function("typeof syncSound==='function' && typeof $('settingsOpen').onclick==='function'")
                 result=page.evaluate(PROBE)
-                assert len(result)==8,(name,result)
+                assert len(result)==12,(name,result)
                 assert not errors,(name,errors)
                 rows.append(dict(name=name,checkpoints=result))
     return rows
@@ -63,7 +66,7 @@ def offline(browser):
         response=page.reload()
         assert response and response.ok and response.from_service_worker
         assert page.evaluate("typeof breachShowSettings==='function'")
-        assert len(page.evaluate(PROBE))==8
+        assert len(page.evaluate(PROBE))==12
         assert not errors,errors
 
 def main():
@@ -78,7 +81,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('24 control DOM checkpoints identical; fresh offline module passed. No installed migration or hardware claim.')
+    print('36 control DOM checkpoints identical; fresh offline module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()
