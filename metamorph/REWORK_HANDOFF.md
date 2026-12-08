@@ -132,3 +132,6 @@
 ## A12-L6g 경량화 검증 및 A13 재개 기준
 - 75288ccaebd8c1cfaafe59331e0636fc377075a0, CI 48124756368 전체 성공. 경량화 세부 근거 MODULARIZATION_PLAN.md, 작업 재개 AI_RESUME.md. A12의 전투/렌더 의미 보존, HTML 50.4% 감소, Vite/TS 계산 7,951조건 검증. L6f/L6g 로컬 Pages 리허설 성공, 실제 배포는 미확인.
 - A13은 기존 순서대로 05~08 변질/소환/엄폐/팀 지원 및 모션·FX 재평가. A12 동등 추출 검수는 검증된 SHA에 보존하고, 의도적 A13 변경에는 명시적인 차이 검증 추가. 기존 12항목 승인 기준 유지. 공개판에는 우선 호환 JS 반영 제안, TS dist 공개 배포는 별도 검토.
+
+## A13 baseline preparation
+- PR #102 merged into main 262435619af9b4a23454f06b9790e58e2d436113; deployment verification outstanding. Candidate origin/a13-quality-candidate adds actual cast/tick per mutation in open/cover geometry, no balance or visual approval. Existing A12 equivalence gates retained because no gameplay changes yet. Review evidence and prioritize real skill redesign rather than marking audit as completion.
