@@ -4,6 +4,7 @@ on:
     branches: [breach-ai-budget-b299]
     paths:
       - 'breach/tools/evidence_digest.py'
+      - 'breach/tools/hero_batch.py'
       - '.github/workflows/breach-evidence-digest.yml'
   workflow_dispatch:
 permissions:
@@ -23,6 +24,10 @@ jobs:
         run: python breach/tools/dev_plan.py self-test
       - name: Compact evidence checks
         run: python breach/tools/evidence_digest.py --self-test
+      - name: Batch lookup fixtures
+        run: |
+          python breach/tools/hero_index.py self-test
+          python breach/tools/hero_batch.py --self-test
       - name: Real syntax evidence and digest
         run: |
           python breach/tools/dev.py verify --profile syntax --out /tmp/breach-evidence
