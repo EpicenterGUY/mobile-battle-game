@@ -1,5 +1,7 @@
 # BREACH AI 재개 카드 — B304
 
+- 공개 B304 `060bfad`의 [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48183494679)와 [Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48183493478)가 통과했다. 배포 산출물의 게임·매뉴얼·SW·기록·궁극기 연구소·FX 6개가 배포 커밋과 일치했다.
+- 이 브랜치는 미공개 수처 2차 후보이다. 실제 회복 봉합 연출의 원격·자기 중심·엄폐·독성 분기 12개를 검증했다. [후속 및 51–53 재감사](./REWORK_HANDOFF.md#b304-이후-수처-후보와-후반-재감사-착수). 다음은 수처 난전과 Fold 가독성, 글레이셔 빙점 단계와 이너시아 탑승 전환이다.
 - 최신 main 및 Pages를 먼저 확인한다. [B304 세 영웅 검증](./REWORK_HANDOFF.md#b304-램파트캘리버텍톤-정규-2차) · [12개 기준](./AGENTS.md)
 - 퀴버 PR #105는 B303 `02c46d6`에서 공개됐다. B304는 램파트 실제 분담 경로, 캘리버 실제 산개 탄도, 텍톤 지면 파쇄와 여진을 구분했다. [재현](./tests/browser_b304.py) · [출시·Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Amain)
 - 정규 1차 **70/70**, 정규 2차 **36/70**, 궁극기 분석 **70/70**. 수처·글레이셔·이너시아를 다음 정규 2차에서 검수한다. 후반 51–70 종합 재감사는 증거별로 별도 관리한다. 특정 영웅을 공통 합격선으로 사용하지 않는다.

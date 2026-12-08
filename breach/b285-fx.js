@@ -79,9 +79,29 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
     } else for (const d of [-1,1]) {
      line(0,0,z*.84,d*z*.52,ink,7);line(z*.3,d*z*.12,z,d*z*.56,color,2.8);
     }
-   } else if (['Heal','Ward','Critical','Mark'].includes(kind)) {
+   } else if (kind==='Heal') {
+    // Close the seam where the patient actually regained health.
+    ctx.translate(0,-18);
+    const seam=r*.8;
+    const opening=5*(1-Math.min(1,q*3));
+    for (const d of [-1,1]) {
+     line(-seam,d*opening,seam,d*opening,ink,5);
+     line(-seam,d*opening,seam,d*opening,aid,1.7);
+    }
+    const count=low?3:5;
+    for (let i=0;i<count;i++) {
+     if (q+.14<i*.055) break;
+     const x=-seam+2*seam*i/(count-1);
+     line(x-3,-6,x+3,6,ink,5.5);
+     line(x-3,-6,x+3,6,white,2.4);
+    }
+    if (!low&&q<.42) {
+     const x=-seam+2*seam*q/.42;
+     shape([[x-3,-8],[x+6,-8],[x+9,-4],[x+3,-5]],ink,aid,1.6);
+    }
+   } else if (['Ward','Critical','Mark'].includes(kind)) {
     cross(0,0,kind==='Critical'?11:8,aid);
-    if (kind!=='Heal') for (const d of [-1,1]) {
+    for (const d of [-1,1]) {
      line(d*r*.62,-r*.50,d*r*.62,r*.50,aid,kind==='Critical'?4:2.5);
      line(d*r*.62,-r*.50,d*r*.33,-r*.72,white,2);
     }
