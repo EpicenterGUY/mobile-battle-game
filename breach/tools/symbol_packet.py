@@ -56,6 +56,23 @@ def self_test():
         unknown = locate([source], ["missing"], root, 3)
         with patch(__name__ + ".BREACH", breach):
             assert windows(unknown, root, 1) == []
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        breach = root / "breach"
+        breach.mkdir()
+        typed = breach / "typed.ts"
+        typed.write_text("export function typedRule(): number { return 1; }\n", encoding="utf-8")
+        with patch("hero_index.ROOT", root), patch("hero_index.BREACH", breach), patch(
+            "hero_index.subprocess.check_output", return_value=b"breach/typed.ts\x00"
+        ):
+            assert typed in source_files(), "TypeScript excluded from discovery"
+            result = locate(source_files(), ["typedRule"], root, 3)
+        with patch(__name__ + ".BREACH", breach):
+            spans = windows(result, root, 1)
+        bundle = packet(breach, spans, 12000)
+        assert bundle["files"][0]["path"] == "typed.ts"
+        assert "typedRule" in bundle["files"][0]["blocks"][0]["lines"][0]
+    print("PASS TypeScript discovery and source retrieval")
     print("PASS symbol packet: literal matches, boundary clipping, outside exclusion, overlap, budget, missing symbol")
 
 
