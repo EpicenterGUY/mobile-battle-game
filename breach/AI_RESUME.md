@@ -1,7 +1,7 @@
 # BREACH AI 재개 카드 — B300
 
 ## 지금 할 일
-- 퀴버 특별 재감사 [#94](https://github.com/EpicenterGUY/mobile-battle-game/issues/94): 공격 모션 통과·평상시 양손 파지 검사 수정 후 새 CI/시각 확인 → [탄창 운용형 스킬 재설계 가안](./QUIVER_REDESIGN.md) 별도 구현 → 실전/시각 비교. 리퍼·오르빗·오로라 품질 기준 참고. 후반 표시 순번 51–70 재감사 유지.
+- 퀴버 특별 재감사 [#94](https://github.com/EpicenterGUY/mobile-battle-game/issues/94): 공격 모션·파지 CI 통과, 시각 확인 별도 → 역행 궤도 Q/정밀 E 회수 후보 검증 → 연사 E/SHIFT·FX·도감/연구소 재설계 및 실전 비교. 리퍼·오르빗·오로라 품질 기준 참고. 후반 표시 순번 51–70 재감사 유지.
 - 정규 1차 글리프, 2차 램파트·캘리버·텍톤 별도 진행. 1차 69/70, 2차 33/70, 궁극기 코드 분석 70/70. 신규 6인 동결.
 - 모션 평가기 검증, 자동 밸런스 시뮬레이터·통합 개발 관리 후속. 자동 검사 성공만으로 시각 등급 A/S 승인 금지.
 
@@ -9,12 +9,16 @@
 | 범위 | 기준 HEAD (재조회 필수) | 최근 확인 |
 |---|---|---|
 | main | ee17c543fcdaba35116908af02ba5d96f0e1f035 (설계 문서) | [출시 준비 CI 48105836854](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48105836854) 성공 |
-| breach-quiver-quality-b300 | 0114e43d749e759900163e49ea6825f7dce07ea7 | 새 CI 미확인; [48107062037](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48107062037) 실패 원인 확인 |
+| breach-quiver-quality-b300 | 0114e43d749e759900163e49ea6825f7dce07ea7 | [48108768325](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48108768325) 성공 |
 | breach-motion-assessment-b300 | 80873b12c30b8969465dcb350f462010726d8652 | [48104133956](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48104133956) 성공 |
 
 - 공개 B300 런타임 bb3bcee; B299 5c001b0. [Pages 48090498274](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498274) 성공 기록. 공개 접근 별도 확인. B300 27/27·전투92·파지1728·보행568+특수20·시점630; [검증](./tests/browser_b300.py).
-- 퀴버 [FX CI 48104989002](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48104989002) 성공; E/Q 렌더 변경, 판정 보존. 공격 모션 b134Pose 분리(48105776237 성공). b144GripRig 지상 비활성 정밀/연사 보조손과 총기 각도 분리, 전투 판정 미변경. 48107062037의 전투 데이터 15개·자세 케이스 96개 동일, FX 전용 자세 불변 assertion 실패. 162쌍/24 비교 시트 artifact 16189336987 확보. 0114e43에서 지상 수평 퀴버 양 모드만 허용, 다른 자세·캐릭터·전투 동등성 검사 유지. 새 CI 및 실제 이미지 확인 필요. 시각 승인 및 main 통합 미완료.
+- 퀴버 [FX CI 48104989002](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48104989002) 성공; E/Q 렌더 변경, 판정 보존. 공격 모션 b134Pose 분리(48105776237 성공). b144GripRig 지상 비활성 정밀/연사 보조손과 총기 각도 분리, 전투 판정 미변경. 48107062037의 전투 데이터 15개·자세 케이스 96개 동일, FX 전용 자세 불변 assertion 실패. 162쌍/24 비교 시트 artifact 16189336987 확보. 0114e43에서 지상 수평 퀴버 양 모드만 허용, 다른 자세·캐릭터·전투 동등성 검사 유지. 새 CI 성공, 실제 이미지 심미 검수 필요. 시각 승인 및 main 통합 미완료.
 - AI 제작실 PR #95 main 통합, 자동 AI 호출/엔진 적용 없음. [제작 도구](./tools/HERO_EDITOR.md). release_packet.py 최종 후보 검증·통합 근거 별도 확인.
+
+## 퀴버 전투 실험 (공개 미반영)
+- 브랜치 `breach-quiver-combat-b300` (파지 검증 SHA 0114e43 기반), 런타임 fb0765d, 검수 a614f8a. Q 이중 탄창 가안은 밋밋한 버프 우려로 보류: 실제 탄이 0.34초 후 사수의 그 순간 위치를 향해 한 번 역행, 최대 4탄 지출, 탄당 10.5/12.5 피해, 각 통과 관통 3 및 감쇠, 엄폐 차단, 헤드샷 제외. 정밀 E는 첫 실제 HP 감소에서 일반 탄약 1회 회수. 역행 탄도/반전 및 회수 FX 후보. 연사 E·SHIFT·기본 공격 미변경.
+- `browser_quiver_combat.py` 및 전용 workflow 추가. 1/2/4탄 양 태세, 귀환 각도 샘플, 엄폐·사망, E 적중/실패/보호 및 비대상 기존 B300 비교 검증 예정. 새 CI 결과 미확인. 공개 main 런타임 변경 금지. 도감/연구소·변질/봇 설명·전체 70인·실기기·실제 FX 품질 및 반사/리스폰/궁극기 밸런스 별도 검수. [이전 설계](./QUIVER_REDESIGN.md)는 이력으로 보존.
 
 ## 초경량 재개 규칙
 1. main과 이번 작업 후보 HEAD만 확인. 실행 상태는 SHA별 1회, 이름/결론/ID만 출력. 동일 진행 중 CI 반복 조회 금지.
