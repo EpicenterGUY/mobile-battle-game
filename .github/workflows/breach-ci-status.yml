@@ -6,6 +6,8 @@ on:
       - 'breach/tools/ci_status.py'
       - 'breach/tools/ci_release_pair.py'
       - 'breach/tools/ci_artifacts.py'
+      - 'breach/tools/batch_draft.py'
+      - 'breach/AI_PORTABILITY.md'
       - '.github/workflows/breach-ci-status.yml'
   workflow_dispatch:
 permissions:
@@ -14,7 +16,7 @@ permissions:
 jobs:
   status:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -43,3 +45,18 @@ jobs:
         run: |
           python3 breach/tools/ci_artifacts.py --run 48085805379 --head c9517108486363a64002b114598b5d3fe7b407f1 --expect breach-release-readiness > /tmp/breach-artifacts.json
           python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/breach-artifacts.json"); d=json.loads(p.read_text()); assert d["state"]=="EXPECTED_ARTIFACTS_PRESENT"; assert d["run_conclusion"]=="success"; print(json.dumps(dict(artifacts=len(d["artifacts"]),summary_bytes=p.stat().st_size)))'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Handoff draft fixtures and actual syntax evidence
+        run: |
+          python3 breach/tools/work_session.py self-test
+          python3 breach/tools/batch_draft.py --self-test
+          python3 breach/tools/dev.py verify --profile syntax --out /tmp/breach-draft-evidence
+          python3 breach/tools/work_session.py snapshot --base HEAD --task 'B300 portability smoke test' --change 'Review draft generated' --blocker 'Manual and full runtime review separate' --next 'Review before publishing' --evidence /tmp/breach-draft-evidence/summary.json --out /tmp/breach-draft-snapshot.json
+          python3 breach/tools/batch_draft.py /tmp/breach-draft-snapshot.json > /tmp/breach-review-draft.md
+          grep -F 'NOT APPROVED' /tmp/breach-review-draft.md
+          grep -F 'Remote CI and deployment: UNVERIFIED' /tmp/breach-review-draft.md
+          grep -F 'current clean match: True' /tmp/breach-review-draft.md
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
