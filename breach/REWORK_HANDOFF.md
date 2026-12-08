@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 모듈화 동등성 확인·정적 용량 측정 (미배포)
+
+- [CI 48011789723](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48011789723) 성공: 실제 Canvas 568/568 픽셀·가시성·상태 일치, 기존 FX/전투 비교, 신규 설치 오프라인, full 21/21 (신규 JS 구문 포함). [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48011789723/artifacts/16145342731). 기존 설치 업그레이드는 미검증.
+- 2af4276: tools/bundle_compare.py 추가. 명시한 기준과 후보의 HTML, classic script 포함 시작 묶음, SW 포함 오프라인 리소스(중복 제거) 각각의 파일 수·바이트·gzip9·SHA256·차이를 JSON으로 기록. 현재 SW 선언 형식을 벗어나거나 로컬 파일이 누락되면 실패한다. 실제 전송량·FPS·AI 토큰 측정은 아님.
+- aac7eae: 기존 비교 CI에 정적 용량 측정과 증거 업로드 연결. 신규 CI 결과 확인 후 수치 확정. 공개 main/B298 미변경. 다음은 B298 실제 브랜치/변경 파일 충돌 검토, 버전·매뉴얼·SW 갱신 및 기존 설치 마이그레이션 확인. 임의 병합 금지.
+
 ## B297 공통 접촉·탄두 FX 추출 후보 (미배포)
 
 - [CI 48010159036](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48010159036) 성공. 정상 템플릿 승인 전 구조 확인, 미완성 초안 거부, 릴레이아 ID·순번 보존, 70인 인덱스 및 full 20/20, clean HEAD/HTML 일치 기록 및 재개 확인. [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48010159036/artifacts/16144512960).
