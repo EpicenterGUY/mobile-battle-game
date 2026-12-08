@@ -25,10 +25,20 @@ function stageRuntime() {
     copyFileSync(resolve(game, name), dest);
   }
 }
+// The legacy service worker precaches both scope root and index.html.
+ // Vite's dev HTML fallback does not necessarily serve a publicDir index at '/'.
+function scopeRoot() {
+  const install = server => server.middlewares.use((req, res, next) => {
+    if (req.url === '/') req.url = '/index.html';
+    next();
+  });
+  return {name:'breach-scope-root', configureServer:install, configurePreviewServer:install};
+}
 export default defineConfig(({command, isPreview}) => {
   if (!isPreview) stageRuntime();
   return {
     root: lab,
+    plugins: [scopeRoot()],
     publicDir: stage,
     base: './',
     build: {
