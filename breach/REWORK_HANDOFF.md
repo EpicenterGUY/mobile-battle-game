@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 설정·저장 접근 분리 후보 (미배포)
+
+- 기준 0de048b, 독립 작업 브랜치 `breach-settings-candidate-b297`. 선행 [음향 CI 48014022535](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48014022535) 전체 성공 확인: 44개 음향 비교·오프라인, 접촉/전투 비교, 용량 측정, full 회귀 성공.
+- c6f804d, a9875c4, 50bd079: settings/storage.js 14줄에 기존 6개 키와 지연 read/write 접근을 분리. index의 14개 직접 접근을 교체하고 classic loader 및 SW 목록에 연결. 호출자의 JSON/기본값/예외 처리/키 마이그레이션/연구소 세 복원 구간은 그대로 유지. 역변환 결과 기존 index 전체 문자 일치, SW도 리소스 한 항목 외 일치, HTML +132 문자. AI 사용량이나 성능 수치가 아님.
+- 6818535, 0e33211: 실제 엔진 누락/정상 레거시/손상/JSON null/빈값/접근 거부/쓰기 거부 7종의 읽기·쓰기 trace, 복원 상태, raw 값 및 재로딩, 신규 오프라인 저장 지속을 기준과 비교. ef0dea7에서 독립 CI와 음향·FX·full 회귀, 정적 묶음 측정 연결. 새 CI 통과 확인 전 승인하지 않는다.
+- 공개 main B297 유지. 원격 브랜치 검색에서 B298 이름 일치 없음; Codex 로컬 B298 diff 미확인. 공개 병합은 보류하고 이전 설치의 버전/캐시 마이그레이션, 실기기, B298 충돌 검증이 필요. 다음: 설정 후보 CI 결과 및 실패 원인 확인, 이후 입력 시스템의 키/터치/포인터 경계 조사. 신캐 동결 및 정규 63/70·27/70 불변.
+
 ## B297 음향 스케줄러 독립 추출 후보 (미배포)
 
 - [CI 48013524549](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48013524549): 44개 tone trace/voice lifecycle 동등성 단언을 모두 지난 뒤 디렉터리 URL의 오프라인 reload에서 ERR_INTERNET_DISCONNECTED로 실패. 이전 접촉/전투 비교, 정적 용량, full 회귀는 성공. 오프라인 원인이 주소 또는 활성화 타이밍인지는 미확정. 실제 음향 후보의 최종 승인은 보류한다.
