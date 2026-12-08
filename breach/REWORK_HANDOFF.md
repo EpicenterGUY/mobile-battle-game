@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 이동 지원 AI 경로 결함 후보 수정 (미배포)
+
+- [CI 48001330936](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48001330936) 실패로 이지스의 실제 지원 도약(179.629→328.854px, y500 착지, 보호 성공)과 AI 경로 거부를 분리했다. 밴티지는 아직 미실행.
+- `d721fe7`: b168LiftReach의 목적지 one-way 발판 자기 차단만 제외. 기존 벽/다른 발판 차단, 범용 시야 검사·스킬·물리·수치 유지. `248d51a`·`8fee29b`·`4930d80`: B297 원본/후보 대조, 동일 생명 재사용 방지, 벽/다른 발판 차단 및 기존 회귀 CI 추가. [CI 48001833460](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48001833460) 결과 확인 필요. [감사 상세](./TEAM_BALANCE_AUDIT.md#9-실제-도약은-성공했으나-ai-경로가-실패한-결함-후보).
+- 다음: CI 및 물리/경로 대조, 실전 소비 funnel, 실제 AI 도약 입력 및 릴레이아 이동 지원 판단 검토. 원격 공개 main B297 및 코덱스 B298 보호. 이번 변경은 독립 브랜치의 실제 런타임 후보로 통합 전 충돌/회귀 확인 필수. 정규 63/70·27/70 및 신규 6인 동결 유지.
+
 ## B297 협동전 38회 통과·도약 지원 원인 분리 (미배포)
 
 - [CI 47999440924](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47999440924) 성공: 38회(자연 13·통제 25), 아군 도약 소비 0. 템페스트·래티스의 PvP 참여 부족과 배치 편차 관찰. [근거](./TEAM_BALANCE_AUDIT.md#8-6개-조합-검증-및-이동-지원-원인-분리).
