@@ -68,6 +68,12 @@ jobs:
             curl --fail --silent --show-error -I "$base/ui/hud-combat-view.js" | grep -Ei 'content-type:.*(javascript|ecmascript)'
           done
           PYTHONDONTWRITEBYTECODE=1 python browser_check.py
+      - name: Installed-cache migration fixture at Pages subpath
+        if: matrix.typed_input == '1'
+        run: |
+          git fetch --depth=1 origin 18ebf3f4f4482b9b2b970a1891f07c48a9e73852
+          git worktree add --detach /tmp/breach-public-b297 18ebf3f4f4482b9b2b970a1891f07c48a9e73852
+          PYTHONDONTWRITEBYTECODE=1 python migration_check.py --reference /tmp/breach-public-b297
       - uses: actions/upload-artifact@v4
         if: always()
         with:
