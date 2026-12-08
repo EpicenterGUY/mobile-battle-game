@@ -25,14 +25,52 @@ def windows(result, root, radius):
     return sorted(spans)
 
 
+def self_test():
+    """Exercise the actual navigation and packet functions on isolated source."""
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        breach = root / "breach"
+        breach.mkdir()
+        source = breach / "sample.js"
+        source.write_text("function shot() { return 1; }\nshot();\nshotLong();\nfunction hit() {}\nhit();\n", encoding="utf-8")
+        outside = root / "outside.js"
+        outside.write_text("shot();\n", encoding="utf-8")
+        result = locate([source, outside], ["shot", "hit"], root, 3)
+        with patch(__name__ + ".BREACH", breach):
+            spans = windows(result, root, 1)
+        assert spans == ["sample.js:1:2", "sample.js:1:3", "sample.js:3:5", "sample.js:4:5"], spans
+        bundle = packet(breach, spans, 12000)
+        assert bundle["unique_lines"] == 5
+        assert bundle["duplicates_removed"] == 5
+        assert bundle["files"][0]["blocks"][0]["end"] == 5
+        try:
+            packet(breach, spans, 10)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("over-budget packet accepted")
+        unknown = locate([source], ["missing"], root, 3)
+        with patch(__name__ + ".BREACH", breach):
+            assert windows(unknown, root, 1) == []
+    print("PASS symbol packet: literal matches, boundary clipping, outside exclusion, overlap, budget, missing symbol")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--symbol", action="append", required=True)
+    p.add_argument("--symbol", action="append", default=[])
+    p.add_argument("--self-test", action="store_true")
     p.add_argument("--limit", type=int, default=3)
     p.add_argument("--radius", type=int, default=5)
     p.add_argument("--budget", type=int, default=12000)
     p.add_argument("--plan-only", action="store_true")
     a = p.parse_args()
+    if a.self_test:
+        self_test()
+        return
     if not 1 <= len(a.symbol) <= 6 or not 1 <= a.limit <= 8 or not 0 <= a.radius <= 30 or not 500 <= a.budget <= 60000:
         p.error("invalid symbol count, limit, radius or byte budget")
     result = locate(source_files(), a.symbol, ROOT, a.limit)
