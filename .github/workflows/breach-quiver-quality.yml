@@ -31,7 +31,7 @@ jobs:
           git worktree add --detach /tmp/quiver-reference 1811d2ab3b78d933cbd2f31d7e760cc773868ad2
           (cd /tmp/quiver-reference && python breach/tests/browser_quiver_quality.py --out /tmp/quiver-quality/before)
           python breach/tests/browser_quiver_quality.py --out /tmp/quiver-quality/after
-      - name: Verify unchanged combat and stance, changed skill art
+      - name: Verify unchanged combat, isolated grounded carry and changed skill art
         run: |
           python - <<'PY'
           import json
@@ -44,11 +44,18 @@ jobs:
           assert files=={p.name for p in b.glob('*.png')}
           changed=sorted(n for n in files if (a/n).read_bytes()!=(b/n).read_bytes())
           assert changed, 'no changed rendered images'
-          assert not any('-pose-' in n for n in changed), 'unexpected stance change in FX-only candidate'
+          # The candidate now includes a Quiver-only grounded carry adjustment.
+          # Retain the strict byte-identical controls for other heroes and air poses.
+          pose_changed=[n for n in changed if '-pose-' in n]
+          allowed={f'quiver-pose-{form}-1-{deg}.png' for form in (0,1) for deg in (0,180)}
+          unexpected=set(pose_changed)-allowed
+          assert not unexpected, f'unexpected pose changes: {sorted(unexpected)}'
+          for form in (0,1):
+              assert any(n.startswith(f'quiver-pose-{form}-1-') for n in pose_changed), f'no grounded carry change for form {form}'
           assert any('-q-' in n for n in changed), 'ultimate art unchanged'
           assert any('-e-' in n for n in changed), 'special shot art unchanged'
           print('MATCH combat and pose cases; changed frames:', len(changed))
-          (root/'comparison.json').write_text(json.dumps({'changed_frames':changed,'combat_cases':len(new['combat']),'pose_cases':sum(map(len,new['pose_cases'].values()))}))
+          (root/'comparison.json').write_text(json.dumps({'changed_frames':changed,'combat_cases':len(new['combat']),'pose_cases':sum(map(len,new['pose_cases'].values())),'changed_pose_frames':pose_changed,'unchanged_pose_frames':sum(map(len,new['pose_cases'].values()))-len(pose_changed)}))
           PY
       - name: Assemble labeled side-by-side review sheets
         if: always()
