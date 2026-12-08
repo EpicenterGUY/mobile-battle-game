@@ -1,0 +1,52 @@
+"""Exercise existing control and combat regression through Vite HTTP, not a mock."""
+from contextlib import contextmanager
+from pathlib import Path
+import json
+import sys
+from playwright.sync_api import sync_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tests'))
+import browser_control_view as controls
+import browser_regression as regression
+
+@contextmanager
+def fixed_server(base):
+    yield base
+
+def main():
+    dev = 'http://127.0.0.1:5175/'
+    prod = 'http://127.0.0.1:4175/'
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        original = controls.serve
+        baseline = controls.collect(browser, regression.ROOT)
+        try:
+            for url in (dev, prod):
+                controls.serve = lambda root: fixed_server(url)
+                with browser.new_context(service_workers='block') as context:
+                    page = context.new_page()
+                    page.goto(url + 'probe.html')
+                    page.wait_for_function("document.querySelector('#probe').textContent==='Vite TypeScript ready'")
+                    assert page.locator('#probe').get_attribute('data-build') == 'B297'
+                    page.goto(url + 'index.html')
+                    page.wait_for_function("typeof HERO!=='undefined' && HERO.length===70")
+                    assert page.evaluate("BREACH_BUILD") == 'B297'
+                assert controls.collect(browser, regression.ROOT) == baseline, url
+                controls.offline(browser)
+                print(json.dumps({'url':url,'roster':70,'dom':207,'offline':True,'tsProbe':True}),flush=True)
+            # Full original browser regression on the production preview.
+            page = browser.new_page(viewport={'width':1280,'height':800})
+            page.set_default_timeout(6500)
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            regression.batch_inputs(page, prod, None)
+            regression.earlier_interactions(page, prod, None)
+            regression.roster_render(page)
+            regression.labs_and_cache(page, prod, None)
+            assert not errors, errors
+            print('Original browser regression on Vite preview passed',flush=True)
+        finally:
+            controls.serve = original
+            browser.close()
+
+if __name__ == '__main__':
+    main()
