@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 설정·경기 HUD·전투 HUD 파일 분할 (미배포)
+
+- 직전 9e92267 [CI 48054840792](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48054840792) compare 전체 단계 성공. 공개 main 18ebf3f 유지.
+- 기존 ui/control-view.js의 26개 함수 본문을 수정하지 않고 설정(7개), 경기/성장/장비/훈련(10개, ui/hud-match-view.js), 전투/스킬/자원(9개, ui/hud-combat-view.js)으로 분할. 원문 조각 재결합 및 함수 목록 일치. classic 스크립트 로더와 SW 자원 목록 동기화. 게임 상태 및 호출부 불변.
+- 기존 54 조작 + 153 HUD = 207 DOM 비교 및 full 회귀 유지. 새 오프라인 검사에서 두 신규 모듈 캐시와 기존 함수 가용성 확인 요청. 신규 CI 성공 전 승인 금지.
+- 정적 UTF-16 코드 단위: 기존 control-view 12427 → 설정 3461, 경기 3035, 전투 5931; 세 파일 합계 동일. 로더·캐시 선언 증가분 별도. 토큰·전송량·FPS 실측 아님.
+- 다음: 신규 CI 확인/실패 수정 → 별도 Vite 실험 후보에서 classic script/global 의존성, 상대 base 경로, SW/오프라인 자원 및 배포 분리 검증. 계획 [VITE_CANDIDATE.md](./VITE_CANDIDATE.md). 실기기·실제 포인터/스킬 연쇄·기존 설치 마이그레이션·B298 충돌 미검증. 공개판·신캐·정규 리워크 불변.
+
 ## B297 장비·훈련 HUD 표현 분리 (미배포)
 
 - 직전 056ff9a [CI 48053906965](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48053906965) compare 전체 단계 성공; 공개 main 18ebf3f 유지.

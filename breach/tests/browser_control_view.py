@@ -280,7 +280,9 @@ def offline(browser):
           for(const k of await caches.keys()){
             const c=await caches.open(k);
             if(await c.match(new URL('index.html',location.href)) &&
-               await c.match(new URL('ui/control-view.js',location.href)))return true;
+               await c.match(new URL('ui/control-view.js',location.href)) &&
+               await c.match(new URL('ui/hud-match-view.js',location.href)) &&
+               await c.match(new URL('ui/hud-combat-view.js',location.href)))return true;
           }
           return false;
         }""")
@@ -303,7 +305,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('54 control and 153 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
+    print('54 control and 153 HUD DOM checkpoints identical; fresh offline control and both HUD modules passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()
