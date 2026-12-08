@@ -80,7 +80,7 @@ TRACE_AND_PAINT = """cases => {
  return rows;
 }"""
 
-SAVE_B294 = """() => {
+SAVE_PROFILE = """() => {
  pick(39);
  deckMode='practice';b83Preset='base';b124wTarget='same';
  bindControl('q','u');controlSettings.portrait.opacity=77;
@@ -117,7 +117,10 @@ def collect(browser, root):
         return pixels, combat
 
 
-def upgrade(browser, reference):
+def upgrade(browser, reference, *, previous=("B294", "breach-offline-v295-b294"),
+            target=("B296", "breach-offline-v296-b296"), resources=(MODULE,)):
+    before_build = previous[0]
+    after_build, after_cache = target
     with TemporaryDirectory(prefix="breach-upgrade-") as directory:
         root = Path(directory)
         site = root / "breach"
@@ -127,9 +130,9 @@ def upgrade(browser, reference):
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)
-            page.wait_for_function("""async () => BREACH_BUILD==='B294'&&
-              navigator.serviceWorker.controller&&(await caches.keys()).includes('breach-offline-v295-b294')""")
-            page.evaluate(SAVE_B294)
+            page.wait_for_function("""async ([build, cache]) => BREACH_BUILD===build&&
+              navigator.serviceWorker.controller&&(await caches.keys()).includes(cache)""", arg=previous)
+            page.evaluate(SAVE_PROFILE)
             page.reload()
             page.wait_for_function("navigator.serviceWorker.controller")
             saved = page.evaluate(READ_SAVE)
@@ -142,20 +145,24 @@ def upgrade(browser, reference):
             updated.symlink_to(ROOT / "breach", target_is_directory=True)
             updated.replace(site)
             page.evaluate("window.dispatchEvent(new Event('focus'))")
-            page.wait_for_function("document.querySelector('#btBuild').textContent.includes('B296')")
+            page.wait_for_function("build => document.querySelector('#btBuild').textContent.includes(build)",
+                                   arg=after_build)
             page.locator("#btUpdate").click()
-            page.wait_for_function("BREACH_BUILD==='B296'")
-            page.wait_for_function("""async module => {
-              const cache='breach-offline-v296-b296', keys=(await caches.keys()).filter(k=>k.startsWith('breach-offline-'));
+            page.wait_for_function("build => typeof BREACH_BUILD!=='undefined' && BREACH_BUILD===build",
+                                   arg=after_build)
+            page.wait_for_function("""async ([cache, resources]) => {
+              const keys=(await caches.keys()).filter(k=>k.startsWith('breach-offline-'));
               if(!navigator.serviceWorker.controller||keys.length!==1||keys[0]!==cache)return false;
-              return !!(await (await caches.open(cache)).match(new URL(module,location.href)));
-            }""", arg=MODULE)
+              const active=await caches.open(cache);
+              for(const file of resources)if(!await active.match(new URL(file,location.href)))return false;
+              return true;
+            }""", arg=[after_cache, resources])
             assert page.evaluate(READ_SAVE) == saved
             assert page.evaluate("typeof drawExternalFollowArt") == "function"
 
             context.set_offline(True)
             page.reload()
-            assert page.evaluate("BREACH_BUILD==='B296' && typeof drawExternalFollowArt==='function'")
+            assert page.evaluate("build => BREACH_BUILD===build && typeof drawExternalFollowArt==='function'", after_build)
             assert page.evaluate(READ_SAVE) == saved
             assert len(page.evaluate(TRACE_AND_PAINT, CASES[:1])) == 6
             assert page.evaluate("""async () => {
@@ -168,7 +175,19 @@ def upgrade(browser, reference):
             page.locator("#controls:not([disabled])").wait_for()
             assert page.locator("#stage canvas").count() == 2
             assert not errors, errors
-            print("B294 → B296 via title update, 70 slots + saved lobby/controls/lab/preferences, offline labs", flush=True)
+            print(f"{before_build} → {after_build} via title update, 70 slots + saved lobby/controls/lab/preferences, offline labs", flush=True)
+
+
+def assert_equivalent(reference, current):
+    pixels, combat = current
+    for before, after in zip(reference[0], pixels, strict=True):
+        assert before == after, (after["style"], after["team"], after["quality"])
+    assert combat.keys() == reference[1].keys()
+    for hero, row in combat.items():
+        assert row == reference[1][hero], hero
+    assert any(s["damage"] > 0 for v in combat["arcanum"]["variants"] for s in v["sample"])
+    assert any(s["ward"] > 0 and s["speed"] > 0 for v in combat["vesper"]["variants"] for s in v["sample"])
+    print(f"{len(pixels)} exact Canvas/dispatch samples, 12 focused combat timelines match", flush=True)
 
 
 def main():
@@ -180,19 +199,12 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path="/usr/bin/chromium")
         reference, current = collect(browser, args.reference.resolve()), collect(browser, ROOT)
-        pixels, combat = current
-        for before, after in zip(reference[0], pixels, strict=True):
-            assert before == after, (after["style"], after["team"], after["quality"])
-        for hero, row in combat.items():
-            assert row == reference[1][hero], hero
-        assert any(s["damage"] > 0 for v in combat["arcanum"]["variants"] for s in v["sample"])
-        assert any(s["ward"] > 0 and s["speed"] > 0 for v in combat["vesper"]["variants"] for s in v["sample"])
-        print(f"{len(pixels)} exact Canvas/dispatch samples, 12 focused combat timelines match", flush=True)
+        assert_equivalent(reference, current)
         upgrade(browser, args.reference.resolve())
         browser.close()
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
-        for row in pixels:
+        for row in current[0]:
             image = b64decode(row.pop("png"))
             row["sha256"] = sha256(image).hexdigest()
             if row["style"] in ("b294ArcStrike", "b286PrismBeam", "b251MeridianHit"):
