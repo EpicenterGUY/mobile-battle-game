@@ -19,3 +19,7 @@
 ## L5g 이후 통합 조회
 - 모듈 위치가 불명확하면 `python metamorph/tools/source_slice.py --all --find 'function fieldAtlas(' --limit 6`부터 실행. HTML과 실제 연결된 JS/CSS만 내부 탐색하고 전체 파일 합산 최대 6개 발췌(각 240자) 및 파일별 히트 수를 출력한다. 이후 --file/--lines로 필요한 파일만 조회한다.
 - `--all --stats`는 런타임 파일별 문자 수를 확인한다. 전체 코드 출력이나 실제 토큰/한도 측정이 아니다. 전체 렌더 파일을 다시 모델에 붙이지 않는다.
+
+## L6a Vite 후보
+- metamorph/에서 Node 22.12+와 npm install 후 npm run build. dist는 생성물이고 공개 main 배포 대상 아님. npm run preview 후 /index.html. npm run dev는 스테이지 스냅샷을 제공하므로 소스 수정 후 재시작한다. 기존 classic script를 무작정 type=module로 바꾸지 않는다.
+- 빌드 결과 byte-identical 검사와 `python tests/a1_regression.py --candidate-dir dist` 브라우저 검사를 먼저 통과해야 한다. Vite 호환 브리지는 번들링/TS 전환 완료가 아니다.
