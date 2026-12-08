@@ -13,6 +13,17 @@ function ensureIdentity(data){
  if(typeof id!=="string"||!order.some(([i,h])=>h===id&&i===slot))throw Error("동결된 기존 70인 ID 및 슬롯과 일치해야 합니다.");
  if(data.evidence?.status!=="draft")throw Error("draft 상태만 편집할 수 있습니다.");
 }
+function equalJson(a,b){
+ if(a===b)return true;
+ if(a===null||b===null||typeof a!=="object"||typeof b!=="object")return false;
+ if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>equalJson(v,b[i]));
+ const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equalJson(a[k],b[k]));
+}
+function finiteJson(v){
+ if(typeof v==="number"&&!Number.isFinite(v))throw Error("유한한 숫자만 입력할 수 있습니다.");
+ if(v!==null&&typeof v==="object")Object.values(v).forEach(finiteJson);
+ return v;
+}
 function compare(before,after,path=[]){
  const obj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
  if(obj(before)&&obj(after)){
@@ -24,7 +35,7 @@ function compare(before,after,path=[]){
   }
   return out;
  }
- if(JSON.stringify(before)===JSON.stringify(after))return [];
+ if(equalJson(before,after))return [];
  return [{path,beforePresent:true,afterPresent:true,before,after}];
 }
 function changes(){
@@ -72,7 +83,7 @@ function field(parent,key,value,s,path,container){
  }else if(s.type==="string"&&(value===null||typeof value==="string")){
    control=document.createElement("textarea");control.value=value??"";control.placeholder="미입력";parse=()=>control.value===""?null:control.value;
  }else{
-   control=document.createElement("textarea");control.className="json";control.value=JSON.stringify(value,null,2);parse=()=>JSON.parse(control.value);
+   control=document.createElement("textarea");control.className="json";control.value=JSON.stringify(value,null,2);parse=()=>finiteJson(JSON.parse(control.value));
  }
  control.setAttribute("data-field",name);control.disabled=locked.has(name);
  control.addEventListener("input",()=>{try{parent[key]=parse();invalid.delete(name);control.removeAttribute("aria-invalid")}catch{invalid.add(name);control.setAttribute("aria-invalid","true")}sync()});
@@ -102,7 +113,7 @@ $("file").addEventListener("change",async()=>{
  if(draft&&!confirm("현재 편집 내용을 새 파일로 교체할까요?")){$("file").value="";return}
  try{
  if(file.size>262144)throw Error("256KB 이하 JSON 파일만 허용합니다.");
- const data=JSON.parse(await file.text());if(token!==generation)return;ensureIdentity(data);
+ const data=finiteJson(JSON.parse(await file.text()));if(token!==generation)return;ensureIdentity(data);
  draft=data;baseline=structuredClone(data);invalid.clear();$("identity").textContent=draft.identity.localizedName+" · "+draft.identity.id+" · 슬롯 "+draft.identity.legacyIndex;
  $("tabs").replaceChildren();
  for(const [key,name] of Object.entries(sections)){const b=document.createElement("button");b.type="button";b.dataset.key=key;b.textContent=name;b.addEventListener("click",()=>show(key));$("tabs").append(b)}
