@@ -43,7 +43,7 @@
   a.x=a.px=x;a.y=a.py=ground;a.ground=true;
   result.reenterBoost=b163JumpBoost(a,false);
   if(!landed||enemyBoost!==1||result.after!==1||result.reenterBoost!==1||!wallBlocked||!otherPlatformBlocked)throw Error(JSON.stringify(result));
-  if(assisted&&(!consumed||valid!==expectedPlan||boost<=1||Math.abs(a.y-upper)>.01||!result.ward))throw Error(JSON.stringify(result));
-  if(!assisted&&(boost!==1||consumed||valid||Math.abs(a.y-ground)>.01))throw Error(JSON.stringify(result));
+  if(assisted&&(!consumed||valid!==expectedPlan||boost<=1||Math.abs(result.landing-upper)>.01||!result.ward))throw Error(JSON.stringify(result));
+  if(!assisted&&(boost!==1||consumed||valid||Math.abs(result.landing-ground)>.01))throw Error(JSON.stringify(result));
   return result;
 }
