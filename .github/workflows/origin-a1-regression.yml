@@ -1,7 +1,10 @@
-name: Origin A12-L6g release candidate
+name: Origin A12-L6g release regression
 on:
   push:
-    branches: ['origin/a12-l6g-release-candidate']
+    branches: ['main', 'origin/a12-l6g-release-candidate']
+    paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
+  pull_request:
+    branches: ['main']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
