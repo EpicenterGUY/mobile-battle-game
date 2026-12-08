@@ -55,11 +55,28 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
    poly(plate,impact?'#bca364aa':'#5d51379c',impact?light:'#f4cf84',impact?3.6:2);
    for(const y of [-1,1])line(length*.78,y*9,length*.43,y*17,impact?tint:team,2.6);
    if(impact)line(length*.45,0,length,0,light,4);
+  }else if((k==='b291LensLaunch'||k==='b291LensHit')&&art.ult){
+   const launch=k==='b291LensLaunch',z=r*(.8+.2*q),aperture=launch?17*(1-q)+4:7+20*q;
+   for(const d of [-1,1]){
+    const y=d*aperture;
+    poly([[-6,y],[-2,y+d*6],[z*.48,y+d*2],[z*.70,y-d*3],[z*.22,y-d*2]],
+         dark,team,low?2.4:3.3);
+    line(-4,y,z*.35,y,light,2.1);
+   }
+   if (launch) {
+    poly([[-4,0],[5,-5],[z,0],[5,5]],dark,'#fff0ae',3);
+    line(6,0,z*.92,0,light,2.8);
+   } else {
+    line(-z*.75,0,z*.9,0,dark,8);
+    line(-z*.75,0,z*.9,0,light,3);
+    line(0,-aperture,0,aperture,'#fff0ae',2.5);
+    if(art.chained)for(const d of [-1,1])line(z*.26,0,z*.61,d*aperture*.72,team,3.1);
+   }
   }else if(k==='b291LensLaunch'||k==='b291LensHit'){
    const launch=k==='b291LensLaunch',d=art.range?7:4,z=r*(launch?1:.45+.55*q);
    for(const side of [-1,1]){
     const y=side*d;
-    poly([[0,y],[z*.34,y-side*4],[z,y*.4],[z*.33,y+side*4]],art.ult?'#ffd58f':'#9ccdff',dark,1.8);
+    poly([[0,y],[z*.34,y-side*4],[z,y*.4],[z*.33,y+side*4]],'#9ccdff',dark,1.8);
     line(z*.15,y,z*.88,y*.55,light,2.2);
    }
    if(art.range)line(z*.53,-d*1.15,z*.53,d*1.15,tint,2.5);

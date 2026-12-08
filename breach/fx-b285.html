@@ -39,7 +39,10 @@ const groups = [
  ['글레이셔','b258',[
   ['빙정 방출','Launch',24],['빙정 파편','Hit',18],['빙정 폭발','Hit',85,{shell:true}],
   ['냉각 축적','Charge',25,{n:3}],['균열 파쇄','Shatter',125],['대체 응결','Condense',90],
-  ['빙점 예고','Warning',160,{stage:1,count:3}],['외곽 빙점','Ult',160,{stage:1,count:3}],
+  ['외곽 빙점 예고','Warning',160,{stage:1,count:4,nextRadius:115}],
+  ['내곽 빙점 예고','Warning',115,{stage:2,count:4,nextRadius:75}],
+  ['중심 재결빙 예고','Warning',75,{stage:3,count:4,nextRadius:75,sameRadius:true}],
+  ['외곽 빙점','Ult',160,{stage:1,count:3}],
   ['중간 빙점','Ult',115,{stage:2,count:3}],['중심 빙점','Ult',75,{stage:3,count:3}],
   ['초월 여진','Ult',75,{stage:4,count:4}]
  ]],
