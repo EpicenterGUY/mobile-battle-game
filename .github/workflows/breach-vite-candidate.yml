@@ -85,6 +85,18 @@ jobs:
         run: |
           python prepare_release.py
           PYTHONDONTWRITEBYTECODE=1 python release_fixture.py --reference /tmp/breach-public-b297 --candidate
+      - name: Full regression on exact B297.1 package
+        if: matrix.typed_input == '1'
+        run: |
+          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$browser" /usr/bin/chromium; fi
+          python verify_release.py --install-for-ci
+          cd ../..
+          PYTHONDONTWRITEBYTECODE=1 python breach/tools/dev.py verify --profile full --out /tmp/breach-release-full
+          cd breach/vite-lab
+          python verify_release.py --check-installed
+          printf 'BREACH_TYPED_RELEASE_BEGIN\\n'; cat .release/breach/input/rules.js; printf '\\nBREACH_TYPED_RELEASE_END\\n'
+          cat .release/manifest.json
       - name: Retain approved-for-review candidate package (no deployment)
         if: matrix.typed_input == '1'
         uses: actions/upload-artifact@v4
@@ -100,5 +112,6 @@ jobs:
           path: |
             breach/vite-lab/package-lock.json
             breach/vite-lab/dev-refresh-evidence.json
+            /tmp/breach-release-full/
             /tmp/breach-vite-dev.log
             /tmp/breach-vite-preview.log
