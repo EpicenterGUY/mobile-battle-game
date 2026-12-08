@@ -108,3 +108,8 @@
 - L6b f9c7a3af9dd73fedfaa66e7d8a7f5260eff358c2 CI 48084185718 전체 성공: strict TS 컴파일, 1,692조건, 실제 dist Chromium/PWA, lock artifact. 소스 lockfile 미확정.
 - origin/a12-l6c-input-candidate: ui/input-geometry.ts의 dragPoint/dragIntent/dragThresholds를 Vite IIFE로 빌드해 dist/ui/combat-input.js의 3개 정확한 경계에 적용. 기존 JS와 index는 그대로, 이벤트 캡처·시전·예약·실제 판정은 이전 코드 유지. 나머지 자산 동일성 검사. 컴파일된 실제 입력 1,601조건(좌표 1,200, 의도 392, 임계값 9), 기존 10개 모의 입력 상태 및 1,692 계산 검수, Chromium/PWA CI 추가. 실제 물리 멀티터치와 FPS, Codex 소모 미측정. main 미변경.
 - 다음: 입력 CI 및 lock 확정, HUD의 순수 계산 경계 검토. 전체 전투 엔진 ESM/TS는 미완료.
+
+## L6d HUD 표시 계산 TypeScript 후보
+- L6c 4e39b235cbd12fd98e016cec7e6348ab99544500 CI 48090254905 전체 성공: 1,601 입력 기하 조건, 기존 1,692 계산 조건, 모의 전투 입력 및 실제 dist Chromium/PWA. lock artifact 생성; 소스 lock 미확정.
+- origin/a12-l6d-hud-candidate: ui/hud-math.ts의 경기 시간, HP 바, 쿨다운 비율/숫자, 연구소 DPS 5개 순수 표시 함수를 Vite IIFE 빌드해 dist/ui/hud.js에 실제 연결. 원본 JS/HTML/전투 수치와 캐릭터 고유 표시 보존. 정확한 문자열 경계 및 나머지 자산 동등성 검사. 신규 4,658조건과 기존 검사 유지. CI 대기.
+- 다음: HUD CI 후 의존성 잠금 확정 및 실제 컨텍스트/성능 측정, main 통합 충돌 검토. 전체 엔진 TS 전환 미완료. 물리 멀티터치/FPS/Codex 실측 미완료. 공개 main 미변경.
