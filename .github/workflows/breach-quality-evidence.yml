@@ -32,11 +32,10 @@ jobs:
       - name: Validate queue logic
         run: python breach/tools/quality_evidence_queue.py --self-test
       - name: Verify exact source runs and fetch artifacts
-        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
-          MOTION_RUN: ${{ inputs.motion_run }}
-          FX_RUN: ${{ inputs.fx_run }}
+          MOTION_RUN: ${{ inputs.motion_run || '48174655667' }}
+          FX_RUN: ${{ inputs.fx_run || '48174692853' }}
         run: |
           set -euo pipefail
           mkdir -p evidence output
@@ -66,14 +65,12 @@ jobs:
           digest=$(sha256sum evidence/motion.tree | cut -d' ' -f1)
           jq -n --arg digest "$digest" --slurpfile m evidence/motion.json --slurpfile f evidence/fx.json '{status:"verified-matching-breach-tree-except-tests-and-markdown",tree_digest:$digest,motion_run:$m[0].id,motion_sha:$m[0].head_sha,fx_run:$f[0].id,fx_sha:$f[0].head_sha}' > evidence/provenance.json
       - name: Build separate representative and late-roster review queues
-        if: github.event_name == 'workflow_dispatch'
         run: |
           for batch in representative late-20; do
             python breach/tools/quality_evidence_queue.py --motion "evidence/motion-$batch/report.json" --fx "evidence/fx-$batch/report.json" --provenance evidence/provenance.json --out "output/$batch"
           done
           cp evidence/provenance.json output/
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch'
         with:
           name: breach-quality-review-queues
           path: output/
