@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 협동전 첫 관측 성공 및 교전 확대 (미배포)
+
+- CI [47995709632](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47995709632) 성공: 자연 시작 90초 5회(동일 seed 반복 포함), 반복 동일. 모든 표본 PvP 피해 0, 점수 0:0, 등록 7:7, 유효 지원 0으로 대인전 역할 비교 불가.
+- `2b2a911`·`1aea3a4`·`ed3c8e1`에서 checkpoint 값 복제, 적 근접·가속 귀속 관측, 자연 시작 600초 및 동일 레벨 6 중앙 배치 통제 교전 90초(두 seed·진영 교환)를 추가. [새 CI 47998698314](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47998698314) 결과 미확인. [상세](./TEAM_BALANCE_AUDIT.md#6-첫-실제-ai-결과와-교전-관측-확대).
+- 다음은 새 CI 및 결과 JSON 확인, 교전 노출·지원 귀속 검토 후 다중 조합 확대. 통제 초기 배치와 실제 경기, 직접 시전 가속과 지연/미귀속 효과를 구분한다. 런타임·main/B298·정규 진척과 신캐 동결 유지.
+
 ## B297 협동전 독립 관측 후보 (미배포)
 
 - 기준 main `18ebf3f`, 별도 `breach-team-audit-b297`. 중단된 B298 Cloud 런타임과 작업 내용을 보호한다. 실제 게임 파일·공개 빌드·캐시·main 미변경.
