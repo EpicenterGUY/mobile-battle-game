@@ -3,11 +3,12 @@
 ({teams, seed, seconds, scenario='native'}) => {
   if (teams.length !== 2 || teams.some(t => t.length !== 3 || new Set(t).size !== 3 ||
       t.some(i => !Number.isInteger(i) || !HERO[i]))) throw Error('invalid roster');
-  const rng = Math.random, oldDamage = damageCredit, oldSkill = skill, oldBot = bot, oldSpeed=giveAuxSpeed;
-  let casting=null;
+  const rng = Math.random, oldDamage = damageCredit, oldSkill = skill, oldBot = bot, oldSpeed=giveAuxSpeed, oldJump=b163JumpBoost, oldPulse=auroraPulse;
+  let casting=null, pulseOwner=null, rngCalls=0;
   if(!['native','contact'].includes(scenario))throw Error('unknown fixture');
   let state = seed >>> 0;
   Math.random = () => {
+    rngCalls++;
     state = (Math.imul(1664525,state)+1013904223)>>>0;
     return state/4294967296;
   };
@@ -39,7 +40,8 @@
     }
     const observed=new Map(players.map(a=>[a,{pvpDamage:0,pveDamage:0,
       accepted:{},rejected:{},botTicks:0,aliveSamples:0,auxSpeedSamples:0,
-      directAllySpeed:0,directSelfSpeed:0,unknownSpeed:0,enemyNearSamples:0}]));
+      directAllySpeed:0,directSelfSpeed:0,unknownSpeed:0,enemyNearSamples:0,
+      allyJumpsReceived:0,allyJumpsProvided:0,selfJumps:0,jumpSources:{},pulseAllySpeed:0,pulseSelfSpeed:0}]));
     damageCredit=function(a,b,n){
       const out=oldDamage.apply(this,arguments), m=observed.get(a);
       if(m && n>0 && a.team!==b.team){
@@ -65,11 +67,28 @@
       const out=oldSpeed.apply(this,arguments);
       const m=observed.get(a);
       if(m&&(before[0]!==a.auxSpeedT||before[1]!==a.auxSpeedValue)){
-        if(casting===a)m.directSelfSpeed++;
+        if(pulseOwner===a)m.pulseSelfSpeed++;
+        else if(observed.has(pulseOwner)&&pulseOwner.team===a.team)m.pulseAllySpeed++;
+        else if(casting===a)m.directSelfSpeed++;
         else if(observed.has(casting)&&casting.team===a.team)m.directAllySpeed++;
         else m.unknownSpeed++;
       }
       return out;
+    };
+    auroraPulse=function(a){
+      const previous=pulseOwner;pulseOwner=a;
+      try{return oldPulse.apply(this,arguments);}finally{pulseOwner=previous;}
+    };
+    b163JumpBoost=function(a,consume=false){
+      const value=oldJump.apply(this,arguments);
+      const m=observed.get(a),source=a.b163Lift?.owner;
+      if(consume&&value>1&&m&&observed.has(source)){
+        const key=HERO[source.hero].id+':'+a.b163Lift.slot;
+        m.jumpSources[key]=(m.jumpSources[key]||0)+1;
+        if(source===a)m.selfJumps++;
+        else if(source.team===a.team){m.allyJumpsReceived++;observed.get(source).allyJumpsProvided++;}
+      }
+      return value;
     };
     const checkpoints=[];
     const snapshot=()=>({
@@ -99,9 +118,9 @@
        actors.some(a=>a===me)||final.players.some(a=>!a.botTicks))
       throw Error('not six native AI combatants');
     if(!finished && Math.abs(final.elapsed-seconds)>.01)throw Error('short run');
-    return {build:BREACH_BUILD,seed,teams,seconds,scenario,step:STEP,checkpoints,final};
+    return {build:BREACH_BUILD,seed,teams,seconds,scenario,rngCalls,step:STEP,checkpoints,final};
   } finally {
-    Math.random=rng;damageCredit=oldDamage;skill=oldSkill;bot=oldBot;giveAuxSpeed=oldSpeed;
+    Math.random=rng;damageCredit=oldDamage;skill=oldSkill;bot=oldBot;giveAuxSpeed=oldSpeed;b163JumpBoost=oldJump;auroraPulse=oldPulse;
     paused=true;
   }
 }
