@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 from browser_b293 import FREEZE_LOOP
 from browser_quality import serve
-from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
+from browser_regression import OBSERVE, PREPARE, ROOT, screenshot, select_hero
 
 CASES = (("forge","forgeFrame"), ("inertia","inertiaBike"),
          ("ballast","ballastBeast"), ("popo","beast"),
@@ -100,14 +100,60 @@ def image(encoded):
     bg.alpha_composite(im)
     return bg.convert("RGB")
 
+def capture_activation(browser, out):
+    cases = (
+        ("forge", 8, "KeyQ", "b653Frame(me)"),
+        ("inertia", 38, "KeyZ", "b652Mounted(me)"),
+        ("popo", 64, "KeyQ", "b133Beast(me)"),
+        ("switchback", 39, "ShiftLeft", "me.b46Burst && !b289MorphTime(me)"),
+    )
+    with serve(ROOT) as url:
+        for hero, index, key, active in cases:
+            with browser.new_context(viewport={"width":1280,"height":800}) as context:
+                page=context.new_page()
+                errors=[]
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(url)
+                select_hero(page,index)
+                page.evaluate(OBSERVE)
+                page.evaluate(PREPARE,{"id":hero,"dist":210})
+                # Supply prerequisites while leaving form activation and motion to user input.
+                page.evaluate("""() => {
+                  elapsed=40;me.level=10;me.ult=100;me.ultLock=0;
+                  if(me.hero===64)b132State(me).n=1;
+                  clearInput();platforms=[{x:0,y:750,w:W}];
+                }""")
+                page.keyboard.press(key)
+                page.wait_for_function(active,timeout=3000)
+                screenshot(page,out,f"{hero}-activated",world=True)
+                page.keyboard.down("KeyD")
+                try:
+                    page.wait_for_function("me.vx>80",timeout=1800)
+                    screenshot(page,out,f"{hero}-moving",world=True)
+                    page.keyboard.press("KeyW")
+                    page.wait_for_function("!me.ground && me.vy<0",timeout=1800)
+                    screenshot(page,out,f"{hero}-rising",world=True)
+                    page.wait_for_function("me.ground",timeout=2200)
+                finally:
+                    page.keyboard.up("KeyD")
+                assert page.evaluate(active),hero
+                screenshot(page,out,f"{hero}-landed",world=True)
+                assert not errors,errors
+                print(hero,"actual form activation, movement, jump and landing",flush=True)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--reference",type=Path,required=True)
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--reference",type=Path)
+    mode.add_argument("--activation",action="store_true",help="actual inputs and full-world rendering")
     p.add_argument("--out",type=Path,required=True)
     args=p.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path="/usr/bin/chromium")
         try:
+            if args.activation:
+                capture_activation(browser,args.out)
+                return
             base=capture(browser,args.reference)
             trial=capture(browser,ROOT)
         finally:

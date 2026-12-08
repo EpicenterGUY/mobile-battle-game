@@ -93,10 +93,11 @@ def classify(rows, direction, fixed, backward):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hero",action="append")
+    parser.add_argument("--root",type=Path,default=ROOT,help="serve an unchanged reference checkout")
     parser.add_argument("--report",type=Path,required=False)
     args=parser.parse_args()
     results=[]
-    with serve(ROOT) as url, sync_playwright() as pw:
+    with serve(args.root.resolve()) as url, sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path="/usr/bin/chromium")
         try:
             with browser.new_context(viewport={"width":1280,"height":800}) as context:

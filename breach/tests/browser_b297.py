@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 from browser_b293 import FREEZE_LOOP
 from browser_b296 import MODULE, assert_equivalent, collect, upgrade
 from browser_quality import serve
-from browser_regression import ROOT
+from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
 
 CUE_SAMPLES = """() => {
  const frame=document.createElement('canvas');
@@ -75,6 +75,73 @@ def collect_cues(browser, root):
         return samples
 
 
+PROBE = """prepare=>{
+ eval(prepare)({id:'talon',dist:90});
+ elapsed=20;paused=true;clearInput();
+ const board=document.createElement('canvas');board.width=320;board.height=240;
+ const scratch=board.getContext('2d'),saved={ctx,me,actors,heroFields,onScreen,visibleInFrame};
+ const extracted=typeof teamCueArt!=='undefined';
+ const original=extracted?teamCueArt.mark:b270TeamMark;
+ const mark=(...args)=>extracted?teamCueArt.mark(ctx,arcLine,poly,...args):b270TeamMark(...args);
+ const rows=[];let calls=[],shown=true;
+ const capture=(label,draw,expected)=>{
+  scratch.reset();scratch.globalAlpha=.81;scratch.translate(2,3);scratch.lineWidth=5;
+  const state=()=>[scratch.globalAlpha,scratch.lineWidth,...Object.values(scratch.getTransform().toJSON()).slice(0,6)];
+  const before=state();calls=[];draw();
+  if(JSON.stringify(before)!==JSON.stringify(state()))throw Error('Canvas state leak: '+label);
+  if(calls.length!==expected)throw Error(label+': '+JSON.stringify(calls));
+  const data=scratch.getImageData(0,0,320,240).data;
+  let painted=0;for(let i=3;i<data.length;i+=4)if(data[i])painted++;
+  if(expected&&!painted)throw Error('empty marker '+label);
+  rows.push({label,calls,painted,png:board.toDataURL()});
+ };
+ try{
+  ctx=scratch;
+  const observed=function(...args){
+   calls.push(extracted?args.slice(3):args);
+   return original.apply(this,args);
+  };
+  if(extracted)teamCueArt.mark=observed;
+  else b270TeamMark=observed;
+  for(const enemy of [false,true])for(const r of [2,6,9,17,35])for(const alpha of [.25,.8,1]){
+   capture('direct:'+enemy+':'+r+':'+alpha,()=>mark(160,110,enemy,alpha,r),1);
+  }
+  for(const own of [0,1])for(const team of [0,1,undefined]){
+   me={team:own};
+   for(const [r,life] of [[23,1],[24,.17],[24,.18],[58,.7],[200,1]]){
+    capture('cue:'+own+':'+team+':'+r+':'+life,()=>b270TeamCue({team,x:160,y:110,r,life,max:1}),
+      team!==undefined&&r>=24&&life>=.18?1:0);
+   }
+  }
+  // Real drawHeroFields path, with an isolated real lanceBurst field.
+  me=saved.me;actors=[];onScreen=()=>true;visibleInFrame=()=>shown;
+  for(const own of [0,1])for(const team of [0,1])for(const visible of [true,false]){
+   me.team=own;shown=visible;
+   const owner={hero:16,team};
+   heroFields=[{owner,type:'lanceBurst',x:160,y:110,r:60,t:1,total:1,next:.5,period:1}];
+   capture('field:'+own+':'+team+':'+visible,()=>drawHeroFields(),team===own||visible?1:0);
+  }
+ }finally{ctx=saved.ctx;me=saved.me;me.team=0;actors=saved.actors;heroFields=saved.heroFields;
+ onScreen=saved.onScreen;visibleInFrame=saved.visibleInFrame;
+ if(extracted)teamCueArt.mark=original;else b270TeamMark=original;}
+ return rows;
+}"""
+
+def collect_marks(browser, root):
+    with serve(root) as url, browser.new_context(service_workers="block") as context:
+        page=context.new_page()
+        errors=[]
+        page.on("pageerror",lambda error:errors.append(str(error)))
+        page.add_init_script(FREEZE_LOOP)
+        page.goto(url)
+        select_hero(page,39)
+        page.evaluate(OBSERVE)
+        page.evaluate("window.qaManualFrames=true")
+        marks=page.evaluate(PROBE,PREPARE)
+        assert not errors,errors
+        return marks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, required=True, help="B296 checkout")
@@ -89,12 +156,17 @@ def main():
             assert left == right, right["name"]
         assert len(current) == 33
         print(f"{len(current)} exact team cue/boundary samples, including visibility and Canvas state", flush=True)
+        old_marks, new_marks = collect_marks(browser, reference), collect_marks(browser, ROOT)
+        assert len(old_marks) == len(new_marks) == 68
+        for left, right in zip(old_marks, new_marks, strict=True):
+            assert left == right, right["label"]
+        print("68 exact direct, cue and field team mark samples", flush=True)
         if not args.focused_only:
             assert_equivalent(collect(browser, reference), collect(browser, ROOT))
             upgrade(browser, reference,
                     previous=("B296", "breach-offline-v296-b296"),
                     target=("B297", "breach-offline-v297-b297"),
-                    resources=(MODULE, "effects/team-cues.js"))
+                    resources=(MODULE, "effects/team-cues.js", "ui/release-notes.js"))
         browser.close()
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)

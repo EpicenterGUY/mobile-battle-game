@@ -3,13 +3,15 @@ from playwright.sync_api import sync_playwright
 from browser_quality import serve
 from browser_regression import ROOT
 
-def open_and_check(page, selector, expected):
+def open_and_check(page, selector):
+    expected=page.locator('meta[name="breach-build"]').get_attribute("content")
     page.locator(selector).click()
     dialog=page.locator("#breachReleaseNotes")
     assert dialog.is_visible()
     assert dialog.evaluate("(el)=>el.open && el.matches(':modal')")
-    assert dialog.locator(".brn-entry").count()==9
-    assert dialog.locator(".brn-entry").first.get_attribute("data-version")==expected
+    versions=dialog.locator(".brn-entry").evaluate_all("entries=>entries.map(el=>el.dataset.version)")
+    assert len(versions)==len(set(versions)) and set(versions)>={f"B{i}" for i in range(289,298)}
+    assert versions[0]==expected
     assert "런타임 B294" in dialog.locator("[data-version=B295]").inner_text()
     assert f"현재 실행 중인 빌드: {expected}" in dialog.locator(".brn-version").inner_text()
     assert dialog.evaluate("(el)=>{const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1 && r.top>=0 && r.bottom<=innerHeight+1}")
@@ -27,13 +29,13 @@ with serve(ROOT) as url, sync_playwright() as pw:
                 errors=[]
                 page.on("pageerror",lambda error:errors.append(str(error)))
                 page.goto(url)
-                open_and_check(page,"#btReleaseNotes","B297")
+                open_and_check(page,"#btReleaseNotes")
                 page.locator("#btReleaseNotes").click()
                 page.keyboard.press("Escape")
                 page.locator("#breachReleaseNotes").wait_for(state="hidden")
                 page.locator("#btEnter").click()
                 page.locator('[data-deck="utility"]').click()
-                open_and_check(page,"#lobbyReleaseNotes","B297")
+                open_and_check(page,"#lobbyReleaseNotes")
                 assert not errors, errors
                 print(f"viewport {width}x{height}: PASS",flush=True)
         with browser.new_context(viewport={"width":960,"height":411}) as context:
@@ -44,7 +46,7 @@ with serve(ROOT) as url, sync_playwright() as pw:
             assert page.evaluate("async()=>!!(await caches.match(new URL('ui/release-notes.js',location.href)))")
             context.set_offline(True)
             page.reload()
-            open_and_check(page,"#btReleaseNotes","B297")
+            open_and_check(page,"#btReleaseNotes")
             print("offline release notes: PASS",flush=True)
     finally:
         browser.close()

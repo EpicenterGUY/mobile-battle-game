@@ -22,7 +22,7 @@ assert TRACK.count(TOKEN) == 1
 CAPTURE = TRACK.replace(TOKEN, TOKEN + ",image:frame%3===2?canvas.toDataURL('image/png').split(',')[1]:null")
 
 
-def run(browser, root):
+def run(browser, root, heroes):
     cases = {}
     with serve(root) as url, browser.new_context(viewport={"width":1280,"height":800}) as context:
         page = context.new_page()
@@ -33,8 +33,8 @@ def run(browser, root):
         select_hero(page,39)
         page.evaluate(OBSERVE)
         page.evaluate("window.qaManualFrames=true")
-        assert set(TARGETS) <= set(page.evaluate("HERO.map(h=>h.id)"))
-        for hero in TARGETS:
+        assert set(heroes) <= set(page.evaluate("HERO.map(h=>h.id)"))
+        for hero in heroes:
             for fixed in (True, False):
                 for direction in (1,-1):
                     args = {"prepare":PREPARE,"id":hero,"dir":direction,
@@ -80,16 +80,18 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--reference",type=Path,required=True)
     cli.add_argument("--out",type=Path,required=True)
+    cli.add_argument("--hero",action="append",help="override the seven historical review targets")
     args=cli.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
+    heroes=tuple(dict.fromkeys(args.hero)) if args.hero else TARGETS
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path="/usr/bin/chromium")
         try:
-            old=run(browser,args.reference)
-            new=run(browser,ROOT)
+            old=run(browser,args.reference,heroes)
+            new=run(browser,ROOT,heroes)
         finally:
             browser.close()
-    assert old.keys()==new.keys() and len(new)==28
+    assert old.keys()==new.keys() and len(new)==4*len(heroes)
     report=[]
     for (hero,fixed,direction),(metrics,frames) in new.items():
         baseline,old_frames=old[(hero,fixed,direction)]
@@ -99,7 +101,7 @@ def main():
         report.append({"hero":hero,"fixed":fixed,"direction":direction,
                        "before":baseline,"after":metrics})
     (args.out/"comparison.json").write_text(json.dumps(report,indent=2)+"\n")
-    print("Captured 28 matched retreat cases; visual review remains required",flush=True)
+    print(f"Captured {len(new)} matched retreat cases; visual review remains required",flush=True)
 
 
 if __name__=="__main__":
