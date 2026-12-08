@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 공통 접촉·탄두 FX 추출 후보 (미배포)
+
+- [CI 48010159036](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48010159036) 성공. 정상 템플릿 승인 전 구조 확인, 미완성 초안 거부, 릴레이아 ID·순번 보존, 70인 인덱스 및 full 20/20, clean HEAD/HTML 일치 기록 및 재개 확인. [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48010159036/artifacts/16144512960).
+- 별도 후보 `breach-fx-cues-b297`, 기준 자동화 후보 dc04164. `0c55391`에서 b88Boundary 및 b88ProjectileCue의 Canvas 도형만 28줄의 effects/contact-cues.js로 추출. 게임이 배율·팔레트·시야·탄종 제외·발사 이력/꼬리 길이를 계산하고 Canvas 및 스타일 인식 도형 함수를 전달. 피해/판정/FX 큐/실제 렌더 호출 순서 그대로. 로더와 SW 자원 목록 포함, 공개 빌드/캐시 번호는 후보에서 그대로 두며 배포 전 새 번호/매뉴얼/업데이트 기록 및 기존 설치 마이그레이션 검증 필요.
+- `2a27efe` 568개 실제 Canvas 표본(접촉 호, 70인×팀×품질 탄두 제외 규칙, 발사 이력/반사/견인/프리즘, 배율 및 Canvas 상태 복원) B297 대조, 기존 90개 FX 및 12개 전투 타임라인, 신규 설치 오프라인, full 회귀를 `e85b8bf` 독립 CI에 연결. 아직 통과 확인 전. 실패 시 전체 후보를 공개 main과 분리 유지하며 원인 수정.
+- 다음: 독립 CI 확인→동등성/용량 계측→코덱스 B298과 충돌 검토. 실제 기기·시각 승인/구 설치 업그레이드/AI 토큰 감소율 미측정. 공개 B297, B298 작업, 협동전 후보와 정규 진행률 불변.
+
 ## B297 개발 자동화 후보 5차 — 제작 설계 규격 연결 (미배포)
 
 - 이전 [CI 48009577402](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48009577402)에서 70인 인덱스·다중 캐릭터 추천 및 full 20/20 성공. 인수인계 단계는 7개 생성 Python bytecode 파일로 dirty=true가 되어 clean 증거 단언에서 실패. 기록 도구는 올바르게 불일치 경고. `bf53ade`로 CI의 PYTHONDONTWRITEBYTECODE=1 설정, dirty 검사 완화하지 않음.
