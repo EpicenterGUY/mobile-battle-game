@@ -17,6 +17,8 @@ python breach/tools/dev.py status
 python breach/tools/dev_plan.py plan --base <previous-commit> --focus motion
 python breach/tools/dev.py locate b168LiftReach
 python breach/tools/dev.py locate updraft --scope tests
+python breach/tools/hero_index.py build --out /tmp/breach-hero-index.json
+python breach/tools/hero_index.py hero 스위치백 --index /tmp/breach-hero-index.json --group motion
 python breach/tools/dev.py show index.html 3480 3500
 python breach/tools/dev.py verify --profile syntax --out /tmp/breach-syntax
 python breach/tools/dev.py verify --profile full --out /tmp/breach-full
@@ -27,6 +29,8 @@ locate는 기본 최대 12개 줄의 짧은 발췌, show는 기본 6,000문자/�
 
 plan은 명시한 로컬 기준 커밋 대비 변경 파일(추적 파일의 삭제·수정·스테이징과 비추적 파일)을 분류하고 검수 명령을 추천한다. index.html 변경은 전투·모션·FX·팀전·배포 전부를 추천하며, --focus는 항목을 추가할 뿐 줄이지 않는다. report는 예정 단계 목록과 실제 종료 코드가 일치하는 기록만 통과로 표시하고 실패·미완료는 별도로 표시한다. 이전 기록과 현재 작업트리의 일치 또는 시각 품질은 보증하지 않는다.
 
+hero_index는 Chromium에서 실제 70인 ID·표시명·역할을 읽고 roster-order.json과 대조한 뒤 소스 참조를 로컬 JSON으로 생성한다. 캐릭터 한글명/영문 표시명/ID/슬롯으로 검색하며 분류별 기본 3개(특정 분류 최대 12개)만 출력한다. 입력 소스의 SHA256이 바뀌면 이전 인덱스를 거부하므로 재생성한다. 명시적 ID·번호·함수명 기반 휴리스틱이며 공유 규칙/간접 호출/숫자 switch case/최종 override까지 완전히 찾는 호출 그래프가 아니다. 빈 분류는 누락이 아닌 미확인으로 취급한다. 실제 수정 전 전체 관련 함수와 호출 경로를 확인한다.
+
 ## 작업 레인 (B297 기준, 변경 전 재조회)
 - main B297 `18ebf3f` — 공개 안정판. B298 Codex 작업을 덮어쓰지 않는다.
 - `breach-team-audit-b297` — 협동전 AI/지원 검수 후보. 해당 브랜치의 [TEAM_BALANCE_AUDIT.md](./TEAM_BALANCE_AUDIT.md)와 REWORK_HANDOFF 최신 절을 읽는다. 공개 main의 문서는 후보의 결과를 포함하지 않을 수 있다.
@@ -35,8 +39,8 @@ plan은 명시한 로컬 기준 커밋 대비 변경 파일(추적 파일의 삭
 
 ## 다음 자동화 순서
 1. 경량 탐색/검증 도구 실사용 및 [CI 48007728698](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007728698) 통과: 구문 17개, full 총 20개 단계.
-2. 변경 파일별 회귀 추천 및 검증 기록 요약 구현, 신규 CI 결과 확인 필요. 캐릭터 ID별 추천과 중복 CI 정리는 다음 단계.
-3. 자동 생성 심볼/캐릭터 인덱스 및 현재 작업 상태 파일의 일관성 검사.
+2. 변경 파일별 회귀 추천 및 검증 기록 요약 구현. CI 48008343138의 전체 회귀 단계 통과. 캐릭터 ID별 추천과 중복 CI 정리는 후속 단계.
+3. 실제 로스터 기반 캐릭터 인덱스 구현, 신규 CI 결과 확인 필요. 현재 작업 상태 파일 및 심볼 탐색 보강은 후속 단계.
 4. [MODULARIZATION_PLAN.md](./MODULARIZATION_PLAN.md) 순서의 FX 등 독립 모듈 추출. 비교 검증 없이 대규모 분할 금지.
 
 AI 사용량 절감은 탐색/출력/반복의 개선 목표이며 공식 한도나 토큰 절감률을 보장하지 않는다. 실제 비용은 동일 작업 전후 측정 후 기록한다.
