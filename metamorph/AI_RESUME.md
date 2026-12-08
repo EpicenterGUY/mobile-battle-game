@@ -18,3 +18,7 @@
 
 ## Resume workflow
 Read this card, scoped AGENTS.md and exact task sources; consult detailed history only when needed. Return bounded metadata and failure evidence. Never skip relevant callers, tests or visual evidence for context savings. 
+
+## A13 baseline candidate
+- Main merge confirmed 262435619af9b4a23454f06b9790e58e2d436113 (PR #102), 68 Origin-only paths, no Breach changes. Main CI/Pages live status not yet verified. Actual public runtime remains compatible JS.
+- Branch origin/a13-quality-candidate: added controlled actual skill/tick audit for heroes 05–08, every registered slot/variant and base, open/cover. Reports casts, HP effects, ally shield and summon creation, including rejected casts. No gameplay or art change yet; CI evidence required before choosing redesign. Report JSON via workflow artifact.
