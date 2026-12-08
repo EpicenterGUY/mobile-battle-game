@@ -1,0 +1,118 @@
+/* Player-facing release notes. Add each entry with the validated public build.
+ * B295 was a standards/documentation release with B294 runtime.
+ * Keep this list separate from development candidates and live server checks.
+ */
+(() => {
+  'use strict';
+  const releases = [
+    {version:'B297', kind:'모션·편의', title:'후진 보행과 업데이트 기록', notes:[
+      '후진 이동 중 발 교대와 접지 동작을 개선했습니다.',
+      '타이틀과 로비에서 현재 빌드와 이전 변경 사항을 확인할 수 있습니다. 오프라인에서도 열립니다.',
+      '아군·적군 표식과 범위 테두리의 공통 그리기 코드를 정리했습니다.'
+    ]},
+    {version:'B296', kind:'엔진 구조', title:'이펙트 엔진 첫 모듈화', notes:[
+      '공통 FX 선택 경로를 분리했습니다. 기존 공격·지원 판정과 이펙트 디자인을 유지합니다.',
+      '저장 데이터, 기존 연구소 및 오프라인 실행 호환성을 검증했습니다.'
+    ]},
+    {version:'B295', kind:'제작 기반', title:'캐릭터 제작·모션·품질 규격', runtime:'B294', notes:[
+      '70명 캐릭터의 제작 데이터와 관절·무기·모션 품질 승인 기준을 마련했습니다.',
+      '게임 플레이 자체는 변경하지 않았습니다.'
+    ]},
+    {version:'B294', kind:'전투·모션', title:'보행 개선 및 궁극기 비교', notes:[
+      '스위치백·트라이곤의 이동 중 양쪽 다리 교대를 복원했습니다.',
+      '아르카눔·루베르·아스트레아·케스트럴·맨티스·베스퍼의 궁극기와 전투 기믹을 검수했습니다.',
+      '70인 궁극기 비교 연구소를 추가했습니다.'
+    ]},
+    {version:'B293', kind:'전투·모션', title:'스위치백 하체와 6인 검수', notes:[
+      '스위치백의 하체 방향과 골반 연결을 개선했습니다.',
+      '라이멘·시구레·모노리스·배라지·오닉스·칸토르의 전투 판정과 연출을 개선했습니다.'
+    ]},
+    {version:'B292', kind:'전투', title:'방벽·요격·계약과 6인 검수', notes:[
+      '배너렛의 방벽, 인터셉트의 투사체 요격, 에스크로의 피해 유예를 개선했습니다.',
+      '리퍼·벡터·넥서스의 전투 기믹을 재검수했습니다.'
+    ]},
+    {version:'B291', kind:'전투·모션', title:'전투 정체성 및 공통 골반 개선', notes:[
+      '풀크럼의 특수탄과 메리디언의 층간 전투를 개편했습니다.',
+      '트라이곤의 공통 골반 연결을 복원했습니다.'
+    ]},
+    {version:'B290', kind:'전투·모션', title:'탑승 도약과 6인 검수', notes:[
+      '밸러스트 탑승 상태의 도약 높이를 개선했습니다.',
+      '비탈리스·펜듈럼·리벳·밴티지·그레이븐·오르빗을 검수했습니다.'
+    ]},
+    {version:'B289', kind:'전투', title:'스위치백 소총 전투 개편', notes:[
+      '정밀·연사 태세, 양손 소총 파지 및 무기 변형을 개선했습니다.'
+    ]}
+  ];
+  const known = '일부 특수형 전환과 실제 기기에서의 모션 품질은 계속 검수 중입니다.';
+  function element(tag, text, className) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  }
+  function setup() {
+    if (document.getElementById('breachReleaseNotes')) return;
+    const titleTools = document.querySelector('.btTools');
+    const lobbyTools = document.querySelector('#deckUtility .deckTools');
+    if (!titleTools || !lobbyTools) return;
+    const style = element('style');
+    style.textContent = `
+      #breachReleaseNotes{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(720px,94vw);max-height:88vh;max-height:88dvh;max-width:94vw;padding:0;color:#e4efef;background:#14242f;border:1px solid #638f92;border-radius:12px;box-shadow:0 24px 90px #000b;overflow:hidden;font-family:inherit;line-height:1.55;text-align:left}
+      #breachReleaseNotes::backdrop{background:#061018d9}
+      #breachReleaseNotes[open]{display:flex;flex-direction:column}
+      #breachReleaseNotes .brn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid #415e68;flex:none}
+      #breachReleaseNotes h2{font-size:clamp(17px,4vw,23px);margin:0;color:#e4efef;line-height:1.3}
+      #breachReleaseNotes .brn-close{flex:none;min-height:44px;padding:8px 14px;color:#e4efef;background:#213943;border:1px solid #6e9c9d;border-radius:6px;cursor:pointer}
+      #breachReleaseNotes .brn-body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:14px 16px 22px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+      #breachReleaseNotes .brn-version,#breachReleaseNotes .brn-known{font-size:13px;color:#b4ccd0;margin:0 0 12px}
+      #breachReleaseNotes .brn-entry{padding:12px 0;border-top:1px solid #344b55}
+      #breachReleaseNotes .brn-meta{font-size:11px;color:#a9d9cf;font-weight:700;letter-spacing:.035em;margin:0 0 3px}
+      #breachReleaseNotes h3{font-size:16px;margin:0 0 6px;color:#edf4f3}
+      #breachReleaseNotes ul{padding-left:20px;margin:0;font-size:13px;color:#d0e0e1}
+      #breachReleaseNotes li{margin:3px 0}
+      #breachReleaseNotes .brn-known{border-top:1px solid #415e68;padding-top:12px;margin:0}
+      @media(max-height:450px){#breachReleaseNotes{max-height:94dvh}#breachReleaseNotes .brn-head{padding:6px 12px}#breachReleaseNotes .brn-body{padding:8px 12px 14px}}
+    `;
+    document.head.append(style);
+    const dialog=element('dialog');
+    dialog.id='breachReleaseNotes';
+    dialog.setAttribute('aria-labelledby','breachReleaseNotesTitle');
+    const head=element('header',null,'brn-head');
+    const heading=element('h2','업데이트 기록');heading.id='breachReleaseNotesTitle';
+    const close=element('button','닫기','brn-close');close.type='button';
+    head.append(heading,close);
+    const body=element('div',null,'brn-body');
+    body.tabIndex=0;
+    const build=document.querySelector('meta[name="breach-build"]')?.content || '확인 불가';
+    body.append(element('p','현재 실행 중인 빌드: '+build+' · 배포 기록 (B289 이후 주요 변경)','brn-version'));
+    const current = releases.findIndex(r=>r.version===build);
+    for (const r of releases.slice(Math.max(0,current))) {
+      const article=element('article',null,'brn-entry');
+      article.dataset.version=r.version;
+      article.append(element('p',r.version+' · '+r.kind+(r.runtime?' · 런타임 '+r.runtime:''),'brn-meta'),
+        element('h3',r.title));
+      const list=element('ul');
+      for (const note of r.notes) list.append(element('li',note));
+      article.append(list);body.append(article);
+    }
+    body.append(element('p',known,'brn-known'));
+    dialog.append(head,body);document.body.append(dialog);
+    let opener=null;
+    function open(event) {
+      opener=event.currentTarget;
+      if (!dialog.open) { dialog.showModal(); body.scrollTop=0; close.focus(); }
+    }
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('close',()=>{if(opener?.isConnected) opener.focus();});
+    dialog.addEventListener('keydown',event=>event.stopPropagation());
+    const titleButton=element('button','업데이트 기록');titleButton.id='btReleaseNotes';titleButton.type='button';
+    titleButton.addEventListener('click',open);titleTools.append(titleButton);
+    const card=element('article');
+    const lobbyButton=element('button','업데이트 기록 열기');lobbyButton.id='lobbyReleaseNotes';lobbyButton.type='button';
+    lobbyButton.addEventListener('click',open);
+    card.append(element('h3','업데이트 기록'),element('p','최근 배포된 변경 사항을 확인합니다.'),lobbyButton);
+    lobbyTools.append(card);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
+})();
