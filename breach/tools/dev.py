@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BREACH = ROOT / "breach"
-TEXT_SUFFIX = {".html", ".js", ".mjs", ".cjs", ".css", ".py", ".md", ".json", ".yml", ".yaml"}
+TEXT_SUFFIX = {".html", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".css", ".py", ".md", ".json", ".yml", ".yaml"}
 PROFILES = {
     "syntax": [],
     "full": [
