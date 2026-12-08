@@ -17,11 +17,14 @@ CASES = {
     "double_support": ((2, 29, 12), (3, 12, 2)),
     "triple_control": ((14, 31, 32), (3, 12, 2)),
     "melee_dive": ((1, 16, 18), (3, 12, 2)),
+    "updraft_vs_healing": ((3, 12, 31), (3, 12, 2)),
+    "limen_vs_healing": ((3, 12, 57), (3, 12, 2)),
+    "baryon_vs_aegis": ((65, 12, 2), (3, 12, 2)),
 }
 EXPECTED = {3: "aegis", 12: "vantage", 2: "seraph", 0: "rupture",
             4: "volt", 19: "vector", 33: "rampart", 29: "relaya",
             14: "orbit", 31: "updraft", 32: "lattice", 1: "tempest",
-            16: "talon", 18: "reaper"}
+            16: "talon", 18: "reaper", 57: "limen", 65: "baryon"}
 # Index 29 is resolved and printed from the actual roster, with the Korean
 # name checked to avoid silently testing the wrong support hero.
 
@@ -58,6 +61,10 @@ def run(browser, url, name, teams, seed, seconds, scenario):
                 p["directAllySpeed"], p["directSelfSpeed"], p["unknownSpeed"], p["enemyNearSamples"],
                 p["allyJumpsProvided"], p["allyJumpsReceived"], p["pulseAllySpeed"])
                for p in final["players"]], "rngCalls", result["rngCalls"], flush=True)
+        print("lift funnel", [(p["hero"], p["relayCreated"], p["relayTargeted"],
+                              p["liftAvailableSamples"], p["liftPlanCalls"], p["liftPlans"],
+                              p["allyNearSamples"], p["jumpSources"], p["accepted"])
+                             for p in final["players"]], flush=True)
         return result
 
 
