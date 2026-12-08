@@ -77,11 +77,18 @@ def static():
         part = mutations.split(f"// L4B BEGIN {i}\n", 1)[1].split(f"// L4B END {i}\n", 1)[0]
         restored = restored.replace(f"// L4B: mutation registration {i} in data/mutations.js\n", part)
     subprocess.run(["node", "--check", str(ROOT / "data/mutations.js")], check=True)
+    equipment = (ROOT / "data/equipment.js").read_text()
+    etag = '<script src="./data/equipment.js"></script>\n'
+    emark = '// L4C: armament and equipment registration in data/equipment.js\n'
+    check(html.count(etag) == 1 and html.count(emark) == 1, "equipment load")
+    epart = equipment.split("// L4C BEGIN EQUIPMENT\n", 1)[1].split("// L4C END EQUIPMENT\n", 1)[0]
+    restored = restored.replace(etag, "").replace(emark, epart)
+    subprocess.run(["node", "--check", str(ROOT / "data/equipment.js")], check=True)
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
-    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw, "offline CSS/math/input/HUD/roster/mutations precache")
+    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw and "'data/equipment.js'" in sw, "offline CSS/math/input/HUD/roster/mutations/equipment precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -199,6 +206,7 @@ def browser():
                         }""")
                         roster = page.evaluate("""() => ({
                             roster:C, mutations:MUT, arms:ARMAMENTS,
+                            weapons, cores, marks, frames:FRAMES, synergies:SYNERGIES.map(({name,bonus,desc})=>({name,bonus,desc})),
                             adapt:ADAPT, over:OVER, reverse:REVERSE, summonTypes:SUMMON_TYPES, summonSlots:SUMMON_SKILLS,
                             clips:SKILL_CLIPS, mutationClips:MUTATION_CLIPS
                         })""")
@@ -218,6 +226,7 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('ui/hud.js',location.href).href))"""), "HUD not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('data/roster.js',location.href).href))"""), "roster not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('data/mutations.js',location.href).href))"""), "mutations not cached")
+                check(page.evaluate("""async () => !!(await caches.match(new URL('data/equipment.js',location.href).href))"""), "equipment not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
                 page.reload(wait_until="load")
