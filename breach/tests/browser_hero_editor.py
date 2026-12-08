@@ -3,6 +3,8 @@ import functools
 import http.server
 import json
 import tempfile
+import subprocess
+import sys
 import threading
 from pathlib import Path
 
@@ -71,6 +73,8 @@ def main():
                 result=json.loads(output.read_text(encoding="utf-8"))
                 draft["stats"]["health"]=175
                 assert result==draft
+                verified=subprocess.check_output([sys.executable,str(ROOT/'breach/tools/hero_proposal.py'),'--original',str(path),'--edited',str(output),'--proposal',str(proposal_file)],text=True,encoding='utf-8')
+                assert json.loads(verified)['state']=='EXACT_DRAFT_DIFF'
                 bad={**draft,"identity":{**draft["identity"],"legacyIndex":1}}
                 bad_path=work/"wrong-slot.json"
                 bad_path.write_text(json.dumps(bad),encoding="utf-8")
