@@ -1,0 +1,38 @@
+# BREACH 개발 시작점 (경량 작업용)
+
+이 문서는 최신 상태를 빠르게 찾는 진입점이다. 상세 승인 기준은 [AGENTS.md](./AGENTS.md), 이력은 [REWORK_HANDOFF.md](./REWORK_HANDOFF.md)이다. 과거 이력을 삭제하거나 완료로 간주하지 않는다.
+
+## 한 번의 작업
+1. 최신 원격 main과 활성 후보 브랜치 HEAD를 확인하고 로컬 변경을 보호한다. `python breach/tools/dev.py status`는 로컬 상태만 표시한다. 네트워크/푸시/병합은 자동으로 수행하지 않는다.
+2. 현재 작업 범위에 해당하는 인수인계의 최신 절과 AGENTS의 해당 기준을 읽는다. 전체 과거 이력과 전체 index.html을 대화에 반복 출력하지 않는다.
+3. `locate`로 심볼 위치를 찾고 `show` 또는 에디터로 관련 함수 전체·호출자·소유 상태·실제 채택 정의를 확인한 뒤 수정한다. 검색 결과는 구문 분석이나 호출 그래프가 아니다.
+4. 구문 검증 → 수정 범위의 실제 브라우저 검증 → 필수 회귀 → 변경 전후 시각 검수 순서. 실패하면 중단하고 로그를 보존한다. 전체 검사를 임의로 생략하지 않는다.
+5. 변경·근거·미검증·다음 작업을 인수인계 최신 절에 기록한다. 공개 배포는 빌드/매뉴얼/SW/업데이트 기록 및 실제 배포 확인 이후 별도 수행한다.
+
+## 짧은 명령
+저장소 루트에서 실행한다. Python 3.10+ 및 Node 필요, full은 기존 Chromium/Playwright 환경 필요.
+
+```sh
+python breach/tools/dev.py status
+python breach/tools/dev.py locate b168LiftReach
+python breach/tools/dev.py locate updraft --scope tests
+python breach/tools/dev.py show index.html 3480 3500
+python breach/tools/dev.py verify --profile syntax --out /tmp/breach-syntax
+python breach/tools/dev.py verify --profile full --out /tmp/breach-full
+```
+
+locate는 기본 최대 12개 줄의 짧은 발췌, show는 기본 6,000문자/최대 100줄로 제한한다. 필요한 범위는 명시적으로 확대한다. verify는 단계별 PASS/FAIL, 실제 HEAD·작업트리 변경 여부·HTML 해시·실행 시간·종료 코드를 summary.json으로 남기고 전체 로그는 파일에 저장한다. 로그와 캡처는 증거가 필요한 경우에만 읽는다. syntax는 index의 classic inline/외부 JS와 SW 구문만, full은 이에 더해 기존 roster/browser/release-notes 검사를 실행한다. 특정 리워크/모션/AI 비교 및 기기/시각/밸런스 검증은 별도 필수이며 full 이름이 전체 품질 승인을 뜻하지 않는다.
+
+## 작업 레인 (B297 기준, 변경 전 재조회)
+- main B297 `18ebf3f` — 공개 안정판. B298 Codex 작업을 덮어쓰지 않는다.
+- `breach-team-audit-b297` — 협동전 AI/지원 검수 후보. 해당 브랜치의 [TEAM_BALANCE_AUDIT.md](./TEAM_BALANCE_AUDIT.md)와 REWORK_HANDOFF 최신 절을 읽는다. 공개 main의 문서는 후보의 결과를 포함하지 않을 수 있다.
+- `breach-dev-automation-b297` — 도구/자동검증 후보. 런타임, 빌드, SW, 스킬, 로스터는 변경하지 않는다.
+- 정규 리워크 63/70·27/70, 궁극기 구조 분석 70/70, 신캐 6인 동결. 실제 최신 진행표 및 재개 조건을 확인한다.
+
+## 다음 자동화 순서
+1. 경량 탐색/검증 도구 실사용과 CI 증거.
+2. 변경 파일과 캐릭터 ID별 회귀 추천(추천일 뿐 필수 검사 축소 금지), 중복 CI 정리.
+3. 자동 생성 심볼/캐릭터 인덱스 및 현재 작업 상태 파일의 일관성 검사.
+4. [MODULARIZATION_PLAN.md](./MODULARIZATION_PLAN.md) 순서의 FX 등 독립 모듈 추출. 비교 검증 없이 대규모 분할 금지.
+
+AI 사용량 절감은 탐색/출력/반복의 개선 목표이며 공식 한도나 토큰 절감률을 보장하지 않는다. 실제 비용은 동일 작업 전후 측정 후 기록한다.
