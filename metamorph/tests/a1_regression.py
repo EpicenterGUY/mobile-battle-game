@@ -91,11 +91,19 @@ def static():
     wapart = weapon_art.split("// L5 BEGIN WEAPON ART\n", 1)[1].split("// L5 END WEAPON ART\n", 1)[0]
     restored = restored.replace(watag, "").replace(wamark, wapart)
     subprocess.run(["node", "--check", str(ROOT / "render/weapon-art.js")], check=True)
+    rig = (ROOT / "render/weapon-rig.js").read_text()
+    rigtag = '<script src="./render/weapon-rig.js"></script>\n'
+    check(html.count(rigtag) == 1, "weapon rig load")
+    restored = restored.replace(rigtag, "")
+    for i in range(2):
+        part = rig.split(f"// L5B BEGIN {i}\n", 1)[1].split(f"// L5B END {i}\n", 1)[0]
+        restored = restored.replace(f"// L5B: weapon rig section {i} in render/weapon-rig.js\n", part)
+    subprocess.run(["node", "--check", str(ROOT / "render/weapon-rig.js")], check=True)
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
-    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw and "'data/equipment.js'" in sw and "'render/weapon-art.js'" in sw, "offline CSS/math/input/HUD/roster/mutations/equipment/weapon art precache")
+    check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw and "'data/equipment.js'" in sw and "'render/weapon-art.js'" in sw and "'render/weapon-rig.js'" in sw, "offline CSS/math/input/HUD/roster/mutations/equipment/weapon art/rig precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -256,6 +264,7 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('data/mutations.js',location.href).href))"""), "mutations not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('data/equipment.js',location.href).href))"""), "equipment not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-art.js',location.href).href))"""), "weapon art not cached")
+                check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-rig.js',location.href).href))"""), "weapon rig not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
                 page.reload(wait_until="load")
