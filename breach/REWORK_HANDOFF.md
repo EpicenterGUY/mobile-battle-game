@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 음향 스케줄러 독립 추출 후보 (미배포)
+
+- 기준 FX/자동화 후보 ab3c1f9, 독립 브랜치 `breach-audio-candidate-b297`. [CI 48012363606](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48012363606) 통과: 접촉·탄두 568/568, full 21/21, 정적 용량 측정. B297 대비 HTML -358 B, 시작 파일 +522 B/gzip +401 B, 오프라인 +548 B/gzip +409 B. AI 토큰/FPS 변화 아님.
+- 177f3ba, 9ddc34c, e1a0e82: Web Audio oscillator/gain 예약과 연결·해제만 audio/tone-scheduler.js로 추출. 활성화/볼륨/20개 동시 재생 상한/voice count/예외 처리 및 전투 음향 결정은 기존 엔진 소유. classic script 및 SW 자원 연결. 공개 버전과 캐시명은 후보에서 변경하지 않음.
+- 6081da9, c18e300: 기존 엔진 tone 진입점의 44개 모의 Web Audio 호출·voice count 전후 비교, 신규 설치 오프라인, 기존 568개 FX/전투 비교, 정적 용량 및 full 회귀 CI 연결. 실제 청감/기기별 재생/기존 설치 업그레이드는 미검증이며 CI 결과도 별도 확인 전에는 승인하지 않는다.
+- 다음: 음향 비교 결과 확인 및 오류 수정, B298 실제 변경 파일 충돌 대조, 승인된 모듈만 선택적으로 통합. 공개 B297, Codex B298, 캐릭터 등급/신캐 동결 유지.
+
 ## B297 모듈화 동등성 확인·정적 용량 측정 (미배포)
 
 - [CI 48011789723](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48011789723) 성공: 실제 Canvas 568/568 픽셀·가시성·상태 일치, 기존 FX/전투 비교, 신규 설치 오프라인, full 21/21 (신규 JS 구문 포함). [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48011789723/artifacts/16145342731). 기존 설치 업그레이드는 미검증.
