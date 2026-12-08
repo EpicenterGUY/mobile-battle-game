@@ -4,11 +4,13 @@ import base64
 import json
 import wave
 from pathlib import Path
+from PIL import Image, ImageDraw
+from io import BytesIO
 
 from playwright.sync_api import sync_playwright
 
 from browser_b293 import FREEZE_LOOP
-from browser_b299 import VIEWPORTS, live_input, paired_frames
+from browser_b299 import VIEWPORTS, live_input
 from browser_quality import serve
 from browser_quiver_quality import POSE, save_png
 from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
@@ -123,6 +125,28 @@ def save_audio(path, trial):
         audio.writeframes(base64.b64decode(trial.pop('pcm')))
 
 
+def review_frames(before, after, label):
+    # Preserve each viewport's native aspect ratio rather than shrinking portrait
+    # captures into a landscape-only panel. Compare at identical per-pair scale.
+    frames = []
+    for tick, (old, new) in enumerate(zip(before, after, strict=True)):
+        images = [Image.open(BytesIO(base64.b64decode(data.split(',', 1)[1]))).convert('RGB')
+                  for data in (old, new)]
+        assert images[0].size == images[1].size
+        for image in images:
+            image.thumbnail((480, 800))
+        w, h = images[0].size
+        panel = max(w, 220)
+        frame = Image.new('RGB', (panel * 2, h + 30), '#0d1720')
+        draw = ImageDraw.Draw(frame)
+        for i, (image, version) in enumerate(zip(images, ('B302 main', 'Quiver candidate'))):
+            x = i * panel
+            frame.paste(image, (x + (panel-w)//2, 30))
+            draw.text((x+5, 7), f'{version} / {tick+1}', fill='white')
+        frames.append(frame)
+    return frames
+
+
 def compare(browser, before_root, out):
     before_dir, after_dir = out/'main', out/'candidate'
     before_dir.mkdir(parents=True, exist_ok=True)
@@ -132,8 +156,7 @@ def compare(browser, before_root, out):
     assert before.keys() == after.keys()
     for key, baseline in before.items():
         candidate = after[key]
-        pictures = paired_frames(baseline.pop('frames'), candidate.pop('frames'), key,
-                                 ('B300 main', 'Quiver candidate'))
+        pictures = review_frames(baseline.pop('frames'), candidate.pop('frames'), key)
         pictures[0].save(out/(key+'.gif'), save_all=True, append_images=pictures[1:],
                          duration=105, loop=0)
         pictures[7].save(out/(key+'.png'))

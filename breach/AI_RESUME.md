@@ -1,3 +1,11 @@
+# BREACH AI 재개 카드 — B303
+
+- 퀴버 [PR #105](https://github.com/EpicenterGUY/mobile-battle-game/pull/105) 최종 `6bd1d3d`를 검수했다. [CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48180983830) · [인수인계](./REWORK_HANDOFF.md#b303-퀴버-역행-궤도-최종-연출)
+- 다음 정규 2차 램파트·캘리버·텍톤. 1차 70/70, 2차 33/70. [12개 기준](./AGENTS.md)과 실제 연속 프레임·회귀·출시 근거를 유지한다. 무기와 전투 역할을 기준으로 각 영웅을 평가한다.
+- 신규 6인과 신규 경량화 동결. 기존 탐색·캡처 도구를 활용한다. 최신 원격 main과 실제 배포를 작업마다 확인한다.
+
+## B302 이전 재개 기록
+
 # BREACH AI 재개 카드 — B302 글리프
 
 - 최신 원격 main과 Pages를 다시 확인한다. [루트 지침](../AGENTS.md) · [12개 기준](./AGENTS.md) · [B302 글리프 검수](./REWORK_HANDOFF.md#b302-글리프-정규-1차-완료)
