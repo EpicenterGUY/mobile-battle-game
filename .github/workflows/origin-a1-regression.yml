@@ -1,7 +1,7 @@
-name: Origin A12-L6g release regression
+name: Origin A13 baseline audit
 on:
   push:
-    branches: ['main', 'origin/a12-l6g-release-candidate']
+    branches: ['origin/a13-quality-candidate']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   pull_request:
     branches: ['main']
@@ -39,6 +39,8 @@ jobs:
             echo "::endgroup::"
           done
       - run: node metamorph/tests/l5f-projectile-audit.cjs
+      - name: A13 controlled mutation baseline
+        run: node metamorph/tests/a13-mutation-baseline.cjs "$RUNNER_TEMP/origin-a13-mutation.json"
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python metamorph/tests/a1_regression.py
@@ -68,4 +70,5 @@ jobs:
             ${{ runner.temp }}/origin-dist-second.sha256
             ${{ runner.temp }}/origin-context.json
             ${{ runner.temp }}/origin-pages-preview.json
+            ${{ runner.temp }}/origin-a13-mutation.json
           if-no-files-found: error
