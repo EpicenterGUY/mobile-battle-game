@@ -83,3 +83,8 @@
 - L5f CI 48076256101: 정적·L2~L4c·A1~A12 회귀 통과, 신규 Chromium projectile_samples에서 포괄적 invalid or mutated shot visual 오류. 같은 입력 360조건의 A12/분리 함수 독립 JS 실행에서는 각각 실패 0. 브라우저 원인 미확정. 상세 진단 및 원본/분리 독립 Node 비교 검사를 추가하고 브라우저 조건 유지. L5g는 최종 브라우저 결과 확인 이후 진행.
 
 - L5f CI 48076926171: 독립 A12/후보 투사체 360조건 및 기존 엔진 회귀 통과. Chromium 후보에서 angle=0, alpha=0, style=orb, cassianStraight=true 합성 조건의 y/travel 비유한값(NaN 직렬화 null) 발생, 입력은 유한하고 불변. 원본 인라인 strict 모드와 달리 새 외부 스크립트는 non-strict였으므로 조준·투사체 모듈에 strict 선언을 추가해 실행 모드 일치(마커 내부 원문 그대로). 원인 확정은 재검증 이후. 기존 480조건 및 상세 실패 로그 유지.
+
+## L5g 실험 후보 (L5f 승인 전 별도 브랜치)
+- 기준 60d3d7971f2574bfe00fd674b371f84f260d8a00, L5f CI 48079092062 진행 중(기존 엔진/독립 360조건 통과, Chromium 미확정). 상위 검증이 통과해야 L5g 승인 가능. main 미병합.
+- origin/a12-l5g-candidate: render/battlefield-art.js (36172자)로 16구역 지형 재질/실내/엄폐물/랜드마크/환경 연출, render/scene-cache.js (9755자)로 정적 오브젝트 캐시/가시 범위/미니맵 렌더 분리. 실제 맵 생성, 충돌, 시야 계산, AI 탐색은 기존 위치 유지. 마커 복원 원문 일치, strict 모드 유지.
+- index.html 663,564 → 617,977자. SW, 모의 로더, 캐릭터 검색, CI 갱신. 브라우저 16구역 x 3품질의 픽셀 및 atlas LRU/캐시 초기화 비교 추가. L5f와 L5g 양쪽 CI 대기. 모바일 FPS와 Codex 절감률은 미측정.
