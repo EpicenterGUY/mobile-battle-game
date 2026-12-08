@@ -1,0 +1,52 @@
+name: Breach Quiver scale FX candidate
+on:
+  push:
+    branches: [breach-quiver-fx-b302]
+    paths:
+      - 'breach/**'
+      - '.github/workflows/breach-quiver-scale.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser setup
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0
+          python -m playwright install --with-deps chromium
+          executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
+      - name: Baseline
+        run: |
+          git fetch --no-tags origin c4e5b756836b66e2ad6862d3001f16b76b9e00ce
+          git worktree add --detach /tmp/breach-b302 c4e5b756836b66e2ad6862d3001f16b76b9e00ce
+      - name: Actual combat regression
+        run: python breach/tests/browser_quiver_combat.py --reference /tmp/breach-b302
+      - name: Visual and audio comparison
+        run: python breach/tests/browser_quiver_review.py --reference /tmp/breach-b302 --out /tmp/quiver-scale
+      - name: Verify unchanged recorded combat and sound events
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('/tmp/quiver-scale/timeline.json').read_text())
+          assert d['before'].keys()==d['after'].keys()
+          for key,before in d['before'].items():
+              after=d['after'][key]
+              for field in ('damage','stages','sounds'):
+                  assert before[field]==after[field],(key,field)
+          print(len(d['after']), 'matched damage, cue stages and sound events')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quiver-b302-scale-comparison
+          path: /tmp/quiver-scale
+          if-no-files-found: ignore
