@@ -6,3 +6,4 @@
 - 실기기, 주관적 음향·타격감, 장기전 밸런스, 고급 장비 조합과 바리온 난전의 FX 겹침은 후속 검수다. 다음 정규 순서는 1차 레반트·녹스·퀴버와 2차 메리디언·업드래프트·래티스다. 협동전 감사와 신규 6인 동결을 이어간다.
 - 견적·탐색은 `dev.py status/locate/show`, `dev_plan.py plan/report`, `hero_index.py`, `work_session.py hero-plan`을 사용한다. [개발 시작점](./DEV_START.md) · [필수 기준](./AGENTS.md)
 - 제작 에디터, 자동 밸런스 시뮬레이터, 자동 모션 평가기는 별도 순서를 따른다. [로드맵](./ROADMAP.md#b298-이후-병행-제작-도구)
+- 경량화 2차 후보의 전체 회귀 `9d457c5` 27/27, [CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48080821236). 실제 6인 탐색 14,329→6,757바이트; [고유 코드 보존 비교](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48082093091) 4,973→2,243바이트. 신규 도구와 사용량 기록 규격은 [DEV_START.md](./DEV_START.md#경량화-2차-후보-도구-b299-기반) 참조. 원격 통합 및 실제 계정 한도 절감은 별도 확인하며 필수 검수는 생략하지 않는다.
