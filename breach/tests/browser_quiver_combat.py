@@ -22,6 +22,7 @@ CASES = """prepare=>{
   assert(Math.abs(Math.sin(f.angle-Math.atan2(s.vy,s.vx)))<1e-6&&Math.cos(f.angle-Math.atan2(s.vy,s.vx))>.999,'muzzle direction: '+type);
   assert(!fx.some(f=>f.kind==='b134'&&f.hero===68&&(f.type==='ult'||f.type==='e')),'no obsolete cast fan');return f;
  }
+ function impacts(type){return fx.filter(f=>f.kind==='b134'&&f.hero===68&&f.type===type);}
  function advance(n,hook){
   for(let i=0;i<n;i++){elapsed+=1/120;if(hook)hook(i);simulateShots(1/120);}
  }
@@ -31,8 +32,10 @@ CASES = """prepare=>{
   assert(s&&me.ammo===0&&s.n===ammo*10.5,'outbound Q ammo/damage');
   assert(muzzleCue(s,'quiverQLaunch').stage===ammo,'charge reflects ammunition, not projectile count');render(1,0);
   advance(40);assert(target.hp<hp,'outbound contact');const after=target.hp;
+  assert(impacts('quiverOutboundHit').length===1&&!impacts('quiverReturnHit').length,'outbound cue once');render(1,0);
   advance(3);assert(s.bQReturnPhase===1&&s.vx<0&&s.n===ammo*12.5,'reverse phase');
   render(1,0);advance(55);assert(target.hp<after,'return contact');
+  assert(impacts('quiverReturnHit').length===1,'return cue once');render(1,0);
   assert(!shots.includes(s),'return ends');result.push({form,ammo,outbound:hp-after,return:after-target.hp});
  }
  setup(0,4,900);assert(skill(me,2),'aim change Q');const moving=shots.at(-1);
@@ -41,26 +44,31 @@ CASES = """prepare=>{
  const vx=moving.vx,vy=moving.vy;me.y=700;advance(3);assert(moving.vx===vx&&moving.vy===vy,'no homing after turn');
  setup(0,4);walls=[{id:999,x:me.x+80,y:630,w:12,h:120,hp:2000,max:2000}];
  assert(skill(me,2),'wall Q');const hp=actors[1].hp;advance(90);
- assert(actors[1].hp===hp&&!shots.length,'wall blocks Q');
+ assert(actors[1].hp===hp&&!shots.length,'wall blocks Q');assert(!impacts('quiverOutboundHit').length&&!impacts('quiverReturnHit').length,'wall is not a confirmed actor hit');
  setup(0,4,900);assert(skill(me,2),'death Q');me.hp=0;advance(90);assert(!shots.length,'death cancels turnaround');
  setup(0,4,120);assert(skill(me,1),'precision E');assert(me.ammo===3,'E cost');
  muzzleCue(shots.at(-1),'quiverPrecisionLaunch');render(1,0);
  advance(25);assert(me.ammo===4,'E actual hit refunds once');
  assert(fx.filter(f=>f.kind==='b134'&&f.type==='quiverRecover').length===1,'one recovery cue');
- setup(0,4,900);actors[1].y=actors[1].py=490;assert(skill(me,1),'miss E');advance(100);assert(me.ammo===3,'miss cannot refund');
- setup(0,4,120);actors[1].protect=10;assert(skill(me,1),'protected E');advance(100);assert(me.ammo===3,'protected cannot refund');
+ assert(impacts('quiverPrecisionHit').length===1,'precision impact once');render(1,0);
+ setup(0,4,900);actors[1].y=actors[1].py=490;assert(skill(me,1),'miss E');advance(100);assert(me.ammo===3,'miss cannot refund');assert(!impacts('quiverPrecisionHit').length,'miss has no confirmed cue');
+ setup(0,4,120);actors[1].protect=10;assert(skill(me,1),'protected E');advance(100);assert(me.ammo===3,'protected cannot refund');assert(!impacts('quiverPrecisionHit').length,'protected has no confirmed cue');
  // Multiple enemy contacts must not mint extra ammunition.
  setup(0,2,120);const first=actors[1],second=make(0,1,me.x+240);
  resetIdentity(second);second.y=second.py=750;second.ground=true;second.protect=0;
  second.vx=second.vy=0;second.dummy=true;second.hp=2000;actors.push(second);
  assert(skill(me,1),'multi-target precision E');assert(me.ammo===1,'multi-target initial cost');
  advance(100);assert(first.hp<2000&&second.hp<2000,'precision E actually pierces two foes');
- assert(me.ammo===2,'precision E can refund only once');
+ assert(me.ammo===2,'precision E can refund only once');assert(impacts('quiverPrecisionHit').length===2,'one precision impact per damaged target');
  // The return phase must not turn repeatedly or hit the same foe on consecutive frames.
  setup(1,4,120);const foe=actors[1];assert(skill(me,2),'Q phase uniqueness');
  const round=shots.find(s=>s.bQReturnPhase===0);let hpSteps=0,lastHP=foe.hp;
  advance(100,()=>{if(foe.hp<lastHP)hpSteps++;lastHP=foe.hp;});
  assert(hpSteps===2&&!shots.includes(round),'one contact per pass; no extra rebound');
+ // Actual burst damage and per-round confirmed cues.
+ setup(1,4,120);assert(skill(me,1),'burst hit setup');
+ for(let i=0;i<70;i++){elapsed+=1/120;b132Tick(me);simulateShots(1/120);}
+ const hitCues=impacts('quiverVolleyHit');assert(hitCues.map(f=>f.stage).join(',')==='0,1,2','one impact for each damaging volley round');render(1,0);
  // Burst reserves once, reads each new aim, and prevents action overlap.
  setup(1,4,900);assert(skill(me,1),'burst E rejected');
  assert(me.ammo===1&&shots.length===1&&bQVolleyActive(me),'burst reservation');
