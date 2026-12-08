@@ -49,6 +49,27 @@ hero-plan은 최신 인덱스로 대상 ID를 해석하고 집중 보행·시각
 
 hero_draft는 기존 제작 스키마를 바탕으로 신캐 또는 리워크 설계 초안을 저장소 밖에 생성한다. 기존 캐릭터는 최신 인덱스에서 ID·슬롯·이름·역할만 복사하고, 실제 수치·핸들러·표현 등은 null/빈 목록으로 남긴다. 6개 행동 기본 슬롯과 6개 미검증 증거 분류를 제공한다. review는 스키마 및 ID/슬롯 호환성, 행동 참조·중복, 승인 상태를 검사하며 미완성 초안은 의도적으로 실패한다. 스키마 통과가 실제 구현이나 등록을 의미하지 않는다. 신캐 등록은 동결한다. 로컬 검증 전에는 PYTHONDONTWRITEBYTECODE=1 환경 설정을 권장하며 CI에서도 사용한다. dirty 증거 검사는 완화하지 않는다.
 
+
+## 경량화 2차 후보 도구 (B299 기반)
+
+- 먼저 최신 HEAD·재개 카드·기존 필수 검수 기준을 확인한다. 후보 도구는 기존 `verify --profile full` 및 캐릭터별 실제 브라우저 검수를 대체하지 않는다.
+- 다수 캐릭터는 인덱스를 한 번 만들고 일괄 조회한다. 위치 중복을 제거하되 출력에 없는 관련 호출부, 실제 채택 정의, 간접 참조는 반드시 별도로 확인한다.
+- 겹치는 소스 줄은 `source_packet.py`로 합친다. 출력 한도가 넘으면 범위를 분할한다. 해시·줄 번호가 바뀌면 다시 읽는다.
+- 전체 회귀의 원본 로그는 보존하고 동일 실행의 summary.json을 digest와 inventory에서 공유한다. 다른 HEAD·dirty·실패·누락 로그를 현재 성공으로 간주하지 않는다. 자동 검수는 시각적 품질 승인과 별개다.
+
+```sh
+python breach/tools/hero_index.py build --out /tmp/breach-hero-index.json
+python breach/tools/hero_batch.py --index /tmp/breach-hero-index.json --hero 레반트 --hero 녹스 --hero 퀴버 --hero 메리디언 --hero 업드래프트 --hero 래티스
+python breach/tools/source_packet.py --span index.html:3480:3500 --span index.html:3490:3510
+python breach/tools/dev.py verify --profile full --out /tmp/breach-full
+python breach/tools/evidence_digest.py /tmp/breach-full/summary.json
+python breach/tools/evidence_inventory.py /tmp/breach-full/summary.json
+```
+
+보행 전후 비교는 `python breach/tools/gait_digest.py --help`로 입력 형식을 확인한 뒤 독립적으로 생성한 기준판과 수정판 보고서를 사용한다. 동일 파일의 자기 비교는 형식 검사일 뿐 전후 회귀 증거가 아니다.
+
+6인 탐색 벤치마크는 14,329→6,757바이트, 선택 위치는 68회→51개 고유 위치였다. 코드 발췌문을 제외한 탐색 출력 비교이며 AI 토큰·한도 감소율은 아니다. [검증 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48078510052) · [증거 관리 검증](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48079088759).
+
 ## 작업 레인
 
 - B298의 통합 출발점은 실제 배포된 B297.1 `fafe8788`이다. 다음 작업마다 원격을 다시 확인하고 [재개 카드](./AI_RESUME.md)와 [인수인계](./REWORK_HANDOFF.md) 상단을 따른다.
