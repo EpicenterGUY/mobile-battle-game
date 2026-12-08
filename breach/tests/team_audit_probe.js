@@ -1,9 +1,11 @@
 // B297 isolated ASCENSION observation: actual native tick/AI/objective rules.
 // No gameplay function is replaced with a mock; observers forward original calls.
-({teams, seed, seconds}) => {
+({teams, seed, seconds, scenario='native'}) => {
   if (teams.length !== 2 || teams.some(t => t.length !== 3 || new Set(t).size !== 3 ||
       t.some(i => !Number.isInteger(i) || !HERO[i]))) throw Error('invalid roster');
-  const rng = Math.random, oldDamage = damageCredit, oldSkill = skill, oldBot = bot;
+  const rng = Math.random, oldDamage = damageCredit, oldSkill = skill, oldBot = bot, oldSpeed=giveAuxSpeed;
+  let casting=null;
+  if(!['native','contact'].includes(scenario))throw Error('unknown fixture');
   let state = seed >>> 0;
   Math.random = () => {
     state = (Math.imul(1664525,state)+1013904223)>>>0;
@@ -25,8 +27,19 @@
       placeBR(a,deploymentPoint(a,true),2.5);
     }
     b71aCreate();
+    if(scenario==='contact'){
+      // Diagnostic only: same level, full HP, default mutations/gear, central
+      // ground deployment on the real map. No forced targeting or skill casts.
+      for(const a of players){
+        const slot=a.id%3;
+        const p=validMapSite(W/2+(a.team?1:-1)*(220+slot*70),750);
+        placeBR(a,p,2.5);
+        a.level=6;recalcBuild(a);a.hp=maxHP(a);
+      }
+    }
     const observed=new Map(players.map(a=>[a,{pvpDamage:0,pveDamage:0,
-      accepted:{},rejected:{},botTicks:0,aliveSamples:0,auxSpeedSamples:0}]));
+      accepted:{},rejected:{},botTicks:0,aliveSamples:0,auxSpeedSamples:0,
+      directAllySpeed:0,directSelfSpeed:0,unknownSpeed:0,enemyNearSamples:0}]));
     damageCredit=function(a,b,n){
       const out=oldDamage.apply(this,arguments), m=observed.get(a);
       if(m && n>0 && a.team!==b.team){
@@ -36,13 +49,27 @@
       return out;
     };
     skill=function(a,k){
-      const out=oldSkill.apply(this,arguments),m=observed.get(a);
-      if(m){const record=out?m.accepted:m.rejected;record[k]=(record[k]||0)+1;}
-      return out;
+      const previous=casting;casting=a;
+      try{
+        const out=oldSkill.apply(this,arguments),m=observed.get(a);
+        if(m){const record=out?m.accepted:m.rejected;record[k]=(record[k]||0)+1;}
+        return out;
+      }finally{casting=previous;}
     };
     bot=function(a,dt){
       const m=observed.get(a); if(m)m.botTicks++;
       return oldBot.apply(this,arguments);
+    };
+    giveAuxSpeed=function(a,n,t){
+      const before=[a.auxSpeedT,a.auxSpeedValue];
+      const out=oldSpeed.apply(this,arguments);
+      const m=observed.get(a);
+      if(m&&(before[0]!==a.auxSpeedT||before[1]!==a.auxSpeedValue)){
+        if(casting===a)m.directSelfSpeed++;
+        else if(observed.has(casting)&&casting.team===a.team)m.directAllySpeed++;
+        else m.unknownSpeed++;
+      }
+      return out;
     };
     const checkpoints=[];
     const snapshot=()=>({
@@ -51,14 +78,18 @@
       players:players.map(a=>({id:a.id,hero:HERO[a.hero].id,team:a.team,
         level:a.level,hp:a.hp,x:a.x,y:a.y,kills:a.kills,deaths:a.deaths,
         carry:a.b71Carry||0,items:[...a.items],mutations:[...a.mutations],
-        contrib:{...a.contrib},...observed.get(a)}))
+        contrib:{...a.contrib},...structuredClone(observed.get(a))}))
     });
     for(let i=0;i<Math.round(seconds/STEP)&&running&&!finished;i++){
       tick(STEP);
       if((i+1)%120===0){
         for(const a of players){
           const m=observed.get(a);
-          if(b47Live(a)&&a.protect<=0){m.aliveSamples++;if(a.auxSpeedT>0&&a.auxSpeedValue>0)m.auxSpeedSamples++;}
+          if(b47Live(a)&&a.protect<=0){
+            m.aliveSamples++;
+            if(a.auxSpeedT>0&&a.auxSpeedValue>0)m.auxSpeedSamples++;
+            if(players.some(b=>b.team!==a.team&&b47Live(b)&&b.protect<=0&&Math.hypot(a.x-b.x,a.y-b.y)<=500))m.enemyNearSamples++;
+          }
         }
       }
       if((i+1)%3600===0)checkpoints.push(snapshot());
@@ -68,9 +99,9 @@
        actors.some(a=>a===me)||final.players.some(a=>!a.botTicks))
       throw Error('not six native AI combatants');
     if(!finished && Math.abs(final.elapsed-seconds)>.01)throw Error('short run');
-    return {build:BREACH_BUILD,seed,teams,seconds,step:STEP,checkpoints,final};
+    return {build:BREACH_BUILD,seed,teams,seconds,scenario,step:STEP,checkpoints,final};
   } finally {
-    Math.random=rng;damageCredit=oldDamage;skill=oldSkill;bot=oldBot;
+    Math.random=rng;damageCredit=oldDamage;skill=oldSkill;bot=oldBot;giveAuxSpeed=oldSpeed;
     paused=true;
   }
 }
