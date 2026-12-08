@@ -25,6 +25,10 @@ python breach/tools/release_packet.py --head 46211dc672d1a9458acce0820ef9a4ffbba
 
 보고서는 실행별 상태와 자료 존재를 구분한다. 검수 자료 본문·공개 화면·실기기 승인과 별개이며, 자동 게시하지 않는다. 작업 종료 시 `work_session.py snapshot`의 출력으로 `batch_draft.py <snapshot.json>`를 실행하여 검토용 초안을 만든다. 현재 진행 상황만 AI_RESUME에 유지하고 과거 내용은 AI_RESUME_HISTORY에 보존한다. [AI 공용 이전 지침](./AI_PORTABILITY.md).
 
+## 캐릭터 제작실
+
+[제작 에디터 사용법](./tools/HERO_EDITOR.md)에 따라 현재 70인의 설계 초안을 가져와 편집하고, 변경안 JSON을 생성·검증할 수 있다. 생성된 변경안은 설계 검토용이며 엔진 직접 수정이나 품질 승인이 아니다. 기존 12개 기준과 시각·실기기 검증을 유지한다.
+
 ## 한 번의 작업
 1. 최신 원격 main과 활성 후보 브랜치 HEAD를 확인하고 로컬 변경을 보호한다. `python breach/tools/dev.py status`는 로컬 상태만 표시한다. 네트워크/푸시/병합은 자동으로 수행하지 않는다.
 2. 현재 작업 범위에 해당하는 인수인계의 최신 절과 AGENTS의 해당 기준을 읽는다. 전체 과거 이력과 전체 index.html을 대화에 반복 출력하지 않는다.
