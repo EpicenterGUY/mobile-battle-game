@@ -39,6 +39,18 @@ CASES = """prepare=>{
  advance(25);assert(me.ammo===4,'E actual hit refunds once');
  setup(0,4,900);actors[1].y=actors[1].py=490;assert(skill(me,1),'miss E');advance(100);assert(me.ammo===3,'miss cannot refund');
  setup(0,4,120);actors[1].protect=10;assert(skill(me,1),'protected E');advance(100);assert(me.ammo===3,'protected cannot refund');
+ // Multiple enemy contacts must not mint extra ammunition.
+ setup(0,2,120);const first=actors[1],second=make(0,1,me.x+240);
+ resetIdentity(second);second.y=second.py=750;second.ground=true;second.protect=0;
+ second.vx=second.vy=0;second.dummy=true;second.hp=2000;actors.push(second);
+ assert(skill(me,1),'multi-target precision E');assert(me.ammo===1,'multi-target initial cost');
+ advance(100);assert(first.hp<2000&&second.hp<2000,'precision E actually pierces two foes');
+ assert(me.ammo===2,'precision E can refund only once');
+ // The return phase must not turn repeatedly or hit the same foe on consecutive frames.
+ setup(1,4,120);const foe=actors[1];assert(skill(me,2),'Q phase uniqueness');
+ const round=shots.find(s=>s.bQReturnPhase===0);let hpSteps=0,lastHP=foe.hp;
+ advance(100,()=>{if(foe.hp<lastHP)hpSteps++;lastHP=foe.hp;});
+ assert(hpSteps===2&&!shots.includes(round),'one contact per pass; no extra rebound');
  return result;
 }"""
 
