@@ -12,6 +12,12 @@ jobs:
   baseline:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        typed_input: ['0', '1']
+    env:
+      BREACH_TYPED_INPUT: ${{ matrix.typed_input }}
     defaults:
       run:
         working-directory: breach/vite-lab
@@ -35,7 +41,7 @@ jobs:
         run: |
           python -m pip install playwright==1.56.0 pillow==11.3.0 jsonschema==4.25.1
           python -m playwright install --with-deps chromium
-      - name: Build and byte-check legacy runtime
+      - name: Build and verify selected runtime
         run: |
           npm run build
           npm run check
@@ -57,13 +63,15 @@ jobs:
               curl --fail --silent --show-error "$base/$path" -o /tmp/breach-resource
               cmp "../$path" /tmp/breach-resource
             done
+            curl --fail --silent --show-error "$base/input/rules.js" -o /tmp/breach-input
+            if [ "$BREACH_TYPED_INPUT" = 1 ]; then cmp .typed/input-rules.js /tmp/breach-input; else cmp ../input/rules.js /tmp/breach-input; fi
             curl --fail --silent --show-error -I "$base/ui/hud-combat-view.js" | grep -Ei 'content-type:.*(javascript|ecmascript)'
           done
           PYTHONDONTWRITEBYTECODE=1 python browser_check.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: breach-vite-baseline-evidence
+          name: breach-vite-evidence-${{ matrix.typed_input }}
           path: |
             breach/vite-lab/package-lock.json
             /tmp/breach-vite-dev.log
