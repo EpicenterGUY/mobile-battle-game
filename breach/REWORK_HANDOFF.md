@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 키보드 해제·입력 소유권 초기화 분리 (미배포)
+
+- 직전 [CI 48021784978](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48021784978) 성공: 23개 DOM 비교와 기존 full 회귀 포함.
+- 기준 0a630b52. be56b25·8bc8e24: 키보드 해제 및 이동/키보드/행동 포인터 소유권 초기화를 input/rules.js의 breachReleaseKeyboard, breachClearInputOwners로 분리했다. 엔진의 스킬 취소, 스칼라 상태, 피드백, 실제 캡처 해제 및 순서는 유지. HTML 역변환 문자 일치 확인. 신규 파일/SW 변경 없음.
+- f19d921: DOM 상태 비교를 27개로 확대. 합성 키/포인터와 명시적으로 준비한 행동 대기 상태에서 pagehide, 반복 초기화, pageshow를 검사. 신규 CI 실제 성공 확인 전 승인 금지. 실기기, 실제 캡처, 스킬 조준 연쇄, 기존 설치 마이그레이션, B298 충돌 미검증.
+- 다음: f19d921 CI 결과 확인/실패 수정 → UI 시스템 분리 경계 조사. 공개 main B297, 정규 리워크 진행률 불변.
+
 ## B297 이동 입력 소유권 전이 분리 (미배포)
 
 - [입력 이벤트 CI 48021245404](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48021245404) 전체 성공: 17개 DOM 상태 비교와 기존 full 회귀 포함.
