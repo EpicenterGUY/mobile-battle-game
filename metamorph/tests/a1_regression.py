@@ -33,10 +33,17 @@ def static():
     css = (ROOT / "ui/game.css").read_bytes().decode("utf-8")
     old = original("index.html")
     check(html.count(LINK) == 1, "stylesheet link")
-    check(html.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
+    math = (ROOT / "core/math.js").read_text()
+    motion = math.split("// L2 BEGIN MOVEMENT\n", 1)[1].split("// L2 END MOVEMENT\n", 1)[0]
+    quality = math.split("// L2 BEGIN QUALITY\n", 1)[1].split("// L2 END QUALITY\n", 1)[0]
+    tag = '<script src="./core/math.js"></script>\n'
+    check(html.count(tag) == 1, "math script link")
+    restored = html.replace(tag, "").replace("// L2: joystickVector and directSlide in core/math.js\n", motion).replace("// L2: qualityScale in core/math.js\n", quality)
+    check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
+    subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
-    check("'ui/game.css'" in sw, "offline CSS precache")
+    check("'ui/game.css'" in sw and "'core/math.js'" in sw, "offline CSS/math precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -138,6 +145,7 @@ def browser():
                 page.evaluate("navigator.serviceWorker.register('./sw.js', {scope: './'})")
                 page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
                 check(page.evaluate("""async () => !!(await caches.match(new URL('ui/game.css',location.href).href))"""), "stylesheet not cached")
+                check(page.evaluate("""async () => !!(await caches.match(new URL('core/math.js',location.href).href))"""), "math not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
                 page.reload(wait_until="load")
