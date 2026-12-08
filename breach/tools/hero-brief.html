@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BREACH · AI 협업 기획실</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#101722;color:#e7edf7}*{box-sizing:border-box}body{max-width:880px;margin:auto;padding:clamp(14px,4vw,32px)}h1{font-size:clamp(1.5rem,5vw,2rem)}h2{font-size:1.15rem}p,small{color:#b9c7d9;line-height:1.6}section{background:#182436;border:1px solid #37475d;border-radius:12px;padding:18px;margin:16px 0}label{display:block;margin:14px 0}label span{display:block;margin-bottom:6px}select,textarea,button{font:inherit;color:inherit;background:#202f44;border:1px solid #61728a;border-radius:8px;padding:10px;width:100%}textarea{min-height:100px;resize:vertical}button{cursor:pointer;background:#315f97}button:disabled{opacity:.5;cursor:default}a{color:#a6cfff}#preview{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui;max-height:380px;overflow:auto}input[type=range]{width:100%;accent-color:#8fc8ff}.scale{display:flex;justify-content:space-between;font-size:.85rem;color:#b9c7d9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 18px}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #8fc8ff}nav{display:flex;gap:16px;flex-wrap:wrap}
+</style></head><body>
+<nav><a href="./hero-editor.html">고급 설계 편집기</a><a href="../index.html">게임</a></nav>
+<header><small>METAMORPH / DESIGN DIRECTION</small><h1>AI 협업 캐릭터 기획실</h1><p>코드나 관절 좌표 없이 원하는 캐릭터의 방향을 정하세요. AI가 검토할 요청서를 만드는 도구이며 AI를 직접 호출하거나 캐릭터를 생성하지 않습니다.</p></header>
+<section><h2>01. 기존 캐릭터 선택</h2><label><span>리워크 대상 (ID / 슬롯)</span><select id="hero" disabled><option value="">대상 선택</option></select></label><p>신규 캐릭터 등록은 동결 중입니다.</p></section>
+<section><h2>02. 원하는 캐릭터 방향</h2>
+<label><span>콘셉트 및 개선하고 싶은 점 (필수)</span><textarea id="concept" maxlength="3000" placeholder="예: 대검 공격을 더 묵직하게, 후진할 때 자세를 자연스럽게."></textarea></label>
+<label><span>역할 방향 (현재 역할 유지가 기본)</span><select id="role"><option value="">현재 역할 유지</option><option>탱커</option><option>근접 전투원</option><option>원거리 딜러</option><option>지원가</option><option>제어형</option></select></label>
+<div class="grid"><label><span>외형·무기 취향</span><textarea id="appearance" maxlength="2000" placeholder="보존하거나 바꾸고 싶은 외형"></textarea></label><label><span>스킬·이펙트·타격감</span><textarea id="combat" maxlength="2000" placeholder="원하는 공격 방식과 연출"></textarea></label></div>
+<label><span>반드시 유지할 요소 / 피할 요소</span><textarea id="preserve" maxlength="2000" placeholder="기존 캐릭터의 강점, 정체성, 불편했던 부분"></textarea></label></section>
+<section><h2>03. 원하는 성향 (선택)</h2><p>0은 AI 검토에 맡김, 1~10은 기획 선호도입니다. 실제 게임 수치가 아닙니다.</p><div class="grid" id="sliders"></div></section>
+<section><h2>04. AI 제작 요청서</h2><button id="save" disabled>기획 요청서 다운로드</button><p id="status" role="status">로스터를 확인하는 중입니다.</p><pre id="preview"></pre></section>
+<script src="hero-brief.js" defer></script></body></html>
