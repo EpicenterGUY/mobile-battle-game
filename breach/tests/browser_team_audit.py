@@ -13,9 +13,15 @@ PROBE = Path(__file__).with_name("team_audit_probe.js").read_text()
 CASES = {
     "balanced_vs_ranged": ((3, 12, 2), (0, 4, 19)),
     "mobility_vs_healing": ((3, 12, 29), (3, 12, 2)),
+    "double_tank": ((3, 33, 2), (3, 12, 2)),
+    "double_support": ((2, 29, 12), (3, 12, 2)),
+    "triple_control": ((14, 31, 32), (3, 12, 2)),
+    "melee_dive": ((1, 16, 18), (3, 12, 2)),
 }
 EXPECTED = {3: "aegis", 12: "vantage", 2: "seraph", 0: "rupture",
-            4: "volt", 19: "vector"}
+            4: "volt", 19: "vector", 33: "rampart", 29: "relaya",
+            14: "orbit", 31: "updraft", 32: "lattice", 1: "tempest",
+            16: "talon", 18: "reaper"}
 # Index 29 is resolved and printed from the actual roster, with the Korean
 # name checked to avoid silently testing the wrong support hero.
 
@@ -49,8 +55,9 @@ def run(browser, url, name, teams, seed, seconds, scenario):
         print(scenario, name, seed, final["elapsed"], final["score"], final["progress"],
               [(p["hero"], round(p["pvpDamage"]), round(p["pveDamage"]),
                 round(p["contrib"]["healing"]), round(p["contrib"]["blocked"]),
-                p["directAllySpeed"], p["directSelfSpeed"], p["unknownSpeed"], p["enemyNearSamples"])
-               for p in final["players"]], flush=True)
+                p["directAllySpeed"], p["directSelfSpeed"], p["unknownSpeed"], p["enemyNearSamples"],
+                p["allyJumpsProvided"], p["allyJumpsReceived"], p["pulseAllySpeed"])
+               for p in final["players"]], "rngCalls", result["rngCalls"], flush=True)
         return result
 
 
@@ -62,6 +69,7 @@ def main():
     cli.add_argument("--scenario", choices=("native", "contact"), default="native")
     cli.add_argument("--seed", type=int, action="append")
     cli.add_argument("--case", choices=CASES, action="append")
+    cli.add_argument("--rotate", action="store_true", help="compare an additional cyclic deployment-slot rotation")
     cli.add_argument("--repeat", action="store_true", help="repeat first fixture for determinism check")
     args = cli.parse_args()
     if not 10 <= args.seconds <= 1500:
@@ -73,13 +81,16 @@ def main():
         for name in args.case or CASES:
             for seed in args.seed or [297]:
                 teams = CASES[name]
-                for swap in (False, True):
-                    ordered = teams[::-1] if swap else teams
-                    row = run(browser, url, name, ordered, seed, args.seconds, args.scenario)
-                    row["swapped"] = swap
-                    rows.append(row)
-                    args.out.write_text(json.dumps(rows, ensure_ascii=False, indent=2,
-                                                   allow_nan=False))
+                for rotation in range(2 if args.rotate else 1):
+                    arranged = tuple(t[rotation:]+t[:rotation] for t in teams)
+                    for swap in (False, True):
+                        ordered = arranged[::-1] if swap else arranged
+                        row = run(browser, url, name, ordered, seed, args.seconds, args.scenario)
+                        row["swapped"] = swap
+                        row["rotation"] = rotation
+                        rows.append(row)
+                        args.out.write_text(json.dumps(rows, ensure_ascii=False, indent=2,
+                                                       allow_nan=False))
         if args.repeat:
             first = rows[0]
             again = run(browser, url, first["case"], first["teams"],
