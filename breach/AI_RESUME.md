@@ -8,6 +8,11 @@
 - 다음 정규 순서는 1차 글리프와 2차 램파트·캘리버·텍톤이다. 신규 6인 동결을 유지한다. 실기기, 장기 대전과 장비·레벨별 밸런스, 주관적 음향·타격감과 난전 조합 전수는 후속이다.
 - 시작 때 최신 원격 `main`과 실제 Pages 상태를 확인한다. `dev.py`, `dev_plan.py`, 70인 인덱스 한 번, `batch_prepare.py`, `symbol_nav.py`, `source_packet.py`를 이용해 탐색한다. 동일 실행 증거는 `evidence_digest.py`와 `evidence_inventory.py`로 확인하고 실패 원문은 필요한 범위만 읽는다. [개발 시작점](./DEV_START.md) · [12개 필수 기준](./AGENTS.md)
 
+## 병행 제작 도구
+
+- AI 협업 기획실·고급 편집기·검토용 변경안 및 요청서 검사: 후보 CI [48101978347](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48101978347) 성공, [PR #95](https://github.com/EpicenterGUY/mobile-battle-game/pull/95) main 통합. [사용법](./tools/HERO_EDITOR.md). 실제 AI 자동 호출/엔진 적용 없음. 통합 후 CI·공개 접근은 별도 확인.
+- 모션 평가 후보 `breach-motion-assessment-b300`: 보행·검수 큐·파지. 의존성 설치 순서 수정 후 실제 CI 재검증 필요. 퀴버 후보 `breach-quiver-quality-b300`: [B300 기준 캡처 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48103303991) 성공, 전투 15·비교 자세 96. 실제 시각 평가 및 리워크는 미완료. 리퍼·오르빗·오로라 품질 비교 방향은 ROADMAP 참조.
+
 ## B300 출시 확인 및 다음 작업
 
 - B300 인수인계 기록 커밋은 `46211dc672d1a9458acce0820ef9a4ffbbad6673`. [Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498274) 성공 확인. [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498752)는 브라우저 설치 중 취소된 작업을 재실행하여 전체 단계 성공을 확인했다. 최신 원격 실행과 공개 게임은 작업 시작 시 확인한다.
