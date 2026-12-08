@@ -36,6 +36,12 @@ def main():
                 page.locator("#file").set_input_files(str(path))
                 expect(page.locator("#identity")).to_contain_text("rupture")
                 expect(page.locator('[data-field="stats.health"]')).to_have_value("")
+                expect(page.locator("#proposal")).to_be_disabled()
+                page.locator('[data-field="stats.health"]').fill("175")
+                expect(page.locator("#change-count")).to_contain_text("1개 변경")
+                expect(page.locator("#change-list")).to_have_text("stats.health")
+                page.locator('[data-field="stats.health"]').fill("")
+                expect(page.locator("#proposal")).to_be_disabled()
                 page.locator('[data-field="stats.health"]').fill("175")
                 page.get_by_role("button",name="기본 정보",exact=True).click()
                 expect(page.locator('[data-field="identity.id"]')).to_be_disabled()
@@ -44,12 +50,20 @@ def main():
                 actions=page.locator('[data-field="combat.actions"]')
                 actions.fill("[")
                 expect(page.locator("#export")).to_be_disabled()
+                expect(page.locator("#proposal")).to_be_disabled()
                 page.get_by_role("button",name="능력치",exact=True).click()
                 expect(page.locator("#heading")).to_have_text("전투·스킬")
                 actions.fill(json.dumps(draft["combat"]["actions"]))
                 expect(page.locator("#export")).to_be_enabled()
                 page.get_by_role("button",name="검수 기록",exact=True).click()
                 expect(page.locator('[data-field="evidence.status"]')).to_be_disabled()
+                with page.expect_download() as proposal_info:
+                    page.locator("#proposal").click()
+                proposal_file=work/"proposal.json"
+                proposal_info.value.save_as(proposal_file)
+                proposal=json.loads(proposal_file.read_text(encoding="utf-8"))
+                assert proposal["status"]=="review-only" and proposal["hero"]=="rupture"
+                assert proposal["changes"]==[{"path":["stats","health"],"beforePresent":True,"afterPresent":True,"before":None,"after":175}]
                 with page.expect_download() as info:
                     page.locator("#export").click()
                 output=work/"export.json"
@@ -67,6 +81,7 @@ def main():
                 page.once("dialog",lambda d:d.accept())
                 page.locator("#file").set_input_files(str(path))
                 expect(page.locator('[data-field="stats.health"]')).to_have_value("")
+                expect(page.locator("#proposal")).to_be_disabled()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 print("PASS editor: incomplete input, locked identity/status, invalid JSON, exact round-trip, rejected slot, mobile width")
             finally:
