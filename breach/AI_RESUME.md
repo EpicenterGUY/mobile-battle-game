@@ -1,10 +1,13 @@
-# BREACH AI 재개 카드 — Vite 독립 후보
+# BREACH AI 재개 카드 — Vite / TypeScript 독립 후보
 
 - 활성 브랜치: `breach-vite-candidate-b297`; 기준 입력 후보 `cd77d233` (CI 48055665238 성공).
 - 공개 main: B297 `18ebf3f` (이번 변경 없음; 재조회 필수).
-- Vite 8.4.1 / Node 22.12+ 독립 실험: `breach/vite-lab/`. SW precache 목록과 sw.js를 원본 그대로 별도 .stage에 복사, probe.html만 모듈 번들링; dist 원본 바이트 비교. 개발/미리보기 포트 5175/4175로 공개 서비스와 격리.
-- CI 요청 커밋 `5ba4d4b`: 빌드·원본 비교·HTTP 응답/MIME 검사 및 lockfile 증거 생성. CI 48056658451 성공 확인. lockfile 저장소 고정 및 실제 브라우저 실행 아직 미완료.
-- 다음: lockfile 검토 후 고정, 실제 70인/207 DOM/오프라인·실전 및 기존 전체 회귀. 개발 변경 반영 시간과 AI 조회 범위는 별도로 계측.
-- 기존 게임 코드, SW, 공개 배포, 신캐/정규 리워크 변경 없음. 정규 63/70 · 27/70, 궁극기 코드 분석 70/70.
-- 관련 규칙: [VITE_CANDIDATE.md](./VITE_CANDIDATE.md), [AGENTS.md](./AGENTS.md), [REWORK_HANDOFF.md](./REWORK_HANDOFF.md).
-- 이 단계는 보존 baseline 실험이며 게임 코드 자체 ESM 전환, HMR, 실제 FPS·AI 사용량 개선 증거가 아님.
+- Vite 8.4.1 / TypeScript 5.9.3 / Node 22.12+ 실험: `breach/vite-lab/`. SW 목록 원본을 .stage에 복사하고 probe.ts만 번들링. 게임 실행 코드 변경 없음.
+- 첫 CI 48056658451 성공: 원본 바이트 비교 및 dev/preview HTTP/MIME 검사. 개발 서버 시작 로그 249ms(단일 CI 표본).
+- CI 48057357310: 설치·타입 검사 성공, Playwright 1.56의 Ubuntu 26.04 미지원으로 브라우저 설치 실패. 런타임 회귀 미실행.
+- `e06e9c7`: 위 CI에서 생성한 lockfile(44개 패키지) 고정. `2ca1f8c`: Ubuntu 24.04 및 npm ci로 변경. 최신 CI 결론 확인 필수.
+- 브라우저 검증: dev/preview 각각 70인 및 TypeScript probe, 기존 서버와 207 DOM 대조, 새 오프라인 설치; preview에서 기존 browser_regression의 전투/로스터/연구소/캐시 재사용. 실제 설치 마이그레이션·실기기·전체 별도 규격 게이트·HMR 및 FPS 미검증.
+- 다음: 새 CI 확인/실패 수정 → Vite 변경 반영/경로 호환·전체 게이트 → 실제 독립 런타임 모듈 TypeScript 점진 전환 검토 → 후보 통합·공개 배포 승인.
+- 공개판, 신캐/정규 리워크 변경 없음. 정규 63/70 · 27/70, 궁극기 코드 분석 70/70.
+- 관련: [VITE_CANDIDATE.md](./VITE_CANDIDATE.md), [AGENTS.md](./AGENTS.md), [REWORK_HANDOFF.md](./REWORK_HANDOFF.md).
+- 이번 단계는 TypeScript 실험이지 기존 게임 전환 완료나 AI 사용량 개선 증거가 아니다.
