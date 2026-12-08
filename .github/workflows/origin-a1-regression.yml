@@ -1,7 +1,7 @@
-name: Origin A12-L6e reproducibility candidate
+name: Origin A12-L6e integration rehearsal
 on:
   push:
-    branches: ['origin/a12-l6e-repro-candidate']
+    branches: ['origin/a12-l6e-integration']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
