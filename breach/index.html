@@ -12708,16 +12708,55 @@ function b300ArsenalStroke(form,r,q,light,color,warning=false){
   arcLine(0,0,r*.92,-1.22,-1.22+2.44*(warning?1:.35+.65*q),light,2);
  }
 }
+// Quiver visual candidate: chamber indexing, focused discharge and split discharge.
 function b300QuiverRounds(f,q,light){
- ctx.globalAlpha*=1-q;
- const count=f.stage,loaded=f.type==='aux';
- for(let i=0;i<count;i++){
-  const y=(i-(count-1)*.5)*9,length=loaded?8:17;
-  const x=loaded?-9+9*q:-8-14*q;
-  poly([[x,y-2.4],[x+length,y-2.4],[x+length+4,y],[x+length,y+2.4],[x,y+2.4]],'#17343c',light,1.4);
+ const count=f.stage,loaded=f.type==='aux',ult=f.type==='ult',c=f.color,fade=1-q;
+ const low=visualDensity>=2||reduceMotion;
+ ctx.globalAlpha*=fade;
+ if(loaded){
+  // Loading is an inward motion, not a shot or damage boundary.
+  for(let i=0;i<count;i++){
+   const y=(i-(count-1)*.5)*8,x=-30+25*q;
+   poly([[x,y-2.5],[x+10,y-2.5],[x+14,y],[x+10,y+2.5],[x,y+2.5]],'#17343c',light,1.5);
+   line(x-5,y,x-1,y,c,2);
+  }
+  for(const d of [-1,1])line(-16,d*17,-16,d*11,c,2.5);
+  return;
  }
- if(!loaded&&!f.form)line(21,0,46,0,f.color,f.type==='ult'?4:2);
- if(!loaded&&f.form)for(const d of [-1,1])line(18,d*5,36,d*13,f.color,2);
+ // Round tally stays separate from the muzzle-side discharge.
+ const spread=ult?12:8;
+ for(let i=0;i<count;i++){
+  const y=(i-(count-1)*.5)*spread,x=-8-18*q;
+  poly([[x,y-2.5],[x+12,y-2.5],[x+16,y],[x+12,y+2.5],[x,y+2.5]],'#17343c',light,1.4);
+ }
+ const flash=Math.max(0,1-q*(ult?2.5:3.8));
+ if(flash>0){
+  ctx.save();ctx.globalAlpha*=flash;
+  const span=ult?64:32,w=ult?9:4.5;
+  if(!f.form){
+   // A tight compression diamond and a bright, bounded discharge.
+   poly([[8,0],[22,-w],[22+span,0],[22,w]],c,light,1.6);
+   line(18,0,22+span,0,'#eefcff',ult?3.5:2);
+   for(const d of [-1,1])line(10,d*(w+4),23,d*(w+1),c,ult?3:2);
+  }else{
+   // Each ray reflects an actual consumed round, rather than a generic fan.
+   for(let i=0;i<count;i++){
+    const ang=(i-(count-1)*.5)*(ult?.065:.06),x=span*Math.cos(ang),y=span*Math.sin(ang);
+    line(18,0,18+x,y,c,ult?4.5:2.6);
+    line(18,0,18+x,y,light,ult?1.8:1.2);
+   }
+   for(const d of [-1,1])line(10,d*6,24,d*10,light,2);
+  }
+  ctx.restore();
+ }
+ if(ult){
+  // Mechanical recoil braces: presentation only, never an AoE boundary.
+  for(const d of [-1,1]){
+   const x=8-12*q,y=d*(15+10*q);
+   poly([[x-12,y],[x,y],[x+9,y-d*4],[x+5,y+d*3],[x-9,y+d*3]],'#17343c',light,1.7);
+   if(!low)line(x-18,y+d*5,x-8,y+d*5,c,2);
+  }
+ }
 }
 function b134DrawFX(f){const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,c=f.color,l=IDENTITIES[h][2],a=f.angle||0,ult=f.type==='ult'||f.type==='finish',contact=f.type==='contact',count=visualDensity>=2||reduceMotion?3:6;ctx.save();ctx.translate(f.x,f.y);
  const A=(rr,lo,hi,col,w)=>arcLine(0,0,Math.max(1,rr),lo,hi,col,w),L=(x,y,X,Y,col,w)=>line(x,y,X,Y,col,w);
