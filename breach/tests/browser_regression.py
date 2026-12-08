@@ -147,6 +147,10 @@ def batch_inputs(page, url, screenshots):
                 page.wait_for_function("style => qa.painted.has(style)", arg=cue)
                 screenshot(page, screenshots, hero + "-ultimate", world=True)
             page.wait_for_function("qa.poses.length >= 8")
+            if hero == "caliber":
+                # A launch cue and rendered poses do not guarantee projectile impact yet.
+                # Keep a bounded real-hit requirement; never retry the attack or relax HP.
+                page.wait_for_function("actors[1].hp < 2000", timeout=1500)
             snapshot = page.evaluate("""() => ({
               cues:qa.cues, poses:qa.poses, hp:actors[1].hp, ammo:me.ammo, ult:me.ult,
               linked:!!me.rampartLink, armor:me.auxArmorT
