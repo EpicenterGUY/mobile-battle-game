@@ -1,4 +1,4 @@
-// L6a: byte-preserving bridge, not a game bundle yet.
+// L6b: byte-preserving bridge except the explicitly compiled math boundary.
 import {readFile,writeFile,copyFile,mkdir,rm,readdir,lstat} from 'node:fs/promises';
 import {resolve,dirname,join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -24,17 +24,32 @@ async function files(dir,base=dir){
   }
   return out;
 }
+async function compiledMath(){
+  const code=await readFile(join(stage,'math/origin-math.js'),'utf8');
+  // Preserve the legacy classic global API and read runtime dependencies at call time.
+  return "'use strict';\n"+code+"\n"+[
+    "function joystickVector(x,y,wasActive,mode='full'){return OriginMath.joystickVector(x,y,wasActive,mode,JOY_ENTER,JOY_EXIT,clamp)}",
+    "function directSlide(x,y,dx,dy,isBlocked){return OriginMath.directSlide(x,y,dx,dy,isBlocked)}",
+    "function qualityScale(w,h,dpr,quality=renderQuality){return OriginMath.qualityScale(w,h,dpr,quality,QUALITY_PRESETS)}",
+  ].join('\n')+'\n';
+}
 if(process.argv[2]==='stage'){
   await rm(stage,{recursive:true,force:true});
   await mkdir(pub,{recursive:true});
   for(const p of assets){const dst=join(pub,p);await mkdir(dirname(dst),{recursive:true});await copyFile(join(root,p),dst)}
   await writeFile(join(stage,'bridge.mjs'),"export const originBuildStage = 'L6a';\n");
   console.log('L6a staged '+assets.length+' runtime assets, no source rewrite');
+}else if(process.argv[2]==='install-math'){
+  await writeFile(join(dist,'core/math.js'),await compiledMath());
+  console.log('L6b installed compiled TypeScript math as the classic-script runtime');
 }else if(process.argv[2]==='verify'){
   assert.deepEqual((await files(dist)).sort(),[...assets,'vite-bridge.mjs'].sort(),'unexpected/missing build files');
   let bytes=0;
-  for(const p of assets){const a=await readFile(join(root,p)),b=await readFile(join(dist,p));assert.deepEqual(b,a,'asset changed '+p);bytes+=a.length}
+  for(const p of assets){
+    const a=p==='core/math.js'?Buffer.from(await compiledMath()):await readFile(join(root,p));
+    const b=await readFile(join(dist,p));assert.deepEqual(b,a,'asset changed '+p);bytes+=b.length;
+  }
   const {originBuildStage}=await import(new URL('../dist/vite-bridge.mjs',import.meta.url));
   assert.equal(originBuildStage,'L6a');
-  console.log('L6a verified '+assets.length+' identical runtime assets; '+bytes+' bytes; ESM probe PASS');
-}else throw Error('stage or verify required');
+  console.log('L6b verified '+(assets.length-1)+' identical assets + compiled math; '+bytes+' bytes; ESM probe PASS');
+}else throw Error('stage, install-math or verify required');
