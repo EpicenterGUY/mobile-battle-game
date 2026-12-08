@@ -9,6 +9,7 @@
     "types": []
   },
   "include": [
-    "core/math.ts"
+    "core/math.ts",
+    "ui/input-geometry.ts"
   ]
 }
