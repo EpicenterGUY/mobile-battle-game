@@ -1,0 +1,20 @@
+# Origin AI_RESUME — A12-L6g release / A13 next
+
+## Current verified baseline
+- Repository EpicenterGUY/mobile-battle-game, Origin scope metamorph/ and its own CI only.
+- A12-L6g candidate verified at 75288ccaebd8c1cfaafe59331e0636fc377075a0; CI 48124756368 all success, including source/dist Chromium/PWA, 7951 compiled calculation comparisons, reproducible hashes and local Pages subpath rehearsal.
+- A12 original 70e81632b5b09340acbc83338da08712ebad038d retained as git ancestor for exact extraction comparisons.
+- Latest main observed 0079b14657c86527059f04bf3c9879b0d3ea62aa; candidate changes 67 paths before release metadata, no Breach changes. Main is not yet merged; public Pages settings and live deployment unverified.
+- Release proposal: publish compatible classic source via existing Pages setup first; keep actual TS-compiled dist available for validated local builds. Do not change shared Pages deployment without confirming settings and whole-site preservation.
+- Source index 619591 chars vs A12 1249377 (50.4% reduction). Context_probe.py measures source retrieval, not actual Codex quota or FPS. Full TS migration is not complete.
+
+## A13 next action
+- Target 05–08 오르비스 / 바스티온 / 이그니스 / 네미아. Existing A10–A12 quality evidence is partial, not final approval.
+- Audit actual mutation choices, summoning, cover and ally support first; then improve weapon motion/FX and skill identity where evidence warrants. Skill names and mechanics may change. Previous 01–04 regressions remain mandatory.
+- Read REWORK_HANDOFF.md A10–A12 and its 12-point quality rubric only as needed, plus exact source slices. Use tools/hero-source.cjs and source_slice.py --all --find. Include TS counterparts and build bridge when touching migrated expressions.
+- Important: a1_regression.py exact A12 source reconstruction and pixel equivalence are extraction-only gates; an intentional A13 gameplay/visual change must not be falsely described as equivalent. Keep the archived A12-L6g gate runnable at its verified SHA, and design explicit A13 baseline/expected-delta tests on separate branch; do not weaken old checks silently.
+- No new heroes until current quality review, no main force push, no unverified public deploy. Distinguish code/CI/actual visual review/device performance.
+- Remaining: latest main release PR CI + review, public deploy confirmation, real device FPS/touch and measured Codex usage; map/AI/combat TS migration is optional subsequent engineering, not a prerequisite to A13 quality.
+
+## Resume workflow
+Read this card, scoped AGENTS.md and exact task sources; consult detailed history only when needed. Return bounded metadata and failure evidence. Never skip relevant callers, tests or visual evidence for context savings. 
