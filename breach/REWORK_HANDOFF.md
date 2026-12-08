@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 UI 분리 경계 조사 (실행 코드 미변경)
+
+- 조사 기준 ce4ef82. 공개 main 18ebf3f 유지. 입력 후보 f19d921의 [CI 48026944059](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48026944059)는 조회 시 진행 중이었다. 통과 전 추가 런타임 변경 및 승인 보류.
+- index.html의 UI 진입점 정의를 조사했다. 기존 ui/release-notes.js는 유지한다. 첫 분리 후보는 syncSound의 버튼 textContent/aria-pressed와 openSettings/closeSettings의 화면 가시성·알림 문자열, 이후 renderSettings의 순수 표현 부분이다. 오디오 gain, 저장 성공 판정, clearInput, 설정 탭/캡처 소유권, 렌더 호출 순서와 실제 이벤트 등록은 엔진에 유지한다.
+- togglePause/toggleIntel/toggleBuild는 paused, 입력 취소, 경기 상태, 로비 동기화와 결합되어 첫 추출에서 제외한다. updateHUD/renderBuild/renderIntel 역시 전투 상태 계산과 표현의 경계를 확인한 뒤 별도 단계로 처리한다. 공통 DOM 헬퍼가 전투 판정을 소유하지 않도록 한다.
+- 첫 UI 후보의 검증: 기준 후보와 동일한 효과음 ON/OFF 텍스트 및 aria-pressed, 설정 열기/닫기·Escape·키 캡처 취소, 저장 성공/실패 안내, 메뉴/설정 가시성, PC/Fold7 커버·내부 화면, 새 오프라인 캐시와 이전 설치 마이그레이션을 분리 확인. 기존 입력 27개 및 full 회귀 유지. 신규 모듈을 만들 경우 로더/SW 자원 동기화와 로드 순서 검증 필수.
+- 이번 변경은 조사 기록만이며 진행률/배포/정규 캐릭터 승인은 변경하지 않았다. 다음: 입력 CI 결론 확인 → 성공하면 작은 UI 표현 추출 및 대조 테스트; 실패하면 입력 후보부터 수정.
+
 ## B297 키보드 해제·입력 소유권 초기화 분리 (미배포)
 
 - 직전 [CI 48021784978](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48021784978) 성공: 23개 DOM 비교와 기존 full 회귀 포함.
