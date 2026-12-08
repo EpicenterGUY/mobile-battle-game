@@ -1,7 +1,7 @@
-name: Origin A12-L6d HUD candidate
+name: Origin A12-L6e reproducibility candidate
 on:
   push:
-    branches: ['origin/a12-l6d-hud-candidate']
+    branches: ['origin/a12-l6e-repro-candidate']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,7 +19,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.23.5'
       - run: python metamorph/tests/a1_regression.py --static-only
       - run: node metamorph/tests/l2-math-audit.cjs
       - run: node metamorph/tests/l3-joystick-audit.cjs
@@ -42,13 +42,24 @@ jobs:
       - name: Vite TypeScript math/input/HUD build and deterministic audits
         working-directory: metamorph
         run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          echo '44b7e1e8cd0186c140793c8851a7d529d6f55b57b5dec481414e92a200139a71  package-lock.json' | sha256sum -c -
           npm ci --no-audit --no-fund
           npm run build
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/origin-dist-first.sha256"
+          npm run build
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/origin-dist-second.sha256"
+          diff -u "$RUNNER_TEMP/origin-dist-first.sha256" "$RUNNER_TEMP/origin-dist-second.sha256"
+          git diff --exit-code -- package-lock.json
+      - name: Measure bounded source lookup payload
+        run: python metamorph/tools/context_probe.py "$RUNNER_TEMP/origin-context.json"
       - name: Vite dist Chromium and PWA regression
         run: python metamorph/tests/a1_regression.py --candidate-dir metamorph/dist
       - uses: actions/upload-artifact@v4
         with:
-          name: origin-l6d-lock
-          path: metamorph/package-lock.json
+          name: origin-l6e-repro-report
+          path: |
+            metamorph/package-lock.json
+            ${{ runner.temp }}/origin-dist-first.sha256
+            ${{ runner.temp }}/origin-dist-second.sha256
+            ${{ runner.temp }}/origin-context.json
           if-no-files-found: error
