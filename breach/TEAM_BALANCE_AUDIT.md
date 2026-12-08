@@ -33,3 +33,10 @@
 
 ## 4. 보행 후보 재확인
 독립 브랜치 breach-gait-visual-review의 a50c9f84a498a48b664b128b53ffd79e2b2721e1, CI [47892353625](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/47892353625) job 146885687289 실제 로그 확인: B296 기준 396/568 → 후보 568/568, 개선 172, 회귀 0, 전진 지표 변경 0. 기본형 지상 물리/Canvas 자동 선별 결과이며 미끄러짐 및 전후 PNG/GIF 판독, 정지·공중·특수형·실기기 승인과는 구분. main 및 B297 미변경. 최신 시각 비교와 기존 브라우저/3v3 회귀 재검증 전 병합 금지.
+
+## 5. B297 기반 실전 AI 관측기 (독립 후보)
+
+- 기준 main `18ebf3f`, 브랜치 `breach-team-audit-b297`. B298 Cloud 작업과 충돌 방지를 위해 런타임·빌드·SW·공개 main은 변경하지 않는다.
+- `tests/team_audit_probe.js`는 native start/mapInit/resetTactics/make/placeBR/b71aCreate/tick(1/120)을 사용한다. UI 관찰자는 전투 로스터 밖에 두고 여섯 실제 AI를 실행한다. 기존 damageCredit/skill/bot 호출을 그대로 전달하며 PvP/PvE 유효 피해, 실제 기여도, 스킬 수락·거부, 목표 등록·점수, 성장, 장비, 위치와 가속 상태 표본을 수집한다. 별도 Canvas/실기기 검증은 아니다.
+- `tests/browser_team_audit.py`는 균형 조합 대 원거리 조합, 이지스·밴티지 고정의 릴레이아 대 세라프 비교를 양 팀 교환·동일 seed·90초로 시작한다. 동일 시나리오 반복의 결과가 다르면 재현성 실패를 드러낸다. 초기 창은 중립 목표의 비중이 크므로 점수/등록을 승률이나 대인 성능으로 오해하지 않는다. 아군/자기 가속의 출처 및 실제 이동 경로 인과는 아직 구분하지 못한다. 지원 비교는 대체 픽 비교이지 이동 기능 차단 실험이 아니다.
+- `python breach/tests/browser_team_audit.py --seconds 90 --repeat --out /tmp/team-audit.json`; CI `.github/workflows/breach-team-audit.yml`에서 별도 실행·JSON 증거를 보존한다. 현재 코드 작성 완료, 브라우저 실행 결과·수치·재현성은 CI 확인 전 미검증. 이후 다중 seed·중반/후반·팀별 대조와 실제 지원 효과의 출처 관측을 추가한다. 기존 63/70·27/70, 궁극기 코드 70/70 및 신규 6인 동결 유지.
