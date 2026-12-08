@@ -120,12 +120,27 @@ def static():
     marker = "// L5D: shared combat visual FX in render/combat-fx.js\n"
     check(html.count(marker) == 1, "L5d FX marker")
     restored = restored.replace(marker, combat_fx.split("// L5D BEGIN FX\n", 1)[1].split("// L5D END FX\n", 1)[0])
+    mutation_clips = (ROOT / "render/mutation-clips.js").read_text()
+    skill_fx = (ROOT / "render/skill-fx.js").read_text()
+    for file in ("render/mutation-clips.js", "render/skill-fx.js"):
+        tag = f'<script src="./{file}"></script>\n'
+        check(html.count(tag) == 1, f"L5e load {file}")
+        restored = restored.replace(tag, "")
+        subprocess.run(["node", "--check", str(ROOT / file)], check=True)
+    marker = "const {SKILL_BY_ID,MUTATION_VISUAL_GROUPS,MUTATION_VISUAL_MODE,MUTATION_REWORK_POSES,MUTATION_REWORK_EXACT,MUTATION_CLIPS,W10_VISUAL_PROFILES,ORIGIN_PHASE1_POSES,ORIGIN_PHASE2_POSES,ORIGIN_PHASE3_POSES,ORIGIN_PHASE4_POSES,ORIGIN_PHASE5_POSES,ORIGIN_PHASE6_POSES,ORIGIN_PHASE7_POSES,ORIGIN_PHASE8_POSES,ORIGIN_MUTATION_BEATS,originMutationMotion,WAVE9_ART_BASE,W10_REVERSE_VISUAL,WAVE9_ART_VARIANTS}=initOriginMutationClips(); // L5E ordered clip registration\n"
+    check(html.count(marker) == 1, "ordered mutation clip init")
+    restored = restored.replace(marker, mutation_clips.split("// L5E BEGIN INIT\n", 1)[1].split("// L5E END INIT\n", 1)[0])
+    for i in range(3):
+        marker = f"// L5E: skill FX section {i} in render/skill-fx.js\n"
+        check(html.count(marker) == 1, "L5e FX marker")
+        restored = restored.replace(marker, skill_fx.split(f"// L5E BEGIN {i}\n", 1)[1].split(f"// L5E END {i}\n", 1)[0])
     check(restored.replace(LINK, "<style>" + css + "</style>") == old, "exact source reconstruction")
     subprocess.run(["node", "--check", str(ROOT / "core/math.js")], check=True)
     check(not re.search(r"url\s*\(", css, re.I), "review relative CSS URLs")
     sw = (ROOT / "sw.js").read_text()
     check("'ui/game.css'" in sw and "'core/math.js'" in sw and "'ui/joystick.js'" in sw and "'ui/combat-input.js'" in sw and "'ui/hud.js'" in sw and "'data/roster.js'" in sw and "'data/mutations.js'" in sw and "'data/equipment.js'" in sw and "'render/weapon-art.js'" in sw and "'render/weapon-rig.js'" in sw and "'render/character-body.js'" in sw, "offline CSS/math/input/HUD/roster/mutations/equipment/weapon art/rig/body precache")
     check("'render/motion-clips.js'" in sw and "'render/combat-fx.js'" in sw, "L5d precache")
+    check("'render/mutation-clips.js'" in sw and "'render/skill-fx.js'" in sw, "L5e precache")
     with tempfile.TemporaryDirectory() as temp:
         js = pathlib.Path(temp) / "game.js"
         js.write_text(re.search(r"<script>(.*?)</script>", html, re.S).group(1))
@@ -248,6 +263,7 @@ def browser():
                             clips:SKILL_CLIPS, mutationClips:MUTATION_CLIPS,
                             baseMotions:BASE_MOTIONS, weaponClips:WEAPON_CLIPS, motionModes:MOTION_MODES,
                             fxQuality:COMBAT_FX_QUALITY, fxThemes:COMBAT_FX_THEME,
+                            fxProfiles:SKILL_FX_PROFILES, skillIdCount:Object.keys(SKILL_BY_ID).length,
                             identities:OPERATIVE_IDENTITIES, hair:HAIR_STYLES, body:READABLE_OPERATIVES
                         })""")
                         results.append((title, select, lab, qa, hud, roster))
@@ -270,11 +286,31 @@ def browser():
                             }
                             return out;
                         }""")
+                        # Deterministic base/variant skill FX pixel comparisons, all 40 heroes and QWER.
+                        fx_samples = artpage.evaluate("""() => {
+                            const canvas=document.createElement('canvas');canvas.width=canvas.height=96;
+                            const g=canvas.getContext('2d'),out=[],prior=renderQuality;
+                            try {
+                                for(let ch=0;ch<SKILL_CLIPS.length;ch++)for(let k=0;k<4;k++){
+                                    const variants=[SKILL_CLIPS[ch][k],...MUTATION_CLIPS[ch][k]];
+                                    for(let j=0;j<variants.length;j++){
+                                        const c=variants[j],kind=['cue','impact','field','contact'][(ch+k+j)%4],u=[.18,.38,.68][(ch+j)%3];
+                                        renderQuality=['low','standard','high'][(ch+k+j)%3];
+                                        g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,96,96);g.save();g.translate(48,48);
+                                        signatureEffect(g,c,32,u,C[ch].color,kind,k*Math.PI/4);g.restore();
+                                        let a=2166136261,b=0;for(const byte of g.getImageData(0,0,96,96).data){a=Math.imul(a^byte,16777619);b=(b+byte)>>>0}
+                                        out.push([c.id,kind,renderQuality,a>>>0,b]);
+                                    }
+                                }
+                            } finally {renderQuality=prior}
+                            return out;
+                        }""")
+                        check(len(fx_samples) >= 1160, "all base and mutation FX sampled")
                         artpage.close()
-                        results[-1] = (*results[-1], weapon_samples)
+                        results[-1] = (*results[-1], weapon_samples, fx_samples)
                         context.close()
                     check(results[0] == results[1], f"{label} computed styles, HUD or QA roster mismatch")
-                    print(f"{label}: computed styles, lobby, training, input/HUD smoke, {results[0][3]['count']} poses per build PASS")
+                    print(f"{label}: computed styles, lobby, training, input/HUD smoke, {results[0][3]['count']} poses and {len(results[0][-1])} FX pixel samples per build PASS")
                 context = chromium.new_context()
                 page = context.new_page()
                 page.goto(f"{url}/candidate/index.html", wait_until="load")
@@ -291,7 +327,7 @@ def browser():
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-art.js',location.href).href))"""), "weapon art not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/weapon-rig.js',location.href).href))"""), "weapon rig not cached")
                 check(page.evaluate("""async () => !!(await caches.match(new URL('render/character-body.js',location.href).href))"""), "character body not cached")
-                for file in ("render/motion-clips.js", "render/combat-fx.js"):
+                for file in ("render/motion-clips.js", "render/combat-fx.js", "render/mutation-clips.js", "render/skill-fx.js"):
                     check(page.evaluate("async file => !!(await caches.match(new URL(file,location.href).href))", file), f"{file} not cached")
                 before = page.locator("#titlePlay").evaluate("(e) => getComputedStyle(e).backgroundColor")
                 context.set_offline(True)
