@@ -10,6 +10,7 @@
   },
   "include": [
     "core/math.ts",
-    "ui/input-geometry.ts"
+    "ui/input-geometry.ts",
+    "ui/hud-math.ts"
   ]
 }
