@@ -31,3 +31,7 @@
 - L6c: ui/input-geometry.ts의 세 순수 함수를 dist/ui/combat-input.js에만 적용. 기존 DOM/시전 코드는 유지. `npm run build`로 1,601조건과 기존 입력 10 스냅샷 비교. dev 스테이지는 호환 JS, preview는 컴파일 적용 dist.
 
 - L6d: ui/hud-math.ts의 5개 표시 계산 함수만 dist/ui/hud.js에 적용. DOM 갱신 및 캐릭터별 수치는 기존 JS. npm run build로 4658개 표시 계산 비교 및 기존 테스트 유지.
+
+## L6e 재현 빌드 및 컨텍스트 측정
+- Node 22.23.5 및 커밋된 package-lock.json으로 `npm ci` 후 `npm run build`. 의존성을 변경하는 작업 외에는 lock을 재생성하지 않는다. CI는 같은 설치에서 두 번 clean build한 dist 파일 해시를 비교한다.
+- `python metamorph/tools/context_probe.py`는 5개 함수 위치 조회 결과 + 해당 JS 파일 전체를 읽는 경우의 문자 수를 A12 전체 HTML 대비 비교한다. 같은 작업 완료에 필요한 실제 토큰, Codex 한도, FPS를 측정한 것이 아니다. TS 수정 시 대응 TS 파일과 실제 빌드 경계도 확인한다.
