@@ -17,6 +17,14 @@ GitHub CLI 인증 환경에서 `python breach/tools/ci_status.py --run <run-id> 
 
 실행 ID와 전체 커밋 SHA는 실제 원격 기록에서 가져온다. 잘못된 커밋, 실패, 취소, 미완료, 모순된 상태는 성공으로 처리하지 않는다. 이 도구는 네트워크 호출 자체를 없애지 않으며 계정 한도 절감을 보장하지 않는다. 기존 필수 검수·실패 원문·Pages 별도 확인을 유지한다. GitHub CLI를 사용할 수 없는 환경에서는 연결 도구로 실행별 상태를 한 번 확인한다.
 
+출시·Pages·검수 자료 메타데이터를 한 번에 확인할 때는 아래 명령을 사용한다. 예시는 B300 기록이며 이후에는 실제 최신 실행 ID와 SHA로 교체한다.
+
+```sh
+python breach/tools/release_packet.py --head 46211dc672d1a9458acce0820ef9a4ffbbad6673 --release 48090498752 --pages 48090498274
+```
+
+보고서는 실행별 상태와 자료 존재를 구분한다. 검수 자료 본문·공개 화면·실기기 승인과 별개이며, 자동 게시하지 않는다. 작업 종료 시 `work_session.py snapshot`의 출력으로 `batch_draft.py <snapshot.json>`를 실행하여 검토용 초안을 만든다. 현재 진행 상황만 AI_RESUME에 유지하고 과거 내용은 AI_RESUME_HISTORY에 보존한다. [AI 공용 이전 지침](./AI_PORTABILITY.md).
+
 ## 한 번의 작업
 1. 최신 원격 main과 활성 후보 브랜치 HEAD를 확인하고 로컬 변경을 보호한다. `python breach/tools/dev.py status`는 로컬 상태만 표시한다. 네트워크/푸시/병합은 자동으로 수행하지 않는다.
 2. 현재 작업 범위에 해당하는 인수인계의 최신 절과 AGENTS의 해당 기준을 읽는다. 전체 과거 이력과 전체 index.html을 대화에 반복 출력하지 않는다.
