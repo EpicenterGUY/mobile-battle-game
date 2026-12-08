@@ -31,7 +31,30 @@ def main():
                     page.wait_for_function("typeof HERO!=='undefined' && HERO.length===70")
                     assert page.evaluate("BREACH_BUILD") == 'B297'
                 assert controls.collect(browser, regression.ROOT) == baseline, url
-                controls.offline(browser)
+                print(json.dumps({'url':url,'roster':70,'dom':207,'tsProbe':True}),flush=True)
+                try:
+                    controls.offline(browser)
+                except Exception:
+                    # Inspect every precache URL and worker lifecycle in a fresh context.
+                    with browser.new_context() as diagnostic:
+                        page = diagnostic.new_page()
+                        page.on('console', lambda msg: print('SW console:',msg.text,flush=True))
+                        page.on('requestfailed', lambda req: print('SW request failed:',req.url,req.failure,flush=True))
+                        page.goto(url + 'index.html')
+                        result = page.evaluate("""async () => {
+                          const sw = await fetch('sw.js');
+                          const source = await sw.text();
+                          const raw = source.match(/const resources\\s*=\\s*\\[([^\\]]*)\\];/);
+                          const paths = raw ? raw[1].split(',').map(s=>s.trim().slice(1,-1)) : [];
+                          const requests = await Promise.all(paths.map(async p=>{
+                            try { const r=await fetch(p||'./',{cache:'reload'}); return [p,r.status,r.headers.get('content-type')]; }
+                            catch(e){return [p,String(e)];}
+                          }));
+                          const registrations = (await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,installing:r.installing?.state,waiting:r.waiting?.state,active:r.active?.state}));
+                          return {url:location.href,worker:sw.status,registrations,controller:navigator.serviceWorker.controller?.state,requests};
+                        }""")
+                        print('OFFLINE_DIAGNOSTIC '+json.dumps(result),flush=True)
+                    raise
                 print(json.dumps({'url':url,'roster':70,'dom':207,'offline':True,'tsProbe':True}),flush=True)
             # Full original browser regression on the production preview.
             page = browser.new_page(viewport={'width':1280,'height':800})
