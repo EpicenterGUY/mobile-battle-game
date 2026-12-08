@@ -4,7 +4,9 @@ const root=path.resolve(__dirname,'..'),base='f98d586ad4a3d02916575c01d2284c8249
 const html=execFileSync('git',['show',base+':metamorph/index.html'],{cwd:root,encoding:'utf8',maxBuffer:8*1024*1024});
 const i=html.indexOf('function clearInput(p=me)'),j=html.indexOf('function ui(){',i),k=html.indexOf('function attackPress(e)'),l=html.indexOf('for(let i=0;i<4;i++){const h=WAVE9',k);
 assert.ok(i>=0&&i<j&&j<k&&k<l);
-const extracted=fs.readFileSync(path.join(root,'ui/combat-input.js'),'utf8');
+const target=process.argv[2]||'ui/combat-input.js';
+assert.ok(['ui/combat-input.js','dist/ui/combat-input.js'].includes(target),'unsupported input audit target');
+const extracted=fs.readFileSync(path.join(root,target),'utf8');
 const prefix=String.raw`
 const trace=[],els=new Map(),listeners={};let running=true,labPaused=false,aim=-1,aimTouch=null,aimHover=null,attackPointer=null,joyId=null,joyVec=null,attackMode='hold',captureOK=true,overlay=false,inspect=false;
 let me={alive:true,x:5,y:6,inputGrace:null,goal:{x:9},route:[1],target:1,attackChaseUntil:5},W=768;
@@ -38,4 +40,4 @@ assert.deepEqual(b,a);
 assert.equal(b.length,10);assert.ok(b[0].trace.some(v=>Array.isArray(v)&&v[0]==='select'));
 assert.ok(b[1].trace.some(v=>Array.isArray(v)&&v[0]==='commit'));
 assert.equal(b[4].attackPointer,5);assert.equal(b[5].attackPointer,5);assert.equal(b[6].attackPointer,null);
-assert.equal(b[9].aim,-1);console.log('L3b original vs extracted: '+b.length+' combat input snapshots PASS');
+assert.equal(b[9].aim,-1);console.log('L3b original vs '+target+': '+b.length+' combat input snapshots PASS');
