@@ -3,7 +3,7 @@
 ({teams, seed, seconds, scenario='native'}) => {
   if (teams.length !== 2 || teams.some(t => t.length !== 3 || new Set(t).size !== 3 ||
       t.some(i => !Number.isInteger(i) || !HERO[i]))) throw Error('invalid roster');
-  const rng = Math.random, oldDamage = damageCredit, oldSkill = skill, oldBot = bot, oldSpeed=giveAuxSpeed, oldJump=b163JumpBoost, oldPulse=auroraPulse;
+  const rng = Math.random, oldDamage = damageCredit, oldSkill = skill, oldBot = bot, oldSpeed=giveAuxSpeed, oldJump=b163JumpBoost, oldPulse=auroraPulse, oldRelay=b167Relay, oldLiftPlan=b164LiftPlan;
   let casting=null, pulseOwner=null, rngCalls=0;
   if(!['native','contact'].includes(scenario))throw Error('unknown fixture');
   let state = seed >>> 0;
@@ -41,7 +41,8 @@
     const observed=new Map(players.map(a=>[a,{pvpDamage:0,pveDamage:0,
       accepted:{},rejected:{},botTicks:0,aliveSamples:0,auxSpeedSamples:0,
       directAllySpeed:0,directSelfSpeed:0,unknownSpeed:0,enemyNearSamples:0,
-      allyJumpsReceived:0,allyJumpsProvided:0,selfJumps:0,jumpSources:{},pulseAllySpeed:0,pulseSelfSpeed:0}]));
+      allyJumpsReceived:0,allyJumpsProvided:0,selfJumps:0,jumpSources:{},pulseAllySpeed:0,pulseSelfSpeed:0,
+      relayCreated:0,relayTargeted:0,liftAvailableSamples:0,liftPlanCalls:0,liftPlans:0,allyNearSamples:0}]));
     damageCredit=function(a,b,n){
       const out=oldDamage.apply(this,arguments), m=observed.get(a);
       if(m && n>0 && a.team!==b.team){
@@ -90,6 +91,17 @@
       }
       return value;
     };
+    b167Relay=function(a,p,ally,boost){
+      const out=oldRelay.apply(this,arguments);
+      if(observed.has(a))observed.get(a).relayCreated++;
+      if(ally&&ally!==a&&observed.has(ally))observed.get(ally).relayTargeted++;
+      return out;
+    };
+    b164LiftPlan=function(a,tx,ty){
+      const result=oldLiftPlan.apply(this,arguments), m=observed.get(a);
+      if(m){m.liftPlanCalls++;if(result)m.liftPlans++;}
+      return result;
+    };
     const checkpoints=[];
     const snapshot=()=>({
       elapsed:+elapsed.toFixed(4), score:[...score], progress:[...b71.progress],
@@ -106,6 +118,8 @@
           const m=observed.get(a);
           if(b47Live(a)&&a.protect<=0){
             m.aliveSamples++;
+            if(players.some(b=>b!==a&&b.team===a.team&&b47Live(b)&&Math.hypot(a.x-b.x,a.y-b.y)<=300))m.allyNearSamples++;
+            if(b163Sources(a).some(f=>f.owner!==a))m.liftAvailableSamples++;
             if(a.auxSpeedT>0&&a.auxSpeedValue>0)m.auxSpeedSamples++;
             if(players.some(b=>b.team!==a.team&&b47Live(b)&&b.protect<=0&&Math.hypot(a.x-b.x,a.y-b.y)<=500))m.enemyNearSamples++;
           }
@@ -120,7 +134,7 @@
     if(!finished && Math.abs(final.elapsed-seconds)>.01)throw Error('short run');
     return {build:BREACH_BUILD,seed,teams,seconds,scenario,rngCalls,step:STEP,checkpoints,final};
   } finally {
-    Math.random=rng;damageCredit=oldDamage;skill=oldSkill;bot=oldBot;giveAuxSpeed=oldSpeed;b163JumpBoost=oldJump;auroraPulse=oldPulse;
+    Math.random=rng;damageCredit=oldDamage;skill=oldSkill;bot=oldBot;giveAuxSpeed=oldSpeed;b163JumpBoost=oldJump;auroraPulse=oldPulse;b167Relay=oldRelay;b164LiftPlan=oldLiftPlan;
     paused=true;
   }
 }
