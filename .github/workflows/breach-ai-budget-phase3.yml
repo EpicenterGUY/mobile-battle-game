@@ -1,0 +1,30 @@
+name: Breach phase 3 error digest
+on:
+  push:
+    branches: [breach-ai-budget-phase3]
+    paths:
+      - 'breach/tools/failure_digest.py'
+      - '.github/workflows/breach-ai-budget-phase3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Evidence safety checks
+        run: |
+          python breach/tools/evidence_digest.py --self-test
+          python breach/tools/failure_digest.py --self-test
+      - name: Bounded excerpt benchmark
+        run: |
+          python -c 'import pathlib,json; p=pathlib.Path("/tmp/breach-failure-demo"); p.mkdir(); (p/"test.log").write_text("ordinary diagnostic output\n"*2000+"Traceback\nAssertionError: sample failure\n"); (p/"summary.json").write_text(json.dumps(dict(head="fixture",dirty=False,profile="full",passed=False,expected_steps=["test"],steps=[dict(name="test",exit=1,log="test.log")])))'
+          python breach/tools/failure_digest.py /tmp/breach-failure-demo/summary.json > /tmp/breach-failure-demo/digest.json
+          python -c 'import pathlib,json; p=pathlib.Path("/tmp/breach-failure-demo"); d=json.loads((p/"digest.json").read_text()); assert d["status"]=="FAILED"; e=d["failed_steps"][0]["evidence"]; assert any("AssertionError" in x["text"] for x in e["excerpt"]); assert e["omitted_lines"]>0; print(json.dumps(dict(original_log_bytes=e["bytes"],digest_bytes=(p/"digest.json").stat().st_size,retained_lines=len(e["excerpt"]),omitted_lines=e["omitted_lines"])))'
