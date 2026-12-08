@@ -4,6 +4,7 @@ on:
     branches: [breach-ci-efficiency-b300]
     paths:
       - 'breach/tools/ci_status.py'
+      - 'breach/tools/ci_release_pair.py'
       - '.github/workflows/breach-ci-status.yml'
   workflow_dispatch:
 permissions:
@@ -25,3 +26,11 @@ jobs:
         run: |
           python3 breach/tools/ci_status.py --run 48090498752 --head 46211dc672d1a9458acce0820ef9a4ffbbad6673 > /tmp/breach-ci-status.json
           python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/breach-ci-status.json"); d=json.loads(p.read_text()); assert d["recorded_head"]==d["expected_head"] and d["jobs"]; print(json.dumps(dict(state=d["state"],jobs=len(d["jobs"]),summary_bytes=p.stat().st_size)))'
+      - name: Paired release and Pages fixtures
+        run: python3 breach/tools/ci_release_pair.py --self-test
+      - name: Read actual B300 release and Pages together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 breach/tools/ci_release_pair.py --head 46211dc672d1a9458acce0820ef9a4ffbbad6673 --release 48090498752 --pages 48090498274 > /tmp/breach-ci-pair.json
+          python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/breach-ci-pair.json"); d=json.loads(p.read_text()); assert d["run_ids"]=={"release":48090498752,"pages":48090498274}; assert d["runs"]["pages"]["state"]=="RUN_SUCCESS_RECORDED"; print(json.dumps(dict(state=d["state"],summary_bytes=p.stat().st_size)))'
