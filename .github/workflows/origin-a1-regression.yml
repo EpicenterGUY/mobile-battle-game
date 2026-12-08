@@ -1,7 +1,7 @@
-name: Origin A12-L4b candidate
+name: Origin A12-L4c candidate
 on:
   push:
-    branches: ['origin/a12-l4b-candidate']
+    branches: ['origin/a12-l4c-candidate']
     paths: ['metamorph/**', '.github/workflows/origin-a1-regression.yml']
   workflow_dispatch:
 permissions:
@@ -26,6 +26,7 @@ jobs:
       - run: node metamorph/tests/l3b-combat-input-audit.cjs
       - run: node metamorph/tests/l4-roster-audit.cjs
       - run: node metamorph/tests/l4b-mutations-audit.cjs
+      - run: node metamorph/tests/l4c-equipment-audit.cjs
       - name: A1-A12 engine and art QA regression
         run: |
           set -e
