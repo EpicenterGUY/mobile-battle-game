@@ -42,7 +42,7 @@ def read_run(repo, run):
 def self_test():
     head="a"*40
     release={"databaseId":1,"headSha":head,"status":"completed","conclusion":"success",
-             "jobs":[{"name":"release","status":"completed","conclusion":"success","steps":[]}]}
+             "jobs":[{"name":"release","status":"completed","conclusion":"success","steps":[{"name":"build","status":"completed","conclusion":"success"}]}]}
     pages={**release,"databaseId":2}
     assert collect(head,release,pages)["state"]=="BOTH_RUNS_SUCCESS_RECORDED"
     assert collect(head,release,release)["state"]=="UNVERIFIED"
@@ -50,6 +50,8 @@ def self_test():
     assert collect(head,release,{**pages,"status":"in_progress"})["state"]=="PENDING"
     assert collect(head,release,{**pages,"conclusion":"failure"})["state"]=="NON_SUCCESS"
     assert collect(head,release,{**pages,"jobs":[]})["state"]=="UNVERIFIED"
+    incomplete = {**pages,"jobs":[{**pages["jobs"][0],"steps":[]}]}
+    assert collect(head,release,incomplete)["state"]=="UNVERIFIED"
     print("PASS paired CI status: distinct runs, exact SHA, pending, failures and missing jobs")
 
 
