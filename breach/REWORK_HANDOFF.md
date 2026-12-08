@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 개발 자동화 후보 3차 — 캐릭터 인덱스 (미배포)
+
+- [CI 48008343138](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008343138)의 변경 파일 추천·구문·full 기존 회귀 단계 모두 성공 확인.
+- `4731bf0`·`04d1efe`: 실제 Chromium 로스터의 ID/표시명/한글명/역할을 잠긴 순번과 대조하여 검색 인덱스를 생성한다. 런타임/테스트 파일의 명시적 ID·번호·함수명 후보를 7개 분류로 정리하고, 소스 해시 변경 시 오래된 인덱스를 거부한다. 분류당 기본 3개, 지정 분류 최대 12개 출력. 간접 호출·공유 상태·동명 및 최종 덮어쓰기·숫자 switch 분기는 완전 분석하지 않음. 실제 함수 확인 필수.
+- `7b43d0c`: [CI 48008836168](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008836168)에 실제 로스터 생성, 스위치백/relaya/65번 검색 및 기존 full 회귀 연결. 결과 미확인. 명령은 [DEV_START.md](./DEV_START.md). 생성 인덱스는 배포 자원이 아닌 로컬/CI 증거.
+- 다음: CI 결과 및 탐색 정확도 개선, 캐릭터별 검사 추천·현재 작업 상태의 자동 기록, 중복 CI 정리와 독립 FX 추출. main B297/Codex B298 및 정규 리워크 진행률 불변. 실제 AI 사용량 감소율 미측정.
+
 ## B297 개발 자동화 후보 2차 (미배포)
 
 - [CI 48007728698](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007728698) 성공: helper 단위 검사, 구문 17개, full 20단계(기존 roster/browser/release-notes 포함). 실제 코드 탐색 `b168LiftReach`는 관련 3줄을 258문자로 반환(줄바꿈 포함, 결과 요약 줄 제외); 전체 index 2,336,570바이트와 목적이 다르므로 토큰 절감률로 환산하지 않는다. [증거](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007728698/artifacts/16143633321).
