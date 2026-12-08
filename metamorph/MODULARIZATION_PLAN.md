@@ -98,3 +98,8 @@
 - origin/a12-l6a-vite-candidate: Vite 8.4.1 정확 버전, Node >=22.12. 기존 classic script 전역/실행 순서와 PWA 상대 경로를 유지하는 호환 빌드. SW precache에서 허용 목록을 추출하고 sw.js 포함, 임시 public에 복사, Vite 라이브러리 모드의 별도 ESM probe 빌드. dist 모든 런타임 파일 바이트 동등성/파일 목록 확인. 실제 게임 코드의 ESM 번들링·TS 전환은 아직 아님.
 - CI: 소스 정적/기존 엔진 및 브라우저 검증에 더해 Vite 빌드, dist 대상 동일 Chromium/PWA 회귀 추가. lockfile 아직 없음: CI에서 npm install로 생성 후 npm ci; 확인된 lockfile 별도 반영 필요. 공개 Pages 배포 설정 및 breach 미변경. dev는 스테이지 스냅샷이며 변경 시 재스테이지 필요.
 - 다음 L6b: 빌드 CI와 잠금 파일 확인, 저결합 순수 모듈부터 명시적 import/export 및 TypeScript 후보 전환. 기존 실제 전투/모션/FX 개선은 A13+ 별도 진행. 모바일 FPS·Codex 절감률 미측정.
+
+## L6b TypeScript 순수 계산 실제 런타임 후보
+- L6a 880b76e000d161fc0bfc87ce4e58ddaf9715e3a9 CI 48081797228 전체 통과: Vite 8.4.1 빌드, 자산 바이트 동등성, dist Chromium/PWA, lock artifact 생성. lockfile 소스 커밋은 아직 안 됨.
+- origin/a12-l6b-ts-candidate: TypeScript 5.9.3 strict/noEmit, core/math.ts의 joystickVector/directSlide/qualityScale에 명시적 타입·의존성을 부여. Vite IIFE로 빌드하고 기존 classic-script API 래퍼로 dist/core/math.js를 실제 교체. 소스 index.html 및 core/math.js는 그대로 보존(원본 복원 및 Pages 호환). 나머지 dist 파일 바이트 동일 검증, 빌드된 math에 기존 A12 1692조건 재검사. dev 스테이지는 기존 JS, preview는 실제 TS 컴파일 dist. 전체 TS/ESM 번들화는 아님.
+- CI 대기. npm install --package-lock-only + npm ci 및 lock artifact 유지; lock 소스 반영 별도. 실기 FPS·Codex 소모 미측정. 공개 main 미변경.
