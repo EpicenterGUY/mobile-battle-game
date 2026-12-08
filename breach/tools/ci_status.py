@@ -18,9 +18,9 @@ def summarize(data, expected):
     for job in jobs:
         steps = job.get("steps") or []
         pending = [{"name":s["name"],"status":s.get("status"),"conclusion":s.get("conclusion")}
-                   for s in steps if s.get("conclusion") != "success"]
+                   for s in steps if s.get("status") != "completed" or s.get("conclusion") != "success"]
         rows.append({"name":job["name"],"status":job.get("status"),"conclusion":job.get("conclusion"),
-                     "successful_steps":sum(s.get("conclusion")=="success" for s in steps),
+                     "successful_steps":sum(s.get("status")=="completed" and s.get("conclusion")=="success" for s in steps),
                      "total_steps":len(steps),"remaining_or_non_success":pending})
     status = data.get("status")
     conclusion = data.get("conclusion")
