@@ -58,8 +58,20 @@ FIGHT = """async ({prepare,low,side,form,action,capture,candidate})=>{
  if(b.hp>=hp||!sounds.length)throw Error('review lacked contact or audio');
  // Replay the actual game tone events through its Web Audio scheduler at their simulation times.
  const sampleRate=24000,output=new OfflineAudioContext(1,sampleRate,sampleRate);
+ const liveContext=window.AudioContext,liveAudio=audio,liveGain=sfxGain;
+ let bus;
+ try{
+  // Use the game’s mixer and limiter with an offline destination.
+  window.AudioContext=function(){return output;};
+  audio=null;sfxGain=null;
+  audioUnlock();
+  bus=sfxGain;
+ }finally{
+  window.AudioContext=liveContext;audio=liveAudio;sfxGain=liveGain;
+ }
+ if(!bus)throw Error('game audio mixer unavailable');
  for(const [at,freq,end,dur,vol,type] of sounds)
-  breachToneArt.schedule(output,output.destination,freq,end,dur,vol,type,at,()=>{},()=>{});
+  breachToneArt.schedule(output,bus,freq,end,dur,vol,type,at,()=>{},()=>{});
  const values=(await output.startRendering()).getChannelData(0);
  const pcm=new Int16Array(values.length);
  for(let i=0;i<values.length;i++)pcm[i]=Math.round(Math.max(-1,Math.min(1,values[i]))*32767);
