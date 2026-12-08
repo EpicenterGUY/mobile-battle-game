@@ -47,6 +47,8 @@ jobs:
           for port in 5175 4175; do
             base="http://127.0.0.1:$port"
             curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 "$base/probe.html" >/tmp/breach-probe.html
+            curl --fail --silent --show-error "$base/" -o /tmp/breach-root
+            cmp ../index.html /tmp/breach-root
             for path in index.html manual.html sw.js ui/hud-combat-view.js ui/hud-match-view.js; do
               curl --fail --silent --show-error "$base/$path" -o /tmp/breach-resource
               cmp "../$path" /tmp/breach-resource
