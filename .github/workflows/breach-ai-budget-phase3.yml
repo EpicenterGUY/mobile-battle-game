@@ -5,6 +5,7 @@ on:
     paths:
       - 'breach/tools/failure_digest.py'
       - 'breach/tools/symbol_nav.py'
+      - 'breach/tools/batch_prepare.py'
       - '.github/workflows/breach-ai-budget-phase3.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +25,8 @@ jobs:
         run: |
           python breach/tools/evidence_digest.py --self-test
           python breach/tools/failure_digest.py --self-test
+      - name: Batch preparation fixtures
+        run: python breach/tools/batch_prepare.py --self-test
       - name: Symbol navigation checks
         run: |
           python breach/tools/symbol_nav.py --self-test
