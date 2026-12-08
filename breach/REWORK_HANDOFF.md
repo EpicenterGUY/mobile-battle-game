@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 고유 자원·추가/보조 스킬 HUD 표현 분리 (미배포)
+
+- 직전 e70f47f [CI 48048428084](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48048428084) compare 전체 단계 성공. 공개 main 18ebf3f 확인.
+- 고유 자원 텍스트 출력은 breachHUDResourceText로 이동하되 고유 자원 산출과 평가 순서, 부활/탈락 우선순위를 보존. 추가 스킬 슬롯 DOM은 breachHUDExtraSlot로, 보조/보급 DOM은 breachHUDAux로 이동. 슬롯 선택, 무기 탄약 판정, 탑승/하차/벽 반동 이름 계산, 실제 시전 및 보급 가능 여부는 엔진 유지. 원문 역변환 일치. 로더/SW 불변.
+- 화면별 8개 통제 상태 추가(추가 스킬 5, 보조/보급 3). 54 조작 + 120 HUD = 174 DOM 표본과 오프라인 함수 검사 요청. 신규 CI 성공 전 승인 금지. 70인 고유 자원·특수 행동 전체 실전 검증과 별개.
+- HTML -979, control-view +1722, 합계 743 UTF-16 코드 단위. 토큰/전송량/FPS 실측 아님.
+- 다음: 신규 CI 확인/실패 수정 → 재시전/장비/훈련 HUD 표현 경계 및 모듈 크기 검토. 실기기·실제 포인터/스킬 연쇄·기존 설치 마이그레이션·B298 충돌 미검증. 공개판·정규 리워크·신캐 불변.
+
 ## B297 상태 칩·기본 스킬 장식 분리 (미배포)
 
 - 직전 eb0098d [CI 48047711098](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48047711098)의 compare job 전체 단계 성공 확인(132 DOM 표본, 입력·저장·음향·전투·정적 묶음·full 회귀). 공개 main 18ebf3f 유지.

@@ -148,6 +148,46 @@ HUD_PROBE = """() => {
    chipSample('respawning',{hp:0,dead:2},[]);
    chipSample('eliminated',{hp:0,dead:0,eliminated:true},[]);
   }finally{Object.assign(me,oldDecor);hudStatus=oldStatus;}
+
+  const oldExtra={ammo:b111Ammo,extra:b54Extra,state:abilityState};
+  const extraSample=(label,ammo,slots,states)=>{
+   b111Ammo=()=>ammo;b54Extra=(_a,k)=>slots.includes(k)?{name:'추가 '+k,glyph:'M1 1L8 8'}:undefined;abilityState=(_a,k)=>states[k]||['offline','—'];
+   b54HUD(me);
+   const row={label,reload:$('touchReload').hidden,rack:$('extraRack').hidden,slots:[]};
+   const reuse=!ammo&&slots.includes(4);
+   if(row.reload!==reuse||row.rack!==!slots.some(k=>k!==4||!reuse))throw Error('extra rack '+label);
+   for(const k of [4,5,6])for(const id of ['deskExtra'+k,'rackExtra'+k,...(k===4?['touchExtra4']:[])]){
+    const b=$(id),show=slots.includes(k)&&(id==='touchExtra4'?reuse:id==='rackExtra4'?!reuse:true);
+    if(b.hidden===show)throw Error('extra visibility '+label+' '+id);
+    if(!show){row.slots.push([id,true]);continue;}
+    const [s,v]=states[k],value=s==='ready'?(v||'준비'):v;
+    const x=[id,false,b.dataset.state,b.style.getPropertyValue('--skill-tone'),b.querySelector('.extraName').textContent,b.querySelector('small').textContent,b.getAttribute('aria-label'),b.querySelector('.skillGlyph,.deskGlyph').innerHTML];
+    if(x[2]!==s||x[3]!==HERO[me.hero].color||x[4]!=='추가 '+k||x[5]!==value||x[6]!=='추가 '+k+' '+value||!x[7])throw Error('extra DOM '+label+' '+id);
+    row.slots.push(x);
+   }
+   rows.push(row);
+  };
+  try{
+   const states={4:['ready',''],5:['cooldown','3s'],6:['locked','대기']};
+   extraSample('no additional skills',6,[],states);
+   extraSample('armed extra rack',6,[4,5,6],states);
+   extraSample('unarmed reuse',0,[4],states);
+   extraSample('unarmed mixed rack',0,[4,5,6],states);
+   extraSample('extra cleared',6,[],states);
+  }finally{b111Ammo=oldExtra.ammo;b54Extra=oldExtra.extra;abilityState=oldExtra.state;}
+  const oldAux={mobCD:me.mobCD,reload:me.reload,device:nearbyDevice};
+  const auxSample=(label,cd,reload,device)=>{
+   me.mobCD=cd;me.reload=reload;nearbyDevice=()=>device;
+   updateHUD();
+   const row={label,supply:[$('desktopSupply').textContent,$('touchSupply').textContent],names:[$('mobName').textContent,$('desktopMobName').textContent],mobState:$('mobCD').textContent,mobCooling:$('touchMob').classList.contains('cooling'),ultCooling:$('touchUlt').classList.contains('cooling'),reloading:$('fire').classList.contains('reloading'),fill:$('touchMob').style.getPropertyValue('--cd'),resource:$('stats').textContent};
+   if(row.supply.some(x=>x!==(device?DEVICE_LABEL[device.type]:'보급'))||row.names.some(x=>x!==auxData(me)[0])||row.mobCooling!==(cd>0)||row.ultCooling===ultReady(me)||row.reloading!==(reload>0)||Math.abs(parseFloat(row.fill)-clamp(cd/mobilityCD(me),0,1)*100)>.001)throw Error('aux DOM '+label);
+   rows.push(row);
+  };
+  try{
+   auxSample('aux ready',0,0,null);
+   auxSample('aux cooldown and reload',2.5,.5,{type:Object.keys(DEVICE_LABEL)[0]});
+   auxSample('aux recovered',0,0,null);
+  }finally{me.mobCD=oldAux.mobCD;me.reload=oldAux.reload;nearbyDevice=oldAux.device;}
   return rows;
  }finally{hudObjectives=original;}
 }"""
@@ -169,7 +209,7 @@ def collect(browser, root):
                 assert not errors,(name,errors)
                 select_hero(page,0)
                 hud=page.evaluate(HUD_PROBE)
-                assert len(hud)==32,(name,hud)
+                assert len(hud)==40,(name,hud)
                 assert not errors,(name,errors)
                 rows.append(dict(name=name,checkpoints=result,hud=hud))
     return rows
@@ -194,7 +234,7 @@ def offline(browser):
         context.set_offline(True)
         response=page.reload()
         assert response and response.ok and response.from_service_worker
-        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function' && typeof breachHUDFire==='function' && typeof breachHUDAmmo==='function' && typeof breachHUDStatusHTML==='function' && typeof breachHUDSkillDecorations==='function'")
+        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function' && typeof breachHUDFire==='function' && typeof breachHUDAmmo==='function' && typeof breachHUDStatusHTML==='function' && typeof breachHUDSkillDecorations==='function' && typeof breachHUDResourceText==='function' && typeof breachHUDAux==='function' && typeof breachHUDExtraSlot==='function'")
         assert len(page.evaluate(PROBE))==18
         assert not errors,errors
 
@@ -210,7 +250,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('54 control and 96 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
+    print('54 control and 120 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()
