@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from pathlib import Path
 import json
+import os
 import sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tests'))
@@ -15,6 +16,8 @@ def fixed_server(base):
 def main():
     dev = 'http://127.0.0.1:5175/'
     prod = 'http://127.0.0.1:4175/'
+    typed = os.environ.get('BREACH_TYPED_INPUT') == '1'
+    expected = (Path(__file__).resolve().parent / '.typed/input-rules.js' if typed else Path(__file__).resolve().parents[1] / 'input/rules.js').read_text(encoding='utf-8')
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         original = controls.serve
@@ -30,6 +33,9 @@ def main():
                     page.goto(url + 'index.html')
                     page.wait_for_function("typeof HERO!=='undefined' && HERO.length===70")
                     assert page.evaluate("BREACH_BUILD") == 'B297'
+                    assert page.evaluate("async () => (await fetch('input/rules.js')).text()") == expected
+                    assert page.evaluate("typeof physicalKey==='function' && physicalKey({code:'KeyA'})==='a' && typeof breachSetMove==='function'")
+                    assert page.evaluate("Array.from(document.scripts).some(s=>s.src.endsWith('/input/rules.js'))")
                 assert controls.collect(browser, regression.ROOT) == baseline, url
                 print(json.dumps({'url':url,'roster':70,'dom':207,'tsProbe':True}),flush=True)
                 try:
@@ -55,7 +61,15 @@ def main():
                         }""")
                         print('OFFLINE_DIAGNOSTIC '+json.dumps(result),flush=True)
                     raise
-                print(json.dumps({'url':url,'roster':70,'dom':207,'offline':True,'tsProbe':True}),flush=True)
+                with browser.new_context() as context:
+                    page = context.new_page()
+                    page.goto(url + 'index.html')
+                    page.wait_for_function("navigator.serviceWorker.controller")
+                    context.set_offline(True)
+                    assert page.evaluate("async () => (await fetch('input/rules.js')).text()") == expected
+                    page.reload()
+                    assert page.evaluate("typeof physicalKey==='function' && physicalKey({code:'Digit9'})==='9'")
+                print(json.dumps({'url':url,'roster':70,'dom':207,'offline':True,'tsProbe':True,'typedInput':typed,'inputScriptBytesVerified':True}),flush=True)
             # Full original browser regression on the production preview.
             page = browser.new_page(viewport={'width':1280,'height':800})
             page.set_default_timeout(6500)
