@@ -20,6 +20,8 @@ python breach/tools/dev.py locate updraft --scope tests
 python breach/tools/hero_index.py build --out /tmp/breach-hero-index.json
 python breach/tools/hero_index.py hero 스위치백 --index /tmp/breach-hero-index.json --group motion
 python breach/tools/work_session.py hero-plan --index /tmp/breach-hero-index.json --hero 스위치백 --hero 바리온 --focus motion
+python breach/tools/hero_draft.py init --hero 릴레이아 --index /tmp/breach-hero-index.json --out /tmp/breach-relaya-draft.json
+python breach/tools/hero_draft.py review /tmp/breach-relaya-draft.json
 python breach/tools/dev.py show index.html 3480 3500
 python breach/tools/dev.py verify --profile syntax --out /tmp/breach-syntax
 python breach/tools/dev.py verify --profile full --out /tmp/breach-full
@@ -36,6 +38,8 @@ hero_index는 Chromium에서 실제 70인 ID·표시명·역할을 읽고 roster
 
 hero-plan은 최신 인덱스로 대상 ID를 해석하고 집중 보행·시각 비교·공용 FX/전투 회귀 및 관련 테스트 후보를 추천한다. 추천은 실제 대상별 스킬 검수를 대체하지 않는다. snapshot은 기준/현재 커밋, 로컬 작업트리 상태, 변경 파일, 기록된 검증 결과, 사람이 명시한 변경/블로커/다음 작업을 저장한다. 저장된 증거와 현재 HEAD 및 HTML 해시가 같고 양쪽 모두 clean일 때만 일치 힌트를 표시한다. dirty 증거는 현재 상태의 증거로 자동 승인하지 않는다. resume은 기록을 압축 출력하고 불일치 경고를 준다. 저장소 밖에 JSON을 생성하며 기존 파일은 --replace 없이는 덮어쓰지 않는다. 보고서에는 원격 상태·시각·실기기·밸런스·품질 승인을 자동 부여하지 않는다. 검토된 핵심 내용만 REWORK_HANDOFF.md에 반영한다.
 
+hero_draft는 기존 제작 스키마를 바탕으로 신캐 또는 리워크 설계 초안을 저장소 밖에 생성한다. 기존 캐릭터는 최신 인덱스에서 ID·슬롯·이름·역할만 복사하고, 실제 수치·핸들러·표현 등은 null/빈 목록으로 남긴다. 6개 행동 기본 슬롯과 6개 미검증 증거 분류를 제공한다. review는 스키마 및 ID/슬롯 호환성, 행동 참조·중복, 승인 상태를 검사하며 미완성 초안은 의도적으로 실패한다. 스키마 통과가 실제 구현이나 등록을 의미하지 않는다. 신캐 등록은 동결한다. 로컬 검증 전에는 PYTHONDONTWRITEBYTECODE=1 환경 설정을 권장하며 CI에서도 사용한다. dirty 증거 검사는 완화하지 않는다.
+
 ## 작업 레인 (B297 기준, 변경 전 재조회)
 - main B297 `18ebf3f` — 공개 안정판. B298 Codex 작업을 덮어쓰지 않는다.
 - `breach-team-audit-b297` — 협동전 AI/지원 검수 후보. 해당 브랜치의 [TEAM_BALANCE_AUDIT.md](./TEAM_BALANCE_AUDIT.md)와 REWORK_HANDOFF 최신 절을 읽는다. 공개 main의 문서는 후보의 결과를 포함하지 않을 수 있다.
@@ -44,8 +48,8 @@ hero-plan은 최신 인덱스로 대상 ID를 해석하고 집중 보행·시각
 
 ## 다음 자동화 순서
 1. 경량 탐색/검증 도구 실사용 및 [CI 48007728698](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007728698) 통과: 구문 17개, full 총 20개 단계.
-2. 변경 파일별 회귀 추천 및 검증 기록 요약 구현. CI 48008343138 통과. 캐릭터별 집중 검수 추천·작업 스냅샷 구현, 신규 CI 결과 확인 필요.
+2. 변경 파일별 회귀 추천 및 검증 기록 요약 구현. CI 48008343138 통과. 캐릭터별 집중 검수 추천·작업 스냅샷 구현. 이전 CI의 full 20/20 통과, 생성된 Python bytecode 때문에 clean 증거 단언 실패; 환경 설정 수정 후 재검증.
 3. [CI 48008836168](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48008836168) 70인/191개 소스 파일 인덱스 및 전체 회귀 통과. 중복 CI 정리 및 심볼 탐색 보강은 후속 단계.
-4. [MODULARIZATION_PLAN.md](./MODULARIZATION_PLAN.md) 순서의 FX 등 독립 모듈 추출. 비교 검증 없이 대규모 분할 금지.
+4. 제작 초안 생성 및 구조 검증 구현; 신규 CI 확인 필요. 이후 [MODULARIZATION_PLAN.md](./MODULARIZATION_PLAN.md) 순서의 FX 등 독립 모듈 추출. 비교 검증 없이 대규모 분할 금지.
 
 AI 사용량 절감은 탐색/출력/반복의 개선 목표이며 공식 한도나 토큰 절감률을 보장하지 않는다. 실제 비용은 동일 작업 전후 측정 후 기록한다.
