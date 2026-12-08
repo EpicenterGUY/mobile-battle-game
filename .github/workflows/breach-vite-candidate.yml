@@ -68,6 +68,7 @@ jobs:
             curl --fail --silent --show-error -I "$base/ui/hud-combat-view.js" | grep -Ei 'content-type:.*(javascript|ecmascript)'
           done
           PYTHONDONTWRITEBYTECODE=1 python browser_check.py
+          PYTHONDONTWRITEBYTECODE=1 python dev_refresh_check.py
       - name: Installed-cache migration fixture at Pages subpath
         if: matrix.typed_input == '1'
         run: |
@@ -80,5 +81,6 @@ jobs:
           name: breach-vite-evidence-${{ matrix.typed_input }}
           path: |
             breach/vite-lab/package-lock.json
+            breach/vite-lab/dev-refresh-evidence.json
             /tmp/breach-vite-dev.log
             /tmp/breach-vite-preview.log
