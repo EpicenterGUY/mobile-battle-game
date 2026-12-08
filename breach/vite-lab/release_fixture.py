@@ -41,17 +41,23 @@ def serve(root):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference',type=Path,required=True)
+    parser.add_argument('--candidate',action='store_true',help='Test the exact prepared B297.1 release package')
     args=parser.parse_args()
+    version='B297.1' if args.candidate else FIXTURE
+    cache='breach-offline-v297.1-b297.1' if args.candidate else CACHE
     with TemporaryDirectory(prefix='breach-release-fixture-') as directory:
         root=Path(directory)
         target=root/'breach'
-        copytree(LAB/'dist',target)
-        replace_once(target/'index.html','name="breach-build" content="B297"','name="breach-build" content="B999"')
-        replace_once(target/'index.html','?.content||"B297"','?.content||"B999"')
-        replace_once(target/'sw.js',"const BUILD='B297';","const BUILD='B999';")
-        replace_once(target/'sw.js',"breach-offline-v297-","breach-offline-v999-")
-        replace_once(target/'manual.html','<section id="b297">','<section id="b999"><h2>B999 · 검증 전용</h2><p>공개하지 않는 테스트 버전.</p></section>\n<section id="b297">')
-        replace_once(target/'ui/release-notes.js','  const releases = [',"  const releases = [\n    {version:'B999', kind:'검증', title:'검증 전용', notes:['공개하지 않는 테스트 버전.']},")
+        if args.candidate:
+            copytree(LAB/'.release/breach',target)
+        else:
+            copytree(LAB/'dist',target)
+            replace_once(target/'index.html','name="breach-build" content="B297"','name="breach-build" content="B999"')
+            replace_once(target/'index.html','?.content||"B297"','?.content||"B999"')
+            replace_once(target/'sw.js',"const BUILD='B297';","const BUILD='B999';")
+            replace_once(target/'sw.js',"breach-offline-v297-","breach-offline-v999-")
+            replace_once(target/'manual.html','<section id="b297">','<section id="b999"><h2>B999 · 검증 전용</h2><p>공개하지 않는 테스트 버전.</p></section>\n<section id="b297">')
+            replace_once(target/'ui/release-notes.js','  const releases = [',"  const releases = [\n    {version:'B999', kind:'검증', title:'검증 전용', notes:['공개하지 않는 테스트 버전.']},")
         assert (target/'input/rules.js').read_bytes()==(LAB/'.typed/input-rules.js').read_bytes()
         upgrade_test.ROOT=root
         upgrade_test.serve=serve
@@ -60,12 +66,12 @@ def main():
             try:
                 upgrade_test.upgrade(browser,args.reference.resolve(),
                   previous=('B297','breach-offline-v297-b297'),
-                  target=(FIXTURE,CACHE),
+                  target=(version,cache),
                   resources=('input/rules.js','ui/hud-match-view.js','ui/hud-combat-view.js','audio/tone-scheduler.js','settings/storage.js','effects/contact-cues.js','ui/release-notes.js'),
                   offline_switch=FixtureHandler.offline.set)
             finally:
                 browser.close()
-        print('B999 test-only synchronized title, worker, manual, release notes and existing title update regression passed; no publishing',flush=True)
+        print(f'{version} synchronized title, worker, manual, release notes and existing title update regression passed; no publishing',flush=True)
 
 if __name__=='__main__':
     main()
