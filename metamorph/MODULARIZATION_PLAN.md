@@ -25,5 +25,5 @@
 ## A1 검증 자동화
 - `python metamorph/tests/a1_regression.py --static-only`: 기준 main의 원본 복원, CSS URL 의존성, SW 자산, Node 구문, 부분 조회 도구 검증.
 - `python metamorph/tests/a1_regression.py`: 실제 Chromium PC/Fold 커버/내부 크기에서 기준/후보 계산 스타일, 로비, 빌드랩 시작, 입력 스모크, 전원 3개 포즈, 캐시 후 오프라인 재시작 검사. 실제 전투 판정/실기 FPS/육안 품질의 완전 검수는 아님.
-- `.github/workflows/origin-a1-regression.yml` 후보 브랜치에 추가. 실행 결과는 아직 미확인. 현재 작업 환경에서 GitHub 직접 clone DNS 실패로 로컬 실행 불가.
+- `.github/workflows/origin-a1-regression.yml` 후보 브랜치에 추가. 첫 CI 48052717201의 정적 검사와 Playwright 패키지 설치 통과. Ubuntu 26.04에서 구버전 Playwright의 Chromium 설치 실패로 브라우저 미실행. CI runner를 ubuntu-24.04로 고정(6730303), 재실행 결과 미확인. 현재 작업 환경에서 GitHub 직접 clone DNS 실패로 로컬 실행 불가.
 - 다음: CI 결과 확인, 실패 분석/수정, 일반 경기 진입 및 입력/오프라인 추가 회귀. A2는 이 기준 통과 후 별도 커밋. 후보 검증 전 공개 병합 금지.
