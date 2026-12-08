@@ -15,6 +15,8 @@
 
 - 퀴버 FX-only 전후 비교 CI [48104989002](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48104989002) 성공: 통제 전투·자세 자료 동일, E/Q 렌더 변경 조건 통과. 후보 `dd505b75337ab3a33c53e25ff84deddcf614ec6e`에 전후 이미지 병렬 검수 시트·목록 생성 추가(새 CI 미확인). 정밀/연사 모두 피해·탄수 중심인 구조는 별도 역할 재설계 대상으로 유지하며, FX 변경과 판정 변경을 분리해 검증한다. 자세 변경과 주관적 승인, main 통합은 미완료.
 
+- 퀴버 시각 시트 첫 CI `48105366626`는 YAML 문자열 삽입 오류로 실패(작업 생성 없음). `502f2606358ecc6f1804185f55770805170b1121`에서 수정, 재검증 [48105629605](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48105629605) 진행 중. `a6ff0f8a83fcf5916de2a07c080b6ccbe3a95f95`에서 b134Pose의 정밀/연사 및 SHIFT/E/Q 공격 모션 트랙을 분리했다. 전투 코드·평상시 파지 미변경, 최신 CI 및 실제 렌더 검수 미확인. 차후 평상시 파지/역할·스킬 재설계와 기존 정규 배치를 유지한다.
+
 ## B300 출시 확인 및 다음 작업
 
 - B300 인수인계 기록 커밋은 `46211dc672d1a9458acce0820ef9a4ffbbad6673`. [Pages](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498274) 성공 확인. [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48090498752)는 브라우저 설치 중 취소된 작업을 재실행하여 전체 단계 성공을 확인했다. 최신 원격 실행과 공개 게임은 작업 시작 시 확인한다.
