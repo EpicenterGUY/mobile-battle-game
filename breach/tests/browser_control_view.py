@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from browser_quality import serve
-from browser_regression import ROOT
+from browser_regression import ROOT, select_hero
 from browser_b293 import FREEZE_LOOP
 
 PROBE = """() => {
@@ -33,6 +33,26 @@ PROBE = """() => {
  return rows;
 }"""
 
+HUD_PROBE = """() => {
+ const original=hudObjectives, rows=[];
+ const sample=(label,seconds,objectives,messages)=>{
+  elapsed=seconds;hudObjectives=()=>objectives;feed.splice(0,feed.length,...messages);
+  updateHUD();
+  const row={label,clock:$('clock').textContent,objectives:$('objectiveHUD').innerHTML,hidden:$('objectiveHUD').hidden,feed:$('feed').innerHTML};
+  if(row.hidden!==(objectives.length===0))throw Error('HUD objective visibility');
+  if($('objectiveHUD').children.length!==objectives.length||$('feed').children.length!==messages.length)throw Error('HUD child count');
+  rows.push(row);
+ };
+ try{
+  sample('empty',0,[],[]);
+  sample('multi',65.8,[{owner:'0',label:'아군 → 12'},{owner:'contest',label:'경합'},{owner:'',label:'공성'}],[{color:'#ff0000',text:'첫 처치'},{color:'#00ff00',text:'지원'}]);
+  sample('repeat',65.8,[{owner:'0',label:'아군 → 12'},{owner:'contest',label:'경합'},{owner:'',label:'공성'}],[{color:'#ff0000',text:'첫 처치'},{color:'#00ff00',text:'지원'}]);
+  sample('clear',600,[],[]);
+  if(rows[0].clock!=='00:00'||rows[1].clock!=='01:05'||rows[3].clock!=='10:00')throw Error('HUD clock');
+  return rows;
+ }finally{hudObjectives=original;}
+}"""
+
 def collect(browser, root):
     rows=[]
     with serve(root) as url:
@@ -48,7 +68,11 @@ def collect(browser, root):
                 result=page.evaluate(PROBE)
                 assert len(result)==18,(name,result)
                 assert not errors,(name,errors)
-                rows.append(dict(name=name,checkpoints=result))
+                select_hero(page,0)
+                hud=page.evaluate(HUD_PROBE)
+                assert len(hud)==4,(name,hud)
+                assert not errors,(name,errors)
+                rows.append(dict(name=name,checkpoints=result,hud=hud))
     return rows
 
 def offline(browser):
@@ -87,7 +111,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('54 control DOM checkpoints identical; fresh offline module passed. No installed migration or hardware claim.')
+    print('54 control and 12 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()
