@@ -102,6 +102,8 @@ def main():
                 assert brief["target"]=={"id":"rupture","legacyIndex":0}
                 assert brief["concept"]=="대검 모션 개선" and brief["preferences"]["spectacle"]==9
                 assert brief["preferences"]["mobility"] is None and brief["status"]=="review-only"
+                verified=json.loads(subprocess.check_output([sys.executable,str(ROOT/"breach/tools/hero_brief.py"),str(brief_path)],text=True,encoding="utf-8"))
+                assert verified["state"]=="REVIEW_ONLY" and verified["target"]==brief["target"]
                 assert not errors,errors
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 print("PASS concept brief: roster, required fields, optional preferences and export")
