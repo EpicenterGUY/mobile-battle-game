@@ -24,6 +24,10 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: TypeScript check
         run: npm run typecheck
+      - name: Compile and compare typed input policy
+        run: |
+          npx --no-install tsc -p tsconfig.input.json
+          node typed-check.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
