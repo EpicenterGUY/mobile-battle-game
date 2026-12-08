@@ -1,0 +1,28 @@
+name: Breach exact source reuse benchmark
+on:
+  push:
+    branches: [breach-ai-budget-b299]
+    paths:
+      - 'breach/tools/source_packet_compare.py'
+      - '.github/workflows/breach-source-reuse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact source packet unit checks
+        run: python breach/tools/source_packet.py --self-test
+      - name: Compare overlapping real engine spans
+        run: |
+          python breach/tools/source_packet_compare.py --span index.html:3480:3500 --span index.html:3490:3510 --span index.html:3485:3505 > /tmp/breach-source-reuse.json
+          cat /tmp/breach-source-reuse.json
+          python -c 'import json; p=json.load(open("/tmp/breach-source-reuse.json")); assert p["requested_lines"]==63 and p["unique_lines"]==31 and p["duplicate_lines_removed"]==32; assert p["exact_unique_source_coverage"]; assert p["merged_packet_bytes"]<p["separate_packets_bytes"]'
