@@ -87,6 +87,24 @@ def main():
                 expect(page.locator('[data-field="stats.health"]')).to_have_value("")
                 expect(page.locator("#proposal")).to_be_disabled()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                page.goto(f"http://127.0.0.1:{server.server_port}/breach/tools/hero-brief.html")
+                expect(page.locator("#hero")).to_be_enabled()
+                expect(page.locator("#hero option")).to_have_count(71)
+                expect(page.locator("#save")).to_be_disabled()
+                page.locator("#hero").select_option("rupture")
+                page.locator("#concept").fill("대검 모션 개선")
+                page.locator("#spectacle").fill("9")
+                with page.expect_download() as brief_info:
+                    page.locator("#save").click()
+                brief_path=work/"brief.json"
+                brief_info.value.save_as(brief_path)
+                brief=json.loads(brief_path.read_text(encoding="utf-8"))
+                assert brief["target"]=={"id":"rupture","legacyIndex":0}
+                assert brief["concept"]=="대검 모션 개선" and brief["preferences"]["spectacle"]==9
+                assert brief["preferences"]["mobility"] is None and brief["status"]=="review-only"
+                assert not errors,errors
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                print("PASS concept brief: roster, required fields, optional preferences and export")
                 print("PASS editor: incomplete input, locked identity/status, invalid JSON, exact round-trip, rejected slot, mobile width")
             finally:
                 browser.close()
