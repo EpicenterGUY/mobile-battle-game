@@ -1,0 +1,54 @@
+name: Breach Vite baseline candidate
+on:
+  push:
+    branches: [breach-vite-candidate-b297]
+    paths:
+      - 'breach/vite-lab/**'
+      - '.github/workflows/breach-vite-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: breach/vite-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Vite
+        run: npm install --no-audit --no-fund
+      - name: Build and byte-check legacy runtime
+        run: |
+          npm run build
+          npm run check
+      - name: Check dev and preview HTTP
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run dev > /tmp/breach-vite-dev.log 2>&1 &
+          dev_pid=$!
+          npm run preview > /tmp/breach-vite-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$dev_pid" "$preview_pid" 2>/dev/null || true' EXIT
+          for port in 5175 4175; do
+            base="http://127.0.0.1:$port"
+            curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 "$base/probe.html" >/tmp/breach-probe.html
+            for path in index.html manual.html sw.js ui/hud-combat-view.js ui/hud-match-view.js; do
+              curl --fail --silent --show-error "$base/$path" -o /tmp/breach-resource
+              cmp "../$path" /tmp/breach-resource
+            done
+            curl --fail --silent --show-error -I "$base/ui/hud-combat-view.js" | grep -Ei 'content-type:.*(javascript|ecmascript)'
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breach-vite-baseline-evidence
+          path: |
+            breach/vite-lab/package-lock.json
+            /tmp/breach-vite-dev.log
+            /tmp/breach-vite-preview.log
