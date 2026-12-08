@@ -1,0 +1,32 @@
+name: Breach Quiver combat experiment
+on:
+  push:
+    branches: [breach-quiver-combat-b300]
+    paths:
+      - 'breach/index.html'
+      - 'breach/tests/browser_quiver_combat.py'
+      - '.github/workflows/breach-quiver-combat.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium and existing QA dependencies
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0
+          python -m playwright install --with-deps chromium
+          executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
+      - name: Compare unchanged roster subset and exercise Quiver mechanics
+        run: |
+          git worktree add --detach /tmp/quiver-combat-reference 0114e43d749e759900163e49ea6825f7dce07ea7
+          python breach/tests/browser_quiver_combat.py --reference /tmp/quiver-combat-reference
