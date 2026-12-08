@@ -3004,6 +3004,23 @@ function emitSkillBolt(p,at){
  const block=traceWalls(p,at).find(({w})=>!['low','fence'].includes(w.cover)),t=Math.min(1,(block?.t??d)/d);
  shots.push(withMuzzle(p,{x:p.x,y:p.y,tx:p.x+(at.x-p.x)*t,ty:p.y+(at.y-p.y)*t,t:0,life:.25,c:C[p.char].color,style,visualBolt:true}));
 }
+function shotVisual(s){
+ const m=s.muzzle;if(!m)return null;
+ const ux=m.ux,uy=m.uy;
+ if(s.cassianClose)return {x:m.x,y:m.y,angle:Math.atan2(uy,ux),travel:0,visible:false,fade:0};
+  if(s.straightArrow||s.cassianStraight||s.physicalBasic){const x=Number.isFinite(s.prevX)?s.prevX+(s.x-s.prevX)*renderAlpha:s.x,y=Number.isFinite(s.prevY)?s.prevY+(s.y-s.prevY)*renderAlpha:s.y;return {x,y,angle:Math.atan2(uy,ux),travel:Math.max(0,(x-m.sx)*ux+(y-m.sy)*uy),visible:true,fade:1}}
+ if(s.projectile){
+   const rx=Number.isFinite(s.prevX)?s.prevX+(s.x-s.prevX)*renderAlpha:s.x,ry=Number.isFinite(s.prevY)?s.prevY+(s.y-s.prevY)*renderAlpha:s.y,travelled=Math.max(0,(rx-m.sx)*ux+(ry-m.sy)*uy),along=Math.max(0,travelled-m.advance);
+   const align=clamp(along/3,0,1),ease=align*align*(3-2*align),offset=(m.x-m.sx)*(-uy)+(m.y-m.sy)*ux,
+   lateral=offset*(1-ease),slope=-offset*(align>0&&align<1?2*align*(1-align):0),
+   px=m.sx+ux*(m.advance+along)-uy*lateral,py=m.sy+uy*(m.advance+along)+ux*lateral;
+   return {x:px,y:py,angle:Math.atan2(uy+ux*slope,ux-uy*slope),travel:along,visible:s.style==='arrow'||travelled>=m.advance,fade:1};
+ }
+ const dx=s.tx-m.x,dy=s.ty-m.y,len=Math.hypot(dx,dy);
+ if(dx*ux+dy*uy<=.02||len<.02)return {x:m.x,y:m.y,angle:Math.atan2(uy,ux),travel:0,visible:false,fade:0};
+ const flight=clamp(len/(s.style==='sniper'?(s.visualChar===12?185:s.visualChar===13?115:150):s.style==='arrow'?32:65),.055,Math.min(.25,s.life)),u=clamp(s.t/flight,0,1);
+ return {x:m.x+dx*u,y:m.y+dy*u,angle:Math.atan2(dy,dx),travel:len*u,visible:true,fade:s.t<=flight?1:clamp(1-(s.t-flight)/Math.max(.01,s.life-flight),0,1)};
+}
 // L5F: projectile visual rendering in render/projectile-art.js
 // L5E: skill FX section 0 in render/skill-fx.js
 const SKILL_FX_PROFILES=Object.fromEntries(Object.values(SKILL_BY_ID).map(c=>[c.id,Object.freeze(visualProfile(c))]));
