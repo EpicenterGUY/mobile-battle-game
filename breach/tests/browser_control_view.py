@@ -209,6 +209,38 @@ HUD_PROBE = """() => {
    recastSample('recast first slot',0,true,true);
    recastSample('recast second slot',1,true,true);
   }finally{b56Ready=oldRecastReady;updateHUD();}
+  const gearOld={gear:me.gear,gearCD:me.gearCD,items:me.items,level:me.level,b71Growth:me.b71Growth,hp:me.hp,dead:me.dead,proc:B442_PROCS.get(me),wait:b67c3Wait,mode,training:me.b83Training,meter:me.b83Meter,target:me.b124wTargetLabel};
+  const gearSample=(label,gear,cd,level,equipped,proc,wait)=>{
+   Object.assign(me,{gear,gearCD:cd,level,b71Growth:true,items:equipped?[equipped.id]:[],hp:1,dead:0});
+   if(proc)B442_PROCS.set(me,{byId:{[equipped.id]:{at:elapsed,kind:'attack'}},byKind:{attack:{at:elapsed,ids:[equipped.id]}},last:elapsed});else B442_PROCS.delete(me);
+   b67c3Wait=()=>wait;
+   updateHUD();
+   const slots=$('b442Slots'),notice=$('b442Notice'),row={label,gear:[$('gearHUD').textContent,$('touchGear').textContent],slots:slots.innerHTML,notice:notice.innerHTML};
+   const expected=cd>0?Math.ceil(cd)+'s':gear==='smoke'?'연막':'정찰';
+   if(row.gear.some(x=>x!==expected)||slots.children.length!==6||slots.querySelectorAll('.empty[title]').length!==(level<9?2:level<12?1:0)||!!slots.querySelector('.proc')!==proc||!!slots.querySelector('.cooling')!==(!!equipped&&wait>0)||!!notice.textContent!==proc)throw Error('gear HUD '+label);
+   rows.push(row);
+  };
+  const trainingSample=(label,practice,preset,meter,target,expected)=>{
+   mode=practice?'practice':'survival';me.b83Training=preset;me.b83Meter=meter;me.b124wTargetLabel=target;
+   b83HUD(me);const e=$('b83Meter'),row={label,hidden:e.hidden,text:e.textContent};
+   if(row.hidden===practice||(practice&&row.text!==expected))throw Error('training HUD '+label+' '+JSON.stringify(row));
+   rows.push(row);
+  };
+  try{
+   const item=[...B44E_BY_ID.values()].find(d=>d.proc);
+   if(!item)throw Error('missing gear item');
+   gearSample('gear locked and smoke','smoke',0,1,null,false,0);
+   gearSample('gear scan and unlock','scan',0,9,item,false,0);
+   gearSample('gear proc and cooldown','smoke',2.2,12,item,true,2);
+   gearSample('gear cleared','scan',0,12,null,false,0);
+   trainingSample('training empty',true,'base',null,null,'기본 · 표적 LV1 · 5초 DPS 0.0 · 누적 0 · 콤보 0');
+   trainingSample('training rolling DPS',true,'stage6',{samples:[{t:elapsed-6,n:999},{t:elapsed-1,n:50}],total:100,combo:3},'표적 LV6','LV6 궁 해금 · 표적 LV6 · 5초 DPS 10.0 · 누적 100 · 콤보 3');
+   trainingSample('training hidden',false,'base',null,null,'');
+  }finally{
+   Object.assign(me,{gear:gearOld.gear,gearCD:gearOld.gearCD,items:gearOld.items,level:gearOld.level,b71Growth:gearOld.b71Growth,hp:gearOld.hp,dead:gearOld.dead,b83Training:gearOld.training,b83Meter:gearOld.meter,b124wTargetLabel:gearOld.target});
+   if(gearOld.proc)B442_PROCS.set(me,gearOld.proc);else B442_PROCS.delete(me);
+   b67c3Wait=gearOld.wait;mode=gearOld.mode;updateHUD();
+  }
   return rows;
  }finally{hudObjectives=original;}
 }"""
@@ -230,7 +262,7 @@ def collect(browser, root):
                 assert not errors,(name,errors)
                 select_hero(page,0)
                 hud=page.evaluate(HUD_PROBE)
-                assert len(hud)==44,(name,hud)
+                assert len(hud)==51,(name,hud)
                 assert not errors,(name,errors)
                 rows.append(dict(name=name,checkpoints=result,hud=hud))
     return rows
@@ -255,7 +287,7 @@ def offline(browser):
         context.set_offline(True)
         response=page.reload()
         assert response and response.ok and response.from_service_worker
-        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function' && typeof breachHUDFire==='function' && typeof breachHUDAmmo==='function' && typeof breachHUDStatusHTML==='function' && typeof breachHUDSkillDecorations==='function' && typeof breachHUDResourceText==='function' && typeof breachHUDAux==='function' && typeof breachHUDExtraSlot==='function' && typeof breachHUDRecast==='function'")
+        assert page.evaluate("typeof breachShowSettings==='function' && typeof breachHUDVitals==='function' && typeof breachHUDGrowth==='function' && typeof breachHUDAbilityButtons==='function' && typeof breachHUDFire==='function' && typeof breachHUDAmmo==='function' && typeof breachHUDStatusHTML==='function' && typeof breachHUDSkillDecorations==='function' && typeof breachHUDResourceText==='function' && typeof breachHUDAux==='function' && typeof breachHUDExtraSlot==='function' && typeof breachHUDRecast==='function' && typeof breachHUDGear==='function' && typeof breachHUDLockedGearSlot==='function' && typeof breachHUDGearSlot==='function' && typeof breachHUDGearNoticeHTML==='function' && typeof breachHUDTrainingText==='function'")
         assert len(page.evaluate(PROBE))==18
         assert not errors,errors
 
@@ -271,7 +303,7 @@ def main():
         offline(browser)
         browser.close()
     a.out.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('54 control and 132 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
+    print('54 control and 153 HUD DOM checkpoints identical; fresh offline control module passed. No installed migration or hardware claim.')
 
 if __name__=='__main__':
     main()

@@ -3,6 +3,14 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 장비·훈련 HUD 표현 분리 (미배포)
+
+- 직전 056ff9a [CI 48053906965](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48053906965) compare 전체 단계 성공; 공개 main 18ebf3f 유지.
+- 장비 버튼 문구, 잠긴/빈/장착 슬롯 HTML, 장비 발동 알림 및 훈련 DPS 문구를 기존 ui/control-view.js에 분리. 장비 선택/해금/쿨타임/발동 상태 및 훈련 모드 판정/5초 DPS 산출은 엔진 유지. 원문 역변환 일치; 로더/SW 불변.
+- 화면별 7개 장비 및 훈련 상태 추가: 54 조작 + 153 HUD = 207 DOM 표본 및 오프라인 함수 확인 요청. 신규 CI 성공 전 승인 금지. 실제 장비 발동/실전 DPS 검증과 별개.
+- 정적 UTF-16 코드 단위 HTML -910, control-view +1651, 합계 741. 실제 토큰/전송량/FPS 실측 아님. control-view 12427 코드 단위: 다음에는 표현 모듈의 책임별 분할과 Vite 후보 진입 조건 검토.
+- 다음: 신규 CI 확인/실패 수정 → HUD 모듈 책임 분할 검토 및 Vite 독립 후보 계획. 실기기·실제 포인터/스킬 연쇄·기존 설치 마이그레이션·B298 충돌 미검증. 공개판·신캐·정규 리워크 불변.
+
 ## B297 재시전 HUD 표현 분리 (미배포)
 
 - 직전 84880c4 [CI 48053059521](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48053059521) compare 전체 단계 성공. 공개 main 18ebf3f 유지.
