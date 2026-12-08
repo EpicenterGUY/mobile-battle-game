@@ -27,6 +27,17 @@ RUN="""({prepare,id,side,action,frames})=>{
   a.angle=side===1?0:Math.PI;syncFacing(a);
   a.qaCastPoint={x:b.x,y:b.y-28};
   for(const t of actors)t.locomotion=makeLocomotion(t);
+  // Popo's Q requires starlight as well as the ultimate meter.
+  // Prove the empty-resource gate, then seed one legal resource for the capture.
+  let fixture='base';
+  if(id==='popo'&&action==='q'){
+   const z=b132State(a);
+   if(z.n!==0||b133Beast(a)||b133QInput(a))throw Error('Popo empty-resource gate');
+   const meter=a.ult;
+   if(skill(a,2)||a.ult!==meter||b133Beast(a))throw Error('Popo empty-resource cast accepted');
+   z.n=1;fixture='popo-one-starlight';
+   if(!b133QInput(a))throw Error('Popo legal-resource gate');
+  }
   const camera={x:clamp((a.x+b.x)/2-vw/scale*.5,0,Math.max(0,W-vw/scale)),y:a.y-vh/scale*.73};
   const rows=[],kinds=new Set(),styles=new Set(),types=new Set();
   const hp0=b.hp,ally0=ally.hp;
@@ -49,13 +60,14 @@ RUN="""({prepare,id,side,action,frames})=>{
   };
   paint(-1);
   const accepted=!!skill(a,{shift:0,e:1,q:2}[action]);
+  if(fixture==='popo-one-starlight'&&(!accepted||!b133Beast(a)||b132State(a).n!==0))throw Error('Popo transform outcome');
   observe();
   if(accepted)for(let n=0;n<=frames.at(-1);n++){
    if(n){clearInput();tick(STEP);}
    observe();
    if(frames.includes(n))paint(n);
   }
-  return {build:BREACH_BUILD,id,side,action,accepted,step:STEP,rows,
+  return {build:BREACH_BUILD,id,side,action,fixture,accepted,step:STEP,rows,
    fx_kinds:[...kinds].sort(),fx_styles:[...styles].sort(),fx_types:[...types].sort(),
    cues:[...new Set(qa.cues.map(c=>c.style).filter(x=>typeof x==='string'))].sort(),
    target_hp_delta:b.hp-hp0,ally_hp_delta:ally.hp-ally0};
