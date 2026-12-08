@@ -3,6 +3,12 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 릴레이아·업드래프트 통제 검증 통과 및 이동 역할 확장 (미배포)
+
+- [CI 48005345151](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48005345151) 성공: 8개 도약·40개 판단·42개 경기·기존 제작/브라우저 회귀. 건강한 아군 2/2 실제 지원 및 bot 착지 성공(계획 주입). 자연 경기 대응 4쌍은 로그 지표 동일 및 아군 도약 0회. [업드래프트 CI 48005607364](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48005607364) 16/16 통과, 범위·변질·팀·독립 소비·착지 확인.
+- 라이멘은 물리 발판/팀 전용 도약, 바리온은 자기 보호막 유지 중 주변 도약 지원이며 기존 AI에 상층 수요 판단이 일부 존재한다. `48d9da6`·`fa87bed`·`dc4e018`·`b510658`에서 18개 통제 표본, 신규 역할 조합과 자연 600초 18개 표본 및 지원 funnel 로그를 추가했다. [확장 CI 48007059533](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48007059533) 결과 미확인. [감사 13절](./TEAM_BALANCE_AUDIT.md).
+- 다음: 확장 CI 실패/성공 로그 확인 및 자연 경기 지원 기회→소비 원인 분석, 업드래프트 E 수요 판단 검토, 라이멘·바리온 및 다른 유틸리티 확대. 스킬/FX/공개 main B297·B298 보호, 정규 63/70·27/70, 신규 6인 동결.
+
 ## B297 릴레이아 CI 참조 복구·업드래프트 지원 검수 (미배포)
 
 - CI 48003480384는 기존 8개 도약 표본 완료 후 route-only SHA 오기로 중단했다. `5598408`·`fc3250b`: 검증된 SHA 교체, 동일 probe의 --root 옵션과 경로 단독/신규 판단 600초 자연 경기 대조 4건 추가. [새 CI 48005345151](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48005345151) 결과 확인 필수.
