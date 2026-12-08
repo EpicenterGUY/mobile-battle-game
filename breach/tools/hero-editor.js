@@ -8,7 +8,7 @@ const status=message=>$("status").textContent=message;
 function resolve(s){return s?.$ref?schema.$defs[s.$ref.split("/").pop()]:s||{}}
 function ensureIdentity(data){
  if(!data||typeof data!=="object"||Array.isArray(data)||data.schemaVersion!==1)throw Error("schemaVersion 1 초안만 지원합니다.");
- if(Object.keys(data).some(k=>k!=="schemaVersion"&&!(k in sections))||Object.keys(sections).some(k=>!Object.hasOwn(data,k)))throw Error("필수 설계 분류를 확인하세요.");
+ if(Object.keys(data).some(k=>k!=="schemaVersion"&&!Object.hasOwn(sections,k))||Object.keys(sections).some(k=>!Object.hasOwn(data,k)))throw Error("필수 설계 분류를 확인하세요.");
  const id=data.identity?.id,slot=data.identity?.legacyIndex;
  if(typeof id!=="string"||!order.some(([i,h])=>h===id&&i===slot))throw Error("동결된 기존 70인 ID 및 슬롯과 일치해야 합니다.");
  if(data.evidence?.status!=="draft")throw Error("draft 상태만 편집할 수 있습니다.");
