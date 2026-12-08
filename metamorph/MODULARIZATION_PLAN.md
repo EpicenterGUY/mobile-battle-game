@@ -81,3 +81,5 @@
 - 다음 L5g: 맵 환경/지형 렌더/캐시 분리 및 물리·AI 경계 확인. 이후 전투/성장, L6 Vite·TS. main과 충돌 확인 후 별도 공개 통합.
 
 - L5f CI 48076256101: 정적·L2~L4c·A1~A12 회귀 통과, 신규 Chromium projectile_samples에서 포괄적 invalid or mutated shot visual 오류. 같은 입력 360조건의 A12/분리 함수 독립 JS 실행에서는 각각 실패 0. 브라우저 원인 미확정. 상세 진단 및 원본/분리 독립 Node 비교 검사를 추가하고 브라우저 조건 유지. L5g는 최종 브라우저 결과 확인 이후 진행.
+
+- L5f CI 48076926171: 독립 A12/후보 투사체 360조건 및 기존 엔진 회귀 통과. Chromium 후보에서 angle=0, alpha=0, style=orb, cassianStraight=true 합성 조건의 y/travel 비유한값(NaN 직렬화 null) 발생, 입력은 유한하고 불변. 원본 인라인 strict 모드와 달리 새 외부 스크립트는 non-strict였으므로 조준·투사체 모듈에 strict 선언을 추가해 실행 모드 일치(마커 내부 원문 그대로). 원인 확정은 재검증 이후. 기존 480조건 및 상세 실패 로그 유지.
