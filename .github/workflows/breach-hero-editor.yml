@@ -6,6 +6,8 @@ on:
       - 'breach/tools/hero-editor.html'
       - 'breach/tools/hero-editor.js'
       - 'breach/tools/hero_proposal.py'
+      - 'breach/tools/HERO_EDITOR.md'
+      - 'breach/DEV_START.md'
       - 'breach/tests/browser_hero_editor.py'
       - '.github/workflows/breach-hero-editor.yml'
   workflow_dispatch:
