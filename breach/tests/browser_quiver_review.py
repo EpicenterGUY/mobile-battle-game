@@ -44,7 +44,8 @@ FIGHT = """async ({prepare,low,side,form,action,capture,candidate})=>{
    if(!marks.has(n))continue;
    camX=a.x-vw/scale*(side===1?.28:.72);
    camY=a.y-vh/scale*.70;shake=0;
-   render(1,0);
+   if(side<0)me=b;
+   try{render(1,0);}finally{me=a;}
    if(!capture)continue;
    const cn=document.createElement('canvas');
    cn.width=480;cn.height=Math.round(480*vh/vw);

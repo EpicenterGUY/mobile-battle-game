@@ -1,4 +1,14 @@
-# BREACH AI 재개 카드 — B300
+# BREACH AI 재개 카드 — B301 퀴버
+
+- 최신 원격 main, 활성 후보 및 Pages를 다시 확인한다. [루트 지침](../AGENTS.md) · [12개 필수 기준](./AGENTS.md) · [B301 검수 및 인수인계](./REWORK_HANDOFF.md#b301-퀴버-특별-리워크와-후반-재감사-시작)
+- 퀴버 특별 리워크 런타임 `4ff00ca`, 비교 main `da8f168`, 후보 분기 `breach-quiver-integration`. 일반 GPT의 자세 `0114e43`과 전투·발사·피격·음향 `073686b`를 통합했다. 반전점과 귀환 목표, Q 단일 반동, 터치·AI 사거리를 맞췄다. 공개 배포는 [GitHub Actions](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Amain)에서 실제 SHA와 확인한다.
+- B301에서 전체 27/27, 비대상 전투 77개, 실제 양방향 전투 프레임 및 Web Audio 16개 비교, PC·Fold 커버/내부 입력과 B300→B301 설치 갱신을 검증했다. 직접 청취·주관 타격감, 실기기, 장비·레벨·장기 PvP와 난전 전수는 후속이다. [전투 검사](./tests/browser_quiver_combat.py) · [시각·음향 캡처](./tests/browser_quiver_review.py)
+- 정규 1차 **69/70**의 글리프, 2차 **33/70**의 램파트·캘리버·텍톤을 이어간다. 궁극기 코드 분석 **70/70**. 후반 51–70번의 80개 렌더는 초기 선별이고 12개 기준 완료 인원은 0명이다. 글리프·오로라와 램파트·텍톤의 실제 252개 모션 시점을 기준으로 삼는다.
+- 모션 평가기는 별도 `breach-motion-integration`(`a21f5a2`)에서 최신 코드와 적용 범위를 확인한다. 568개 보행과 1,120개 정지 지원손 표본을 실제 엔진 두 작업 트리에서 비교했다. [제작실 PR #95](https://github.com/EpicenterGUY/mobile-battle-game/pull/95)는 main에 병합됐다. 고정 시드 1대1은 다음 독립 자동화 과제다.
+- 품질 > 안정성 > 효율 > 경량화 순서. 추가 경량화·대규모 엔진 분할·신규 6인 등록은 동결. `ㄱ`·`ㄱㄱ`·`다음`은 최신 상태를 확인한 뒤 다음 실제 개발·검수를 실행한다. 기존 이력이나 성공한 CI는 해당 SHA의 확인 범위로 읽는다.
+
+## 이전 B300 재개 기록
+
 재개 진입점: [루트 AGENTS](../AGENTS.md). 아래는 마지막 확인 기록이며 HEAD/CI는 해당 작업에서만 재확인. 상세 근거·수치·실험 이력은 [압축 전 원본](https://github.com/EpicenterGUY/mobile-battle-game/blob/79b2a7f47d9bb6c400b8c0b992da804e6fec21bf/breach/AI_RESUME.md)과 [이력](./AI_RESUME_HISTORY.md)에 보존.
 
 ## 다음 작업

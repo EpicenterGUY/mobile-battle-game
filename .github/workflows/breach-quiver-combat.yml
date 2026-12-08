@@ -1,10 +1,11 @@
 name: Breach Quiver combat experiment
 on:
   push:
-    branches: [breach-quiver-combat-b300]
+    branches: [breach-quiver-combat-b300, breach-quiver-integration]
     paths:
       - 'breach/index.html'
       - 'breach/tests/browser_quiver_combat.py'
+      - 'breach/tests/browser_quiver_review.py'
       - '.github/workflows/breach-quiver-combat.yml'
   workflow_dispatch:
 permissions:
@@ -28,5 +29,19 @@ jobs:
           if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
       - name: Compare unchanged roster subset and exercise Quiver mechanics
         run: |
-          git worktree add --detach /tmp/quiver-combat-reference 0114e43d749e759900163e49ea6825f7dce07ea7
-          python breach/tests/browser_quiver_combat.py --reference /tmp/quiver-combat-reference
+          if [ "$GITHUB_REF_NAME" = breach-quiver-combat-b300 ]; then
+            reference=0114e43d749e759900163e49ea6825f7dce07ea7
+          else
+            reference=da8f168c71f861ed7a4717a88e4b074616c0203c
+          fi
+          git worktree add --detach /tmp/quiver-combat-reference "$reference"
+          PYTHONDONTWRITEBYTECODE=1 python breach/tests/browser_quiver_combat.py --reference /tmp/quiver-combat-reference
+      - name: Capture integrated game frames and audio
+        if: github.ref_name != 'breach-quiver-combat-b300'
+        run: PYTHONDONTWRITEBYTECODE=1 python breach/tests/browser_quiver_review.py --reference /tmp/quiver-combat-reference --out /tmp/quiver-review --live-input
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref_name != 'breach-quiver-combat-b300'
+        with:
+          name: quiver-integrated-review
+          path: /tmp/quiver-review
+          if-no-files-found: warn

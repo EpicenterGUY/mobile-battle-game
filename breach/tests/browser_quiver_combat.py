@@ -108,6 +108,14 @@ CASES = """prepare=>{
  elapsed+=.3;b132Tick(me);assert(!b132State(me).volley&&shots.length===1,'death cancels reserved shots');
  setup(1,4,900);assert(skill(me,1),'respawn burst');resetIdentity(me);
  elapsed+=.3;b132Tick(me);assert(!b132State(me).volley&&shots.length===1,'reset cancels reserved shots');
+ // A defender hears confirmed contacts, without the shooter's turn feedback.
+ setup(0,4,190);assert(skill(me,2),'defender audio setup');
+ const caster=me;
+ try{
+  me=actors[1];advance(88);
+  assert(soundEvents.length===2&&soundEvents.every(event=>event.received),'defender hears both confirmed passes');
+  assert(!feedbackEvents.length,'return feedback remains local to the caster');
+ }finally{me=caster;}
  // The shorter outward leg must narrow AI and touch targeting reach too.
  assert(TOUCH_REACH[68][3]===BOT_STYLE[68].ult&&BOT_STYLE[68].ult<650,'turnaround targeting limit');
  setup(0,4,800);assert(b132Bot(me,actors[1],800)&&!shots.some(s=>s.bQReturnPhase===0)&&me.ult===100,'AI holds Q outside reach');
