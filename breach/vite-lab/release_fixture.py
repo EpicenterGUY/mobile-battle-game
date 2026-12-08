@@ -35,6 +35,7 @@ def serve(root):
         try:
             yield f'http://127.0.0.1:{server.server_port}/breach/'
         finally:
+            FixtureHandler.offline.clear()
             server.shutdown()
 
 def main():
@@ -60,7 +61,8 @@ def main():
                 upgrade_test.upgrade(browser,args.reference.resolve(),
                   previous=('B297','breach-offline-v297-b297'),
                   target=(FIXTURE,CACHE),
-                  resources=('input/rules.js','ui/hud-match-view.js','ui/hud-combat-view.js','audio/tone-scheduler.js','settings/storage.js','effects/contact-cues.js','ui/release-notes.js'))
+                  resources=('input/rules.js','ui/hud-match-view.js','ui/hud-combat-view.js','audio/tone-scheduler.js','settings/storage.js','effects/contact-cues.js','ui/release-notes.js'),
+                  offline_switch=FixtureHandler.offline.set)
             finally:
                 browser.close()
         print('B999 test-only synchronized title, worker, manual, release notes and existing title update regression passed; no publishing',flush=True)
