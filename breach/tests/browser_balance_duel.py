@@ -27,7 +27,7 @@ DUEL = """({ids,seed,seconds,swap})=>{
   if(indices.some(i=>i<0)||HERO.length!==70)throw Error('unknown hero or roster mismatch');
   const order=swap?[1,0]:[0,1];
   const fighters=order.map((idx,team)=>make(indices[idx],team,W/2+(team?90:-90),false));
-  actors=fighters;
+  actors=[...fighters];
   // Keep the engine's camera/player reference valid without introducing a third combatant.
   me=make(indices[0],0,W/2,true);
   for(const a of fighters){resetIdentity(a);a.protect=0;a.arrivalAt=-100;a.gear='sensor';}
@@ -41,7 +41,7 @@ DUEL = """({ids,seed,seconds,swap})=>{
   const defeated=fighters.map(a=>a.hp<=0||a.dead>0||a.eliminated);
   const outcome=defeated.every(Boolean)?'double_ko':defeated.some(Boolean)?(defeated[0]?'right':'left'):'timeout';
   const rows=fighters.map((a,i)=>({hero:ids[order[i]],team:a.team,hp:a.hp,max_hp:maxHP(a),
-    damage:a.contrib.damage,taken:a.contrib.taken,healing:a.contrib.healing,self_heal:a.contrib.selfHeal,
+    damage:a.contrib.damage,dps:a.contrib.damage/(ticks*STEP),taken:a.contrib.taken,healing:a.contrib.healing,self_heal:a.contrib.selfHeal,
     kills:a.kills,deaths:a.deaths,level:a.level}));
   if(rows.some(r=>Object.entries(r).some(([k,v])=>k!=='hero'&&!Number.isFinite(v))))throw Error('non-finite combat metrics');
   return {build:BREACH_BUILD,seed,swap,ticks,seconds:Math.round(ticks*STEP*1e6)/1e6,outcome,rows};
