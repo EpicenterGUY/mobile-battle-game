@@ -3,6 +3,13 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B297 조작 UI 표시 1차 추출 (미배포)
+
+- 기준 303ab90. [입력 후보 CI 48026944059](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48026944059) 전체 성공 확인(27개 DOM 비교 및 기존 full 포함).
+- ui/control-view.js에 효과음 버튼 문구·aria-pressed, 설정 패널 열기/닫기 표시 및 저장 결과 문구의 3개 헬퍼를 추출했다. 오디오 gain, 입력 초기화, 캡처/설정 상태, 저장 호출, 렌더 순서는 엔진에 그대로 둔다. HTML 역변환 문자 일치. classic 로더 및 SW 자원 목록을 함께 변경했다.
+- 신규 브라우저 비교는 직전 후보를 기준으로 PC/Fold 커버·내부 모사 3개 화면의 8개 DOM 상태(24개), Escape/키 캡처, 저장 실패/복구와 새 오프라인 캐시를 검사하도록 추가했다. 기존 입력·저장·음향·전투/full 검사는 유지. CI 결론 전 승인 금지. 기존 설치 마이그레이션, 물리 기기, 실제 스킬/포인터 이벤트, B298 충돌 미검증. 공개 빌드/캐시 이름은 유지하고 후보만 변경한다.
+- 다음: UI CI 결론 확인/실패 수정 → renderSettings 표현 경계. 정규 리워크/신캐/공개 배포는 불변.
+
 ## B297 UI 분리 경계 조사 (실행 코드 미변경)
 
 - 조사 기준 ce4ef82. 공개 main 18ebf3f 유지. 입력 후보 f19d921의 [CI 48026944059](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48026944059)는 조회 시 진행 중이었다. 통과 전 추가 런타임 변경 및 승인 보류.

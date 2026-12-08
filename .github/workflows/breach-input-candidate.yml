@@ -7,6 +7,8 @@ on:
       - 'breach/sw.js'
       - 'breach/settings/**'
       - 'breach/input/**'
+      - 'breach/ui/**'
+      - 'breach/tests/browser_control_view.py'
       - 'breach/tests/browser_input_rules.py'
       - 'breach/tests/browser_input_events.py'
       - 'breach/tests/browser_storage.py'
@@ -40,6 +42,7 @@ jobs:
           fi
       - name: Prepare exact reference trees
         run: |
+          git worktree add --detach /tmp/breach-pre-ui 303ab90d305a3477844d44c4d6b61edaf85c4b8f
           git worktree add --detach /tmp/breach-pre-input c1395dbf7c129fbeeaa5b03bb3f9531434762942
           git worktree add --detach /tmp/breach-pre-settings 0de048b1fb8ab775ebc50f186c28e65155feac18
           git worktree add --detach /tmp/breach-pre-audio ab3c1f947d2d733e10ed775435fed898989999b0
@@ -49,6 +52,9 @@ jobs:
       - name: Compare DOM input ownership sequences
         if: ${{ !cancelled() }}
         run: python breach/tests/browser_input_events.py --reference /tmp/breach-pre-input --out /tmp/breach-input-events-evidence.json
+      - name: Compare UI control presentation and fresh offline cache
+        if: ${{ !cancelled() }}
+        run: python breach/tests/browser_control_view.py --reference /tmp/breach-pre-ui --out /tmp/breach-ui-evidence.json
       - name: Compare settings storage and offline persistence
         if: ${{ !cancelled() }}
         run: python breach/tests/browser_storage.py --reference /tmp/breach-pre-settings --out /tmp/breach-storage-evidence.json
@@ -75,5 +81,6 @@ jobs:
             /tmp/breach-input-evidence.json
             /tmp/breach-input-bundle.json
             /tmp/breach-input-events-evidence.json
+            /tmp/breach-ui-evidence.json
             /tmp/breach-full/
           if-no-files-found: ignore
