@@ -5,6 +5,8 @@
 
 ## B307 통합 후보 · 후반 20인 품질 재감사
 
+- 일반 GPT 후속: [퀴버 현행 전용 CI 48237369114](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48237369114) 성공 (`17569e9`). 시구레 `c3502c4`에서 0.085초 전환 중 재연계·피격 시 원본 목표 키프레임이 아니라 실제 보간된 자세를 저장하도록 공통 샘플러를 적용했다. 납도 회전은 피격 당시 방향 부호를 사용한다. `2ed8c96`에서 재연계→중단→부분 납도→재연계의 상태 단언과 렌더 표본을 기존 브라우저 검사에 추가했다. 실전 피해 로직·수치 변경 없음. 신규 CI 및 실제 연속 화면 판정은 대기, 상체 승인 2/12 유지. 다음은 해당 CI 결과와 시구레 실전 재입력, 레반트 극각/공중 급반전.
+
 - 일반 GPT 후속: 구형 B300 퀴버 E/Q 탄수 단언의 원인은 B301 이후 전용 발사 cue와 왕복 단일탄·연사 예약으로 변경된 명세 차이다. `2694f21`에서 역사 비교는 유지하고 `python breach/tests/browser_b300.py --only quiver-current`에 현행 15개 행동 경로와 기존 전용 전투 검사를 연결했다. `17569e9`에서 [전용 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/workflows/breach-quiver-current.yml)를 추가했다. 이 변경은 테스트/CI만이며 런타임·품질 승인·공개판은 그대로다. 현행 검사의 실제 실행 결과 확인 후 남은 시각 10인으로 이어간다.
 
 - 공개판 B306 `9c10ba0` 및 [Pages 배포](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48193469084). 모션 기록 `3c80f2e`(런타임 `e59913c`)와 전투 후보 `7a81c5f`는 [통합 후보](https://github.com/EpicenterGUY/mobile-battle-game/tree/breach-b307-quality-integration)의 병합 `967d876`에서 만난다. 충돌은 이 문서 한 곳이었다. 양쪽 근거를 아래에 보존했다. 전환과 전투 수정 `5e5db8c`의 성공 기록은 [출시 검사](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48234264876) · [70인 급반전](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48234264939) · [12인 시각 자료](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48234264873).
