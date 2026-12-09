@@ -135,3 +135,7 @@
 
 ## A13 baseline preparation
 - PR #102 merged into main 262435619af9b4a23454f06b9790e58e2d436113; deployment verification outstanding. Candidate origin/a13-quality-candidate adds actual cast/tick per mutation in open/cover geometry, no balance or visual approval. Existing A12 equivalence gates retained because no gameplay changes yet. Review evidence and prioritize real skill redesign rather than marking audit as completion.
+
+## A13-1 네미아 E 잔영 교차 후보
+- 기준 CI 48190998101: 232/232 실제 시전, 각 58, 소환 8조건 성공. main CI 48190823256 성공. 시전 성공은 품질 승인 아님.
+- 기존 E/R 잔영 지연 폭발 중복 해소: E 일반2의 기본 표식 pulse 유지, 잔영 후속은 2~14 직선 연결 검격(폭1.6, 기존 d=.85, 감속1.2초), 지연 원형 폭발 삭제. 연결 성공 시 잔영 소비, 차단/거리 불가 시 보존, 참가자 경로 적중 시 2초 이속+18%p. 독립 선형 검격 FX, 데이터·툴팁·가이드 반영. R 그대로. A13 후보이며 정식 버전 표기 전환은 출시 시. A13 전용 6조건 검증 및 기존 엔진, 232조건, 빌드/PWA 검사 예정. A12 정확 재구성/픽셀 동등성 검사는 보존 SHA에서 분리 실행; A13 실제 픽셀 검수 및 팀전 밸런스, AI 조준 개선, 나머지 3인 별도.
