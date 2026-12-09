@@ -31,6 +31,9 @@
 
 - 분절 계측 CI [48220193022](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48220193022) 성공. 동일 slot의 녹스 인접 프레임 분절 길이 최대 변화: 감속 0.107, 정지 0.335, 재출발 1.383px. 이는 길이 보존 승인 아님. `f1a142b`는 quiet ground ready 구간에서만 좌표 보간 대신 고정 길이 full IK를 사용하는 실험으로 발/골반 앵커와 스킬 분기를 유지한다. 깊은 정지 무릎 굽힘 및 방향 반전 분기 급변 가능; 새 CI에서 길이/정지/재출발 수치 비교 및 캡처 육안 확인 필수. 정지 자세 품질 저하 시 후보 폐기 또는 앵커 조정 별도 설계. main 통합 금지.
 
+- 3차 고정 IK 후보 f1a142b 집중 CI [48220650299](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48220650299) 성공. 실제 TRACK 로그 16경로의 동일 slot 최대 분절 길이 변화(감속/정지/재출발 px): 녹스 0.000/0.000/0.366(이전 0.107/0.335/1.383); 최대 무릎 초과 변위 0.583/0.027/6.822(이전 0.583/0.490/2.374). 방향 반전 재출발의 무릎 급변 회귀로 3차 후보는 출시 불합격. 접지면 추정 이동 녹스 14.946, 이지스 18.687px 잔존. 스위치백·트라이곤·이지스 집중 최대값은 직전과 동일(표시 정밀도 0.001px). 이전 2차 후보 전체 CI 48220170298 성공. 3차 전체 CI [48220650232](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48220650232) 대표·팔꿈치 성공, 70인 완료 미확인. [집중 캡처](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48220650299/artifacts/16244708295) 육안 미검수. 방향 반전에서 발 앵커 및 굽힘 부호가 함께 바뀌는 문제를 별도로 해결해야 한다.
+- 후속 cc149cc: 실제 정지 40–59틱의 골반–무릎–발 내각(180도 직선, 작을수록 깊은 굽힘) 및 vx 절대값 0.05 이하 정착 구간의 최저 내각을 slot별 기록하도록 집중 테스트 보강. 정지 자세 실측 및 기존 후보 비교 전 승인 금지. 테스트만 변경했고 엔진 및 main 미변경. 정지 각도 수치만으로 시각 승인하지 않는다.
+
 ## B306 캘리버 심층 리워크와 40–42번 정규 2차
 
 - 기준 공개 B305 `fa871cf`. 사용자 실플레이에서 드러난 캘리버의 공격 선택과 연출 부족을 특별 리워크로 다뤘다. [전투 재현과 비교 프레임](./tests/browser_b306.py) · [정규·케른 재현](./tests/browser_b306_followup.py) · [출시·Pages 실행](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Amain)
