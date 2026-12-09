@@ -1,0 +1,191 @@
+name: Breach motion followup candidate
+on:
+  push:
+    branches: ['design/caliber-playability-followup']
+    paths:
+      - 'breach/index.html'
+      - 'breach/b289-switchback.js'
+      - 'breach/tests/browser_action_motion_review.py'
+      - 'breach/tests/browser_motion_transitions.py'
+      - 'breach/tests/browser_combat_turn_review.py'
+      - '.github/workflows/breach-motion-followup-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python syntax
+        run: python -m py_compile breach/tests/browser_motion_transitions.py breach/tests/browser_action_motion_review.py breach/tests/browser_combat_turn_review.py
+      - name: Install pinned browser dependencies
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0 jsonschema==4.25.1
+          python -m playwright install --with-deps chromium
+          executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
+      - name: Transition fixtures
+        run: python breach/tests/browser_motion_transitions.py --self-test
+      - name: Actual motion study pilot
+        run: python breach/tests/browser_motion_transitions.py --hero caliber --out /tmp/breach-transition-pilot
+      - name: Actual attack and reload pilot
+        run: python breach/tests/browser_action_motion_review.py --hero caliber --action basic --action reload --out /tmp/breach-action-pilot
+      - name: Caliber actual combat regression against B306
+        run: |
+          git fetch --no-tags --depth=1 origin 9c10ba0ed0f7417b64903af027c218d9f6e51e0f
+          git worktree add --detach /tmp/breach-reference FETCH_HEAD
+          python breach/tests/browser_action_motion_review.py --root /tmp/breach-reference --hero caliber --action basic --action reload --out /tmp/breach-action-reference
+          python breach/tests/browser_b306.py --reference /tmp/breach-reference --out /tmp/breach-caliber-combat --width 1280
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          base=Path('/tmp/breach-action-reference')
+          cand=Path('/tmp/breach-action-pilot')
+          for action in ('basic','reload'):
+              for side in (1,-1):
+                  p=f'caliber-{action}-{side}/trace.json'
+                  a=json.loads((base/p).read_text())
+                  b=json.loads((cand/p).read_text())
+                  def simulation(r):
+                      return [{k:row[k] for k in ('frame','time','x','y','vx','vy','ground','facing','angle','phase','cueCount','hp')} for row in r['rows']]
+                  assert simulation(a)==simulation(b),p
+                  assert a['cues']==b['cues'],p
+                  assert not b['review']['geometry_review_flags'],p
+                  if action=='reload':
+                      assert any(x.read_bytes()!=(cand/p).parent.joinpath(x.name).read_bytes() for x in (base/p).parent.glob('*.png')),p
+          print('Caliber baseline/candidate action traces match; reload rendering changed. Visual approval remains pending.')
+          PY
+      - name: Actual combat turn and post-turn hit pilot
+        run: |
+          python breach/tests/browser_combat_turn_review.py --hero caliber --assert-seam --out /tmp/breach-combat-turn
+          python breach/tests/browser_combat_turn_review.py --hero vantage --hero chronos --scenario mouse-turn --scenario mouse-arc --scenario mouse-lower-arc --assert-seam --out /tmp/breach-combat-turn/representatives
+      - name: Residual vertical aim and painted joint evidence
+        run: |
+          python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --hero aegis --hero switchback --scenario mouse-arc --scenario mouse-lower-arc --out /tmp/breach-joint-reference
+          python breach/tests/browser_combat_turn_review.py --hero aegis --hero switchback --scenario mouse-arc --scenario mouse-lower-arc --out /tmp/breach-joint-candidate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def load(root):
+              report=json.loads(Path(root,'combat-turn-report.json').read_text())
+              cases={(c['hero'],c['scenario'],c['side']):c for c in report['cases']}
+              expected={(h,s,d) for h in ('aegis','switchback') for s in ('mouse-arc','mouse-lower-arc') for d in (1,-1)}
+              assert set(cases)==expected and len(report['cases'])==8
+              assert all(c['frames']==60 and c['images']>0 and 'joint_screen' in c for c in cases.values())
+              return cases
+          before=load('/tmp/breach-joint-reference')
+          after=load('/tmp/breach-joint-candidate')
+          rows=[{'hero':k[0],'scenario':k[1],'side':k[2],
+                 'before':before[k],'after':after[k]} for k in sorted(before)]
+          Path('/tmp/breach-joint-candidate/comparison.json').write_text(json.dumps(rows,indent=2))
+          for row in rows:
+              if row['hero']=='switchback':
+                  assert row['after']['vertical_axis_error_deg'] < 5, row
+              else:
+                  assert row['after']['vertical_stages'], row
+                  assert row['after']['vertical_axis_error_deg'] < 5, row
+          print(json.dumps([{'hero':r['hero'],'scenario':r['scenario'],'side':r['side'],'old_vertical':r['before']['vertical_axis_error_deg'],'new_vertical':r['after']['vertical_axis_error_deg'],'stages':r['after']['vertical_stages'],'joints':r['after']['joint_screen']} for r in rows]))
+          print(json.dumps({'cases':len(rows),'frames_per_build':480,'visual_approval':'not assigned'}))
+          PY
+      - name: Actual acceleration stop restart representative screen
+        run: |
+          python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --hero caliber --hero aegis --hero switchback --scenario stop-restart --out /tmp/breach-stop-reference
+          python breach/tests/browser_combat_turn_review.py --hero caliber --hero aegis --hero switchback --scenario stop-restart --out /tmp/breach-stop-candidate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def load(root):
+              report=json.loads(Path(root,'combat-turn-report.json').read_text())
+              cases={(c['hero'],c['side']):c for c in report['cases']}
+              assert set(cases)=={(h,d) for h in ('caliber','aegis','switchback') for d in (1,-1)}
+              assert len(report['cases'])==6 and all(c['frames']==120 and c['images']>0 for c in cases.values())
+              return cases
+          a=load('/tmp/breach-stop-reference')
+          b=load('/tmp/breach-stop-candidate')
+          for k in a:
+              for metric in ('stop_frame','restart_frame','peak_speed_px_s','peak_stop_displacement_px'):
+                  assert abs(a[k][metric]-b[k][metric])<1e-6,(k,metric,a[k][metric],b[k][metric])
+          rows=[{'hero':k[0],'side':k[1],'before':a[k],'after':b[k]} for k in sorted(a)]
+          Path('/tmp/breach-stop-candidate/comparison.json').write_text(json.dumps(rows,indent=2))
+          print(json.dumps({'cases':len(rows),'frames_per_build':720,'simulation_motion_match':True,'visual_approval':'not assigned'}))
+          PY
+      - name: Full gun roster baseline and candidate mouse screen
+        run: |
+          python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --gun-screen --out /tmp/breach-gun-baseline
+          python breach/tests/browser_combat_turn_review.py --gun-screen --out /tmp/breach-gun-candidate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def load(root):
+              r=json.loads(Path(root,'combat-turn-report.json').read_text())
+              cases={(c['hero'],c['scenario'],c['side']):c for c in r['cases']}
+              expected={(h,s,d) for h in r['heroes'] for s in ('mouse-turn','mouse-arc','mouse-lower-arc') for d in (1,-1)}
+              assert set(cases)==expected and len(cases)==len(r['cases'])
+              assert all(c['frames']==60 and c['images']==0 for c in cases.values())
+              return cases
+          a=load('/tmp/breach-gun-baseline')
+          b=load('/tmp/breach-gun-candidate')
+          assert a.keys()==b.keys()
+          rows=[]
+          for key in sorted(a):
+              old,new=a[key],b[key]
+              metric='peak_axis_error_deg'
+              delta=new[metric]-old[metric]
+              rows.append({'hero':key[0],'scenario':key[1],'side':key[2],
+                           'before':old,'after':new,'delta_deg':delta,
+                           'review':new[metric]>=25 or delta>1})
+          report={'cases':len(rows),'frames_per_build':60*len(rows),
+                  'review_count':sum(r['review'] for r in rows),
+                  'regression_candidates':sum(r['delta_deg']>1 for r in rows),
+                  'rows':rows,'visual_approval':'not assigned'}
+          Path('/tmp/breach-gun-candidate/comparison.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k!='rows'}))
+          PY
+      - name: Confirm pilot evidence coverage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          t = Path('/tmp/breach-transition-pilot')
+          a = Path('/tmp/breach-action-pilot')
+          tr = json.loads((t/'transition-report.json').read_text())
+          ar = json.loads((a/'action-motion-report.json').read_text())
+          assert tr['build'] == ar['build'] and tr['build']
+          assert len(tr['cases']) == 8 and len(ar['cases']) == 4
+          for c in tr['cases']:
+              folder = t/c['folder']
+              trace = json.loads((folder/'states.json').read_text())
+              assert len(trace['capture_ticks']) == c['frames']
+              assert all((folder/f'{tick:03d}.png').is_file() for tick in trace['capture_ticks'])
+              if c['scenario'] == 'jump':
+                  events = {k for e in trace['events'] for k in e['kinds']}
+                  assert {'takeoff', 'landing'} <= events, c
+          for c in ar['cases']:
+              assert c['frames'] == c['images'] == 94
+              assert c['coverage'] == 'observed-signal', c
+              assert (a/c['folder']/'trace.json').is_file()
+          print('Pilot capture coverage verified; visual and gameplay approval NOT assigned.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-followup-pilot
+          path: |
+            /tmp/breach-transition-pilot/
+            /tmp/breach-action-pilot/
+            /tmp/breach-action-reference/
+            /tmp/breach-caliber-combat/
+            /tmp/breach-combat-turn/
+            /tmp/breach-gun-baseline/
+            /tmp/breach-gun-candidate/
+            /tmp/breach-joint-reference/
+            /tmp/breach-joint-candidate/
+            /tmp/breach-stop-reference/
+            /tmp/breach-stop-candidate/
+          if-no-files-found: warn

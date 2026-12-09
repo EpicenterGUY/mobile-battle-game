@@ -159,7 +159,11 @@ function b289RiflePose(a,aim=a.angle,carry=false){
  const useAim=!carry||a.readyPose>.28||a.flash>0||a.castTime>0||a.b289Gate||a.reload>0;
  const rest=(a.face||1)===1?.15+speed*.09:Math.PI-.15-speed*.09;
  const load=a.reload>0?Math.sin(Math.PI*clamp(a.reload/(HERO[39].reload||1),0,1)):0;
- let angle=useAim?aim:rest;
+ // The dedicated idle carry bypasses the common turn rig. Follow deliberate steep
+ // aim before the facing seam; blend back to the authored low carry near horizontal.
+ // Active shots, gate aim, and simulation muzzle (carry=false) stay unchanged.
+ const pitchFollow=carry&&!useAim?bladeEase(clamp((Math.abs(Math.sin(aim))-.30)/.48,0,1)):0;
+ let angle=useAim?aim:rest+Math.atan2(Math.sin(aim-rest),Math.cos(aim-rest))*pitchFollow;
  if(carry&&!reduceMotion){
   const raise=a.castKind===2&&a.castTime>0?Math.sin(Math.PI*clamp(1-a.castTime/a.castDur,0,1))*.21:0;
   angle+=Math.cos(aim)*(load*.30-raise);

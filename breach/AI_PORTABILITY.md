@@ -5,7 +5,7 @@ This is a portable starting point for any coding assistant, including Claude Cod
 ## First session
 
 1. Inspect local status, current branch, remote main, and active work. Protect uncommitted changes. Never force-push or overwrite another agent's work.
-2. Read [AI_RESUME.md](AI_RESUME.md) first, then [DEV_START.md](DEV_START.md), [AGENTS.md](AGENTS.md) and only the latest relevant section of [REWORK_HANDOFF.md](REWORK_HANDOFF.md). Resolve any historical/current contradiction using the actual latest commit and evidence.
+2. Start with [AI_RESUME.md](AI_RESUME.md) and the root [retrieval policy](../AGENTS.md). Consult only the relevant [quality rules](AGENTS.md), [tool instructions](DEV_START.md), and latest relevant [handoff section](REWORK_HANDOFF.md); do not load the full historical archive by default. Resolve contradictions using the actual latest commit and evidence. Preserve all required source, dependencies, tests and visual evidence.
 3. Verify actual GitHub Actions and Pages results for the intended commit. A recorded test claim or an uploaded artifact is not itself release approval.
 4. Use the repository's tools to find full relevant functions, callers, final overrides, shared dependencies and target-specific tests. Read original source when editing; do not use compressed excerpts as a substitute.
 5. Keep every existing quality requirement. Preserve strengths and identity; change skill design only where justified. Include previously reworked characters in relevant regression tests.
