@@ -41,6 +41,14 @@ PROBE = """({prepare,side,low,current})=>{
   const row={blade:p.b293Blade??null,knock:a.knock,ground:a.ground,tip:p.def.tip,grip,
    returning:typeof b307PopoReturnWeight==='function'?b307PopoReturnWeight(a):0,
    rear:arms.rear,front:arms.front,y:a.y,form:a.b132?.form,hp:actors[1].hp,weaponFacing:Math.sign(p.ux)};
+  if(a.hero===66&&a.knock<=0){
+   const yaw=p.b437r?.yaw??p.flip,shoulders=[{x:p.body.lean+yaw*1.5,y:p.body.sh},{x:arms.ax,y:arms.ay}];
+   row.weaponAxis={x:p.ux,y:p.uy};
+   row.weaponTip=points[2];
+   row.elbows=shoulders.map((sh,i)=>{const hand=points[i],j=b306LateFold(a,sh.x,sh.y,hand,yaw,i===1);return {joint:j,upper:Math.hypot(j.x-sh.x,j.y-sh.y),lower:Math.hypot(j.x-hand.x,j.y-hand.y)};});
+   ok(row.elbows.every(e=>Number.isFinite(e.upper)&&Number.isFinite(e.lower)),'finite Vark elbow lengths');
+  }
+  if(a.hero===64&&current)row.returnMix=b307PopoReturnMix(row.returning);
   if(save){
    tile.fillStyle='#182638';tile.fillRect(0,0,300,224);
    tile.drawImage(cv,cv.width*.5-120*(cv.width/vw),cv.height*.61-100*(cv.height/vh),
@@ -134,7 +142,13 @@ PROBE = """({prepare,side,low,current})=>{
   if(kind==='popo-manual')use(a,2);else z.until=elapsed+STEP*.5;
   samples(frames,65,5);
   ok(!b133Beast(a)&&((b.hp<health)===(kind==='popo-manual')),'return damage only on manual finish');
-  if(current)ok(frames.some(r=>r.returning>.5)&&frames.at(-1).returning===0,'return blend completes');
+  if(current){
+   ok(frames.some(r=>r.returning>.5)&&frames.at(-1).returning===0,'return blend completes');
+   const start=b307PopoReturnMix(1),end=b307PopoReturnMix(0);
+   ok(start.beast===1&&start.body===0&&start.scale===1&&end.beast===0&&end.body===1,'return endpoints');
+   let prior=start;
+   for(let i=1;i<=100;i++){const m=b307PopoReturnMix(1-i/100);ok(m.beast<=prior.beast+1e-8&&m.body>=prior.body-1e-8&&m.scale<=prior.scale+1e-8,'monotonic silhouette handoff');ok(Math.min(m.beast,m.body)<.2,'no double-body opaque overlap');prior=m;}
+  }
   table[kind]=frames;
  }
  {
