@@ -1,4 +1,4 @@
-name: Origin A13 Nemia and Orbis candidate
+name: Origin A13 Bastion candidate
 on:
   push:
     branches: ['origin/a13-quality-candidate']
@@ -65,6 +65,7 @@ jobs:
         run: |
           node metamorph/tests/a13-nemia-cross-cut.cjs
           node metamorph/tests/a13-orbis-network.cjs
+          node metamorph/tests/a13-bastion-repair.cjs
       - name: Origin Pages subpath and compiled runtime offline rehearsal (no deployment)
         run: python metamorph/tools/pages_preview.py --report "$RUNNER_TEMP/origin-pages-preview.json"
       - uses: actions/upload-artifact@v4
