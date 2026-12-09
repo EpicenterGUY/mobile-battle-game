@@ -135,6 +135,10 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
    const shape=[[0,0],[size*.28,-size*wing],[size,0],[size*.23,size*wing]];
    poly(shape,tint,dark,2);
    line(size*.16,0,size*.86,0,light,art.counter?3.6:2);
+   if(art.reply)for(const y of [-1,1]){
+    line(-size*.34,y*size*.31,size*.24,y*size*.25,dark,5.5);
+    line(-size*.34,y*size*.31,size*.24,y*size*.25,light,2.5);
+   }
    if(art.index!==0)for(const d of [-1,1]){
     const v=d*size*wing;
     line(size*.18,v*.55,size*.63,v,tint,2.6);

@@ -1,6 +1,6 @@
 'use strict';
-const BUILD='B306';
-const CACHE='breach-offline-v306-'+BUILD.toLowerCase();
+const BUILD='B307';
+const CACHE='breach-offline-v307-'+BUILD.toLowerCase();
 const SCOPE=new URL(self.registration.scope);
 const resources=['','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg','b284-fx.js','fx-lab.html','fx-b284.html','fx-b285.html','b285-fx.js','fx-b286.html','b286-fx.js','fx-b287.html','b287-fx.js','fx-b288.html','b288-fx.js','fx-b289.html','b289-fx.js','b289-switchback.js','fx-b290.html','b290-fx.js','fx-b291.html','b291-fx.js','b292-fx.js','fx-b292.html','fx-b293.html','b293-fx.js','b294-fx.js','effects/follow-art-dispatch.js','effects/team-cues.js','effects/contact-cues.js','audio/tone-scheduler.js','settings/storage.js','input/rules.js','ui/control-view.js','ui/hud-match-view.js','ui/hud-combat-view.js','ui/release-notes.js','fx-b294.html','ultimate-lab.html','ultimate-lab.js','motion-lab.html','motion-lab.js'];
 const urls=resources.map(p=>new URL(p||'./',SCOPE).href);
