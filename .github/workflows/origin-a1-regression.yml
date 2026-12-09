@@ -1,4 +1,4 @@
-name: Origin A13 Nemia cross-cut candidate
+name: Origin A13 Nemia and Orbis candidate
 on:
   push:
     branches: ['origin/a13-quality-candidate']
@@ -62,7 +62,9 @@ jobs:
       - name: Measure bounded source lookup payload
         run: python metamorph/tools/context_probe.py "$RUNNER_TEMP/origin-context.json"
       - name: A13 exact intended delta audit
-        run: node metamorph/tests/a13-nemia-cross-cut.cjs
+        run: |
+          node metamorph/tests/a13-nemia-cross-cut.cjs
+          node metamorph/tests/a13-orbis-network.cjs
       - name: Origin Pages subpath and compiled runtime offline rehearsal (no deployment)
         run: python metamorph/tools/pages_preview.py --report "$RUNNER_TEMP/origin-pages-preview.json"
       - uses: actions/upload-artifact@v4
