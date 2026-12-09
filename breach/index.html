@@ -5713,7 +5713,14 @@ function b437rMix(a,angle,w){
  for(const k of ['lean','headX','hipX','hip','sh','head','stride','retreat','air','motionStep','bladeStep'])if(Number.isFinite(L.body[k])&&Number.isFinite(R.body[k]))body[k]=mix(L.body[k],R.body[k]);
  const f=w<.5?-1:1,p=f<0?L:R,def=p.def,yaw=2*w-1,side=Math.abs(yaw)<.012?(yaw<0?-.012:.012):yaw;
  const delta=B147_EQUIPMENT[a.hero]==='gun'?b437rGunSeamDelta(L.angle,R.angle,angle):b437rDelta(L.angle,R.angle);
- const ang=L.angle+delta*w,ux=Math.cos(ang),uy=Math.sin(ang);
+ // Aegis's shield-side idle rigs can both resolve to the downward carry at the
+ // upward seam. In that case a full alternate arc would spin the pistol through
+ // almost a complete turn. Use the intended aim only inside the seam, fading
+ // toward the authored side poses at the edges; keep the shield hand independent.
+ const mixed=L.angle+delta*w;
+ const aegisUp=a.hero===3&&Math.sin(angle)<-.8;
+ const seamWeight=aegisUp?bladeEase(1-Math.abs(2*w-1)):0;
+ const ang=seamWeight>0?mixed+b437rDelta(mixed,angle)*seamWeight:mixed,ux=Math.cos(ang),uy=Math.sin(ang);
  // A single projected local grip frame keeps the drawn weapon and both hands together.
  const rearLoc=a.hero===15?[mix(L.bowNock??def.rear[0],R.bowNock??def.rear[0]),0]:def.rear;
  const anchor=pt(L.rear,R.rear),ox=anchor.x-ux*rearLoc[0]+uy*side*rearLoc[1],oy=anchor.y-uy*rearLoc[0]-ux*side*rearLoc[1];
