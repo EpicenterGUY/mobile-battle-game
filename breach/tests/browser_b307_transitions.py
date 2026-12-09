@@ -44,7 +44,7 @@ PROBE = """({prepare,side,low,current})=>{
   if(a.hero===66&&a.knock<=0){
    const yaw=p.b437r?.yaw??p.flip,shoulders=[{x:p.body.lean+yaw*1.5,y:p.body.sh},{x:arms.ax,y:arms.ay}];
    row.weaponAxis={x:p.ux,y:p.uy};
-   row.motion={angle:a.angle,face:a.face,castAngle:a.castAngle,castKind:a.castKind,castTime:a.castTime,dash:a.dash,bridge:!!p.b437r?.bridge,locked:!!b307VarkCastAim(a)};
+   row.motion={angle:a.angle,face:a.face,castAngle:a.castAngle,castKind:a.castKind,castTime:a.castTime,dash:a.dash,bridge:!!p.b437r?.bridge,locked:typeof b307VarkCastAim==='function'&&!!b307VarkCastAim(a)};
    row.weaponTip=points[2];
    row.elbows=shoulders.map((sh,i)=>{const hand=points[i],j=b306LateFold(a,sh.x,sh.y,hand,yaw,i===1);return {joint:j,upper:Math.hypot(j.x-sh.x,j.y-sh.y),lower:Math.hypot(j.x-hand.x,j.y-hand.y)};});
    ok(row.elbows.every(e=>Number.isFinite(e.upper)&&Number.isFinite(e.lower)),'finite Vark elbow lengths');
