@@ -11147,7 +11147,7 @@ function b293ShigureTick(a,dt){
   const visual=a.sgUltVisual&&a.castKind===2?a.sgUltVisual:a.sgVisual;
   if(visual&&elapsed-visual.start<visual.dur){
    const blade=b306ShigureBladePhase(visual);
-   if(blade.exposed>0)a.sgReturn={at:elapsed,angle:visual.angle,blade,pose:b306ShigureTrack(visual)};
+   if(blade.exposed>0)a.sgReturn={at:elapsed,angle:visual.angle,blade,pose:b307ShigureSample(visual),face:a.face||1};
   }
   a.sgAction=a.sgVisual=a.sgUltVisual=null;
   return;
@@ -11191,6 +11191,12 @@ function b306ShigureTrack(z){
  return sampleHeavy([[0,[-2,-2,-.75]],[finish*.64,[-5,-5,-1.42]],[finish,[8,0,.58]],
   [.65,[6,2,.74]],[.84,[1,-1,.1]],[1,[0,0,0]]],q);
 }
+// Sample the displayed transition, not the raw target keyframe, when chaining or interrupted.
+function b307ShigureSample(z){
+ const authored=b306ShigureTrack(z),age=elapsed-z.start;
+ const bridge=z.carry?1-bladeEase(clamp(age/.085,0,1)):0;
+ return bridge?authored.map((v,i)=>lerp(v,z.carry.pose[i],bridge)):authored;
+}
 function b307ShigureReturn(a){
  const returning=a.sgReturn;
  if(!returning)return null;
@@ -11203,7 +11209,7 @@ function b306ShigureAction(a,kind,dur,angle){
  const old=a.sgVisual,returning=b307ShigureReturn(a);
  a.sgReturn=null;
  const carry=old&&elapsed-old.start<old.dur&&a.knock<=0?
-  {...b306ShigureBladePhase(old),pose:b306ShigureTrack(old)}:returning?{
+  {...b306ShigureBladePhase(old),pose:b307ShigureSample(old)}:returning?{
    exposed:returning.blade.exposed*returning.draw,follow:returning.blade.follow*returning.swing,
    pose:returning.pose.map(v=>v*returning.swing)
   }:null;
@@ -11212,9 +11218,7 @@ function b306ShigureAction(a,kind,dur,angle){
 function b67fPose(a,p){if(a.hero>=64)return b134Pose(a,p);if(a.hero>=60)return b75bPose(a,p);if(reduceMotion||a.reload>0)return p;const f=p.flip;if(a.hero===58){
  const z=a.sgUltVisual&&a.castKind===2&&a.castTime>0?a.sgUltVisual:a.sgVisual;
  if(z&&elapsed-z.start<z.dur&&a.knock<=0){
-  const age=elapsed-z.start,bridge=z.carry?1-bladeEase(clamp(age/.085,0,1)):0;
-  const authored=b306ShigureTrack(z),[x,y,pitch]=bridge?
-   authored.map((v,i)=>lerp(v,z.carry.pose[i],bridge)):authored;
+  const [x,y,pitch]=b307ShigureSample(z);
   return b61Turn(a,b61Shift(p,f*x,y,z.kind==='ult'?Math.min(1,Math.abs(x)/10):.55),pitch);
  }
 }else{if(a.mlShot){const z=a.mlShot,q=clamp((elapsed-z.start)/Math.max(.01,z.at-z.start),0,1);return b61Shift(p,-f*(2+2*q),2+q*2,.35+q*.35);}const shot=B437QA_FLASH.get(a)?.[0],age=shot?elapsed-shot.at:10;if(age>.075&&age<.32){const e=Math.sin(Math.PI*(age-.075)/.245),braced=b293MonolithBase(a);return b61Shift(p,-p.ux*(braced?5:10)*e,-Math.abs(p.uy)*3*e,.5);}if(a.mlBrace>elapsed)return b61Shift(p,-f*2,3,.3);}return p;}
@@ -11252,7 +11256,7 @@ function b293ShigureSheath(a,p){
  const returning=!drawing&&b307ShigureReturn(a);
  const {exposed,follow}=drawing?b306ShigureBladePhase(z):returning?
   {exposed:returning.blade.exposed*returning.draw,follow:returning.blade.follow*returning.swing}:{exposed:0,follow:0};
- const swing=returning?returning.angle+returning.pose[2]*f:p.angle;
+ const swing=returning?returning.angle+returning.pose[2]*(returning.face||f):p.angle;
  const angle=sheath.angle+Math.atan2(Math.sin(swing-sheath.angle),Math.cos(swing-sheath.angle))*follow;
  const ux=Math.cos(angle),uy=Math.sin(angle),[rx,ry]=p.def.rear;
  const separation=9-rx+(8+3*follow)*exposed;
