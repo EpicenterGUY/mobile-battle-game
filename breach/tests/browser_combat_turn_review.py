@@ -20,8 +20,15 @@ PROBE = """({prepare,id,side,scenario,metricsOnly})=>{
  a.arrivalAt=-100;a.angle=side===1?0:Math.PI;aim={x:side,y:0};syncFacing(a);
  platforms=[{x:0,y:750,w:W}];
  for(const t of actors)t.locomotion=makeLocomotion(t);
- const original=b170BeginArms,paintArm=b162PaintArm;
- let pose=null,arms=[];
+ const original=b170BeginArms,paintArm=b162PaintArm,mixRig=b437rMix,renderRig=b141RenderRig,shieldRig=b184AegisRig;
+ const diagnostic=!metricsOnly&&id==='aegis';
+ let pose=null,arms=[],stages=[];
+ const stage=(name,r)=>({name,angle:r.angle,axis:Math.atan2(r.point(r.def.tip).y-r.point(0).y,r.point(r.def.tip).x-r.point(0).x),yaw:r.b437r?.yaw??null,bridge:!!r.b437r?.bridge});
+ if(diagnostic){
+  b437rMix=function(t,angle,w){const result=mixRig.apply(this,arguments);if(t===a)stages.push({...stage('mix',result),view:angle,weight:w});return result;};
+  b184AegisRig=function(t,r){const result=shieldRig.apply(this,arguments);if(t===a)stages.push(stage('shield',result));return result;};
+  b141RenderRig=function(t,r){if(t===a)stages.push(stage('render-in',r));const result=renderRig.apply(this,arguments);if(t===a)stages.push(stage('render-out',result));return result;};
+ }
  b162PaintArm=function(t,ax,ay,hand,preferred,c,w,authored){
   const before=B169_WRISTS.get(t)?.length??0;
   const result=paintArm.apply(this,arguments);
@@ -69,16 +76,16 @@ PROBE = """({prepare,id,side,scenario,metricsOnly})=>{
     if(scenario==='turn-shot'&&frame===13&&k===0)firing=true;
     tick(STEP);
    }
-   shake=0;pose=null;arms=[];qa.poses.length=0;
+   shake=0;pose=null;arms=[];stages=[];qa.poses.length=0;
    // A positive render delta matters: paused render(1,0) freezes turn interpolation.
    render(1,STEP*4);
    rows.push({frame,x:a.x,y:a.y,vx:a.vx,angle:a.angle,face:a.face,
     turn:B437R_TURNS.get(a)?.angle??a.angle,ammo:a.ammo,hp:b.hp,
-    phase:{attack:a.attack,flash:a.flash,reload:a.reload},pose,arms:arms.slice(),grips:qa.poses.slice()});
+    phase:{attack:a.attack,flash:a.flash,reload:a.reload},pose,arms:arms.slice(),grips:qa.poses.slice(),stages:stages.slice()});
    if(!metricsOnly&&(frame>=9&&frame<=(scenario.endsWith('arc')?38:23)||frame===0||frame===59))capture(frame);
   }
  }finally{
-  b170BeginArms=original;b162PaintArm=paintArm;clearInput();paused=savedPaused;running=savedRunning;
+  b170BeginArms=original;b162PaintArm=paintArm;b437rMix=mixRig;b141RenderRig=renderRig;b184AegisRig=shieldRig;clearInput();paused=savedPaused;running=savedRunning;
  }
  return {id,side,scenario,rows,images};
 }"""
@@ -191,6 +198,7 @@ def review(trace, observe_horizontal=False, assert_seam=False):
             "lowest_tip_clearance_px":min(-r["pose"]["tip"][1] for r in window),
             "shot_damage":pre["hp"]-rows[-1]["hp"],
             "joint_screen":joint_screen(rows,is_arc),
+            "vertical_stages":vertical.get('stages',[]) if vertical else [],
             "visual_approval":"not assigned"}
 
 
