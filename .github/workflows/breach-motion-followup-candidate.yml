@@ -4,6 +4,7 @@ on:
     branches: ['design/caliber-playability-followup']
     paths:
       - 'breach/index.html'
+      - 'breach/b289-switchback.js'
       - 'breach/tests/browser_action_motion_review.py'
       - 'breach/tests/browser_motion_transitions.py'
       - 'breach/tests/browser_combat_turn_review.py'
@@ -83,6 +84,12 @@ jobs:
           rows=[{'hero':k[0],'scenario':k[1],'side':k[2],
                  'before':before[k],'after':after[k]} for k in sorted(before)]
           Path('/tmp/breach-joint-candidate/comparison.json').write_text(json.dumps(rows,indent=2))
+          for row in rows:
+              if row['hero']=='switchback':
+                  assert row['after']['vertical_axis_error_deg'] < 5, row
+              else:
+                  assert row['after']['vertical_stages'], row
+          print(json.dumps([{'hero':r['hero'],'scenario':r['scenario'],'side':r['side'],'old_vertical':r['before']['vertical_axis_error_deg'],'new_vertical':r['after']['vertical_axis_error_deg'],'stages':r['after']['vertical_stages'],'joints':r['after']['joint_screen']} for r in rows]))
           print(json.dumps({'cases':len(rows),'frames_per_build':480,'visual_approval':'not assigned'}))
           PY
       - name: Full gun roster baseline and candidate mouse screen
