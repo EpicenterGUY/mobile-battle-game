@@ -1,0 +1,21 @@
+name: Breach B307 offline track audit
+on:
+  push:
+    branches: [breach-b307-independent-audit]
+    paths:
+      - 'breach/tests/compare_b307_tracks.py'
+      - '.github/workflows/breach-b307-offline-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate offline comparator
+        run: python breach/tests/compare_b307_tracks.py --self-test
