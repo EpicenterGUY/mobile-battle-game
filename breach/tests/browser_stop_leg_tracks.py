@@ -72,7 +72,25 @@ def rank(case):
                 contact_step=sorted((r for r in seq if r["sole_contact"]),key=lambda r:abs(r["dx"]),reverse=True)[:3],
                 knee=sorted(seq,key=lambda r:r["knee_excess"],reverse=True)[:3],
                 lengths=sorted(seq,key=lambda r:r["length_delta"],reverse=True)[:3])
-    return dict(id=case["id"],side=case["side"],reduced=case["reduced"],results=out)
+    # Screen actual standing silhouette, independently of frame-to-frame smoothness.
+    # 180 degrees is straight; smaller angles indicate deeper knee flexion.
+    poses=[]
+    for row in rows:
+        if not 40<=row["n"]<60 or not row["ground"]:continue
+        for slot,boot in by(row,True).items():
+            track=boot["track"]
+            hip,knee,foot=track["hip"],boot["knee"],boot["foot"]
+            u=[hip[i]-knee[i] for i in range(2)]
+            v=[foot[i]-knee[i] for i in range(2)]
+            norm=math.hypot(*u)*math.hypot(*v)
+            if norm<=1e-9:continue
+            angle=math.degrees(math.acos(max(-1,min(1,sum(x*y for x,y in zip(u,v))/norm))))
+            poses.append(dict(n=row["n"],slot=slot,knee_angle=angle,
+                ready=track["readyWeight"],vx=row["vx"],hip=hip,knee=knee,foot=foot))
+    standing=dict(samples=len(poses),deepest=sorted(poses,key=lambda p:p["knee_angle"])[:3],
+        settled_deepest=sorted((p for p in poses if abs(p["vx"])<=.05),
+                               key=lambda p:p["knee_angle"])[:3])
+    return dict(id=case["id"],side=case["side"],reduced=case["reduced"],results=out,standing=standing)
 
 if __name__=="__main__":
     review.main()
