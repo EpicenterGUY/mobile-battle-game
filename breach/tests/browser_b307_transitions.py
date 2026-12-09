@@ -13,7 +13,7 @@ from browser_b299 import VIEWPORTS
 from browser_quality import serve
 from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
 
-PROBE = """({prepare,side,low,current})=>{
+PROBE = """({prepare,side,low,current,focus})=>{
  const setup=eval(prepare),table={};
  const ok=(v,label)=>{if(!v)throw Error(label);};
  const place=(a,x,y)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
@@ -57,6 +57,10 @@ PROBE = """({prepare,side,low,current})=>{
   const row={blade:p.b293Blade??null,knock:a.knock,ground:a.ground,tip:p.def.tip,grip,
    returning:typeof b307PopoReturnWeight==='function'?b307PopoReturnWeight(a):0,
    rear:arms.rear,front:arms.front,y:a.y,form:a.b132?.form,hp:actors[1].hp,weaponFacing:Math.sign(p.ux)};
+  if(a.hero===67){
+   row.weaponAngle=p.angle;
+   row.cutAngle=fx.find(f=>f.style==='b149Hit'&&f.owner===a.id)?.angle??null;
+  }
   if(a.hero===66&&a.knock<=0){
    const yaw=p.b437r?.yaw??p.flip,shoulders=[{x:p.body.lean+yaw*1.5,y:p.body.sh},{x:arms.ax,y:arms.ay}];
    row.weaponAxis={x:p.ux,y:p.uy};
@@ -96,6 +100,7 @@ PROBE = """({prepare,side,low,current})=>{
   frames.push(row);return row;
  };
  const samples=(frames,count,interval=4,look=0,span=240)=>{for(let i=0;i<count;i++){go(1);read(frames,i%interval===0||i===count-1,look,span);}};
+ if(focus!=='trio'){
  for(const kind of ['shigure-basic','shigure-dash','shigure-q']){
   const [a,b]=reset('shigure');const frames=[];
   place(a,a.x,681);place(b,b.x,681);b.hp=2000;
@@ -365,12 +370,113 @@ PROBE = """({prepare,side,low,current})=>{
   ok(z.absorbed===0&&b.hp<2000,'shield investment discharged with Q');
   table['baryon-shield']=frames;
  }
+ }
+ if(focus!=='original'){
+  for(const id of ['nox','tessen','astraea']){
+   const [a,b]=reset(id),frames=[];
+   ok(basic(a),'move/basic '+id);
+   for(let i=0;i<33;i++){
+    clearInput();keys.add(side===1?'d':'a');aim={x:side,y:0};
+    tick(STEP);read(frames,i%5===0);
+   }
+   go(52);
+   a.ground=false;a.y=a.py=663;a.vy=-190;
+   ok(basic(a),'air basic '+id);
+   for(let i=0;i<42;i++){
+    clearInput();keys.add(side===1?'a':'d');aim={x:side,y:0};
+    tick(STEP);read(frames,i%6===0);
+   }
+   table[id+'-basic-motion']=frames;
+  }
+  for(const result of ['hit','cover','cancel']){
+   const [a,b]=reset('nox'),frames=[],z=b132State(a);
+   const hv=b.hp;
+   z.n=1;z.echo=elapsed+6;a.cool[0]=5;
+   place(a,a.x,660);place(b,b.x,660);
+   if(result==='cover')walls=[{id:11000,x:a.x+side*53-6,y:605,w:12,h:130,hp:500,max:500}];
+   use(a,1);read(frames,true);
+   if(current)ok(b.hp===hv&&z.reverse?.angle===a.castAngle,'Nox gives a committed windup before impact');
+   go(6,-side);read(frames,true);
+   if(result==='cancel')a.knock=.22;
+   for(let i=0;i<43;i++){go(1,-side);read(frames,i%3===0);}
+   if(current){
+    ok((b.hp<hv)===(result==='hit'),'Nox E damage agrees with the warned path');
+    ok((a.cool[0]<4.0)===(result==='hit'),'Nox charged refund requires actual damage');
+    if(result==='hit'){
+     const contact=frames.find(f=>f.hp<hv);
+     ok(contact.cutAngle!==null&&Math.cos(contact.cutAngle)*side>.99,'Nox damage follows committed heading during aim reversal');
+     ok(Math.abs(b437rDelta(contact.weaponAngle,contact.cutAngle))<.35,'Nox blade points into the hit on contact');
+    }
+   }
+   table['nox-e-'+result]=frames;
+  }
+  {
+   const [a,b]=reset('nox'),frames=[],z=b132State(a);
+   use(a,2);samples(frames,7,2);
+   a.knock=.22;samples(frames,56,6);
+   if(current)ok(z.jobs.length===0&&b.hp===2000,'Nox interrupted Q discards all queued cuts');
+   table['nox-q-cancel']=frames;
+  }
+  {
+   const [a,b]=reset('tessen'),frames=[],z=b75bState(a);
+   for(const opened of [true,false]){
+    a.cool[0]=0;
+    const start=current?b307FanSpread(z):0;
+    use(a,0);
+    if(current)ok(z.open===opened&&b307FanSpread(z)===start,'Tessen fold begins at the displayed angle');
+    let prev=start;
+    for(let i=0;i<22;i++){
+     go(1,-side);read(frames,i%2===0);
+     if(current){
+      const now=b307FanSpread(z);
+      ok(Math.abs(now-prev)<.075,'Tessen fan ribs move continuously');
+      ok(opened?now>=prev:now<=prev,'Tessen fan does not reverse its fold mid-cast');
+      prev=now;
+     }
+    }
+    if(current)ok(prev===(opened?.95:.17),'Tessen fan settles in its combat state');
+    go(72);a.angle=side===1?0:Math.PI;
+   }
+   use(a,1);samples(frames,47,5);
+   table['tessen-fold']=frames;
+  }
+  {
+   const [a,b]=reset('tessen'),frames=[],z=b75bState(a);
+   z.open=true;use(a,2);
+   samples(frames,10,2);
+   a.knock=.26;samples(frames,75,6);
+   if(current)ok(!z.fanUlt&&b.hp===2000,'Tessen interruption cancels both pending fan cuts');
+   table['tessen-q-cancel']=frames;
+  }
+  for(const result of ['connected','blocked','reopened']){
+   const [a,b]=reset('astraea'),frames=[],z=b75bState(a);
+   const x=a.x,y=a.y-28;
+   place(b,x+side*155,a.y);
+   z.stars=[{x:x+side*55,y,until:elapsed+7},{x:x+side*224,y,until:elapsed+7}];
+   use(a,2);read(frames,true,side*92,320);
+   if(current)ok(z.cross&&z.jobs.some(p=>p.kind==='b79bStarLink'),'Astraea commits both distinct cores');
+   const wall={id:11000,x:x+side*101-8,y:y-30,w:16,h:68,hp:500,max:500};
+   go(7);
+   if(result!=='connected'){walls=[wall];read(frames,true,side*92,320);}
+   go(10);
+   if(result==='reopened'){wall.hp=0;read(frames,true,side*92,320);}
+   samples(frames,19,2,side*92,320);
+   if(current){
+    ok((b.hp<2000)===(result!=='blocked'),'Astraea linking observes cover at contact');
+    ok(fx.some(f=>f.style===(result==='blocked'?'b307StarBreak':'b79bStarImpact')),'Astraea visual marks actual link outcome');
+   }
+   const before=b.hp;
+   samples(frames,34,5,side*92,320);
+   ok(b.hp<before,'Astraea isolated center impact follows the link');
+   table['astraea-q-'+result]=frames;
+  }
+ }
  b170BeginArms=original;
  return table;
 }"""
 
 
-def capture(browser, root, viewport, side, current):
+def capture(browser, root, viewport, side, current, focus=None):
     width, height = viewport
     with serve(root) as url, browser.new_context(viewport={'width': width, 'height': height},
                                               is_mobile=width != 1280, has_touch=width != 1280) as context:
@@ -382,7 +488,7 @@ def capture(browser, root, viewport, side, current):
         select_hero(page, 58)
         page.evaluate(OBSERVE)
         page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
-        result = page.evaluate(PROBE, dict(prepare=PREPARE, side=side, low=width != 1280, current=current))
+        result = page.evaluate(PROBE, dict(prepare=PREPARE, side=side, low=width != 1280, current=current, focus=focus))
         assert not errors, errors
         return result
 
@@ -460,6 +566,7 @@ def main():
     parser.add_argument('--width', type=int)
     parser.add_argument('--side', type=int, choices=(-1, 1), help='Replay one direction while iterating')
     parser.add_argument('--baseline', action='store_true')
+    parser.add_argument('--focus', choices=('trio', 'original'), help='Replay a subset when iterating')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p, p.chromium.launch(executable_path='/usr/bin/chromium') as browser:
@@ -469,7 +576,7 @@ def main():
             primary = -1 if viewport[0] == 360 else 1
             for side in (args.side,) if args.side else (primary, -primary):
                 prefix = str(viewport[0]) if side == primary else f'{viewport[0]}-mirror'
-                result = capture(browser, args.root, viewport, side, not args.baseline)
+                result = capture(browser, args.root, viewport, side, not args.baseline, args.focus)
                 for name, samples in result.items():
                     images = [r.pop('image') for r in samples if 'image' in r]
                     sheet(args.out / f'{prefix}-{name}.png', images)
