@@ -11021,7 +11021,7 @@ function b66t1Spec(a,k){
    kind:k===0?'direction':fire?'lane':'circle',arcFire:fire};
  }
  if(h===61&&k===0)return {reach:240,radius:95,kind:'circle'};
- if(h===62&&k===0)return {reach:300,radius:55,kind:'circle'};
+ if(h===62&&k===0)return {reach:300,radius:65,kind:'circle'};
  if(h===62&&k===2)return {reach:240,radius:asc?180:155,kind:'star'};
  if(h===24&&k===2)return {reach:240,radius:0,kind:'direction'};
  if(h===26&&k===2)return {reach:230,radius:48,kind:'relay'};if(h===59&&(k===0||k===2))return {reach:k===2?1900:1500,radius:0,kind:'direction'};if(h===46&&k===1&&!alt)return {reach:460,radius:(v===1?150:125)+tenthCharge(a)*8,kind:'leap'};if(h===56)return {reach:k===2?280:240,radius:k===2?160:k===1?135:115,kind:'circle'};if(h===57)return {reach:k===2?280:k===1?230:240,radius:k===1?110:k===2?54:(v===1?155:alt?95:125)/2,kind:k===1?'circle':'platform'};
@@ -12049,6 +12049,9 @@ function b75eBloodBasic(a){
 
 // B75b: original combat systems, no new damage resistance categories.
 function b75bState(a){return a.b75b??={runes:0,lastRune:0,blood:0,stars:[],open:false,jobs:[]};}
+function b307StarCollapseTargets(a,stars){
+ return a.mutations[1]===2&&stars.length===2?stars.slice(0,1):stars;
+}
 function b75bStars(a){const z=b75bState(a);z.stars=z.stars.filter(p=>p.until>elapsed);return z.stars;}
 function b75bLabel(a){const z=b75bState(a);return a.hero===60?'룬 '+(z.runes&1?'화':'·')+(z.runes&2?'빙':'·'):a.hero===61?'혈정 '+z.blood+'/3':a.hero===62?'천체 '+b75bStars(a).length+'/2':z.open?'철선 전개':'철선 접힘';}
 function b75bFx(a,kind,p,r,angle=0,life=.45){b67dFx(a,kind,p.x,p.y,r,angle,life);}
@@ -12078,10 +12081,17 @@ function b75bSkill(a,k){const h=a.hero,z=b75bState(a),v=k===2?Number(a.transcend
   }
  }
  else if(h===61){if(k===0){const full=z.blood>=3,paid=b75bBlood(a),p=orbAimPoint(a,240);pulseAt(a,p.x,p.y,95,(alt?20:v===1?32:26)+(paid?8:full?4:0),alt?1.8:.7);b75bFx(a,'b75bBlood',p,95,0,.46);}else if(k===1){const n=z.blood;z.blood=0;const struck=b75bLeech(a,o,v===1?150:125,(alt?30:24)+n*6,(alt?12:20)+n*8);if(n===3&&struck&&b47Live(a)){giveAuxSpeed(a,.12,1.4);a.cool[0]=Math.max(0,a.cool[0]-b125hMidRefund(a.level));}}else{const n=z.blood;z.blood=0;b294BloodCast(a,o,n,v);}}
- else if(h===62){if(k===0){const p=orbAimPoint(a,300),stars=b75bStars(a);stars.push({...p,until:elapsed+(v===1?10:7)});z.stars=stars.slice(-(alt?1:2));pulseAt(a,p.x,p.y,65,alt?30:22,.8);b75bFx(a,'b75bStar',p,65);}else if(k===1){const stars=b75bStars(a);if(stars.length){for(const p of stars)b75bQueue(a,p,v===1?125:105,alt?32:27,alt?2:1.2,.20,'b75cCollapse');z.stars=[];}else{const p=orbAimPoint(a,180);pulseAt(a,p.x,p.y,95,18,.8);b75bFx(a,'b75cCollapse',p,95,0,.42);}}else{let stars=b75bStars(a);let p=stars.length?{x:stars.reduce((n,p)=>n+p.x,0)/stars.length,y:stars.reduce((n,p)=>n+p.y,0)/stars.length}:orbAimPoint(a,240);const directed=a.qaCastPoint||(!a.isPlayer&&a.brain?.supportPoint);if(directed&&stars.length){const q=orbAimPoint(a,240);if(Math.hypot(q.x-p.x,q.y-p.y)>(v?155:130)){b79bStarUlt(a,[],q,v);return;}}z.stars=[];b79bStarUlt(a,stars,p,v);}}
- else{if(k===0){const from=b307FanSpread(z);z.open=!z.open;z.fold={at:elapsed,from};const r=mode==='survival'?(z.open?165:120):b100Team(a)?(z.open?150:110):z.open?135:100;area(a,r,(alt?24:28)+(v===1?6:0),{cone:true,knock:mode==='survival'?25:z.open?25:125,wall:15});if((mode==='survival'||b100Team(a))&&z.open)giveAuxSpeed(a,mode==='survival'?.28:.18,2);b75bFx(a,'b75cFanOpen',o,r,a.angle,.36);}else if(k===1){const r=mode==='survival'?(z.open?190:140):b100Team(a)?(z.open?170:125):z.open?155:115;area(a,r,(alt?30:24)+(v===1?6:0),{cone:true,knock:mode==='survival'?35:z.open?60:35,wall:20});if(z.open)for(const b of nearbyAt(a,o.x,o.y,r))if(bodyContact(o.x,o.y,b,r,a.angle)&&b.protect<=0&&clearLine(o.x,o.y,b.x,b.y-28))b.slow=Math.max(b.slow,mode==='survival'?1.2:.8);if(!z.open)a.auxArmorT=Math.max(a.auxArmorT,alt?3:1.6);else giveAuxSpeed(a,.14,1.3);b75bFx(a,'b75cFanDrive',o,r,a.angle,.42);}else{b79bFanStart(a,z.open,v);}}}
+ else if(h===62){if(k===0){const p=orbAimPoint(a,300),stars=b75bStars(a);stars.push({...p,until:elapsed+(v===1?10:7)});z.stars=stars.slice(-(alt?1:2));pulseAt(a,p.x,p.y,65,alt?30:22,.8);b75bFx(a,'b75bStar',p,65);}else if(k===1){const stars=b75bStars(a);if(stars.length){
+   const held=alt&&stars.length===2?stars[1]:null;
+   for(const p of b307StarCollapseTargets(a,stars))b75bQueue(a,p,v===1?125:105,alt?32:27,alt?2:1.2,.20,'b75cCollapse');
+   z.stars=held?[held]:[];
+   if(held)b73Cue(a,'b307StarHold',held.x,held.y,16,0,.44);
+  }else{const p=orbAimPoint(a,180);pulseAt(a,p.x,p.y,95,18,.8);b75bFx(a,'b75cCollapse',p,95,0,.42);}}else{let stars=b75bStars(a);let p=stars.length?{x:stars.reduce((n,p)=>n+p.x,0)/stars.length,y:stars.reduce((n,p)=>n+p.y,0)/stars.length}:orbAimPoint(a,240);const directed=a.qaCastPoint||(!a.isPlayer&&a.brain?.supportPoint);if(directed&&stars.length){const q=orbAimPoint(a,240);if(Math.hypot(q.x-p.x,q.y-p.y)>(v?155:130)){b79bStarUlt(a,[],q,v);return;}}z.stars=[];b79bStarUlt(a,stars,p,v);}}
+ else{if(k===0){const from=b307FanSpread(z);z.open=!z.open;z.fold={at:elapsed,from};const r=mode==='survival'?(z.open?165:120):b100Team(a)?(z.open?150:110):z.open?135:100;area(a,r,(alt?24:28)+(v===1?6:0),{cone:true,knock:mode==='survival'?25:z.open?25:125,wall:15});if((mode==='survival'||b100Team(a))&&z.open)giveAuxSpeed(a,mode==='survival'?.28:.18,2);b75bFx(a,'b75cFanOpen',o,r,a.angle,.36);}else if(k===1){const r=mode==='survival'?(z.open?190:140):b100Team(a)?(z.open?170:125):z.open?155:115;
+ if(alt&&!z.open){b307FanCounter(a,z,r);return;}
+ area(a,r,alt||v===1?30:24,{cone:true,knock:mode==='survival'?35:z.open?60:35,wall:20});if(z.open)for(const b of nearbyAt(a,o.x,o.y,r))if(bodyContact(o.x,o.y,b,r,a.angle)&&b.protect<=0&&clearLine(o.x,o.y,b.x,b.y-28))b.slow=Math.max(b.slow,mode==='survival'?1.2:.8);if(!z.open)a.auxArmorT=Math.max(a.auxArmorT,1.6);else giveAuxSpeed(a,.14,1.3);b75bFx(a,'b75cFanDrive',o,r,a.angle,.42);}else{b79bFanStart(a,z.open,v);}}}
 function b75bAux(a){const z=b75bState(a);if(a.hero===60){giveAuxSpeed(a,z.runes===3?.20:.12,1.5);}else if(a.hero===61){if(z.blood<3)b75bBlood(a);giveAuxSpeed(a,.14,1.5);}else if(a.hero===62){const stars=b75bStars(a);for(const p of stars)p.until=Math.max(p.until,Math.min(elapsed+(a.mutations[0]===1?12:9),p.until+2));giveAuxSpeed(a,.12,1.5);}else{a.dash=mode==='survival'?.24:.18;a.vx=(mode==='survival'&&z.open?1:-1)*a.face*(mode==='survival'?760:620);a.vy=-90;a.ground=false;}}
-function b75bTick(a){const z=b75bState(a);if(a.hero===63){b76aFanContact(a,z);b79bFanTick(a,z);}if(a.hero===62)b75bStars(a);for(const p of z.jobs.filter(p=>p.at<=elapsed)){if(!b47Live(a)||a.b75b!==z)break;const prev=b94ActiveUlt;b94ActiveUlt=p.b94Ult||null;try{if(p.kind==='b294BloodDue'){b294BloodDue(a,p);continue;}
+function b75bTick(a){const z=b75bState(a);if(a.hero===63){b76aFanContact(a,z);b307FanCounterTick(a,z);b79bFanTick(a,z);}if(a.hero===62)b75bStars(a);for(const p of z.jobs.filter(p=>p.at<=elapsed)){if(!b47Live(a)||a.b75b!==z)break;const prev=b94ActiveUlt;b94ActiveUlt=p.b94Ult||null;try{if(p.kind==='b294BloodDue'){b294BloodDue(a,p);continue;}
  if(p.kind==='b294ArcFire'){
   const lane=b307ArcLane(p.from,p.to),end=lane.end;
   if(lane.length>1){
@@ -12176,7 +12186,7 @@ function b71Draw(){b74Draw();if(b71.openAt!==null&&onScreen(b71.final.x,b71.fina
 for(const [h,role,desc] of [[5,'극성 마법사 / 맨손 극점','극성 문양으로 에너지를 직접 조작.'],[14,'공간 마법사 / 부유 보주','부유 보주를 조종하는 공간 주문.'],[37,'빙결 마법사 / 빙정 지팡이','지팡이 상단에서 냉기 결정을 응축하여 발사.'],[41,'기하 마법사 / 부유 삼각 룬','삼각 룬으로 공간을 투영.'],[44,'자연 마법사 / 생명꽃','생명꽃과 포자로 아군 회복 및 주문 공격.']]){HERO[h].role=role;BASIC_INFO[h]+=' · '+desc;}
 PASSIVES[44][1]+=' 일반/강화 S1으로 다른 아군을 실제 회복하면 포자 1 획득(평타 충전과 0.5초 간격 공유, 시전당 최대1).';SKILL_INFO[44][0]+=' 다른 아군 실제 회복 시 포자 1(공통 0.5초 간격).';HERO[44].desc[0]=SKILL_INFO[44][0];if(IDENTITY_REWORK[44]){IDENTITY_REWORK[44].pass=PASSIVES[44].slice();IDENTITY_REWORK[44].info=SKILL_INFO[44].slice();}
 
-const B75B_DATA=[{"src":14,"id":"arcanum","ko":"아르카눔","name":"ARCANUM","role":"성장 마법 딜러 / 마도서","sigil":"AC","colors":["#bd9be8","#53415f","#f2d9ff"],"hp":178,"speed":300,"rate":0.58,"cd":[6,8],"names":["화문 개방","빙문 각인","쌍문 대성식"],"info":["화염 룬 획득, 피해 30 주문탄.","빙결 룬 획득, 최대 280 반경 105 피해 23 및 1.4초 둔화.","룬 소비. 화문으로 마치면 조준 사선에 화염을 투사한다. 쌍룬은 먼저 목표 지점을 얼린다. 빙문으로 마치면 목표 반경 155에 둔화를 걸고 쌍룬일 때 후속 결빙이 발생한다. 기본 피해 총 46/54/68."],"pass":["쌍문","SHIFT/E로 화/빙 룬 획득. 궁극기가 룬을 소모하며 마지막 주문이 사선 또는 착점 효과를 결정한다."],"basic":"마도서 주문탄 피해 19.","mut":[["강화 화문","피해 36."],["확장 빙문","반경 125."]],"alt":[["관통 화문","피해 25, 추가 관통 1."],["빙정 폭발","피해 31, 둔화 0.6초."]],"asc":["대성식 증폭","궁극기 피해 +8."],"aux":["마력 보법",10,"강화","1.5초 가속 12%, 쌍룬 20%."]},{"src":44,"id":"sanguis","ko":"루베르","name":"RUBER","role":"전투 마법사 / 혈정 건틀릿","sigil":"SG","colors":["#e47b9e","#653342","#ffdbe4"],"hp":225,"speed":310,"rate":0.58,"cd":[6,8],"names":["혈정 개화","혈류 회수","적월 포식"],"info":["혈정 3 미만이고 생존 가능한 경우 최대 체력 4.5% 소모(올림), 혈정 +1. 지정 반경 95 피해 26, 실제 소모 성공 +8. 최대 혈정에서는 체력 소모 없이 추가 피해 +4.","혈정 전량 소비, 주변 125 피해 24+혈정당6. 실제 적 체력 감소의 40%를 최대 20+혈정당8 회복.","혈정을 소모해 주변 165에 피해 20+혈정당 4를 입히고 표식을 건다. 0.58초 뒤 거리 215 및 시야를 유지한 적에게 피해 26+혈정당 5, 실제 피해의 76%를 최대 16+혈정당 6까지 대상별 회복(시전당 총 32+혈정당 9)."],"pass":["혈정","체력 소비 성공 시 혈정 +1, 최대3. E/Q에서 전량 소비."],"basic":"혈인: 조준 최대 230 사선의 첫 적 또는 끝점에 반경 36 혈마법 즉시 발현, 피해 21. 투사체 없음.","mut":[["응혈","기본 피해32."],["확장 회수","반경150."]],"alt":[["속박 혈정","기본 피해20, 둔화1.8초."],["파괴 회수","기본 피해30, 회복 한도12+혈정당8."]],"asc":["적월 수확","회수 거리 252, 회수 피해 +8."],"aux":["혈맥 가속",11,"강화","체력 소비 및 혈정 획득, 1.5초 가속14%."]},{"src":41,"id":"astraea","ko":"아스트레아","name":"ASTRAEA","role":"천체 통제 마법사 / 성좌 홀","sigil":"AS","colors":["#9fafea","#36466d","#e4eaff"],"hp":195,"speed":302,"rate":0.62,"cd":[5,8],"names":["별핵 배치","궤도 붕괴","성좌 합일"],"info":["최대300에 별핵 설치(7초, 최대2), 반경55 피해18.","별핵 전량 소비, 각 위치 0.25초 뒤 반경95 피해24·둔화1.2초. 없으면 주변 피해18.","별핵 평균 위치(없으면 최대 240 지정 위치)에 0.5초 뒤 반경 155 피해 54+별핵당 12 및 2초 둔화. 열린 두 별핵 사이에서는 먼저 연결선 피해 18을 나눠 적용. 명시적으로 다른 지역을 지정해 무별핵으로 시전하면 기존 별핵을 보존한다."],"pass":["이중 성좌","최대2개의 별핵 배치 후 E 또는 Q로 소비."],"basic":"성좌 홀에서 별빛탄 발사, 피해20.","mut":[["지속 성좌","별핵 10초."],["광역 붕괴","반경115."]],"alt":[["단일 항성","최대1개, 피해28."],["속박 붕괴","피해30, 둔화2초."]],"asc":["대성좌","궁극기 반경180."],"aux":["성좌 연장",10,"강화","살아 있는 별핵의 잔여시간 +2초(연장 상한 기본·대체 9초 / 강화 12초). 1.5초 가속12%."]},{"src":49,"id":"tessen","ko":"텟센","name":"TESSEN","role":"근접 전투원 / 철제 전투 부채","sigil":"TS","colors":["#e0b27d","#534c43","#fff1c7"],"hp":230,"speed":325,"rate":0.53,"cd":[5,7],"names":["철선 전환","풍압 격퇴","철무 폭풍"],"info":["접힘/전개 전환, 전방100/135 피해28. 접힘 강한 밀치기.","접힘115/전개155 피해24. 접힘 방어강화1.6초, 전개 가속14%.","접힘 전방135 피해51, 전개 주변170 피해44. 밀치기."],"pass":["철선 양식","접힘: 짧고 강한 타격. 전개: 넓은 범위."],"basic":"접힘92 피해28, 전개125 피해24.","mut":[["강철 전환","피해+6."],["압력 격퇴","피해+6."]],"alt":[["경량 전환","피해24."],["철벽 격퇴","피해30, 접힘 방어3초."]],"asc":["철무 강화","궁극기 피해+8."],"aux":["후퇴 보법",9,"이동","짧은 후방 도약.",620,0.18]}];
+const B75B_DATA=[{"src":14,"id":"arcanum","ko":"아르카눔","name":"ARCANUM","role":"성장 마법 딜러 / 마도서","sigil":"AC","colors":["#bd9be8","#53415f","#f2d9ff"],"hp":178,"speed":300,"rate":0.58,"cd":[6,8],"names":["화문 개방","빙문 각인","쌍문 대성식"],"info":["화염 룬 획득, 피해 30 주문탄.","빙결 룬 획득, 최대 280 반경 105 피해 23 및 1.4초 둔화.","룬 소비. 화문으로 마치면 조준 사선에 화염을 투사한다. 쌍룬은 먼저 목표 지점을 얼린다. 빙문으로 마치면 목표 반경 155에 둔화를 걸고 쌍룬일 때 후속 결빙이 발생한다. 기본 피해 총 46/54/68."],"pass":["쌍문","SHIFT/E로 화/빙 룬 획득. 궁극기가 룬을 소모하며 마지막 주문이 사선 또는 착점 효과를 결정한다."],"basic":"마도서 주문탄 피해 19.","mut":[["강화 화문","피해 36."],["확장 빙문","반경 125."]],"alt":[["관통 화문","피해 25, 추가 관통 1."],["빙정 폭발","피해 31, 둔화 0.6초."]],"asc":["대성식 증폭","궁극기 피해 +8."],"aux":["마력 보법",10,"강화","1.5초 가속 12%, 쌍룬 20%."]},{"src":44,"id":"sanguis","ko":"루베르","name":"RUBER","role":"전투 마법사 / 혈정 건틀릿","sigil":"SG","colors":["#e47b9e","#653342","#ffdbe4"],"hp":225,"speed":310,"rate":0.58,"cd":[6,8],"names":["혈정 개화","혈류 회수","적월 포식"],"info":["혈정 3 미만이고 생존 가능한 경우 최대 체력 4.5% 소모(올림), 혈정 +1. 지정 반경 95 피해 26, 실제 소모 성공 +8. 최대 혈정에서는 체력 소모 없이 추가 피해 +4.","혈정 전량 소비, 주변 125 피해 24+혈정당6. 실제 적 체력 감소의 40%를 최대 20+혈정당8 회복.","혈정을 소모해 주변 165에 피해 20+혈정당 4를 입히고 표식을 건다. 0.58초 뒤 거리 215 및 시야를 유지한 적에게 피해 26+혈정당 5, 실제 피해의 76%를 최대 16+혈정당 6까지 대상별 회복(시전당 총 32+혈정당 9)."],"pass":["혈정","체력 소비 성공 시 혈정 +1, 최대3. E/Q에서 전량 소비."],"basic":"혈인: 조준 최대 230 사선의 첫 적 또는 끝점에 반경 36 혈마법 즉시 발현, 피해 21. 투사체 없음.","mut":[["응혈","기본 피해32."],["확장 회수","반경150."]],"alt":[["속박 혈정","기본 피해20, 둔화1.8초."],["파괴 회수","기본 피해30, 회복 한도12+혈정당8."]],"asc":["적월 수확","회수 거리 252, 회수 피해 +8."],"aux":["혈맥 가속",11,"강화","체력 소비 및 혈정 획득, 1.5초 가속14%."]},{"src":41,"id":"astraea","ko":"아스트레아","name":"ASTRAEA","role":"천체 통제 마법사 / 성좌 홀","sigil":"AS","colors":["#9fafea","#36466d","#e4eaff"],"hp":195,"speed":302,"rate":0.62,"cd":[5,8],"names":["별핵 배치","궤도 붕괴","성좌 합일"],"info":["최대 300에 별핵 설치(7초, 최대 2), 반경 65 피해 22.","별핵을 소비해 0.20초 뒤 각 위치에 반경 105 피해 27·둔화 1.2초. 별핵이 없으면 지정점에 피해 18.","별핵 평균 위치(없으면 최대 240 지정 위치)에 0.5초 뒤 반경 155 피해 54+별핵당 12 및 2초 둔화. 열린 두 별핵 사이에서는 먼저 연결선 피해 18을 나눠 적용. 명시적으로 다른 지역을 지정해 무별핵으로 시전하면 기존 별핵을 보존한다."],"pass":["이중 성좌","최대2개의 별핵 배치 후 E 또는 Q로 소비."],"basic":"성좌 홀에서 별빛탄 발사, 피해20.","mut":[["지속 성좌","별핵 10초."],["광역 붕괴","반경115."]],"alt":[["단일 항성","최대 1개, 피해 30."],["속박 붕괴","가장 오래된 별핵만 소비합니다. 피해 32와 2초 둔화를 주며 남은 별핵은 다음 성좌에 사용할 수 있습니다."]],"asc":["대성좌","궁극기 반경180."],"aux":["성좌 연장",10,"강화","살아 있는 별핵의 잔여시간 +2초(연장 상한 기본·대체 9초 / 강화 12초). 1.5초 가속12%."]},{"src":49,"id":"tessen","ko":"텟센","name":"TESSEN","role":"근접 전투원 / 철제 전투 부채","sigil":"TS","colors":["#e0b27d","#534c43","#fff1c7"],"hp":230,"speed":325,"rate":0.53,"cd":[5,7],"names":["철선 전환","풍압 격퇴","철무 폭풍"],"info":["접힘/전개 전환, 전방100/135 피해28. 접힘 강한 밀치기.","접힘115/전개155 피해24. 접힘 방어강화1.6초, 전개 가속14%.","접힘 전방135 피해51, 전개 주변170 피해44. 밀치기."],"pass":["철선 양식","접힘: 짧고 강한 타격. 전개: 넓은 범위."],"basic":"접힘92 피해28, 전개125 피해24.","mut":[["강철 전환","피해+6."],["압력 격퇴","피해+6."]],"alt":[["경량 전환","피해24."],["철벽 격퇴","접히면 방어 3초를 얻고 0.16초 후 지정 방향으로 찌릅니다. 실제 피해를 주면 후퇴 보법이 2초 빨리 돌아옵니다. 전개하면 즉시 전방을 벱니다. 피해 30."]],"asc":["철무 강화","궁극기 피해+8."],"aux":["후퇴 보법",9,"이동","짧은 후방 도약.",620,0.18]}];
 const B75B_EVOLVE=[{name:'룬 가속',event:'cast',cond:'e',action:'refundS',v:.7,cd:6,desc:'E 사용 시 S1 쿨 0.7초 반환, 6초 간격.'},{name:'혈맥 회복',event:'hit',cond:'near',action:'healSelf',v:5,cd:6,desc:'근접 적중 시 체력5 회복, 6초 간격.'},{name:'별빛 순환',event:'cast',cond:'e',action:'refundS',v:.8,cd:6,desc:'E 사용 시 S1 쿨 0.8초 반환, 6초 간격.'},{name:'철선 기동',event:'cast',cond:'e',action:'speed',v:.12,cd:6,desc:'E 사용 시 가속12% 1.5초, 6초 간격.'}];
 for(const [j,d] of B75B_DATA.entries()){const i=60+j,q=d.src,[c,dark,light]=d.colors;
 for(const ar of [TOUCH_REACH,BOT_STYLE,B493_BASIC,RECOVERY,B491_IMPACT,HIT_VOICES,IMPACT_VOICE,FX_FAMILY,FX_CAST,B49_CAST,CAST_STYLE,LOCOMOTION,STANCES,GAIT,RETREAT_STYLE,RELOAD_STYLE,RIGS,CHOREO,MOTION_ALT,MOTION_BY_HERO,BASIC_STYLE,CARRY,KICK_ART,AUX_SKILLS,ASCEND,HERO_BUILDS,B471_ROWS,B471_NAMES,PASSIVES,BASIC_INFO,SKILL_INFO,ULT_ART,B38_KIT,WEAPON_FINISH,MOMENTS,SILHOUETTES,WARDROBE,CLOTH_STYLE,FOOTWEAR,B476_ROLES,B435_GAIT,B437R4_CORE,REAR_ARM_COLORS,SIGNATURES,EVOLUTION_ART,AUX_GLYPHS,SKILL_GLYPHS,ROSTER_ENVELOPES,IDENTITY_REWORK,MUTATIONS,ALT_MUTATIONS,CAST_BODY])ar[i]=ar[q]===undefined?null:b66nClone(ar[q]);
@@ -12751,6 +12761,31 @@ function b79bStarUlt(a,stars,p,v){
   at:elapsed+.5,angle,b94Ult:b94ActiveUlt});
  b75bFx(a,'b294StarWarn',p,r,angle,.5);
 }
+function b307FanCounter(a,z,r){
+ const angle=a.castAngle,delay=.16;
+ a.auxArmorT=Math.max(a.auxArmorT,3);
+ b73Cue(a,'b307FanCounterWarn',a.x,a.y-28,r,angle,delay);
+ z.counter={angle,r,at:elapsed+delay,warning:fx.at(-1)};
+}
+function b307FanCounterTick(a,z){
+ const c=z.counter;
+ if(!c)return;
+ if(!b47Live(a)||a.knock>0||a.castKind!==1||a.castTime<=0||b66s2Left(a,'disarm')>0||b66s2Left(a,'silence')>0){
+  c.warning.life=0;z.counter=null;return;
+ }
+ c.warning.x=a.x;c.warning.y=a.y-28;
+ if(elapsed+1e-8<c.at)return;
+ c.warning.life=0;z.counter=null;
+ const foes=actors.filter(b=>b.team!==a.team&&!b.b71Neutral&&b47Live(b)).map(b=>[b,b.hp]);
+ area(a,c.r,30,{cone:true,angle:c.angle,knock:35,wall:20});
+ b73Cue(a,'b307FanCounterSweep',a.x,a.y-28,c.r,c.angle,.32);
+ for(const [b,hp] of foes){
+  if(b.hp>=hp)continue;
+  a.mobCD=Math.max(0,a.mobCD-2);
+  b73Cue(a,'b307FanCounterHit',b.x,b.y-28,15,c.angle,.30);
+  break;
+ }
+}
 function b79bFanStart(a,open,v){
  const total=(open?44:51)+(v?8:0),first=open?18:21;
  b75bState(a).fanUlt={open,angle:a.angle,start:elapsed,stage:0,first,last:total-first};
@@ -12806,18 +12841,51 @@ function b299FanArt(f){
 }
 function b299FanCue(f){
  const style=f.style;
+ if(style?.startsWith('b307FanCounter')){
+  const warning=style==='b307FanCounterWarn',strike=style==='b307FanCounterHit';
+  if(warning)b88Boundary({...f,arc:1.16});
+  const q=clamp(1-f.life/f.max,0,1),edge=f.team===me?.team?'#e2edff':'#ffb6a2';
+  ctx.save();try{
+   ctx.translate(f.x,f.y);ctx.rotate(f.angle);
+   ctx.globalAlpha*=warning?.8:1-q;
+   if(strike){poly([[-9,0],[0,-7],[12,0],[0,7]],'#fcf0c8',edge,1.3);}
+   else{
+    const r=f.r*(warning?.48+.44*q:.64+.34*bladeEase(q*3));
+    for(const d of [-1,1]){
+     line(r*.66,d*12,r,d*4,edge,warning?1.8:3.4);
+     line(r*.84,d*17,r,d*4,f.color,2.4);
+    }
+   }
+  }finally{ctx.restore();}
+  return true;
+ }
  if(style!=='b79bFanWarn'&&!(style==='b75cFanDrive'&&f.art?.k===2)&&style!=='b75cFanFinish'&&style!=='b75cFanStorm')return false;
  b299FanArt(f);return true;
 }
 function b79bArt(f){
  const st=f.style;
- if(st==='b307NoxWarn'){
-  b88Boundary({...f,arc:1.35});
+ if(st==='b307StarHold'){
+  const edge=f.team===me?.team?'#c5eeff':'#ffb0a8';
+  const r=f.r*(1+.35*(1-f.life/f.max));
+  arcLine(f.x,f.y,r,0,TAU,edge,1.6);
+  poly([[f.x,f.y-7],[f.x+7,f.y],[f.x,f.y+7],[f.x-7,f.y]],null,edge,1.7);
+  return true;
+ }
+ if(st==='b307NoxWarn'||st==='b307NoxUltWarn'){
+  const a=actors.find(a=>a.id===f.owner);
+  if(!a||!b47Live(a))return true;
+  const x=a.x,y=a.y-28;
+  b88Boundary({...f,x,y,arc:1.35});
   const c=f.team===me?.team?'#e7dcff':'#ffb0a8';
   const p=clamp(1-f.life/f.max,0,1),reach=f.r*(.42+.44*p);
   ctx.save();try{
-   ctx.translate(f.x,f.y);ctx.rotate(f.angle);
-   line(reach*.33,reach*.55,reach,-reach*.36,c,2.5);
+   ctx.translate(x,y);ctx.rotate(f.angle);
+   if(f.art?.stage===2){
+    for(const d of [-1,1])line(reach*.39,d*reach*.43,reach,-d*reach*.19,c,2.4);
+   }else{
+    const d=f.art?.stage===1?-1:1;
+    line(reach*.33,d*reach*.55,reach,-d*reach*.36,c,2.5);
+   }
   }finally{ctx.restore();}
   return true;
  }
@@ -12954,7 +13022,7 @@ function b94StarBot(a,b,d){
  if(prepare&&a.cool[0]<=0&&b94Near(q,b,55,.10)){const old=stars[0],dir=Math.sign(q.x-old.x)||1,alt=b66t1Clamp(a,{x:q.x+dir*48,y:q.y},300);if(Math.hypot(alt.x-old.x,alt.y-old.y)>35&&b94Near(alt,b,65,.10))return botSupportCast(a,0,alt);}
  if(ready&&(!prepare||stars[0].until-elapsed<a.cool[0]+.35)&&(b94Near(center,b,(a.transcend?180:155)-25,.5)||b94Near(p,b,115,.5)))return botSupportCast(a,2,p);
  if(a.cool[0]<=0&&b94Near(q,b,55,.10)&&(!stars.length||!stars.some(t=>b94Near(t,b,75,.25))))return botSupportCast(a,0,q);
- if(a.cool[1]<=0&&!(ready&&prepare)&&(stars.some(t=>b94Near(t,b,(a.mutations[1]===1?125:105)-15,.20))||!stars.length&&d<235))return stars.length?skill(a,1):botSupportCast(a,1,b94Predict(a,b,0,180));
+ if(a.cool[1]<=0&&!(ready&&prepare)&&(b307StarCollapseTargets(a,stars).some(t=>b94Near(t,b,(a.mutations[1]===1?125:105)-15,.20))||!stars.length&&d<235))return stars.length?skill(a,1):botSupportCast(a,1,b94Predict(a,b,0,180));
  return false;
 }
 let b94ActiveUlt=null;
@@ -12982,7 +13050,7 @@ const B124K_ULT=[
 ['sanctum',4,-1,1],['clock',3,-1,1],['orbit',4,1,2],['rail',2,1,2],['sanctum',5,0,1],['fault',5,1,0],['wall',3,1,2],['rail',4,-1,1],
 ['device',4,1,1],['lattice',3,-1,0],['blade',3,1,0],['rail',1,0,0],['prism',2,1,1],['petal',3,-1,0],['prism',5,1,2],['blade',5,-1,1]
 ];
-function b92UltCue(a){if(a.hero===30||a.hero===43||a.hero===62||a.hero===63)return;const z=B124K_ULT[a.hero];if(!z)return;b67dFx(a,'b124kUlt',a.x,a.y-28,30,a.angle,.74+z[3]*.055);}
+function b92UltCue(a){if(a.hero===30||a.hero===43||a.hero===62||a.hero===63||a.hero===67)return;const z=B124K_ULT[a.hero];if(!z)return;b67dFx(a,'b124kUlt',a.x,a.y-28,30,a.angle,.74+z[3]*.055);}
 function b92UltArt(f){
  if(f.style!=='b124kUlt')return false;
  const z=B124K_ULT[f.hero];if(!z)return true;const [k,count,spin,cadence]=z,q=clamp(1-f.life/f.max,0,1),low=reduceMotion||visualDensity===2,c=f.color,w=IDENTITIES[f.hero][2],r=f.r*(.76+.40*q),n=low?Math.min(3,count):count;
@@ -13463,7 +13531,11 @@ switch(h){
 case 64:if(k===0){if(alt)giveAuxSpeed(a,.12,1.5);if(z.until>elapsed){b137BeastAction(a,'slam',.42);if(b132Melee(a,145,42+plus,true)){b132Gain(a);b137Refund(a,1,.75);}}else fire(a,a.angle,24+plus,1200,.52,c);}else if(k===1){if(z.until>elapsed){b137BeastAction(a,'bloom',.52);const landed=b132Melee(a,150,34+plus,true),healed=b132Heal(a,16+plus+(alt?6:0));if(landed||healed>0)b137Refund(a,0,.75);}else if(b132Heal(a,28+plus+(alt?6:0))>0)b132Gain(a);else if(b132Melee(a,120,14+plus,true))b132Gain(a);}else{z.until=elapsed+8;z.n=0;a.b136TransformAt=elapsed;b137BeastAction(a,'transform',.50);b137Refund(a,0,2);b137Refund(a,1,2);ring(o.x,o.y,120,c);ring(o.x,o.y,70,'#fff0c9');burst(o.x,o.y,'#fff0c9',10);b134FX(a,'ult',o.x,o.y,125,a.angle,true);giveAuxSpeed(a,.18,2);b132Melee(a,125,22+plus,true);}break;
 case 65:if(k===0){if(n)z.n--;const stored=Math.min(12,(z.absorbed||0)*.3);if(b132Melee(a,140,28+(n?12:0)+plus+stored,false,a.angle,undefined,undefined,false,n?(alt?2.5:2):0)){z.absorbed=0;if(n)b137Refund(a,1,1);}}else if(k===1){z.shield=25+n*18+plus*3;z.shieldUntil=elapsed+(alt?4:3);z.absorbed=0;b167Gravity(a,n,alt);ring(o.x,o.y,52,c);}else{const stored=Math.min(12,(z.absorbed||0)*.3);z.n=0;z.absorbed=0;b155BaryonUlt(a,54+n*15+plus+stored);}break;
 case 66:if(k===0){b307VarkSwitch(a,z);b134CastFX(a,k,o,p);b132Gain(a);b132Melee(a,b155SwitchRange(z.form),24+plus,false,a.angle,z.form);b132Dash(a,280,35,.12);if(alt)giveAuxSpeed(a,.15,1.5);}else if(k===1){if(alt)a.auxArmorT=Math.max(a.auxArmorT,1.5);if(b132Melee(a,[135,180,115][z.form],[40,34,30][z.form]+plus,false,a.angle,z.form,undefined,z.form===1))b137Refund(a,0,1);if(z.form===2)a.auxArmorT=1.5;}else{z.n=0;const total=60+n*13+plus;for(let j=0;j<3;j++){const form=(z.form+j)%3;z.jobs.push({at:elapsed+.12+j*.20,r:[145,180,125][form],n:total*[.30,.30,.40][j],angle:a.angle+(j-1)*.20,form,stage:j});}}break;
-case 67:if(k===0){if(b132Wall(a)){b132Gain(a);z.echo=elapsed+6;}b132Dash(a,alt?880:780,240,.22);startDashStrike(a,92,30+plus,{cone:true,arc:1.35,knock:25,wall:14,b73Return:true});b134FX(a,'contact',o.x,o.y,92,a.angle,false);}else if(k===1){b307NoxReverse(a,z,plus,alt);}else{z.n=0;const total=62+n*15+plus;const angle=a.angle;b132Dash(a,390+60*n,85,.14);for(let j=0;j<3;j++)z.jobs.push({at:elapsed+.1+j*.16,r:j===2?155:115,n:total*[.25,.30,.45][j],angle:angle+(j-1)*.45,stage:j});}break;
+case 67:if(k===0){if(b132Wall(a)){b132Gain(a);z.echo=elapsed+6;}b132Dash(a,alt?880:780,240,.22);startDashStrike(a,92,30+plus,{cone:true,arc:1.35,knock:25,wall:14,b73Return:true});b134FX(a,'contact',o.x,o.y,92,a.angle,false);}else if(k===1){b307NoxReverse(a,z,plus,alt);}else{z.n=0;const total=62+n*15+plus;const angle=a.angle;b132Dash(a,390+60*n,85,.14);for(let stage=0;stage<3;stage++){
+  const hit={at:elapsed+.10+stage*.16,r:stage===2?155:115,n:total*[.25,.30,.45][stage],angle:angle+(stage-1)*.45,stage};
+  z.jobs.push(hit);
+ }
+ b307NoxUltWarn(a,z.jobs[0]);}break;
 case 68:if(k===0){z.form=1-z.form;b134CastFX(a,k,o,p);giveAuxSpeed(a,.10,1);if(alt)a.ammo=Math.min(b111Ammo(a),a.ammo+1);}else if(k===1){const cost=b300QuiverCost(a);if(a.ammo<cost){reload(a);break;}a.ammo-=cost;if(alt)giveAuxSpeed(a,.15,1.5);if(z.form){z.volley={left:3,next:elapsed,life:a.lifeStart,damage:19+plus/3};a.actionLock=Math.max(a.actionLock,.36);bQVolleyRound(a,z);}else{fire(a,a.angle,44+plus,2050,.65,c,false,{pierce:1,bQRecover:true});bQLaunchCue(a,'quiverPrecisionLaunch');}}else{const count=Math.min(4,a.ammo);a.ammo-=count;if(count>0){fire(a,a.angle,count*10.5+plus*.5,QUIVER_RETURN.outboundSpeed,.85,c,false,{b135Burst:true,b138Ult:true,b139Focus:true,pierce:3,bQReturnPhase:0,bQTurnAt:elapsed+QUIVER_RETURN.turnDelay,bQReturnDamage:count*12.5+plus*.5});bQLaunchCue(a,'quiverQLaunch',count);}}break;
 case 69:if(k<2){
  if(z.runes.length===3)z.runes.shift();
@@ -13548,10 +13620,28 @@ function b307NoxTick(a,z){
  b137Refund(a,0,b156NoxRefund(true,true,r.alt));
  if(b132Wall(a)){a.mobCD=Math.max(0,a.mobCD-1.5);b134FX(a,'aux',a.x,a.y-28,42,r.angle,false,1);}
 }
-function b132Tick(a){const z=b132State(a);if(a.hero===69)bGlyphSealTick(a,z);if(a.hero===67)b307NoxTick(a,z);if(!b47Live(a)){z.volley=null;z.jobs=[];z.until=0;z.shield=0;z.absorbed=0;return;}if(z.until&&z.until<=elapsed){z.until=0;z.n=0;if(a.hero===64)a.b307PopoReturn={at:elapsed,dur:.28};}if(z.shieldUntil<=elapsed){z.shield=0;z.absorbed=0;}if(a.hero===68&&z.volley&&z.volley.next<=elapsed)bQVolleyRound(a,z);if(a.hero===67){
+function b307NoxUltWarn(a,p){
+ if(!p)return;
+ b73Cue(a,'b307NoxUltWarn',a.x,a.y-28,p.r,p.angle,p.at-elapsed,{stage:p.stage});
+ p.warning=fx.at(-1);
+}
+function b132Tick(a){const z=b132State(a);if(a.hero===69)bGlyphSealTick(a,z);if(a.hero===67)b307NoxTick(a,z);if(!b47Live(a)){for(const p of z.jobs)if(p.warning)p.warning.life=0;z.volley=null;z.jobs=[];z.until=0;z.shield=0;z.absorbed=0;return;}if(z.until&&z.until<=elapsed){z.until=0;z.n=0;if(a.hero===64)a.b307PopoReturn={at:elapsed,dur:.28};}if(z.shieldUntil<=elapsed){z.shield=0;z.absorbed=0;}if(a.hero===68&&z.volley&&z.volley.next<=elapsed)bQVolleyRound(a,z);if(a.hero===67){
  if(z.echo<=elapsed)z.n=0;
- if(a.castKind!==2||a.knock>0||b66s2Left(a,'disarm')>0||b66s2Left(a,'silence')>0)z.jobs=[];
-}for(const p of z.jobs.filter(p=>p.at<=elapsed)){a.b134SwingAt=elapsed;a.b134SwingAngle=p.angle;a.b136SwingForm=p.form;a.b149SwingStage=p.stage;b132Melee(a,p.r,p.n,false,p.angle,p.form,p.stage);}z.jobs=z.jobs.filter(p=>p.at>elapsed);}
+ if(a.castKind!==2||a.knock>0||b66s2Left(a,'disarm')>0||b66s2Left(a,'silence')>0){
+  for(const p of z.jobs)if(p.warning)p.warning.life=0;
+  z.jobs=[];
+ }
+}
+ for(const p of z.jobs.filter(p=>p.at<=elapsed)){
+  a.b134SwingAt=elapsed;a.b134SwingAngle=p.angle;a.b136SwingForm=p.form;a.b149SwingStage=p.stage;
+  b132Melee(a,p.r,p.n,false,p.angle,p.form,p.stage);
+  if(p.warning){
+   p.warning.life=0;
+   b307NoxUltWarn(a,z.jobs.find(next=>next.at>elapsed));
+  }
+ }
+ z.jobs=z.jobs.filter(p=>p.at>elapsed);
+}
 function b132Bot(a,b,d){const z=b132State(a),h=a.hero,beast=b133Beast(a),lineOfSight=clearLine(a.x,a.y-28,b.x,b.y-28),near=r=>bodyContact(a.x,a.y-28,b,r);if(h===64&&a.cool[1]<=0&&actors.some(t=>t.team===a.team&&b47Live(t)&&!t.b71Neutral&&!t.dummy&&maxHP(t)-t.hp>=20&&bodyContact(a.x,a.y-28,t,155)))return skill(a,1);if(!lineOfSight)return false;if(beast&&near(150)&&(z.n>=2||z.until-elapsed<1))return skill(a,2);if(ultReady(a)&&d<BOT_STYLE[h].ult&&h===69&&z.runes.length===2){
  const next=z.runes[0]===z.runes[1]?(z.runes[0]==='열'?1:0):Number(d<260);
  if(a.cool[next]<=0&&d<TOUCH_REACH[h][next+1]&&skill(a,next))return true;
@@ -13714,7 +13804,7 @@ function b134Costume(a,rig,back){const h=a.hero,b=rig.body,[c,d,l]=IDENTITIES[h]
  ctx.restore();}
 function b134FX(a,type,x,y,r,angle,full=false,form,stage,owner){const move=a.hero===64?(type==='finish'?'finish':b133Beast(a)?b137Pose(a).kind:type==='ult'?'transform':''):'';const life=type==='finish'?.82:type==='ult'?.84:type==='contact'?.29:type==='heal'?.54:type==='impact'?.22:.4;fx.push({kind:'b134',hero:a.hero,team:a.team,type,x,y,r,angle,full,move,stage,owner,runeKind:a.hero===69&&type==='ult'?b139RunePlan(b132State(a).runes).kind:null,rune:a.hero===69?b132State(a).runes.at(-1):null,form:form??b132State(a).form,beast:b133Beast(a),life,max:life,vx:0,vy:0,color:HERO[a.hero].color});}
 function b134CastFX(a,k,o,p){const h=a.hero,t=k===2?'ult':k===0?'shift':'e';if(h===65&&k<2)b134FX(a,t,o.x,o.y,k===0?140:52,a.angle);else if(h===64&&k===0&&!b133Beast(a))b134FX(a,t,o.x,o.y,42,a.angle);else if(h===66||h===67){
- if(k===2)b134FX(a,t,o.x,o.y,190,a.angle,false,undefined,undefined,a.id);
+ if(h===66&&k===2)b134FX(a,t,o.x,o.y,190,a.angle,false,undefined,undefined,a.id);
  else if(h===66&&k===0)b134FX(a,t,o.x,o.y,48,a.angle,false);
  else if(h===67&&k===0)b134FX(a,t,o.x,o.y,42,a.angle,false,Number(b132Wall(a)));
  }else if(h===68){

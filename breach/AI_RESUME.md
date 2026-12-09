@@ -1,9 +1,9 @@
 # BREACH AI 재개 카드 · B307 통합 품질 후보
 
-- 공개 B306 `9c10ba0`, 통합 후보 `breach-b307-quality-integration`. [최신 인수인계](./REWORK_HANDOFF.md#극각후진과-철무-폭풍-완결-검수)에 녹스·아스트레아 극각, 인터셉트 고각·블룸 저모션 후진과 텟센 Q 전후 검수 및 12개 기준 표가 있다.
-- 다음은 녹스·아스트레아 양 팀 교전·변질, 인터셉트 장전 후 고각 복귀, 블룸 실기기 후진이다. [집중 렌더](./tests/browser_b307_finish.py)와 [저장 트랙 오프라인 비교](./tests/B307_OFFLINE_AUDIT.md)를 재사용한다.
-- 전체 상체 시각 승인 3/12, 후반 종합 승인 0/20, 정규 1차 70/70, 공개 정규 2차 42/70, 궁극기 분석 70/70. 실제 Fold 단말·직접 청취·장기 PvP 미검증. 공개판 승격은 검수 기준 충족 후 진행한다.
-- [전환 도구](./tests/browser_b307_transitions.py)에서 화면과 방향을 먼저 좁힌다. [회전 시계 재현](./tests/browser_stop_review.py)과 [경량화·표준화 로드맵](./ROADMAP.md#b298-이후-병행-제작-도구)을 유지한다.
+- 공개 B306 `9c10ba0`, 통합 후보 `breach-b307-quality-integration`. [변질과 연속 전투 후속](./REWORK_HANDOFF.md#변질-조합과-연속-전투-후속)에서 실제 동작과 새 교전 분기를 확인한다.
+- [캐릭터별 승인 대기열](./B307_APPROVAL_QUEUE.md) · [지속 교전](./tests/browser_b307_combat_followup.py) · [극각 렌더](./tests/browser_b307_finish.py) · [레반트 오프라인 검사](./tests/B307_OFFLINE_AUDIT.md)
+- 전체 상체 시각 승인 3/12, 후반 종합 승인 0/20, 정규 1차 70/70, 공개 정규 2차 42/70, 궁극기 분석 70/70. 실제 Fold 단말·직접 청취·장기 PvP 미검증. 공개판 승격은 기존 검수 기준 충족 후 진행한다.
+- [동작 전환 재현](./tests/browser_b307_transitions.py)은 화면과 방향을 좁힐 수 있다. [감속·반전 검증](./tests/browser_stop_review.py)과 [경량화·표준화 로드맵](./ROADMAP.md#b298-이후-병행-제작-도구)을 유지한다.
 
 ## 이전 B306 재개 기록
 

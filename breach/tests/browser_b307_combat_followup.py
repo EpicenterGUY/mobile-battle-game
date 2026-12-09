@@ -1,0 +1,224 @@
+"""Exercise B307 stance, terrain counterplay, and sustained live combat."""
+import argparse
+import json
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from browser_b307_transitions import ROOT, VIEWPORTS, capture, sheet
+
+PROBE = """({prepare,side,low,current})=>{
+ const setup=eval(prepare),cases={};
+ const assert=(ok,label)=>{if(!ok)throw Error(label);};
+ const aimAt=(a,angle)=>{
+  clearInput();mouse.active=true;
+  mouse.x=(a.x+Math.cos(angle)*150-camX)*scale;
+  mouse.y=(a.y-28+Math.sin(angle)*150-camY)*scale;
+ };
+ const tickAt=(a,angle,move=0,fire=false)=>{
+  aimAt(a,angle);
+  if(move)keys.add(move>0?'d':'a');
+  firing=fire;tick(STEP);
+ };
+ const reset=(slug,variants=[0,0])=>{
+  elapsed=35;clearInput();setup({id:slug,side,dist:80,transcend:true});
+  platforms=[{x:0,y:750,w:W}];walls=[];reduceMotion=low;visualDensity=low?2:0;
+  const [a,b,c]=actors;
+  a.level=10;a.ultLock=0;a.arrivalAt=-100;a.mutations=variants;
+  c.hp=maxHP(c);b.hp=2000;
+  return [a,b,c];
+ };
+ const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
+ const add=(team,x,y=750)=>{
+  const a=make(0,team,x);actors.push(a);place(a,x,y);
+  Object.assign(a,{dummy:true,hp:2000,protect:0});return a;
+ };
+ const angle=(p=0,d=side)=>d>0?p:Math.PI-p;
+ const cast=(a,k,dir=angle())=>{a.angle=dir;syncFacing(a);assert(skill(a,k),'skill '+a.hero+'/'+k);};
+ const recover=a=>{for(let i=0;i<118;i++)tickAt(a,a.angle);};
+ const tile=document.createElement('canvas');tile.width=300;tile.height=224;
+ const crop=tile.getContext('2d'),begin=b170BeginArms;
+ let tracked=null,rig=null;
+ b170BeginArms=function(a,p){if(a===tracked)rig=p;return begin.apply(this,arguments);};
+ const delta=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+ const cue=(a,style)=>fx.find(f=>f.owner===a.id&&f.style===style&&f.life>0);
+ const snap=(a,frames,teamView,save=false)=>{
+  tracked=a;rig=null;
+  camX=a.x-vw*.50/scale;camY=a.y-vh*.59/scale;shake=0;
+  const player=me;me=teamView;
+  try{render(1,STEP);}finally{me=player;}
+  assert(rig,'drawn actor');
+  const arms=armPresentation(a,rig);
+  const point=(name,hand)=>rig.def[name]?Math.hypot(rig.point(...rig.def[name]).x-hand.x,rig.point(...rig.def[name]).y-hand.y):null;
+  const row={elapsed,hp:actors[1].hp,cast:a.castKind,angle:rig.angle,ammo:a.ammo,reload:a.reload,
+   vx:a.vx,castTime:a.castTime,hip:rig.body.hipX,retreat:rig.body.retreat,
+   wrist:[arms.rear.x-rig.body.lean,arms.rear.y-rig.body.sh],
+   support:[arms.front.x-arms.ax,arms.front.y-arms.ay],
+   grip:[point('rear',arms.rear),point('front',arms.front)],
+   free:arms.free,star:rig.b75e?.starGesture??null,team:a.team,view:teamView.team};
+  if(save){
+   crop.fillStyle='#182638';crop.fillRect(0,0,300,224);
+   crop.drawImage(cv,cv.width*.50-144*cv.width/vw,cv.height*.59-106*cv.height/vh,
+    288*cv.width/vw,206*cv.height/vh,0,0,300,224);
+   row.image=tile.toDataURL().split(',')[1];
+  }
+  frames.push(row);return row;
+ };
+ try{
+  for(let s=0;s<3;s++)for(let e=0;e<3;e++){
+   const [a,b,c]=reset('nox',[s,e]),frames=[],z=b132State(a),friendly=a;
+   const enemyView=(s+e)%2?b:c;
+   place(a,465,630);b.dummy=true;z.n=2;z.echo=elapsed+5;
+   const pitch=angle(-1.34);
+   for(let i=0;i<8;i++){tickAt(a,pitch);snap(a,frames,friendly,false);}
+   cast(a,1,pitch);
+   const cut=z.reverse,interrupted=(s+e)%3===2;
+   for(let i=1;i<=45;i++){
+    place(b,a.x+Math.cos(pitch)*77,a.y+Math.sin(pitch)*77);
+    if(i===9&&interrupted)a.knock=.24;
+    tickAt(a,angle(.45,-side));const row=snap(a,frames,enemyView,[2,9,15,26].includes(i)&&s===e);
+    row.reverse=cut.angle;row.hit=cue(a,'b149Hit')?.angle??null;
+    if(row.hit!==null)assert(delta(row.hit,cut.angle)<.001,'committed reverse');
+   }
+   assert(interrupted?b.hp===2000:b.hp<2000,'reverse/interrupt damage '+s+'/'+e);
+   assert(z.n===1,'reverse consumes one echo per input');
+   cases['nox-e-'+s+e]=frames;
+  }
+  for(const interrupt of [false,true]){
+   const [a,b,c]=reset('nox'),frames=[],z=b132State(a);z.n=1;z.echo=elapsed+4;
+   const view=interrupt?b:a,stages=new Set(),hits=new Set();
+   cast(a,2);
+   const queued=z.jobs.map(p=>({angle:p.angle,stage:p.stage,r:p.r}));
+   for(let i=0;i<68;i++){
+    place(b,a.x+side*63,a.y);
+    if(interrupt&&i===23)a.knock=.31;
+    tickAt(a,angle(0,-side));
+    const warn=cue(a,'b307NoxUltWarn'),hit=cue(a,'b149Hit');
+    if(warn){
+     const p=queued[warn.art.stage];stages.add(p.stage);
+     assert(delta(warn.angle,p.angle)<.001&&warn.r===p.r,'current cut matches queued angle and range');
+    }
+    for(const f of fx)if(f.style==='b149Hit'&&f.owner===a.id&&f.life>0)hits.add(f.stage);
+    const row=snap(a,frames,view,[4,13,22,32,47,54].includes(i));row.stage=warn?.art.stage??null;row.hit=hit?.stage??null;
+   }
+   if(current){
+    assert([...stages].join(',')===(interrupt?'0,1':'0,1,2'),'Nox warning stages');
+    assert([...hits].join(',')===(interrupt?'0':'0,1,2'),'Nox committed contacts');
+   }
+   cases['nox-q-'+(interrupt?'interrupt':'chain')]=frames;
+  }
+  for(let s=0;s<3;s++)for(let e=0;e<3;e++){
+   const [a,b,c]=reset('astraea',[s,e]),frames=[],z=b75bState(a);
+   const p={x:a.x+side*85,y:722},q={x:a.x-side*115,y:722};
+   const back=add(b.team,q.x),view=(s+e)%2?b:a;
+   place(b,p.x);place(c,p.x+side*15);
+   const friendly=c.hp;
+   for(const point of [p,q]){
+    a.qaCastPoint=point;cast(a,0,Math.atan2(point.y-(a.y-28),point.x-a.x));
+    a.qaCastPoint=null;recover(a);a.cool[0]=0;
+   }
+   assert(z.stars.length===(s===2?1:2),'SHIFT variant anchor count');
+   const original=z.stars.at(-1),savedUntil=original.until;
+   const before=[b.hp,back.hp];cast(a,1);
+   for(let i=0;i<64;i++){
+    tickAt(a,angle(-1.35));const row=snap(a,frames,view,[2,13,28,34,50].includes(i)&&s===0);
+    row.kept=z.stars.length;row.backHp=back.hp;row.hold=!!cue(a,'b307StarHold');
+   }
+   assert(c.hp===friendly,'collapse does not affect ally');
+   if(current&&s!==2&&e===2){
+    assert(z.stars[0]===original&&original.until===savedUntil,'retain newest anchor and expiry');
+    assert(b.hp<before[0]&&back.hp===before[1],'sole charge at oldest anchor');
+    recover(a);a.cool[0]=0;
+    a.qaCastPoint=p;cast(a,0);a.qaCastPoint=null;recover(a);
+    assert(z.stars[0]===original&&z.stars.length===2,'can add new anchor after selective collapse');
+    a.ult=100;a.ultLock=0;cast(a,2);
+    assert(z.jobs.some(p=>p.kind==='b79bStarLink'&&p.from===original),'retained anchor participates in Q');
+    for(let i=0;i<73;i++){
+     tickAt(a,angle(-1.35,-side));snap(a,frames,view,[2,18,29,42,59].includes(i));
+    }
+    assert(frames.some(r=>r.star&&Math.hypot(r.star.x,r.star.y)>3),'free hand follows live Q');
+
+   }else if(current){
+    assert(z.stars.length===0,'ordinary/single collapse consumes all');
+    assert(back.hp<before[1],'newest anchor still detonates when consumed');
+   }
+   cases['astraea-'+s+e]=frames;
+  }
+  for(const kind of ['hit','covered','interrupt','open']){
+   const [a,b,c]=reset('tessen',[0,2]),frames=[],z=b75bState(a);
+   const back=add(b.team,a.x-side*76);place(c,a.x+side*65);
+   a.mobCD=5;z.open=kind==='open';
+   if(kind==='covered')walls=[{x:a.x+side*36-4,y:662,w:8,h:90,hp:300,team:b.team,id:79}];
+   cast(a,1);
+   assert(a.auxArmorT>0!==z.open,'folded guard');
+   if(current&&kind!=='open')assert(b.hp===2000,'folded commitment has a readable windup');
+   for(let i=0;i<47;i++){
+    if(i===10&&kind==='interrupt')a.knock=.23;
+    tickAt(a,angle(0,-side));
+    const row=snap(a,frames,kind==='covered'?b:a,[2,11,19,25,39].includes(i));row.mob=a.mobCD;
+   }
+   if(current){
+    assert(back.hp===2000,'rear target outside committed E');
+    assert((b.hp<2000)===(kind==='hit'||kind==='open'),'Tessen real contact '+kind);
+    assert((a.mobCD<3)===(kind==='hit'),'only folded valid contact refunds retreat');
+   }
+   cases['tessen-'+kind]=frames;
+  }
+  {
+   const [a,b]=reset('intercept'),frames=[];
+   place(b,a.x+side*440);a.ammo=1;
+   const pitch=angle(-1.42),shotsBefore=b111Ammo(a),after=[];
+   reload(a);assert(a.reload>0,'reload starts');
+   let spent=0,last=a.ammo;
+   for(let i=0;i<340;i++){
+    tickAt(a,pitch,side,true);
+    if(!a.reload&&a.ammo<last)spent+=last-a.ammo;
+    if(!a.reload)after.push(frames.length);
+    snap(a,frames,a,[0,18,70,120,165,205,250,308].includes(i));
+    last=a.ammo;
+   }
+   assert(after.length>10&&spent>=2&&shotsBefore>2,'reload returns to repeated firing in motion');
+   cases['intercept-reload']=frames;
+  }
+  {
+   const [a,b,c]=reset('bloom'),frames=[];
+   place(b,a.x+side*500);place(c,a.x+side*68);c.dummy=false;c.hp=maxHP(c)*.5;
+   for(let i=0;i<105;i++){
+    if(i===35){a.qaCastPoint={x:c.x,y:c.y-28};cast(a,1);a.qaCastPoint=null;}
+    tickAt(a,angle(),-side);
+    snap(a,frames,a,[1,30,35,46,65,82,100].includes(i));
+   }
+   assert(a.vx*side<0&&frames.some(r=>r.retreat>.5&&r.castTime>0),'Bloom casts while retreating');
+   cases['bloom-mobile']=frames;
+  }
+  return cases;
+ }finally{b170BeginArms=begin;}
+}"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--width', type=int)
+    parser.add_argument('--side', type=int, choices=(-1, 1))
+    parser.add_argument('--baseline', action='store_true')
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as playwright, playwright.chromium.launch(executable_path='/usr/bin/chromium') as browser:
+        for viewport in VIEWPORTS:
+            if args.width and args.width != viewport[0]:
+                continue
+            for side in (args.side,) if args.side else (1, -1):
+                cases = capture(browser, args.root, viewport, side, not args.baseline, probe=PROBE)
+                key = f'{viewport[0]}-{side:+d}'
+                for name, frames in cases.items():
+                    images = [row.pop('image') for row in frames if 'image' in row]
+                    if images:
+                        sheet(args.out / f'{key}-{name}.png', images)
+                (args.out / f'{key}.json').write_text(json.dumps(cases), encoding='utf-8')
+                print(key, len(cases), sum(map(len, cases.values())), 'painted frames', flush=True)
+
+
+if __name__ == '__main__':
+    main()
