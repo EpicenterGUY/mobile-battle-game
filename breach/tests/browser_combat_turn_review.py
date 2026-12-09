@@ -58,13 +58,14 @@ PROBE = """({prepare,id,side,scenario,metricsOnly})=>{
   images.push({frame,data:c.toDataURL('image/png').split(',')[1]});
  };
  try{
-  for(let frame=0;frame<60;frame++){
-   const direction=frame<12?side:-side;
+  const stopRestart=scenario==='stop-restart';
+  for(let frame=0;frame<(stopRestart?120:60);frame++){
+   const direction=stopRestart?side:frame<12?side:-side;
    for(let k=0;k<4;k++){
     keys.clear();edges.clear();fireQueued=false;firing=false;
-    const moving=!['mouse-turn','mouse-arc','mouse-lower-arc'].includes(scenario)&&(scenario!=='turn-shot'||frame<13);
+    const moving=stopRestart?(frame<30||frame>=85):!['mouse-turn','mouse-arc','mouse-lower-arc'].includes(scenario)&&(scenario!=='turn-shot'||frame<13);
     if(moving)keys.add(direction===1?'d':'a');
-    mouse.active=['mouse-turn','mouse-arc','mouse-lower-arc','retreat'].includes(scenario);
+    mouse.active=stopRestart||['mouse-turn','mouse-arc','mouse-lower-arc','retreat'].includes(scenario);
     if(mouse.active){
      const heading=scenario==='retreat'?side:direction;
      const isArc=scenario==='mouse-arc'||scenario==='mouse-lower-arc';
@@ -82,7 +83,7 @@ PROBE = """({prepare,id,side,scenario,metricsOnly})=>{
    rows.push({frame,x:a.x,y:a.y,vx:a.vx,angle:a.angle,face:a.face,
     turn:B437R_TURNS.get(a)?.angle??a.angle,ammo:a.ammo,hp:b.hp,
     phase:{attack:a.attack,flash:a.flash,reload:a.reload},pose,arms:arms.slice(),grips:qa.poses.slice(),stages:stages.slice()});
-   if(!metricsOnly&&(frame>=9&&frame<=(scenario.endsWith('arc')?38:23)||frame===0||frame===59))capture(frame);
+   if(!metricsOnly&&(stopRestart?(frame%5===0||[29,30,31,84,85,86,119].includes(frame)):(frame>=9&&frame<=(scenario.endsWith('arc')?38:23)||frame===0||frame===59)))capture(frame);
   }
  }finally{
   b170BeginArms=original;b162PaintArm=paintArm;b437rMix=mixRig;b141RenderRig=renderRig;b184AegisRig=shieldRig;clearInput();paused=savedPaused;running=savedRunning;
@@ -149,13 +150,22 @@ def joint_screen(rows, is_arc):
 def review(trace, observe_horizontal=False, assert_seam=False):
     rows = trace["rows"]
     side, scenario = trace["side"], trace["scenario"]
-    assert len(rows) == 60 and [r["frame"] for r in rows] == list(range(60))
+    expected_frames = 120 if scenario == 'stop-restart' else 60
+    assert len(rows) == expected_frames and [r["frame"] for r in rows] == list(range(expected_frames))
     for r in rows:
         p = r["pose"]
         assert p is not None, (trace["id"], scenario, r["frame"], "missing render rig")
         values = [r[k] for k in ("x","y","vx","angle","turn","ammo","hp")]
         values += [p["angle"], p["axis"], *p["origin"], *p["tip"], *p["rear"], *p["front"]]
         assert all(math.isfinite(v) for v in values), (scenario, r["frame"], "nonfinite geometry")
+    if scenario == 'stop-restart':
+        speed = [r['vx']*side for r in rows]
+        assert max(speed[:30]) > 30, 'initial acceleration not observed'
+        stopped = [i for i in range(30,85) if abs(speed[i]) <= 1]
+        assert len(stopped) >= 5 and all(abs(v)<=1 for v in speed[80:85]), 'complete stop not observed'
+        assert max(speed[85:]) > 30, 'restart not observed'
+        assert all(r['face']==side for r in rows), 'unexpected aim reversal'
+        return {'stop_frame':stopped[0], 'restart_frame':next(i for i in range(85,120) if speed[i]>1), 'peak_speed_px_s':max(speed), 'peak_stop_displacement_px':abs(rows[84]['x']-rows[29]['x']), 'joint_screen':joint_screen(rows,False), 'visual_approval':'not assigned'}
     pre, change = rows[11], rows[12]
     assert pre["face"] == side, (scenario, "initial facing")
     if scenario in ("keyboard-turn","turn-shot"):
@@ -207,7 +217,7 @@ def main():
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--hero",action="append")
-    p.add_argument("--scenario",action="append",choices=("keyboard-turn","retreat","mouse-turn","turn-shot","mouse-arc","mouse-lower-arc"))
+    p.add_argument("--scenario",action="append",choices=("keyboard-turn","retreat","mouse-turn","turn-shot","mouse-arc","mouse-lower-arc","stop-restart"))
     p.add_argument("--gun-screen",action="store_true",help="All actual equipment=gun IDs; numerical mouse screen only")
     p.add_argument("--observe-horizontal",action="store_true",help="Record historical horizontal failures rather than asserting candidate threshold")
     p.add_argument("--assert-seam",action="store_true",help="Require representative vertical barrel hemisphere; candidate only")
@@ -250,7 +260,7 @@ def main():
                             (folder/f"{im['frame']:03d}.png").write_bytes(b64decode(im["data"]))
                         (folder/"trace.json").write_text(json.dumps(trace,allow_nan=False),encoding="utf-8")
                         result=review(trace,observe_horizontal=args.observe_horizontal or args.gun_screen,assert_seam=args.assert_seam)
-                        summary.append(dict(hero=hero,scenario=scenario,side=side,frames=60,images=len(images),**result))
+                        summary.append(dict(hero=hero,scenario=scenario,side=side,frames=len(trace['rows']),images=len(images),**result))
     report={"build":build,"heroes":list(heroes),"cases":summary,"gun_screen":args.gun_screen,"limits":"Actual practice tick/render, PC base form. Gun screen is numeric only and observes horizontal failures; visual angle and clearance are measurements, not aesthetic approval."}
     (args.out/"combat-turn-report.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
     print(json.dumps(report))
