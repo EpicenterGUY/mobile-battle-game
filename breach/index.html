@@ -6612,10 +6612,43 @@ function b1833Joint(ax,ay,h,yaw,support=false){
  const along=d*.49,maxBend=Math.sqrt(Math.max(0,12.5*12.5-Math.max(along,d-along)**2)),height=Math.min(maxBend,d*(support?.31:.38)+1.4,7.2),bend=height*t*(1.5-.5*t*t);
  return {x:ax+ux*along+nx*bend,y:ay+uy*along+ny*bend};
 }
+// B306 motion candidate: limit abrupt projected elbow branch flips on audited heroes.
+const B306_ELBOW_REVIEW_IDS=new Set(['banneret','quiver','monolith','shigure','inertia','graven']);
+const B306_ELBOW_TRACK=new WeakMap();
+function b306ReviewElbow(a,ax,ay,h,j,w){
+ if(!a||!B306_ELBOW_REVIEW_IDS.has(HERO[a.hero]?.id)||B170_FRAME.get(a)?.preview)return j;
+ const form=b172Form(a,true),key=w>=4?'main':'support';
+ let s=B306_ELBOW_TRACK.get(a);
+ if(!s||s.life!==a.lifeStart||s.hero!==a.hero||s.form!==form||elapsed<s.at||elapsed-s.at>.12){
+  s={life:a.lifeStart,hero:a.hero,form,at:elapsed,arms:{}};B306_ELBOW_TRACK.set(a,s);
+ }
+ const old=s.arms[key],dx=h.x-ax,dy=h.y-ay,d=Math.hypot(dx,dy);
+ let result=j;
+ if(old&&d>.001&&!b652Mounted(a)&&!b653Frame(a)){
+  const ux=dx/d,uy=dy/d,nx=-uy,ny=ux;
+  const along=(j.x-ax)*ux+(j.y-ay)*uy,target=(j.x-ax)*nx+(j.y-ay)*ny;
+  const previous=old.x*nx+old.y*ny,handStep=Math.hypot(dx-old.dx,dy-old.dy);
+  const dt=clamp(elapsed-old.at,0,.05);
+  // Only attenuate an opposite-side bend or an already active crossing.
+  // Keep the target's axial position and both hand/shoulder anchors unchanged.
+  const crossing=old.crossing||previous*target<0&&Math.abs(previous-target)>6;
+  if(crossing){
+   const cap=Math.abs(target),start=clamp(previous,-cap,cap);
+   const budget=240*dt+handStep;
+   const bend=start+clamp(target-start,-budget,budget);
+   result={x:ax+ux*along+nx*bend,y:ay+uy*along+ny*bend};
+   s.arms[key]={x:result.x-ax,y:result.y-ay,dx,dy,at:elapsed,crossing:Math.abs(target-bend)>.01};
+   s.at=elapsed;return result;
+  }
+ }
+ s.at=elapsed;s.arms[key]={x:result.x-ax,y:result.y-ay,dx,dy,at:elapsed,crossing:false};
+ return result;
+}
 function b162PaintArm(a,ax,ay,hand,preferred,c,w,b212Authored=false){
  const seraph=(a?.hero===0||a?.hero===39)&&a.reload<=0&&a.knock<=0&&a.dash<=0&&a.castTime<=0||a?.hero===2||a?.hero===3||a?.hero===4||a?.hero===5||a?.hero===10||a?.hero===14||b197MirageQuiet(a)&&w>=4||b217SingleGun(a)&&w>=4&&a.knock<=0&&a.dash<=0,mirage=(a?.hero===9||a?.hero===11)&&w<4&&a.reload<=0&&a.knock<=0,frame=seraph||mirage?B170_FRAME.get(a):null,j=b212Authored==='b231'?preferred:b212Authored?b162Joint(ax,ay,hand,preferred):seraph?b1833Joint(ax,ay,hand,frame?.yaw??a.face,w<4):mirage?b193MirageElbow(ax,ay,hand,frame?.yaw??a.face):b170Elbow(a,ax,ay,hand,preferred,w);
- if(a){const frames=B169_WRISTS.get(a);if(frames)frames.push({x:hand.x,y:hand.y,ex:j.x,ey:j.y,support:w<4});}
- ctx.save();try{ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(j.x,j.y);ctx.lineTo(hand.x,hand.y);ctx.strokeStyle='#0b141e';ctx.lineWidth=b66FxWidth(w+2.6);ctx.stroke();ctx.strokeStyle=b124iWeaponEdge(c,false,w);ctx.lineWidth=b66FxWidth(w);ctx.stroke();}finally{ctx.restore();}drawWardrobeArm(a,ax,ay,j,hand.x,hand.y,w);
+ const finalJoint=b212Authored?j:b306ReviewElbow(a,ax,ay,hand,j,w);
+ if(a){const frames=B169_WRISTS.get(a);if(frames)frames.push({x:hand.x,y:hand.y,ex:finalJoint.x,ey:finalJoint.y,support:w<4});}
+ ctx.save();try{ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(finalJoint.x,finalJoint.y);ctx.lineTo(hand.x,hand.y);ctx.strokeStyle='#0b141e';ctx.lineWidth=b66FxWidth(w+2.6);ctx.stroke();ctx.strokeStyle=b124iWeaponEdge(c,false,w);ctx.lineWidth=b66FxWidth(w);ctx.stroke();}finally{ctx.restore();}drawWardrobeArm(a,ax,ay,finalJoint,hand.x,hand.y,w);
 }
 // B164: presentation-only free-arm tracks. Anchored grips and dual weapons are untouched.
 const B164_FREE_TRACKS=Object.freeze({
