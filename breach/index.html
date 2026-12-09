@@ -2495,7 +2495,7 @@ function b44Bot(a,b,d){if(a.hero>=38)return b46Bot(a,b,d);
 }
 function b44Armory(a,p,c){if(a.hero>=38)return b46Armory(a,p,c);const [main,d,l]=IDENTITIES[a.hero],t=p.def.tip,edge='#18232e',metal='#9faeb6',q=p.b437c?.e||p.b437d?.e||0;
  const P=(v,col=d,st=edge,w=1)=>poly(v,col,st,w),L=(x,y,X,Y,col=l,w=1.1)=>line(x,y,X,Y,col,w),C=(x,y,r,col=d)=>circle(x,y,r,col,edge,.8);
- if(a.hero===34){P([[-4,-4],[6,-5],[13,-2],[12,4],[0,7],[-4,4]],'#715342');P([[6,-5],[18,-6],[27,-4],[t,-3],[t,3],[25,3],[17,5],[6,4]],d,c,1.2);P([[11,3],[14,4],[12,10],[8,10]],d);L(19,-1,t-2,-1,metal,1.8);L(19,4,36,4,c,1.4);b306CaliberLever(a,metal,c);P([[t-4,-4],[t,-4],[t,4],[t-4,4]],'#27353d',c);C(18,-2,2.4,l);P([[18,-5],[23,-5],[24,-2],[20,-2]],'#724e39',c,.8);for(let i=0;i<3;i++)L(19+i*1.4,-4,19+i*1.4,-2.6,i<tenthCharge(a)?l:metal,.65);L(t-7,-2,t-4,-2,metal,.8);}
+ if(a.hero===34){P([[-4,-4],[6,-5],[13,-2],[12,4],[0,7],[-4,4]],'#715342');P([[6,-5],[18,-6],[27,-4],[t,-3],[t,3],[25,3],[17,5],[6,4]],d,c,1.2);P([[11,3],[14,4],[12,10],[8,10]],d);L(19,-1,t-2,-1,metal,1.8);L(19,4,36,4,c,1.4);b306CaliberLever(a,p,metal,c);P([[t-4,-4],[t,-4],[t,4],[t-4,4]],'#27353d',c);C(18,-2,2.4,l);P([[18,-5],[23,-5],[24,-2],[20,-2]],'#724e39',c,.8);for(let i=0;i<3;i++)L(19+i*1.4,-4,19+i*1.4,-2.6,i<tenthCharge(a)?l:metal,.65);L(t-7,-2,t-4,-2,metal,.8);}
  else if(a.hero===35){P([[-3,-4],[8,-6],[25,-7],[30,-4],[30,4],[25,7],[8,6],[-3,4]],d,c,1.3);P([[8,0],[12,0],[12,10],[7,10]],'#414d56');P([[17,-8],[29,-8],[29,8],[17,8]],'#4e5356',metal);L(20,-4,30,-4,l,2);L(20,4,30,4,l,2);P([[28,-7],[34,-9],[t,-5],[t,5],[34,9],[28,7]],metal,c,1.4);L(30+q*2,0,t,0,'#f4dfc5',2.3);C(15,0,2.7,c);for(const d of [-1,1]){P([[t-10,d*8],[t-6,d*10],[t,d*7],[t,d*4]],'#555559',metal,.85);L(20,d*5,t-10,d*5,tenthCharge(a)>=3?l:c,1.5);}}
  else if(a.hero===36){P([[2,-4],[11,-5],[19,-4],[24,-2],[24,2],[19,5],[2,4]],d,c,1.2);P([[8,2],[12,2],[11,9],[7,9]],'#37494e');for(const y of [-5,5]){P([[13,y-2],[22,y-2],[22,y+2],[13,y+2]],'#afdbce',c,.8);L(16,y,21,y,l,1.3);}P([[24,-3],[t,-1],[t,1],[24,3]],metal,c);L(15,0,26,0,l,1.6);C(10,-1,2.2,'#e4ffec');P([[15,-5],[22,-5],[24,-3],[17,-3]],'#336355',l,.8);for(let i=0;i<3;i++)L(17+i*1.5,-4.8,17+i*1.5,-3.1,i<tenthCharge(a)?l:c,.8);}
  else{P([[-2,-5],[8,-6],[17,-8],[28,-6],[t-4,-5],[t-4,5],[27,6],[15,8],[8,5],[-2,5]],d,c,1.4);P([[8,3],[13,3],[12,10],[7,10]],'#33485a');for(const y of [-5,5]){P([[17,y-2],[29,y-2],[29,y+2],[17,y+2]],'#547a9e',l,.9);L(19,y,27,y,c,1.6);}P([[t-7,-6],[t,-5],[t,5],[t-7,6]],'#263c52',c,1.2);L(t-2,-3,t-2,3,l,1.3);C(17,0,3.2,l);}
@@ -6173,6 +6173,7 @@ function b473ReloadState(a,p){
  let out=b473ReloadWindow(q,.15,.36,.60,.79),lock=b473ReloadWindow(q,.70,.80,.85,.96),off=0;
  if(kind==='pump'||kind==='bolt'){out=b473ReloadWindow(q,.23,.43,.49,.72);lock=b473ReloadWindow(q,.67,.76,.83,.95);}
  if(kind==='dual'){out=b473ReloadWindow(q,.08,.21,.30,.47);off=b473ReloadWindow(q,.48,.62,.72,.88);}
+ if(a.hero===34){out=b473ReloadWindow(q,.18,.32,.48,.62);lock=b473ReloadWindow(q,.58,.70,.78,.90);}
  if(a.hero===68){out=b473ReloadWindow(q,.12,.31,.53,.76);lock=b473ReloadWindow(q,.73,.83,.89,.97);}
  if(a.hero===47){out=b473ReloadWindow(q,.12,.32,.56,.83);lock=b473ReloadWindow(q,.72,.84,.88,.98);}
  if(a.hero===51){out=b473ReloadWindow(q,.08,.25,.46,.70);lock=b473ReloadWindow(q,.70,.83,.88,.98);}
@@ -6191,7 +6192,10 @@ function b473ReloadRig(a,p){
   if(kind==='pump')lx-=travel*out;
   else if(kind==='bolt')lx+=travel*out;
   else if(kind==='clock'||kind==='revolver')ly+=travel*out;
-  else if(kind==='lever'){lx+=out*3;ly+=out*travel;}
+  else if(kind==='lever'){
+   // Loading gate first, then the same lever ring drawn by b306CaliberLever.
+   const swing=1.15*lock;lx=lerp(18,12-6*Math.sin(swing),lock);ly=lerp(3+5*(1-out),6+6*Math.cos(swing),lock);
+  }
   else if(kind==='bullpup'){ly+=travel*out;lx-=2*out;}
   else ly+=travel*out;
   if(kind==='mag'||kind==='bullpup'||kind==='cell'){lx=lerp(lx,x+4,lock);ly=lerp(ly,0,lock);}
@@ -6206,7 +6210,10 @@ function b473ReloadArt(a,p,c,side=false){
  const {kind,out,off,lock,reach}=r,[,d,l]=IDENTITIES[a.hero];
  const P=(v,f=d)=>poly(v,f,'#16232c',.8),L=(x,y,X,Y,col=l,w=1.2)=>line(x,y,X,Y,col,w);
  if(side){if(kind==='dual'&&off>.01){L(-2,7+off*5,2,7+off*5,c,1.5);L(5,-5,11,-5,l,.8);}return;}
- if(kind==='lever'){const q=out*5;P([[8,5],[15,5],[16,9+q],[10,11+q],[7,8]],'#414d56');L(10,7+q,14,8+q);}
+ if(kind==='lever'){
+  // One lever, one loading gate: no duplicate static loop over the moving ring.
+  if(out>.01){P([[16,0],[22,0],[22,4],[16,4]],'#25323a');const y=3+5*(1-out);P([[16.5,y-1],[21,y-1],[22,y],[21,y+1],[16.5,y+1]],'#bd9658');L(17,y-1,17,y+1,'#f4d79a',1);}
+ }
  else if(kind==='cell'||kind==='bullpup'){const x=r.x,y=r.y+out*r.travel;P([[x-3,y],[x+4,y],[x+3,y+6],[x-3,y+5]],kind==='cell'?'#537a9e':'#34454e');L(x-1,y+1,x-1,y+4,c,1.4);if(out>.12)L(x-3,r.y-1,x+3,r.y-1,l,.8);}
  else if(kind==='core'){arcLine(26,0,6,-1.3,-1.3+reach*2.6,l,1.5);}
  else if(kind==='clock'){arcLine(18,3*out,3.1,-Math.PI/2,-Math.PI/2+r.q*TAU,l,1.3);}
@@ -13344,9 +13351,9 @@ function b306LockChamber(a){
  b73Cue(a,'b255Lock',a.x,a.y-48,27,0,.52);
  if(a===me){tone(1630,680,.035,.17,'triangle');tone(480,940,.047,.15,'square',.065);}
 }
-function b306CaliberLever(a,metal,brass){
+function b306CaliberLever(a,p,metal,brass){
  const lock=b306Chamber(a),age=lock?elapsed-lock.at:Infinity;
- const swing=age<.30&&!reduceMotion?Math.sin(Math.PI*age/.30)*1.05:0;
+ const swing=p.b473Reload?.kind==='lever'?1.15*p.b473Reload.lock:age<.30&&!reduceMotion?Math.sin(Math.PI*age/.30)*1.05:0;
  ctx.save();ctx.translate(12,6);ctx.rotate(swing);
  arcLine(0,1,6,-.18,Math.PI*1.08,metal,2.4);
  if(lock)line(-4,4,4,4,brass,2.5);
