@@ -1,0 +1,77 @@
+"""Focused stop captures with physical gait slots and rendered sole height."""
+import browser_stop_review as review
+import json
+import math
+import sys
+from pathlib import Path
+
+def replace_once(s,old,new):
+    if s.count(old)!=1:
+        raise RuntimeError("capture hook changed: "+old)
+    return s.replace(old,new)
+
+run=review.RUN
+run=replace_once(run,"const originalArm=b162PaintArm,originalBoot=drawWardrobeBoot;",
+"""const originalArm=b162PaintArm,originalBoot=drawWardrobeBoot,originalLeg=b66d1gLegPose;
+ const tracks=new WeakMap();
+ b66d1gLegPose=function(actor,rig,offset,...rest){
+   const pose=originalLeg.apply(this,arguments);
+   if(actor===a&&pose?.p){
+     const rifle=rig.b293RifleLower,prism=rig.b291Prism;
+     const slot=rifle&&rifle.face<0?1-offset:offset;
+     tracks.set(pose.p,{slot,mode:rifle?'rifle':prism?'prism':'render-slot',
+       lowerFacing:rifle?.face??prism?.facing??actor.face,
+       hip:[pose.ax,pose.hip],soleY:pose.p.boot?.soleY??null});
+   }
+   return pose;
+ };""")
+# The wrapper closes over a, which is initialized before any explicit draw.
+run=replace_once(run,"boots.push({far,foot:[p.x,p.y],knee:[j.x,j.y]})",
+                 "boots.push({far,foot:[p.x,p.y],knee:[j.x,j.y],track:tracks.get(p)??null})")
+run=replace_once(run,"drawWardrobeBoot=originalBoot;Math.random=oldRandom;",
+                 "drawWardrobeBoot=originalBoot;b66d1gLegPose=originalLeg;Math.random=oldRandom;")
+review.RUN=run
+
+def rank(case):
+    rows=case["rows"]
+    assert all(len(r["boots"])==2 and all(b["track"] is not None for b in r["boots"]) for r in rows), case["id"]
+    result=[]
+    def by(row,physical):
+        out={b["track"]["slot"] if physical else b["far"]:b for b in row["boots"]}
+        assert len(out)==2
+        return out
+    for a,b in zip(rows,rows[1:]):
+        n=b["n"]
+        if not 24<=n<84 or not a["ground"] or not b["ground"]:
+            continue
+        for physical in (False,True):
+            aa,bb=by(a,physical),by(b,physical)
+            for role,x in aa.items():
+                y=bb[role]
+                p,q=x["track"],y["track"]
+                if p["soleY"] is None or q["soleY"] is None:continue
+                dx=y["foot"][0]+b["x"]-x["foot"][0]-a["x"]
+                knee=math.dist(x["knee"],y["knee"])
+                foot=math.dist(x["foot"],y["foot"])
+                result.append(dict(n=n,physical=physical,role=role,dx=dx,
+                    knee_excess=max(0,knee-foot),sole_contact=abs(p["soleY"])<=.05 and abs(q["soleY"])<=.05,
+                    from_slot=p["slot"],to_slot=q["slot"],facing=[p["lowerFacing"],q["lowerFacing"]],
+                    vx=b["vx"]))
+    out={}
+    for phase,lo,hi in (("decel",24,40),("stop",40,60),("restart",60,84)):
+        for physical in (False,True):
+            seq=[r for r in result if lo<=r["n"]<hi and r["physical"]==physical]
+            out[f"{phase}_{physical}"]=dict(
+                max_step=sorted(seq,key=lambda r:abs(r["dx"]),reverse=True)[:3],
+                contact_step=sorted((r for r in seq if r["sole_contact"]),key=lambda r:abs(r["dx"]),reverse=True)[:3],
+                knee=sorted(seq,key=lambda r:r["knee_excess"],reverse=True)[:3])
+    return dict(id=case["id"],side=case["side"],reduced=case["reduced"],results=out)
+
+if __name__=="__main__":
+    review.main()
+    path=Path(sys.argv[sys.argv.index("--out")+1])
+    cases=json.loads((path/"report.json").read_text())["cases"]
+    results=[rank(c) for c in cases]
+    (path/"track-ranking.json").write_text(json.dumps(results,indent=2,allow_nan=False))
+    for r in results:
+        print("TRACK",json.dumps(r,separators=(",",":")),flush=True)
