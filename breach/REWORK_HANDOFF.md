@@ -29,6 +29,8 @@
 
 - `7a5152d` 집중 CI [48220170217](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48220170217) 성공. 동일 slot 최대 무릎 초과 변위: 녹스 감속 9.727→0.583, 정지 0.296→0.490(회귀), 재출발 7.281→2.374px. 나머지 3인 동일. 재출발 접지면 추정 최대 녹스 14.946, 이지스 18.687px 미해결. 녹스 재출발 팔꿈치 초과 8.708px 별도 검토. 전체 CI 48220170298 대표/팔꿈치 성공, 70인 진행 중; 분절 CI 48220193022 진행 중. 캡처 16244074686 생성, 육안 미검수. 정지 회귀 및 분절 길이 검증 전 main 통합 금지.
 
+- 분절 계측 CI [48220193022](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48220193022) 성공. 동일 slot의 녹스 인접 프레임 분절 길이 최대 변화: 감속 0.107, 정지 0.335, 재출발 1.383px. 이는 길이 보존 승인 아님. `f1a142b`는 quiet ground ready 구간에서만 좌표 보간 대신 고정 길이 full IK를 사용하는 실험으로 발/골반 앵커와 스킬 분기를 유지한다. 깊은 정지 무릎 굽힘 및 방향 반전 분기 급변 가능; 새 CI에서 길이/정지/재출발 수치 비교 및 캡처 육안 확인 필수. 정지 자세 품질 저하 시 후보 폐기 또는 앵커 조정 별도 설계. main 통합 금지.
+
 ## B306 캘리버 심층 리워크와 40–42번 정규 2차
 
 - 기준 공개 B305 `fa871cf`. 사용자 실플레이에서 드러난 캘리버의 공격 선택과 연출 부족을 특별 리워크로 다뤘다. [전투 재현과 비교 프레임](./tests/browser_b306.py) · [정규·케른 재현](./tests/browser_b306_followup.py) · [출시·Pages 실행](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Amain)
