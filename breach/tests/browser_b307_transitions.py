@@ -29,21 +29,26 @@ PROBE = """({prepare,side,low,current})=>{
  const spot=document.createElement('canvas');spot.width=300;spot.height=224;
  const tile=spot.getContext('2d');
  const original=b170BeginArms;
- let posed,beastInk=null;
- const drawBeast=b133DrawBeast,drawLine=line;
+ let posed,beastInk=null,bodyInk=null;
+ const drawBeast=b133DrawBeast,drawLine=line,drawBody=drawWardrobeTorso;
+ const silhouette=()=>{const m=ctx.getTransform();return {alpha:ctx.globalAlpha,x:m.e,y:m.f,scale:m.d};};
+ drawWardrobeTorso=function(a){
+  if(a===me&&a.hero===64)bodyInk=silhouette();
+  return drawBody.apply(this,arguments);
+ };
  b133DrawBeast=function(a,rig,ink){
   if(a!==me||a.hero!==64)return drawBeast.apply(this,arguments);
-  const alpha=ctx.globalAlpha,detail=[];
+  const draw=silhouette(),detail=[];
   line=function(x1,y1,x2,y2,col,w){
    if(col==='#fff2df'&&w===.95)detail.push(ctx.globalAlpha);
    return drawLine.apply(this,arguments);
   };
   try{return drawBeast.apply(this,arguments);}
-  finally{line=drawLine;beastInk={alpha,detail};}
+  finally{line=drawLine;beastInk={...draw,detail};}
  };
  b170BeginArms=function(a,p,preview){if(a===me)posed=p;return original.apply(this,arguments);};
  const read=(frames,save)=>{
-  posed=null;beastInk=null;qa.poses.length=0;
+  posed=null;beastInk=bodyInk=null;qa.poses.length=0;
   const a=me;camX=a.x-vw/scale*.5;camY=a.y-vh/scale*.61;shake=0;render(1,0);
   const p=posed,arms=armPresentation(a,p),points=[arms.rear,arms.front,p.point(p.def.tip)];
   ok(points.every(h=>Number.isFinite(h.x)&&Number.isFinite(h.y)),'finite grip and tip');
@@ -64,7 +69,12 @@ PROBE = """({prepare,side,low,current})=>{
   if(a.hero===64&&current){
    row.returnMix=b307PopoReturnMix(row.returning);
    row.beastInk=beastInk;
+   row.bodyInk=bodyInk;
    if(row.returning>0&&beastInk){
+    if(bodyInk){
+     ok(Math.hypot(beastInk.x-bodyInk.x,beastInk.y-bodyInk.y)<1e-8,'familiar and body have the same rendered foot origin');
+     ok(Math.abs(beastInk.alpha+bodyInk.alpha-1)<1e-8,'rendered silhouettes share one opacity handoff');
+    }
     ok(beastInk.detail.every(alpha=>Math.abs(alpha-beastInk.alpha*.8)<1e-8),'familiar fur detail inherits return opacity');
    }
   }
@@ -203,7 +213,7 @@ PROBE = """({prepare,side,low,current})=>{
   place(a,a.x,678);place(b,b.x,681);read(frames,true);
   const health=b.hp;
   if(kind==='popo-manual')use(a,2);else z.until=elapsed+STEP*.5;
-  samples(frames,65,5);
+  samples(frames,65,2);
   ok(!b133Beast(a)&&((b.hp<health)===(kind==='popo-manual')),'return damage only on manual finish');
   if(current){
    ok(frames.some(r=>r.returning>.5)&&frames.at(-1).returning===0,'return blend completes');
@@ -211,7 +221,13 @@ PROBE = """({prepare,side,low,current})=>{
    const start=b307PopoReturnMix(1),end=b307PopoReturnMix(0);
    ok(start.beast===1&&start.body===0&&start.scale===1&&end.beast===0&&end.body===1,'return endpoints');
    let prior=start;
-   for(let i=1;i<=100;i++){const m=b307PopoReturnMix(1-i/100);ok(m.beast<=prior.beast+1e-8&&m.body>=prior.body-1e-8&&m.scale<=prior.scale+1e-8,'monotonic silhouette handoff');ok(Math.min(m.beast,m.body)<.2,'no double-body opaque overlap');prior=m;}
+   for(let i=1;i<=100;i++){
+    const m=b307PopoReturnMix(1-i/100);
+    ok(m.beast<=prior.beast+1e-8&&m.body>=prior.body-1e-8&&m.scale<=prior.scale+1e-8,'monotonic silhouette handoff');
+    ok(Math.max(m.beast,m.body)>=.5,'return keeps a readable actor silhouette');
+    if(Math.min(m.beast,m.body)>.18)ok(m.scale<.68,'familiar contracts before visible silhouette overlap');
+    prior=m;
+   }
   }
   table[kind]=frames;
  }

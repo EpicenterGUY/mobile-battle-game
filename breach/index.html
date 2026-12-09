@@ -13002,10 +13002,11 @@ function b307PopoReturnWeight(a){
  if(!z||elapsed<z.at||elapsed>=z.at+z.dur||b133Beast(a))return 0;
  return 1-bladeEase((elapsed-z.at)/z.dur);
 }
-// Separate silhouette handoff: keep the feet anchored and avoid two full-size ghost bodies.
+// The familiar gathers at the feet before the body takes over the silhouette.
 function b307PopoReturnMix(weight){
  const phase=1-clamp(weight,0,1);
- return {beast:1-bladeEase(clamp(phase/.65,0,1)),body:bladeEase(clamp((phase-.35)/.65,0,1)),scale:lerp(1,.48,bladeEase(clamp(phase/.72,0,1)))};
+ const body=bladeEase(clamp((phase-.43)/.23,0,1));
+ return {beast:1-body,body,scale:lerp(1,.48,bladeEase(clamp(phase/.61,0,1)))};
 }
 function b143BeastArt(a){return b133Beast(a)||a.hero===64&&a.castTime>0&&a.castKind===2&&a.b137BeastAction?.kind==='finish'&&elapsed-a.b137BeastAction.at>=0&&elapsed-a.b137BeastAction.at<a.b137BeastAction.duration;}
 function b133QInput(a){return b133Beast(a)||(ultReady(a)&&(a.hero!==64||b132State(a).n>0));}
