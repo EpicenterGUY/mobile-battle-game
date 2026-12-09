@@ -89,6 +89,7 @@ jobs:
                   assert row['after']['vertical_axis_error_deg'] < 5, row
               else:
                   assert row['after']['vertical_stages'], row
+                  assert row['after']['vertical_axis_error_deg'] < 5, row
           print(json.dumps([{'hero':r['hero'],'scenario':r['scenario'],'side':r['side'],'old_vertical':r['before']['vertical_axis_error_deg'],'new_vertical':r['after']['vertical_axis_error_deg'],'stages':r['after']['vertical_stages'],'joints':r['after']['joint_screen']} for r in rows]))
           print(json.dumps({'cases':len(rows),'frames_per_build':480,'visual_approval':'not assigned'}))
           PY
