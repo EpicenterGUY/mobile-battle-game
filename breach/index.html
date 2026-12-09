@@ -6041,7 +6041,9 @@ function b169CombatSole(a,rig,i,p){
   if(rig.b293RifleLower)return b293RifleLeg(a,rig,offset);
   if(!bike&&rig.b1835Lower){
    const b=rig.b1835Lower,standing=b.idle&&a.ground;
-   return b291PelvisLeg(a,rig.body,b200Sole(a,b,offset),offset,b.b200Plant?.w>.5?.9:.65,standing?0:1);
+   // B306 Aegis candidate: fade knee flex with locomotion instead of a binary idle switch.
+   const flex=a.hero===3&&a.ground&&!a.crouch?bladeEase(clamp(Math.max(Math.abs(a.vx)/115,(b.stride||0)/.42),0,1)):standing?0:1;
+   return b291PelvisLeg(a,rig.body,b200Sole(a,b,offset),offset,b.b200Plant?.w>.5?.9:.65,flex);
   }
   const va=rig.b437r?.actor||a,{idle,hip,hipX}=rig.body,sole=bike?b652Foot(a,rig,offset):b169CombatSole(va,rig,offset,b124aBasicSole(va,rig,offset,b66d2cSole(va,rig,offset,b66d1Sole(va,rig,offset)))),boot=bootPose(va,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=rig.b66d1?b66d1Knee(ax,hip,p,len,stretch,rig.b66d1.weight):idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);
   return {ax,hip,j,p};
