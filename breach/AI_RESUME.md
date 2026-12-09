@@ -1,5 +1,7 @@
 # BREACH AI 재개 카드 · B307 통합 품질 후보
 
+- **독립 후보(일반 GPT)**: `breach-b307-rivet-followup`, 기준 `79a9a56`. 리벳 고각 갈고리 첫 표적 및 웅크린 몸통 연결 수정 `b56c9b5`, [전후 브라우저/full 회귀 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48433654177) 실행 중(최초 조회). [인수인계](./REWORK_HANDOFF.md#일반-gpt-독립-후보--리벳-고각-갈고리) 확인 후 실제 CI/렌더 결과 검토. 승인 수치와 main 변경 없음. Codex 미커밋 총기 모션과 병합하지 말 것. 다음은 회수/빗나감 시각 구분과 패럴랙스·모로우.
+
 - 공개 B306 `9c10ba0`, 통합 후보 `breach-b307-quality-integration`. [변질과 연속 전투 후속](./REWORK_HANDOFF.md#변질-조합과-연속-전투-후속)에서 실제 동작과 새 교전 분기를 확인한다.
 - [아군 지정·발판 사선·압착](./REWORK_HANDOFF.md#지정-지원발판-우회방벽-압착)은 에스크로·라이멘·바리온 수정과 네 재현 경로를 기록한다.
 - [캐릭터별 승인 대기열](./B307_APPROVAL_QUEUE.md) · [지속 교전](./tests/browser_b307_combat_followup.py) · [극각 렌더](./tests/browser_b307_finish.py) · [레반트 오프라인 검사](./tests/B307_OFFLINE_AUDIT.md)
