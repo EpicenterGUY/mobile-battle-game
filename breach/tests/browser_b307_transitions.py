@@ -44,6 +44,7 @@ PROBE = """({prepare,side,low,current})=>{
   if(a.hero===66&&a.knock<=0){
    const yaw=p.b437r?.yaw??p.flip,shoulders=[{x:p.body.lean+yaw*1.5,y:p.body.sh},{x:arms.ax,y:arms.ay}];
    row.weaponAxis={x:p.ux,y:p.uy};
+   row.motion={angle:a.angle,face:a.face,castAngle:a.castAngle,castKind:a.castKind,castTime:a.castTime,dash:a.dash,bridge:!!p.b437r?.bridge,locked:!!b307VarkCastAim(a)};
    row.weaponTip=points[2];
    row.elbows=shoulders.map((sh,i)=>{const hand=points[i],j=b306LateFold(a,sh.x,sh.y,hand,yaw,i===1);return {joint:j,upper:Math.hypot(j.x-sh.x,j.y-sh.y),lower:Math.hypot(j.x-hand.x,j.y-hand.y)};});
    ok(row.elbows.every(e=>Number.isFinite(e.upper)&&Number.isFinite(e.lower)),'finite Vark elbow lengths');
@@ -118,17 +119,18 @@ PROBE = """({prepare,side,low,current})=>{
    ok(z.form===to,'airborne weapon form '+input+' '+form);
    if(input!=='x'){
     ok(committedFace===side&&Number.isFinite(committedAngle),'cast stores committed direction '+input);
-    if(a.dash>0||a.knock>0||a.reload>0)ok(b307VarkCastAim(a)===null,'interrupt takes priority '+input);
+    if(a.knock>0||a.reload>0||(a.dash>0&&input!=='shift'))ok(b307VarkCastAim(a)===null,'interrupt takes priority '+input);
     else ok(b307VarkCastAim(a)?.face===committedFace,'eligible cast exposes committed face '+input);
    }
-   let lockedSamples=0;
+   let lockedSamples=0,dashSamples=0;
    for(let i=0;i<48;i++){
     clearInput();
     const x=(i%12<6?side:-side)*.08,y=i%24<12?-1:1;
     aim={x,y};tick(STEP);
     const row=read(frames,i%4===0||i===47),v=b172Form(a,true),grip=b307VarkGrip(a);
-    if(input!=='x'&&a.castTime>0&&a.knock<=0&&a.dash<=0&&a.reload<=0){
+    if(input!=='x'&&a.castTime>0&&a.knock<=0&&(a.dash<=0||input==='shift')&&a.reload<=0){
      lockedSamples++;
+     if(a.dash>0)dashSamples++;
      const committed=b307VarkCastAim(a);
      ok(committed&&Math.abs(b437rDelta(committed.angle,committedAngle))<1e-8&&committed.face===committedFace,'committed cast direction survives live aim reversal');
     }
@@ -138,6 +140,7 @@ PROBE = """({prepare,side,low,current})=>{
     ok(row.grip!==null,'two handed grip remains linked');
    }
    if(input!=='x')ok(lockedSamples>0,'follow-through was actually sampled '+input+' '+form);
+   if(input==='shift')ok(dashSamples>0,'own shift dash direction was actually sampled '+form);
    table['vark-air-'+input+'-'+form]=frames;
   }
   // Re-enter from the longest grip even if the currently drawn form came from a Q stage.
