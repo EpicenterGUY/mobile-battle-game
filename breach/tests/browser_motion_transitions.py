@@ -28,7 +28,8 @@ SCAN = """index=>{
  const result=[];
  for(let tick=0;tick<=api.frameCount;tick++){
   const s=api.seek(tick);
-  result.push({tick:s.frame,x:s.x,vx:s.vx,ground:s.ground,facing:s.facing});
+  result.push({tick:s.frame,x:s.x,vx:s.vx,ground:s.ground,facing:s.facing,
+   aimAngle:s.aimAngle,turnAngle:s.turnAngle,framing:s.framing});
  }
  return result;
 }"""
@@ -89,10 +90,28 @@ def self_test():
     print("PASS transition event fixtures; not actual browser evidence")
 
 
+def check_study_render_inputs(rows, scenario):
+    """Guard scripted horizontal turns and the conservative jump framing envelope."""
+    for row in rows:
+        a, t = row["aimAngle"], row["turnAngle"]
+        framing = row["framing"]
+        values = (a, t, framing["scale"], framing["groundPx"], framing["topBudgetPx"])
+        if not all(math.isfinite(v) for v in values):
+            raise ValueError("nonfinite motion study render input")
+        if scenario == "turn":
+            delta = math.atan2(math.sin(t-a), math.cos(t-a))
+            if abs(delta) > 1e-7:
+                raise AssertionError(f"scripted turn uses aiming sweep at tick {row['tick']}")
+        if scenario == "jump":
+            if not (0 < framing["scale"] <= 2.6 and framing["topBudgetPx"] >= 12-1e-7):
+                raise AssertionError(f"jump framing budget failed at tick {row['tick']}")
+
+
 def capture(page, hero, index, scenario, side, out):
     panel = page.locator("#stage article").nth(index)
     rows = page.evaluate(SCAN, index)
     events = transitions(rows)
+    check_study_render_inputs(rows, scenario)
     ticks = ticks_for(events, len(rows)-1)
     # Retain the full state trace; do not silently drop extra event frames.
     stem = f"{hero}-{scenario}-{side}"
