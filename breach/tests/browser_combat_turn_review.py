@@ -12,7 +12,7 @@ from browser_b293 import FREEZE_LOOP
 from browser_quality import serve
 from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
 
-PROBE = """({prepare,id,side,scenario})=>{
+PROBE = """({prepare,id,side,scenario,metricsOnly})=>{
  const setup=eval(prepare),rows=[],images=[];
  elapsed=35;clearInput();
  setup({id,side:-side,dist:160,charge:0,transcend:false});
@@ -64,7 +64,7 @@ PROBE = """({prepare,id,side,scenario})=>{
    rows.push({frame,x:a.x,y:a.y,vx:a.vx,angle:a.angle,face:a.face,
     turn:B437R_TURNS.get(a)?.angle??a.angle,ammo:a.ammo,hp:b.hp,
     phase:{attack:a.attack,flash:a.flash,reload:a.reload},pose});
-   if(frame>=9&&frame<=23||frame===0||frame===59)capture(frame);
+   if(!metricsOnly&&(frame>=9&&frame<=(scenario==='mouse-arc'?38:23)||frame===0||frame===59))capture(frame);
   }
  }finally{
   b170BeginArms=original;clearInput();paused=savedPaused;running=savedRunning;
@@ -77,7 +77,7 @@ def angle_error(a, b):
     return abs(math.atan2(math.sin(a-b), math.cos(a-b)))
 
 
-def review(trace):
+def review(trace, observe_horizontal=False):
     rows = trace["rows"]
     side, scenario = trace["side"], trace["scenario"]
     assert len(rows) == 60 and [r["frame"] for r in rows] == list(range(60))
@@ -100,8 +100,9 @@ def review(trace):
         assert any(r["vx"]*side < -10 for r in rows[16:]), "reverse velocity not observed"
     if scenario == "mouse-turn":
         assert change["face"] == -side, "mouse aim did not change"
-        assert angle_error(change["angle"],change["turn"]) < 1e-7, "horizontal mouse turn swept vertically"
-        assert max(math.degrees(angle_error(r["pose"]["angle"],r["angle"])) for r in rows[12:24]) < 25, "visual turn error remains excessive"
+        if not observe_horizontal:
+            assert angle_error(change["angle"],change["turn"]) < 1e-7, "horizontal mouse turn swept vertically"
+            assert max(math.degrees(angle_error(r["pose"]["angle"],r["angle"])) for r in rows[12:24]) < 25, "visual turn error remains excessive"
     if scenario == "mouse-arc":
         assert rows[-1]["face"] == -side, "continuous aim did not cross sides"
         assert min(math.sin(r["angle"]) for r in rows[12:36]) < -.95, "vertical aiming not exercised"
@@ -110,8 +111,11 @@ def review(trace):
     if scenario == "turn-shot":
         assert rows[-1]["ammo"] < pre["ammo"], "turn shot did not consume ammunition"
         assert rows[-1]["hp"] < pre["hp"], "turn shot did not hit"
-    window = rows[12:24]
-    return {"peak_visual_angle_error_deg":max(math.degrees(angle_error(r["pose"]["angle"],r["angle"])) for r in window),
+    window = rows[12:37] if scenario=="mouse-arc" else rows[12:24]
+    peak=max(window,key=lambda r: angle_error(r["pose"]["angle"],r["angle"]))
+    return {"peak_visual_angle_error_deg":math.degrees(angle_error(peak["pose"]["angle"],peak["angle"])),
+            "peak_visual_angle_error_frame":peak["frame"],
+            "peak_turn_angle_error_deg":max(math.degrees(angle_error(r["turn"],r["angle"])) for r in window),
             "lowest_tip_clearance_px":min(-r["pose"]["tip"][1] for r in window),
             "shot_damage":pre["hp"]-rows[-1]["hp"],
             "visual_approval":"not assigned"}
@@ -123,7 +127,11 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--hero",action="append")
     p.add_argument("--scenario",action="append",choices=("keyboard-turn","retreat","mouse-turn","turn-shot","mouse-arc"))
+    p.add_argument("--gun-screen",action="store_true",help="All actual equipment=gun IDs; numerical mouse screen only")
+    p.add_argument("--observe-horizontal",action="store_true",help="Record historical horizontal failures rather than asserting candidate threshold")
     args=p.parse_args()
+    if args.gun_screen and args.hero:
+        p.error("--gun-screen and --hero are mutually exclusive")
     heroes=tuple(dict.fromkeys(args.hero or ("caliber",)))
     args.out.mkdir(parents=True,exist_ok=True)
     summary=[]
@@ -139,11 +147,14 @@ def main():
             page.evaluate("window.qaManualFrames=true;Math.random=()=>.37")
             build=page.evaluate("BREACH_BUILD")
             roster=page.evaluate("HERO.map(h=>h.id)")
+            if args.gun_screen:
+                heroes=tuple(page.evaluate("HERO.filter((h,i)=>B147_EQUIPMENT[i]==='gun').map(h=>h.id)"))
+                assert heroes and len(heroes)==len(set(heroes))
             assert len(roster)==70 and set(heroes)<=set(roster)
             for hero in heroes:
-                for scenario in tuple(dict.fromkeys(args.scenario or ("keyboard-turn","retreat","mouse-turn","turn-shot","mouse-arc"))):
+                for scenario in tuple(dict.fromkeys(args.scenario or (("mouse-turn","mouse-arc") if args.gun_screen else ("keyboard-turn","retreat","mouse-turn","turn-shot","mouse-arc")))):
                     for side in (1,-1):
-                        trace=page.evaluate(PROBE,dict(prepare=PREPARE,id=hero,side=side,scenario=scenario))
+                        trace=page.evaluate(PROBE,dict(prepare=PREPARE,id=hero,side=side,scenario=scenario,metricsOnly=args.gun_screen))
                         assert not errors,errors
                         folder=args.out/f"{hero}-{scenario}-{side}"
                         folder.mkdir(exist_ok=True)
@@ -151,9 +162,9 @@ def main():
                         for im in images:
                             (folder/f"{im['frame']:03d}.png").write_bytes(b64decode(im["data"]))
                         (folder/"trace.json").write_text(json.dumps(trace,allow_nan=False),encoding="utf-8")
-                        result=review(trace)
+                        result=review(trace,observe_horizontal=args.observe_horizontal or args.gun_screen)
                         summary.append(dict(hero=hero,scenario=scenario,side=side,frames=60,images=len(images),**result))
-    report={"build":build,"cases":summary,"limits":"Actual practice tick/render, PC base form; visual angle and clearance are measurements, not aesthetic approval."}
+    report={"build":build,"heroes":list(heroes),"cases":summary,"gun_screen":args.gun_screen,"limits":"Actual practice tick/render, PC base form. Gun screen is numeric only and observes horizontal failures; visual angle and clearance are measurements, not aesthetic approval."}
     (args.out/"combat-turn-report.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
     print(json.dumps(report))
 
