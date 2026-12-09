@@ -11024,7 +11024,7 @@ function b66t1Spec(a,k){
  if(h===62&&k===0)return {reach:300,radius:65,kind:'circle'};
  if(h===62&&k===2)return {reach:240,radius:asc?180:155,kind:'star'};
  if(h===24&&k===2)return {reach:240,radius:0,kind:'direction'};
- if(h===26&&k===2)return {reach:230,radius:48,kind:'relay'};if(h===59&&(k===0||k===2))return {reach:k===2?1900:1500,radius:0,kind:'direction'};if(h===46&&k===1&&!alt)return {reach:460,radius:(v===1?150:125)+tenthCharge(a)*8,kind:'leap'};if(h===56)return {reach:k===2?280:240,radius:k===2?160:k===1?135:115,kind:'circle'};if(h===57)return {reach:k===2?280:k===1?230:240,radius:k===1?110:k===2?54:(v===1?155:alt?95:125)/2,kind:k===1?'circle':'platform'};
+ if(h===26&&k===2)return {reach:230,radius:48,kind:'relay'};if(h===59&&(k===0||k===2))return {reach:k===2?1900:1500,radius:0,kind:'direction'};if(h===46&&k===1&&!alt)return {reach:460,radius:(v===1?150:125)+tenthCharge(a)*8,kind:'leap'};if(h===56)return {reach:k===2?280:240,radius:k===2?160:k===1?135:115,kind:k===1?'ledgerPatient':'circle'};if(h===57)return {reach:k===2?280:k===1?230:240,radius:k===1?110:k===2?54:(v===1?155:alt?95:125)/2,kind:k===1?'deckRelay':'platform'};
  // [cast reach, radius, geometry]; anchored follow-ups keep their original anchor.
  const map={0:[[310,alt?88:v===1?132:108]],2:[[250,v===1?140:115],[260,110],[230,150]],5:[[310,v===1?145:115],null,h===5&&magNode(a)?null:[260,180]],7:[null,null,[250,135]],8:[[250,280]],9:[[alt?245:285,380],null,[240,85]],10:[null,alt?[190,110]:null,[230,150]],11:[null,alt?[200,115]:null,[250,155]],14:[[alt?320:290,alt?38:28],null,a.orb?null:[210,asc?170:155]],15:[null,null,[320,145]],17:[[230,110],h===17&&auroraPrism(a)?null:[165,alt?125:v===1?55:40,alt?'circle':'lane'],h===17&&auroraPrism(a)?null:[210,150,'axis']],20:[[230,alt?115:135],[230,135]],21:[[330,alt?30:105],h===21&&barrageCoord(a)?null:[220,alt?115:100],h===21&&barrageCoord(a)?null:[330,120]],23:[[220,v===1?145:120],null,[230,155]],25:[[alt?300:260,v===1?36:25],null,a.disc?null:[220,105]],26:[[230,105]],27:[[230,alt?115:v===1?120:95,'ground']],31:[null,[210,alt?90:v===1?155:120],[240,115]],32:[[230,alt?140:120]],36:[[230,105],alt?[220,110]:null,[240,155]],37:[null,[250,alt?90:v===1?150:125],[280,160]],41:[[260,alt?105:85]],48:[[240,alt?100:110],[240,alt?135:v===1?85:65,alt?'circle':'lane'],[280,175]],52:[[240,alt?110:b66g2Radius(a,110,10)],[240,135],[280,165]],53:[alt?null:[mode==='survival'?330:245,v===1?135:115]]};
  if(h===44&&k===2)return {reach:180,radius:180,kind:'bloomRelay'};
@@ -11131,6 +11131,20 @@ function b66t1Draw(){
    b294LineArt(ctx,0,pair.length,38,c,0,true);ctx.restore();
   }
  }
+ else if(spec.kind==='ledgerPatient'){
+  const b=b307EscrowPatient(me,p,me.mutations[1]===2,b66t1Manual(z));
+  arcLine(p.x,p.y,spec.radius,0,TAU,c,1.6);
+  if(b){
+   const y=b.y-(b.crouch?20:29);
+   line(o.x,o.y,b.x,y,c,1.8);
+   poly([[b.x,y-13],[b.x+8,y-5],[b.x,y+3],[b.x-8,y-5]],null,c,2);
+  }
+ }
+ else if(spec.kind==='deckRelay'){
+  const relay=b307LimenRelay(me,p);
+  arcLine(p.x,p.y,spec.radius,0,TAU,c,1.7);
+  if(relay)b307LimenTrace(relay,p,c,1);
+ }
  else if(spec.kind==='platform'){
   for(const q of b293LimenTargets(me,z.k,p,me.mutations[z.k],Math.abs(Math.cos(ang))>.12?Math.sign(Math.cos(ang)):me.face)){
    const site=ready&&b66nSite(me,q,q.w);
@@ -11185,7 +11199,7 @@ HERO[52].desc[2]+=' · 후속 구호 직전 체력35% 이하 실제 치유 대�
 for(const [h,k] of [[27,0],[27,2],[32,2],[35,2],[36,2],[45,2],[52,2]])SKILL_INFO[h][k]=HERO[h].desc[k];
 
 
-const B66N_DATA=[{"src":53,"id":"banneret","name":"BANNERET","ko":"배너렛","role":"전진 탱커 / 공성 망치","sigil":"BN","colors":["#c5a05c","#51443a","#fff0ba"],"hp":480,"speed":244,"ammo":0,"rate":0.76,"reload":0,"cd":[8,8],"names":["철성 전개","축압 전진","지평 파쇄"],"info":["전방 방벽 3초, 투사체 내구도 100. 공격 또는 다른 기술 사용 시 해제.","방벽 접고 수평 돌진, 첫 적 충돌 피해 30. 좌우 역입력 제동.","지면 접촉 후 앞쪽 최대 3개 지점 시간차 충격, 지형 차단."],"pass":["공성 압력","방벽으로 막은 피해 일부 압력 저장, X로 소모하여 아군 가속."],"basic":"전방 넓은 망치 피해 29, 공격 시 방벽 해제.","mut":[["합금 철성","방벽 내구도 130."],["중량 전진","돌진 피해 36."]],"alt":[["기동 철성","내구도 75, 방벽 이동 감속 완화."],["제동 충돌","짧은 돌진과 추가 밀치기."]],"asc":["연속 파쇄","네 번째 지점 추가."],"aux":["군기 전개",12,"강화","저장 압력에 비례해 주변 아군 가속."],"reach":[135,180,240,330],"bot":{"range":110,"fire":135,"ult":330},"rig":{"tip":59,"rear":[8,0],"front":[25,0]},"ward":["plate","crest","tail","heavy","gear","#51443a"],"sil":[1.18,1.05,1.38,1.24,1.12,1.22,1.29,"bulwark"],"foot":"siege","growth":"steady"},{"src":34,"id":"intercept","name":"INTERCEPT","ko":"인터셉트","role":"요격 사수 / 요격 카빈","sigil":"IC","colors":["#ed8860","#43424c","#ffdaa4"],"hp":315,"speed":295,"ammo":10,"rate":0.42,"reload":1.4,"cd":[7,8],"names":["차폐 탄막","교차 파편","정밀 요격 회랑"],"info":["전방 170 요격창 1.4초, 일반 투사체 최대 3발 차단.","세 갈래 카빈탄 각 피해 14, 짧은 회피 가속.","전방 380 요격 회랑 3초, 일반 탄 최대 8발 차단. 최초 전방 사격."],"pass":["요격 규약","폭발·관통·특수 투사체는 요격하지 않는다. 적 일반탄만 차단."],"basic":"단발 카빈 피해 22.","mut":[["차폐 증설","일반탄 4발 차단."],["파편 집중","각 탄 피해 17."]],"alt":[["급속 요격","짧은 1초 요격창, 범위 220."],["측면 사격","두 발 각 피해 20 및 후퇴."]],"asc":["연장 회랑","요격 수 10발 및 지속 3.5초."],"aux":["전술 급탄",11,"강화","탄약 3발 보충."],"reach":[650,170,520,380],"bot":{"range":320,"fire":650,"ult":380},"rig":{"tip":53,"rear":[10,4],"front":[28,0]},"ward":["rig","goggles","none","light","rail","#43424c"],"sil":[1.02,0.95,1.03,0.93,0.98,0.96,1,"strap"],"foot":"field","growth":"early"},{"src":52,"id":"escrow","name":"ESCROW","ko":"에스크로","role":"유예 지원 / 의료 정산기","sigil":"ES","colors":["#cd829c","#503a55","#ffe3e2"],"hp":330,"speed":278,"ammo":0,"rate":0.58,"reload":0,"cd":[8,7],"names":["유예 계약","응급 정산","공동 구호 장부"],"info":["지정 범위 내 아군 한 명 4초간 피해 30% 유예(최대 45). 종료 시 미정산 피해 적용.","계약 아군 유예분을 최대 26 정산, 남은 예산은 회복.","반경 160 내 아군 최대 3명 유예분 32 정산 및 단기 계약."],"pass":["정산 규약","유예는 무적이 아니다. 만료된 피해는 원래 공격자에게 귀속. 대상당 계약 한 개."],"basic":"의료 신호탄 피해 18.","mut":[["증액 계약","유예 한도 60."],["집중 정산","정산 예산 34."]],"alt":[["신속 계약","3초 지속, 유예 비율 40%."],["광역 정산","계약 대상 대신 주변 부상 아군 한 명 회복."]],"asc":["긴급 공동 장부","정산 예산 40."],"aux":["응급 이동",11,"강화","자신 이동속도 15% 2초."],"reach":[430,240,240,280],"bot":{"range":210,"fire":430,"ult":280},"rig":{"tip":37,"rear":[7,0]},"ward":["coat","braid","split","light","cross","#503a55"],"sil":[0.94,1.04,0.93,0.85,1.15,0.94,0.96,"mantle"],"foot":"soft","growth":"mid"},{"src":41,"id":"limen","name":"LIMEN","ko":"라이멘","role":"지형 통제 / 발판 투영기","sigil":"LM","colors":["#a4b8ef","#384970","#e4f6ff"],"hp":322,"speed":286,"ammo":0,"rate":0.55,"reload":0,"cd":[8,7],"names":["경계 발판","경사 충격","층위 개방"],"info":["설치 예고 후 임시 발판 6초. 양 팀 이용, 아군 도약 강화, 탄환 통과.","조준 지점 반경 110 충격과 둔화. 소유 발판 근처에서 강화.","허용되는 위치에 발판 최대 세 개를 순차 전개. 충격 및 아군 가속."],"pass":["공간 규약","본인 발판 최대 3개. 겹치는 지형 설치 불가, 발판은 탄환을 막지 않음."],"basic":"투영탄 피해 20.","mut":[["넓은 경계","발판 폭 155."],["집중 충격","기본 피해 36."]],"alt":[["장기 경계","좁은 발판 9초."],["상승 충격","기본 피해 24, 띄우기와 빈 발판 붕괴."]],"asc":["장기 층위","발판 지속 10초."],"aux":["공간 보정",10,"이동","수평 방향 짧은 도약.",580,.17],"reach":[450,240,230,280],"bot":{"range":230,"fire":450,"ult":280},"rig":{"tip":40,"rear":[7,0]},"ward":["coat","antenna","tail","light","prism","#384970"],"sil":[0.92,1.1,0.96,0.84,1.24,0.91,0.98,"lapel"],"foot":"field","growth":"late"},{"src":50,"id":"shigure","name":"SHIGURE","ko":"시구레","role":"기동 암살자 / 역날 장검","sigil":"SG","colors":["#91e2c4","#263c49","#e0fff1"],"hp":292,"speed":324,"ammo":0,"rate":0.4,"reload":0,"cd":[7,7],"names":["사선 침투","절흔 회수","삼중 교차섬"],"info":["수평 돌진 경로의 적 피해 24 및 절흔 4초. 벽 통과 불가.","전방 125 피해 26. 절흔 소비 지점에서 0.18초 뒤 후속 베기. 적중하면 추가 피해 및 시전당 1회 재사용 단축·가속.","0.13/0.35/0.57초 3차 참격. 첫 참격은 절흔, 마지막 참격은 절흔 소비로 추가 피해."],"pass":["절흔","침투로 표시된 적에게 회수·궁극기 마지막 참격을 적중시키면 절흔 소비. 대상별 4초, 최대 2명."],"basic":"전방 103 피해 23. 칼날 준비 후 베기.","mut":[["긴 사선","돌진 시간 0.30초, 피해 28."],["심층 회수","고정 지점 후속 참격 피해 20."]],"alt":[["도약 침투","상승하며 짧게 돌진, 피해 22."],["방어 회수","절흔 피해 +10, 소모 성공 시 받는 피해 감소 1.2초."]],"asc":["교차 단절","마지막 참격 피해 42 및 범위 155."],"aux":["측면 도약",9,"이동","짧은 수평 회피 도약. 공격 및 무적 없음.",730,0.18],"reach":[103,270,125,155],"bot":{"range":88,"fire":103,"ult":145},"rig":{"tip":49,"rear":[6,0]},"ward":["coat","hood","split","light","rail","#263c49"],"sil":[0.88,0.98,0.89,0.86,1.12,0.95,0.99,"mantle"],"foot":"field","growth":"early"},{"src":51,"id":"monolith","name":"MONOLITH","ko":"모노리스","role":"장거리 포격수 / 대물 저격총","sigil":"ML","colors":["#e8c48b","#3a4655","#fff3cd"],"hp":300,"speed":238,"ammo":4,"rate":1.18,"reload":2.1,"cd":[8,10],"names":["편극 절단탄","고정 사격대","종축 관통"],"info":["0.24초 준비 후 피해 48~66. 사격대 공성탄을 쓰면 파괴 가능 벽 1개 관통·엄폐 피해 증가.","정지 중 3초 사격대와 일회용 공성탄 설치. 안정도 축적 가속. 이동·피격 경직으로 해제.","0.48초 예고 뒤 적과 파괴 가능 벽 1개 관통. 사격대 공성탄이 있으면 엄폐 피해 강화."],"pass":["안정도","지상 정지 중 1.7초에 안정도 100%. 움직이면 감소. 기본 공격 및 기술 사격 시 소비."],"basic":"대물 탄환 피해 34~46. 안정도 45% 소비. 사거리 약 1200.","mut":[["고밀도 탄심","절단탄 피해 +8."],["확장 고정대","사격대 지속 4초. 공성탄 1발."]],"alt":[["급속 절단","준비 0.14초, 피해 42~54, 벽 관통 없음."],["반동 이탈","사격대 대신 후방 도약, 안정도 0.35 획득."]],"asc":["심층 관통","피해 104~128, 적 2명 관통."],"aux":["약실 재정비",12,"강화","탄약 1발 보충, 안정도 0.25 획득."],"reach":[1200,1500,0,1900],"bot":{"range":560,"fire":1150,"ult":1750},"rig":{"tip":84,"rear":[8,4],"front":[30,0]},"ward":["rig","visor","none","heavy","rail","#3a4655"],"sil":[1.12,1.03,1.18,1.15,1.01,1.06,1.14,"strap"],"foot":"siege","growth":"late"}];
+const B66N_DATA=[{"src":53,"id":"banneret","name":"BANNERET","ko":"배너렛","role":"전진 탱커 / 공성 망치","sigil":"BN","colors":["#c5a05c","#51443a","#fff0ba"],"hp":480,"speed":244,"ammo":0,"rate":0.76,"reload":0,"cd":[8,8],"names":["철성 전개","축압 전진","지평 파쇄"],"info":["전방 방벽 3초, 투사체 내구도 100. 공격 또는 다른 기술 사용 시 해제.","방벽 접고 수평 돌진, 첫 적 충돌 피해 30. 좌우 역입력 제동.","지면 접촉 후 앞쪽 최대 3개 지점 시간차 충격, 지형 차단."],"pass":["공성 압력","방벽으로 막은 피해 일부 압력 저장, X로 소모하여 아군 가속."],"basic":"전방 넓은 망치 피해 29, 공격 시 방벽 해제.","mut":[["합금 철성","방벽 내구도 130."],["중량 전진","돌진 피해 36."]],"alt":[["기동 철성","내구도 75, 방벽 이동 감속 완화."],["제동 충돌","짧은 돌진과 추가 밀치기."]],"asc":["연속 파쇄","네 번째 지점 추가."],"aux":["군기 전개",12,"강화","저장 압력에 비례해 주변 아군 가속."],"reach":[135,180,240,330],"bot":{"range":110,"fire":135,"ult":330},"rig":{"tip":59,"rear":[8,0],"front":[25,0]},"ward":["plate","crest","tail","heavy","gear","#51443a"],"sil":[1.18,1.05,1.38,1.24,1.12,1.22,1.29,"bulwark"],"foot":"siege","growth":"steady"},{"src":34,"id":"intercept","name":"INTERCEPT","ko":"인터셉트","role":"요격 사수 / 요격 카빈","sigil":"IC","colors":["#ed8860","#43424c","#ffdaa4"],"hp":315,"speed":295,"ammo":10,"rate":0.42,"reload":1.4,"cd":[7,8],"names":["차폐 탄막","교차 파편","정밀 요격 회랑"],"info":["전방 170 요격창 1.4초, 일반 투사체 최대 3발 차단.","세 갈래 카빈탄 각 피해 14, 짧은 회피 가속.","전방 380 요격 회랑 3초, 일반 탄 최대 8발 차단. 최초 전방 사격."],"pass":["요격 규약","폭발·관통·특수 투사체는 요격하지 않는다. 적 일반탄만 차단."],"basic":"단발 카빈 피해 22.","mut":[["차폐 증설","일반탄 4발 차단."],["파편 집중","각 탄 피해 17."]],"alt":[["급속 요격","짧은 1초 요격창, 범위 220."],["측면 사격","두 발 각 피해 20 및 후퇴."]],"asc":["연장 회랑","요격 수 10발 및 지속 3.5초."],"aux":["전술 급탄",11,"강화","탄약 3발 보충."],"reach":[650,170,520,380],"bot":{"range":320,"fire":650,"ult":380},"rig":{"tip":53,"rear":[10,4],"front":[28,0]},"ward":["rig","goggles","none","light","rail","#43424c"],"sil":[1.02,0.95,1.03,0.93,0.98,0.96,1,"strap"],"foot":"field","growth":"early"},{"src":52,"id":"escrow","name":"ESCROW","ko":"에스크로","role":"유예 지원 / 의료 정산기","sigil":"ES","colors":["#cd829c","#503a55","#ffe3e2"],"hp":330,"speed":278,"ammo":0,"rate":0.58,"reload":0,"cd":[8,7],"names":["유예 계약","응급 정산","공동 구호 장부"],"info":["지정 범위 내 아군 한 명 4초간 피해 30% 유예(최대 45). 종료 시 미정산 피해 적용.","지정한 계약 아군의 유예분을 최대 26 정산합니다. 남은 예산은 회복에 사용하며 자동 조준은 만기가 임박한 계약을 우선합니다.","반경 160 내 아군 최대 3명 유예분 32 정산 및 단기 계약."],"pass":["정산 규약","유예는 무적이 아니다. 만료된 피해는 원래 공격자에게 귀속. 대상당 계약 한 개."],"basic":"의료 신호탄 피해 18.","mut":[["증액 계약","유예 한도 60."],["집중 정산","정산 예산 34."]],"alt":[["신속 계약","3초 지속, 유예 비율 40%."],["광역 정산","계약 대상 대신 주변 부상 아군 한 명 회복."]],"asc":["긴급 공동 장부","정산 예산 40."],"aux":["응급 이동",11,"강화","자신 이동속도 15% 2초."],"reach":[430,240,240,280],"bot":{"range":210,"fire":430,"ult":280},"rig":{"tip":37,"rear":[7,0]},"ward":["coat","braid","split","light","cross","#503a55"],"sil":[0.94,1.04,0.93,0.85,1.15,0.94,0.96,"mantle"],"foot":"soft","growth":"mid"},{"src":41,"id":"limen","name":"LIMEN","ko":"라이멘","role":"지형 통제 / 발판 투영기","sigil":"LM","colors":["#a4b8ef","#384970","#e4f6ff"],"hp":322,"speed":286,"ammo":0,"rate":0.55,"reload":0,"cd":[8,7],"names":["경계 발판","경사 충격","층위 개방"],"info":["설치 예고 후 임시 발판 6초. 양 팀 이용, 아군 도약 강화, 탄환 통과.","조준 지점 반경 110에 충격과 둔화를 줍니다. 엄폐 없이 연결된 소유 발판이 있으면 강화됩니다.","허용되는 위치에 발판 최대 세 개를 순차 전개. 충격 및 아군 가속."],"pass":["공간 규약","본인 발판 최대 3개. 겹치는 지형 설치 불가, 발판은 탄환을 막지 않음."],"basic":"투영탄 피해 20.","mut":[["넓은 경계","발판 폭 155."],["집중 충격","기본 피해 36."]],"alt":[["장기 경계","좁은 발판 9초."],["상승 충격","기본 피해 24, 띄우기와 빈 발판 붕괴."]],"asc":["장기 층위","발판 지속 10초."],"aux":["공간 보정",10,"이동","수평 방향 짧은 도약.",580,.17],"reach":[450,240,230,280],"bot":{"range":230,"fire":450,"ult":280},"rig":{"tip":40,"rear":[7,0]},"ward":["coat","antenna","tail","light","prism","#384970"],"sil":[0.92,1.1,0.96,0.84,1.24,0.91,0.98,"lapel"],"foot":"field","growth":"late"},{"src":50,"id":"shigure","name":"SHIGURE","ko":"시구레","role":"기동 암살자 / 역날 장검","sigil":"SG","colors":["#91e2c4","#263c49","#e0fff1"],"hp":292,"speed":324,"ammo":0,"rate":0.4,"reload":0,"cd":[7,7],"names":["사선 침투","절흔 회수","삼중 교차섬"],"info":["수평 돌진 경로의 적 피해 24 및 절흔 4초. 벽 통과 불가.","전방 125 피해 26. 절흔 소비 지점에서 0.18초 뒤 후속 베기. 적중하면 추가 피해 및 시전당 1회 재사용 단축·가속.","0.13/0.35/0.57초 3차 참격. 첫 참격은 절흔, 마지막 참격은 절흔 소비로 추가 피해."],"pass":["절흔","침투로 표시된 적에게 회수·궁극기 마지막 참격을 적중시키면 절흔 소비. 대상별 4초, 최대 2명."],"basic":"전방 103 피해 23. 칼날 준비 후 베기.","mut":[["긴 사선","돌진 시간 0.30초, 피해 28."],["심층 회수","고정 지점 후속 참격 피해 20."]],"alt":[["도약 침투","상승하며 짧게 돌진, 피해 22."],["방어 회수","절흔 피해 +10, 소모 성공 시 받는 피해 감소 1.2초."]],"asc":["교차 단절","마지막 참격 피해 42 및 범위 155."],"aux":["측면 도약",9,"이동","짧은 수평 회피 도약. 공격 및 무적 없음.",730,0.18],"reach":[103,270,125,155],"bot":{"range":88,"fire":103,"ult":145},"rig":{"tip":49,"rear":[6,0]},"ward":["coat","hood","split","light","rail","#263c49"],"sil":[0.88,0.98,0.89,0.86,1.12,0.95,0.99,"mantle"],"foot":"field","growth":"early"},{"src":51,"id":"monolith","name":"MONOLITH","ko":"모노리스","role":"장거리 포격수 / 대물 저격총","sigil":"ML","colors":["#e8c48b","#3a4655","#fff3cd"],"hp":300,"speed":238,"ammo":4,"rate":1.18,"reload":2.1,"cd":[8,10],"names":["편극 절단탄","고정 사격대","종축 관통"],"info":["0.24초 준비 후 피해 48~66. 사격대 공성탄을 쓰면 파괴 가능 벽 1개 관통·엄폐 피해 증가.","정지 중 3초 사격대와 일회용 공성탄 설치. 안정도 축적 가속. 이동·피격 경직으로 해제.","0.48초 예고 뒤 적과 파괴 가능 벽 1개 관통. 사격대 공성탄이 있으면 엄폐 피해 강화."],"pass":["안정도","지상 정지 중 1.7초에 안정도 100%. 움직이면 감소. 기본 공격 및 기술 사격 시 소비."],"basic":"대물 탄환 피해 34~46. 안정도 45% 소비. 사거리 약 1200.","mut":[["고밀도 탄심","절단탄 피해 +8."],["확장 고정대","사격대 지속 4초. 공성탄 1발."]],"alt":[["급속 절단","준비 0.14초, 피해 42~54, 벽 관통 없음."],["반동 이탈","사격대 대신 후방 도약, 안정도 0.35 획득."]],"asc":["심층 관통","피해 104~128, 적 2명 관통."],"aux":["약실 재정비",12,"강화","탄약 1발 보충, 안정도 0.25 획득."],"reach":[1200,1500,0,1900],"bot":{"range":560,"fire":1150,"ult":1750},"rig":{"tip":84,"rear":[8,4],"front":[30,0]},"ward":["rig","visor","none","heavy","rail","#3a4655"],"sil":[1.12,1.03,1.18,1.15,1.01,1.06,1.14,"strap"],"foot":"siege","growth":"late"}];
 const B66N_SRC=B66N_DATA.map(d=>d.src),B66N_H=54;
 const b66nClone=v=>JSON.parse(JSON.stringify(v));
 for(const [j,d] of B66N_DATA.entries()){
@@ -11506,9 +11520,33 @@ function b66nSite(a,p,w=125){const y=clamp(p.y,100,710),x=clamp(p.x-w/2,20,W-w-2
 function b66nPlace(a,p,w=125,dur=6,boost=1.35){const site=b66nSite(a,p,w);if(!site)return false;const {x,y}=site;a.nPlatforms=(a.nPlatforms||[]).filter(p=>p.until>elapsed);if(a.nPlatforms.length>=3)a.nPlatforms.shift();a.nPlatforms.push({x,y,w,until:elapsed+dur+(a.hero===57&&b71dReady(a)?2:0),owner:a,b163Boost:a.hero===57?boost:0,b163Used:new Map()});if(a.hero===57&&b71dCan(a))b71dCue(a,a,2);b73Cue(a,'b293DeckLock',x+w/2,y,w/2,0,.36);return true;}
 // B67e: bounded resource combos, spatial support targeting and platform launch.
 function b67eOwnPlatform(a){return a.ground&&b66nPlatforms().some(p=>p.owner===a&&Math.abs(p.y-a.y)<3&&a.x>=p.x-5&&a.x<=p.x+p.w+5);}
-function b67eLinked(a,p){return b66nPlatforms().some(f=>f.owner===a&&Math.abs(f.y-p.y)<75&&p.x>=f.x-50&&p.x<=f.x+f.w+50);}
+function b307LimenRelay(a,p){
+ let relay=null,distance=Infinity;
+ for(const f of b66nPlatforms()){
+  if(f.owner!==a||Math.abs(f.y-p.y)>=75||p.x<f.x-50||p.x>f.x+f.w+50)continue;
+  const x=clamp(p.x,f.x+5,f.x+f.w-5),y=f.y-8,d=Math.hypot(p.x-x,p.y-y);
+  if(d<distance&&clearLine(x,y,p.x,p.y)){relay={x,y};distance=d;}
+ }
+ return relay;
+}
+function b67eLinked(a,p){return !!b307LimenRelay(a,p);}
+function b307LimenTrace(from,to,color,opacity){
+ ctx.save();try{
+  ctx.globalAlpha*=opacity;
+  line(from.x,from.y,to.x,to.y,color,2);
+  poly([[from.x-5,from.y],[from.x,from.y-5],[from.x+5,from.y],[from.x,from.y+5]],'#193a47',color,1.6);
+ }finally{ctx.restore();}
+}
 function b67eInjured(a,p,r){return actors.filter(b=>b!==a&&b.team===a.team&&b47Live(b)&&b.hp<maxHP(b)&&bodyContact(p.x,p.y,b,r)&&clearLine(a.x,a.y-28,b.x,b.y-28)).sort((u,v)=>u.hp/maxHP(u)-v.hp/maxHP(v)||u.id-v.id)[0];}
-function b67eSupportTarget(a,p,alt){return alt?b67eInjured(a,p,135):b66nPatient(a,p,135,true)||b67eInjured(a,p,135);}
+function b307EscrowPatient(a,p,alt,manual){
+ if(manual){
+  const patient=actors.filter(b=>b!==a&&b.team===a.team&&b47Live(b)&&(b.hp<maxHP(b)||!alt&&b126ContractOwned(a,b.nContract))&&
+   bodyContact(p.x,p.y,b,12)&&clearLine(a.x,a.y-28,b.x,b.y-28))
+   .sort((u,v)=>Math.hypot(u.x-p.x,u.y-28-p.y)-Math.hypot(v.x-p.x,v.y-28-p.y)||b292DebtOrder(u,v))[0];
+  if(patient)return patient;
+ }
+ return alt?b67eInjured(a,p,135):b66nPatient(a,p,135,true)||b67eInjured(a,p,135);
+}
 
 function b67gRenewContract(a,b){const q=b.nContract;if(b126ContractOwned(a,q)){q.until=Math.max(q.until,elapsed+3);q.cap=Math.max(q.cap,b===a?25:40);q.ratio=Math.max(q.ratio,b===a?.2:.3);return true;}return b66nContract(a,b,40,.3,3);}
 function b67gLimenPulse(f){const a=f.owner,seen=f.nSeen;for(const b of actors){if(!b47Live(b)||seen.has(b.id)||!bodyContact(f.x,f.y,b,f.r))continue;if(b.team!==a.team){if(b.protect>0)continue;seen.add(b.id);hit(a,b,f.n,0,-95,{x:f.x,y:f.y,b94Ult:f.b94Ult});if(b47Live(b))b.slow=Math.max(b.slow,1.5);}else{seen.add(b.id);giveAuxSpeed(b,.20,2);}}coreArea(a,f.x,f.y,f.r,f.n,null,seen);b654AreaDamage(a,f.x,f.y,f.r,f.n,null,seen);b73Cue(a,f.b78Collapse?'b293DeckPulse':'b293DeckImpact',f.x,f.y,f.r,0,.48);}
@@ -11583,7 +11621,7 @@ function b66nSkill(a,k){if(a.hero>=58)return b67fSkill(a,k);const h=a.hero,c=HER
   giveAuxSpeed(a,.12,1.3);
  }
  }
- else if(h===56){const p=orbAimPoint(a,k===2?280:240);if(k===0){const b=b66nPatient(a,p,115)||(b66nSolo(a)&&!a.nContract?a:null);if(b66nContract(a,b,v===1?60:45,alt?.4:.3,alt?3:4)){ring(b.x,b.y-28,36,c);b67dFx(a,'nContractSeal',b.x,b.y-28,36,0,.48);}else ring(p.x,p.y,115,c);}else if(k===1){const solo=b66nSolo(a),b=b67eSupportTarget(a,p,alt)||(solo?a:null);if(solo){const q=a.nContract,bonus=mode==='survival'&&q?.owner===a&&q.until>elapsed?Math.min(8,Math.floor(b66nDebtTotal(a)*.4)):0;pulseAt(a,p.x,p.y,100,(alt?22:v===1?30:24)+bonus,.7);}if(b){b66nSettle(a,b,b===a?26:!alt&&!b126ContractOwned(a,b.nContract)?18:v===1?34:26,!alt);if(b!==a&&a.level>=12&&b100Team(a)&&b.wardT<1.3){b.wardT=1.3;b.wardBy=a.id;}}}else{const bs=actors.filter(b=>b!==a&&b.team===a.team&&b47Live(b)&&bodyContact(p.x,p.y,b,160)&&clearLine(p.x,p.y,b.x,b.y-28)&&clearLine(a.x,a.y-28,b.x,b.y-28)).sort((u,v)=>Number(b126ContractOwned(a,v.nContract))-Number(b126ContractOwned(a,u.nContract))||b292DebtOrder(u,v)).slice(0,3);if(!bs.length&&b66nSolo(a))bs.push(a);if(bs.length===1&&bs[0]===a&&b66nSolo(a)){pulseAt(a,p.x,p.y,135,v?46:38,.85);b67dFx(a,'nLedger',p.x,p.y,135,0,.42);}for(const b of bs){b66nSettle(a,b,b===a?30:v?48:40);if(b.wardT<1.8){b.wardT=1.8;b.wardBy=a.id;}if(b67gRenewContract(a,b))b67dFx(a,'nContractSeal',b.x,b.y-28,35,0,.55);}ring(p.x,p.y,160,c);if(bs.length)b67dFx(a,'nLedger',p.x,p.y,160,0,.85);}}
+ else if(h===56){const p=orbAimPoint(a,k===2?280:240);if(k===0){const b=b66nPatient(a,p,115)||(b66nSolo(a)&&!a.nContract?a:null);if(b66nContract(a,b,v===1?60:45,alt?.4:.3,alt?3:4)){ring(b.x,b.y-28,36,c);b67dFx(a,'nContractSeal',b.x,b.y-28,36,0,.48);}else ring(p.x,p.y,115,c);}else if(k===1){const solo=b66nSolo(a),b=b307EscrowPatient(a,p,alt,!!a.qaCastPoint&&a.isPlayer)||(solo?a:null);if(solo){const q=a.nContract,bonus=mode==='survival'&&q?.owner===a&&q.until>elapsed?Math.min(8,Math.floor(b66nDebtTotal(a)*.4)):0;pulseAt(a,p.x,p.y,100,(alt?22:v===1?30:24)+bonus,.7);}if(b){b66nSettle(a,b,b===a?26:!alt&&!b126ContractOwned(a,b.nContract)?18:v===1?34:26,!alt);if(b!==a&&a.level>=12&&b100Team(a)&&b.wardT<1.3){b.wardT=1.3;b.wardBy=a.id;}}}else{const bs=actors.filter(b=>b!==a&&b.team===a.team&&b47Live(b)&&bodyContact(p.x,p.y,b,160)&&clearLine(p.x,p.y,b.x,b.y-28)&&clearLine(a.x,a.y-28,b.x,b.y-28)).sort((u,v)=>Number(b126ContractOwned(a,v.nContract))-Number(b126ContractOwned(a,u.nContract))||b292DebtOrder(u,v)).slice(0,3);if(!bs.length&&b66nSolo(a))bs.push(a);if(bs.length===1&&bs[0]===a&&b66nSolo(a)){pulseAt(a,p.x,p.y,135,v?46:38,.85);b67dFx(a,'nLedger',p.x,p.y,135,0,.42);}for(const b of bs){b66nSettle(a,b,b===a?30:v?48:40);if(b.wardT<1.8){b.wardT=1.8;b.wardBy=a.id;}if(b67gRenewContract(a,b))b67dFx(a,'nContractSeal',b.x,b.y-28,35,0,.55);}ring(p.x,p.y,160,c);if(bs.length)b67dFx(a,'nLedger',p.x,p.y,160,0,.85);}}
  else b293LimenCast(a,k,v);
 }
 function b293LimenTargets(a,k,p,v,face=a.face||1){
@@ -11596,10 +11634,11 @@ function b293LimenGate(a,p,r,n,delay,seen){
  return field;
 }
 function b293LimenCast(a,k,v){
- const alt=v===2,p=orbAimPoint(a,k===2?280:k===1?230:240),linked=b67eLinked(a,p);
+ const alt=v===2,p=orbAimPoint(a,k===2?280:k===1?230:240),relay=b307LimenRelay(a,p),linked=!!relay;
  if(k===1){
   pulseAt(a,p.x,p.y,110,(alt?24:v===1?36:30)+(linked?12:0),linked?1.7:1.25);
   b73Cue(a,'b293DeckPulse',p.x,p.y,110,0,.44,{linked});
+  if(relay)b73Cue(a,'b307DeckRoute',p.x,p.y,110,0,.44,relay);
   if(alt){for(const b of nearbyAt(a,p.x,p.y,100))impulse(b,0,-200);b78Collapse(a,p);}
   return;
  }
@@ -12864,6 +12903,19 @@ function b299FanCue(f){
 }
 function b79bArt(f){
  const st=f.style;
+ if(st==='b307DeckRoute'){
+  b307LimenTrace(f.art,f,f.team===me?.team?'#afedff':'#ffb096',clamp(f.life/f.max,0,1));
+  return true;
+ }
+ if(st==='b307BaryonRamSpend'){
+  const p=1-clamp(f.life/f.max,0,1),edge=f.team===me?.team?'#beedff':'#ffb096';
+  ctx.save();try{
+   ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.globalAlpha*=1-p;
+   for(const d of [-1,1])line(-12,d*(9+p*7),8,d*4,edge,2.6);
+   poly([[8,-5],[16,0],[8,5],[4,0]],'#263649',edge,1.5);
+  }finally{ctx.restore();}
+  return true;
+ }
  if(st==='b307StarHold'){
   const edge=f.team===me?.team?'#c5eeff':'#ffb0a8';
   const r=f.r*(1+.35*(1-f.life/f.max));
@@ -13529,7 +13581,10 @@ function b132Skill(a,k){const z=b132State(a),h=a.hero,c=HERO[h].color,plus=k===2
 if(!((h===66||h===68)&&k===0))b134CastFX(a,k,o,p);
 switch(h){
 case 64:if(k===0){if(alt)giveAuxSpeed(a,.12,1.5);if(z.until>elapsed){b137BeastAction(a,'slam',.42);if(b132Melee(a,145,42+plus,true)){b132Gain(a);b137Refund(a,1,.75);}}else fire(a,a.angle,24+plus,1200,.52,c);}else if(k===1){if(z.until>elapsed){b137BeastAction(a,'bloom',.52);const landed=b132Melee(a,150,34+plus,true),healed=b132Heal(a,16+plus+(alt?6:0));if(landed||healed>0)b137Refund(a,0,.75);}else if(b132Heal(a,28+plus+(alt?6:0))>0)b132Gain(a);else if(b132Melee(a,120,14+plus,true))b132Gain(a);}else{z.until=elapsed+8;z.n=0;a.b136TransformAt=elapsed;b137BeastAction(a,'transform',.50);b137Refund(a,0,2);b137Refund(a,1,2);ring(o.x,o.y,120,c);ring(o.x,o.y,70,'#fff0c9');burst(o.x,o.y,'#fff0c9',10);b134FX(a,'ult',o.x,o.y,125,a.angle,true);giveAuxSpeed(a,.18,2);b132Melee(a,125,22+plus,true);}break;
-case 65:if(k===0){if(n)z.n--;const stored=Math.min(12,(z.absorbed||0)*.3);if(b132Melee(a,140,28+(n?12:0)+plus+stored,false,a.angle,undefined,undefined,false,n?(alt?2.5:2):0)){z.absorbed=0;if(n)b137Refund(a,1,1);}}else if(k===1){z.shield=25+n*18+plus*3;z.shieldUntil=elapsed+(alt?4:3);z.absorbed=0;b167Gravity(a,n,alt);ring(o.x,o.y,52,c);}else{const stored=Math.min(12,(z.absorbed||0)*.3);z.n=0;z.absorbed=0;b155BaryonUlt(a,54+n*15+plus+stored);}break;
+case 65:if(k===0){if(n)z.n--;const stored=Math.min(12,(z.absorbed||0)*.3);if(b132Melee(a,140,28+(n?12:0)+plus+stored,false,a.angle,undefined,undefined,false,n?(alt?2.5:2):0,true)){
+ if(stored)b73Cue(a,'b307BaryonRamSpend',o.x+Math.cos(a.angle)*35,o.y+Math.sin(a.angle)*35,20,a.angle,.26);
+ z.absorbed=0;if(n)b137Refund(a,1,1);
+ }}else if(k===1){z.shield=25+n*18+plus*3;z.shieldUntil=elapsed+(alt?4:3);z.absorbed=0;b167Gravity(a,n,alt);ring(o.x,o.y,52,c);}else{const stored=Math.min(12,(z.absorbed||0)*.3);z.n=0;z.absorbed=0;b155BaryonUlt(a,54+n*15+plus+stored);}break;
 case 66:if(k===0){b307VarkSwitch(a,z);b134CastFX(a,k,o,p);b132Gain(a);b132Melee(a,b155SwitchRange(z.form),24+plus,false,a.angle,z.form);b132Dash(a,280,35,.12);if(alt)giveAuxSpeed(a,.15,1.5);}else if(k===1){if(alt)a.auxArmorT=Math.max(a.auxArmorT,1.5);if(b132Melee(a,[135,180,115][z.form],[40,34,30][z.form]+plus,false,a.angle,z.form,undefined,z.form===1))b137Refund(a,0,1);if(z.form===2)a.auxArmorT=1.5;}else{z.n=0;const total=60+n*13+plus;for(let j=0;j<3;j++){const form=(z.form+j)%3;z.jobs.push({at:elapsed+.12+j*.20,r:[145,180,125][form],n:total*[.30,.30,.40][j],angle:a.angle+(j-1)*.20,form,stage:j});}}break;
 case 67:if(k===0){if(b132Wall(a)){b132Gain(a);z.echo=elapsed+6;}b132Dash(a,alt?880:780,240,.22);startDashStrike(a,92,30+plus,{cone:true,arc:1.35,knock:25,wall:14,b73Return:true});b134FX(a,'contact',o.x,o.y,92,a.angle,false);}else if(k===1){b307NoxReverse(a,z,plus,alt);}else{z.n=0;const total=62+n*15+plus;const angle=a.angle;b132Dash(a,390+60*n,85,.14);for(let stage=0;stage<3;stage++){
   const hit={at:elapsed+.10+stage*.16,r:stage===2?155:115,n:total*[.25,.30,.45][stage],angle:angle+(stage-1)*.45,stage};

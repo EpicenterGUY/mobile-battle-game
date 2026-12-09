@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 from browser_b307_transitions import ROOT, VIEWPORTS, capture, sheet
 
-PROBE = """({prepare,side,low,current})=>{
+PROBE = """({prepare,side,low,current,focus})=>{
  const setup=eval(prepare),cases={};
  const assert=(ok,label)=>{if(!ok)throw Error(label);};
  const aimAt=(a,angle)=>{
@@ -65,6 +65,7 @@ PROBE = """({prepare,side,low,current})=>{
   frames.push(row);return row;
  };
  try{
+  if(focus!=='support'){
   for(let s=0;s<3;s++)for(let e=0;e<3;e++){
    const [a,b,c]=reset('nox',[s,e]),frames=[],z=b132State(a),friendly=a;
    const enemyView=(s+e)%2?b:c;
@@ -171,10 +172,12 @@ PROBE = """({prepare,side,low,current})=>{
    reload(a);assert(a.reload>0,'reload starts');
    let spent=0,last=a.ammo;
    for(let i=0;i<340;i++){
-    tickAt(a,pitch,side,true);
+    const aimed=i<120?pitch:i<180?angle(-1.56):angle(-1.38,-side);
+    tickAt(a,aimed,i<244?side:-side,true);
     if(!a.reload&&a.ammo<last)spent+=last-a.ammo;
     if(!a.reload)after.push(frames.length);
-    snap(a,frames,a,[0,18,70,120,165,205,250,308].includes(i));
+    const row=snap(a,frames,a,[0,18,70,120,149,151,165,181,205,250,308].includes(i));
+    if(!a.reload)assert(row.grip.every(g=>g===null||g<.26),'moving shots preserve carbine sockets');
     last=a.ammo;
    }
    assert(after.length>10&&spent>=2&&shotsBefore>2,'reload returns to repeated firing in motion');
@@ -191,6 +194,63 @@ PROBE = """({prepare,side,low,current})=>{
    assert(a.vx*side<0&&frames.some(r=>r.retreat>.5&&r.castTime>0),'Bloom casts while retreating');
    cases['bloom-mobile']=frames;
   }
+  }
+  if(focus!=='stance'){
+   {
+    const [a,foe,urgent]=reset('escrow'),frames=[];
+    place(urgent,a.x+side*52);
+    const selected=add(a.team,a.x+side*108);
+    selected.hp=maxHP(selected);
+    b66nContract(a,urgent);hit(foe,urgent,38);tickAt(a,angle());
+    b66nContract(a,selected);hit(foe,selected,38);
+    const before=[b66nDebtTotal(urgent),b66nDebtTotal(selected)],p={x:selected.x,y:selected.y-28};
+    assert(before.every(n=>n>0),'competing contracted allies');
+    a.qaCastPoint=p;cast(a,1);a.qaCastPoint=null;
+    for(let i=0;i<55;i++){
+     tickAt(a,angle());const row=snap(a,frames,a,[0,5,16,28,43].includes(i));
+     row.debt=[b66nDebtTotal(urgent),b66nDebtTotal(selected)];
+    }
+    if(current)assert(b66nDebtTotal(urgent)===before[0]&&b66nDebtTotal(selected)<before[1],'explicit target wins over automatic triage');
+    cases['escrow-patient']=frames;
+   }
+   for(const screened of [false,true]){
+    const [a,b]=reset('limen'),frames=[];
+    a.qaCastPoint={x:a.x+side*66,y:660};cast(a,0);a.qaCastPoint=null;recover(a);
+    assert(a.nPlatforms?.length===1,'projected live platform');
+    const p={x:a.x+side*167,y:670};place(b,p.x,p.y+28);
+    if(screened)walls=[{x:a.x+side*145-3,y:650,w:6,h:24,hp:300,team:b.team,id:80}];
+    a.qaCastPoint=p;cast(a,1);a.qaCastPoint=null;
+    for(let i=0;i<58;i++){
+     tickAt(a,angle());const row=snap(a,frames,screened?b:a,[0,4,12,23,38].includes(i));
+     row.linked=!!cue(a,'b293DeckPulse')?.art?.linked;
+     row.relay=!!cue(a,'b307DeckRoute');
+    }
+    assert(b.hp<2000,'local pulse goes off in both cases');
+    if(current)assert(frames[0].linked===!screened&&frames[0].relay===!screened,'same screened path controls linked damage and trace');
+    cases['limen-'+(screened?'screened':'relay')]=frames;
+   }
+   {
+    const [a,e]=reset('baryon'),frames=[];
+    const target=make(a.hero,e.team,e.x);place(e,a.x+side*600);actors.push(target);
+    place(target,a.x+side*95);
+    Object.assign(target,{dummy:true,hp:2000,protect:0});
+    const z=b132State(a),shield=b132State(target);
+    Object.assign(z,{n:2,shieldUntil:elapsed+5,absorbed:24});
+    Object.assign(shield,{shield:500,shieldUntil:elapsed+5});
+    cast(a,0);
+    for(let i=0;i<111;i++){
+     tickAt(a,angle());const row=snap(a,frames,i<55?e:a,[0,8,18,32].includes(i));row.pressure=z.absorbed;
+    }
+    assert(target.hp===2000&&shield.shield<500,'first ram hits an intact barrier');
+    if(current)assert(z.absorbed===24,'fully blocked ram preserves energy');
+    shield.shield=0;a.cool[0]=0;place(target,a.x+side*95);cast(a,0);
+    for(let i=0;i<45;i++){
+     tickAt(a,angle());const row=snap(a,frames,a,[0,7,19,30].includes(i));row.pressure=z.absorbed;row.target=target.hp;row.spend=!!cue(a,'b307BaryonRamSpend');
+    }
+    if(current)assert(z.absorbed===0&&target.hp<2000&&frames.some(r=>r.spend),'valid ram consumes energy and shows spend');
+    cases['baryon-pressure']=frames;
+   }
+  }
   return cases;
  }finally{b170BeginArms=begin;}
 }"""
@@ -203,6 +263,7 @@ def main():
     parser.add_argument('--width', type=int)
     parser.add_argument('--side', type=int, choices=(-1, 1))
     parser.add_argument('--baseline', action='store_true')
+    parser.add_argument('--focus', choices=('stance', 'support'))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright, playwright.chromium.launch(executable_path='/usr/bin/chromium') as browser:
@@ -210,7 +271,7 @@ def main():
             if args.width and args.width != viewport[0]:
                 continue
             for side in (args.side,) if args.side else (1, -1):
-                cases = capture(browser, args.root, viewport, side, not args.baseline, probe=PROBE)
+                cases = capture(browser, args.root, viewport, side, not args.baseline, args.focus, probe=PROBE)
                 key = f'{viewport[0]}-{side:+d}'
                 for name, frames in cases.items():
                     images = [row.pop('image') for row in frames if 'image' in row]

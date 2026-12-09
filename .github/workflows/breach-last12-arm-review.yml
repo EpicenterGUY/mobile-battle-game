@@ -11,6 +11,7 @@ on:
       - 'breach/tests/browser_last12_arm_review.py'
       - 'breach/tests/browser_b307_transitions.py'
       - 'breach/tests/browser_b307_finish.py'
+      - 'breach/tests/browser_b307_combat_followup.py'
       - 'breach/tests/compare_b307_tracks.py'
       - 'breach/tests/browser_b307.py'
       - '.github/workflows/breach-last12-arm-review.yml'
@@ -43,6 +44,7 @@ jobs:
           python breach/tests/browser_b307_transitions.py --out /tmp/breach-last12-candidate/transitions
           python breach/tests/browser_b307_finish.py --out /tmp/breach-last12-candidate/finish
           python breach/tests/browser_b307.py --out /tmp/breach-last12-candidate/combat
+          python breach/tests/browser_b307_combat_followup.py --out /tmp/breach-last12-candidate/followup
       - uses: actions/upload-artifact@v4
         if: always()
         with:

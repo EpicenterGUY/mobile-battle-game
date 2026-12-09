@@ -1,6 +1,7 @@
 # BREACH AI 재개 카드 · B307 통합 품질 후보
 
 - 공개 B306 `9c10ba0`, 통합 후보 `breach-b307-quality-integration`. [변질과 연속 전투 후속](./REWORK_HANDOFF.md#변질-조합과-연속-전투-후속)에서 실제 동작과 새 교전 분기를 확인한다.
+- [아군 지정·발판 사선·압착](./REWORK_HANDOFF.md#지정-지원발판-우회방벽-압착)은 에스크로·라이멘·바리온 수정과 네 재현 경로를 기록한다.
 - [캐릭터별 승인 대기열](./B307_APPROVAL_QUEUE.md) · [지속 교전](./tests/browser_b307_combat_followup.py) · [극각 렌더](./tests/browser_b307_finish.py) · [레반트 오프라인 검사](./tests/B307_OFFLINE_AUDIT.md)
 - 전체 상체 시각 승인 3/12, 후반 종합 승인 0/20, 정규 1차 70/70, 공개 정규 2차 42/70, 궁극기 분석 70/70. 실제 Fold 단말·직접 청취·장기 PvP 미검증. 공개판 승격은 기존 검수 기준 충족 후 진행한다.
 - [동작 전환 재현](./tests/browser_b307_transitions.py)은 화면과 방향을 좁힐 수 있다. [감속·반전 검증](./tests/browser_stop_review.py)과 [경량화·표준화 로드맵](./ROADMAP.md#b298-이후-병행-제작-도구)을 유지한다.
