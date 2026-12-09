@@ -10874,9 +10874,9 @@ function b293ShigureEchoes(a){
   if(b71dCan(a)){a.mobCD=Math.max(0,a.mobCD-1.5);b71dCue(a,a,6);}
  }
 }
-function b67fBasic(a){if(a.hero>=64)return b132Basic(a);if(a.hero>=60)return b75bBasic(a);if(a.hero===58){a.basicArtT=.32;a.attack=a.attackDur=.32;a.actionLock=Math.max(a.actionLock,.20);a.sgAction={kind:'basic',at:elapsed+.12,angle:a.angle};a.sgVisual={kind:'basic',start:elapsed,dur:.32,angle:a.angle};}else{const f=a.mlStable||0;a.mlStable=Math.max(0,f-(mode==='survival'?.38:.45));fire(a,a.angle,34+12*f,2200,.55,HERO[a.hero].color,false,{mlRound:true});}}
+function b67fBasic(a){if(a.hero>=64)return b132Basic(a);if(a.hero>=60)return b75bBasic(a);if(a.hero===58){a.basicArtT=.32;a.attack=a.attackDur=.32;a.actionLock=Math.max(a.actionLock,.20);a.sgAction={kind:'basic',at:elapsed+.12,angle:a.angle};a.sgVisual=b306ShigureAction(a,'basic',.32,a.angle);}else{const f=a.mlStable||0;a.mlStable=Math.max(0,f-(mode==='survival'?.38:.45));fire(a,a.angle,34+12*f,2200,.55,HERO[a.hero].color,false,{mlRound:true});}}
 function b67fSkill(a,k){if(a.hero>=64)return b132Skill(a,k);if(a.hero>=60)return b75bSkill(a,k);const h=a.hero,c=HERO[h].color,v=k===2?Number(a.transcend):a.mutations[k],alt=v===2;
- if(h===58){if(k===0){a.dash=v===1?.30:alt?.23:.27;a.vx=a.face*(alt?780:930);a.vy=alt?-340:-55;a.ground=false;a.sgAction={kind:'dash',until:elapsed+a.dash,angle:a.face<0?Math.PI:0,n:v===1?28:alt?22:24,seen:new Set(),b89Close:nearbyAt(a,a.x,a.y-28,100).some(b=>bodyContact(a.x,a.y-28,b,100,a.angle,1.42)&&clearLine(a.x,a.y-28,b.x,b.y-28))};a.actionLock=Math.max(a.actionLock,a.dash);a.sgVisual={kind:'dash',start:elapsed,dur:a.dash+.15,angle:a.sgAction.angle};}else if(k===1){a.sgVisual={kind:'echo',start:elapsed,dur:.38,angle:a.angle};a.sgAction={kind:'consume',at:elapsed+.13,angle:a.angle,bonus:v===1?20:alt?10:14,alt};}else{a.sgAction={kind:'ult',at:elapsed+.13,angle:a.angle,stage:0,asc:!!a.transcend};a.sgUltVisual={start:elapsed,angle:a.angle};a.castTime=a.castDur=.66;}}
+ if(h===58){if(k===0){a.dash=v===1?.30:alt?.23:.27;a.vx=a.face*(alt?780:930);a.vy=alt?-340:-55;a.ground=false;a.sgAction={kind:'dash',until:elapsed+a.dash,angle:a.face<0?Math.PI:0,n:v===1?28:alt?22:24,seen:new Set(),b89Close:nearbyAt(a,a.x,a.y-28,100).some(b=>bodyContact(a.x,a.y-28,b,100,a.angle,1.42)&&clearLine(a.x,a.y-28,b.x,b.y-28))};a.actionLock=Math.max(a.actionLock,a.dash);a.sgVisual=b306ShigureAction(a,'dash',a.dash+.15,a.sgAction.angle);}else if(k===1){a.sgVisual=b306ShigureAction(a,'echo',.38,a.angle);a.sgAction={kind:'consume',at:elapsed+.13,angle:a.angle,bonus:v===1?20:alt?10:14,alt};}else{a.sgAction={kind:'ult',at:elapsed+.13,angle:a.angle,stage:0,asc:!!a.transcend};a.sgUltVisual=b306ShigureAction(a,'ult',.66,a.angle);a.castTime=a.castDur=.66;}}
  else b293MonolithSkill(a,k,v);
 }
 function b293MonolithStable(a){return a.ground&&Math.abs(a.vx)<35&&a.knock<=0&&a.dash<=0;}
@@ -10977,13 +10977,26 @@ function b119bMonolithHold(a,d){return mode==='survival'&&a.hero===59&&a.ground&
 function b67fBot(a,b,d){if(a.hero>=64)return b132Bot(a,b,d);if(a.hero>=60)return b75bBot(a,b,d);const line=clearLine(a.x,a.y-28,b.x,b.y-28),dy=Math.abs(b.y-a.y);if(a.hero===58){if(ultReady(a)&&line&&((mode==='ascension'||mode==='practice'&&a.b71Growth)?bodyContact(a.x,a.y-28,b,125,a.angle)&&b67fMarks(a).some(m=>m.target===b):d<138))return skill(a,2);if(a.cool[1]<=0&&((mode==='ascension'||mode==='practice'&&a.b71Growth)?bodyContact(a.x,a.y-28,b,125,a.angle):d<120)&&line&&(b67fMarks(a).some(m=>m.target===b)||a.cool[0]>1||d<80))return skill(a,1);if(a.cool[0]<=0&&line&&dy<65&&d>90&&d<275)return skill(a,0);if(a.mobCD<=0&&line&&dy<65&&d>160&&d<290&&a.cool[0]>1)return mobility(a,Math.sign(b.x-a.x));return false;}if(a.mlShot)return false;if(a.mutations[1]===2&&a.cool[1]<=0&&line&&d<155&&dy<65)return skill(a,1);if(ultReady(a)&&line&&d>(mode==='survival'?180:260)&&d<1750&&(a.mlStable||0)>(mode==='survival'?.40:.55))return skill(a,2);if(a.cool[0]<=0&&line&&d<1450&&(b293MonolithBase(a)?.loaded||(a.mlStable||0)>(mode==='survival'?.30:.45)||mode==='survival'&&d<190))return skill(a,0);if(a.cool[1]<=0&&line&&d>250&&!b293MonolithBase(a)&&b293MonolithStable(a))return skill(a,1);if(a.mobCD<=0&&(a.ammo<=1||mode==='survival'&&d<240&&(a.mlStable||0)<.35))return mobility(a);return false;}
 // B73d extension: absolute-time sword poses, aligned to the three actual hits.
 function b73dxSwordFrame(age){return sampleHeavy([[0,[0,0,0]],[.07,[-5,-5,-1.3]],[.13,[9,1,.58]],[.19,[6,2,.72]],[.28,[-4,-4,-.95]],[.35,[10,1,.46]],[.42,[5,2,.7]],[.49,[-7,-6,-1.65]],[.57,[12,3,.85]],[.62,[7,3,.65]],[.66,[0,0,0]]].map(([t,v])=>[t/.66,v]),age/.66);}
-function b67fPose(a,p){if(a.hero>=64)return b134Pose(a,p);if(a.hero>=60)return b75bPose(a,p);if(reduceMotion||a.reload>0)return p;const f=p.flip;if(a.hero===58){if(a.sgUltVisual&&a.castKind===2&&a.castTime>0&&a.knock<=0){const e=b73dxSwordFrame(elapsed-a.sgUltVisual.start);return b61Turn(a,b61Shift(p,f*e[0],e[1],Math.min(1,Math.abs(e[0])/10)),e[2]);}const z=a.sgVisual;
- if(z&&elapsed-z.start<z.dur){
-  const elapsedPose=clamp((elapsed-z.start)/z.dur,0,1);
-  const finish=z.kind==='dash'?.24:z.kind==='echo'?.13/.38:.12/.32;
-  const e=sampleHeavy([[0,[-2,-2,-.75]],[finish*.64,[-5,-5,-1.42]],[finish,[8,0,.58]],
-   [.65,[6,2,.74]],[.84,[1,-1,.1]],[1,[0,0,0]]],elapsedPose);
-  return b61Turn(a,b61Shift(p,f*e[0],e[1],.55),e[2]);
+function b306ShigureTrack(z){
+ const q=clamp((elapsed-z.start)/z.dur,0,1);
+ if(z.kind==='ult')return b73dxSwordFrame(elapsed-z.start);
+ const finish=z.kind==='dash'?.24:z.kind==='echo'?.13/.38:.12/.32;
+ return sampleHeavy([[0,[-2,-2,-.75]],[finish*.64,[-5,-5,-1.42]],[finish,[8,0,.58]],
+  [.65,[6,2,.74]],[.84,[1,-1,.1]],[1,[0,0,0]]],q);
+}
+function b306ShigureAction(a,kind,dur,angle){
+ const old=a.sgVisual;
+ const carry=old&&elapsed-old.start<old.dur&&a.knock<=0?
+  {...b306ShigureBladePhase(old),pose:b306ShigureTrack(old)}:null;
+ return {kind,start:elapsed,dur,angle,carry};
+}
+function b67fPose(a,p){if(a.hero>=64)return b134Pose(a,p);if(a.hero>=60)return b75bPose(a,p);if(reduceMotion||a.reload>0)return p;const f=p.flip;if(a.hero===58){
+ const z=a.sgUltVisual&&a.castKind===2&&a.castTime>0?a.sgUltVisual:a.sgVisual;
+ if(z&&elapsed-z.start<z.dur&&a.knock<=0){
+  const age=elapsed-z.start,bridge=z.carry?1-bladeEase(clamp(age/.085,0,1)):0;
+  const authored=b306ShigureTrack(z),[x,y,pitch]=bridge?
+   authored.map((v,i)=>lerp(v,z.carry.pose[i],bridge)):authored;
+  return b61Turn(a,b61Shift(p,f*x,y,z.kind==='ult'?Math.min(1,Math.abs(x)/10):.55),pitch);
  }
 }else{if(a.mlShot){const z=a.mlShot,q=clamp((elapsed-z.start)/Math.max(.01,z.at-z.start),0,1);return b61Shift(p,-f*(2+2*q),2+q*2,.35+q*.35);}const shot=B437QA_FLASH.get(a)?.[0],age=shot?elapsed-shot.at:10;if(age>.075&&age<.32){const e=Math.sin(Math.PI*(age-.075)/.245),braced=b293MonolithBase(a);return b61Shift(p,-p.ux*(braced?5:10)*e,-Math.abs(p.uy)*3*e,.5);}if(a.mlBrace>elapsed)return b61Shift(p,-f*2,3,.3);}return p;}
 function b293SheathLine(rig){
@@ -10999,18 +11012,25 @@ function b306ShigureElbow(ax,ay,hand,yaw,support){
  const inv=1/Math.max(d,1e-6);
  return {x:ax+dx*.5-dy*inv*bend,y:ay+dy*.5+dx*inv*bend};
 }
+function b306ShigureBladePhase(z){
+ const age=elapsed-z.start,duration=z.dur;
+ if(age<0||age>=duration)return {exposed:0,follow:0};
+ const drawTime=z.kind==='ult'?.075:z.kind==='dash'?.045:.068;
+ const drawn=bladeEase(clamp(age/drawTime,0,1));
+ const settling=bladeEase(clamp((duration-age)/(z.kind==='ult'?.085:.105),0,1));
+ const bridge=z.carry?1-bladeEase(clamp(age/.085,0,1)):0;
+ return {
+  exposed:Math.max(Math.min(drawn,settling),(z.carry?.exposed||0)*bridge),
+  follow:Math.max(Math.min(bladeEase(clamp((age-drawTime)/.04,0,1)),
+   bladeEase(clamp((duration-age-.027)/.09,0,1))),(z.carry?.follow||0)*bridge)
+ };
+}
 function b293ShigureSheath(a,p){
- const f=p.flip,z=a.sgVisual,ult=a.sgUltVisual;
- const activeUlt=ult&&a.castKind===2&&a.castTime>0;
- const age=elapsed-(activeUlt?ult.start:z?.start??-100),duration=activeUlt?.66:z?.dur??0;
- const drawing=duration>0&&age>=0&&age<duration&&a.knock<=0;
+ const f=p.flip,z=a.sgUltVisual&&a.castKind===2&&a.castTime>0?a.sgUltVisual:a.sgVisual;
+ const age=z?elapsed-z.start:Infinity,duration=z?.dur??0;
+ const drawing=age>=0&&age<duration&&a.knock<=0;
  const sheath=b293SheathLine(p),sx=Math.cos(sheath.angle),sy=Math.sin(sheath.angle);
- const drawTime=activeUlt?.075:z?.kind==='dash'?.045:.068;
- const drawn=drawing?bladeEase(clamp(age/drawTime,0,1)):0;
- const settling=drawing?bladeEase(clamp((duration-age)/(activeUlt?.085:.105),0,1)):0;
- const exposed=Math.min(drawn,settling);
- const follow=drawing?Math.min(bladeEase(clamp((age-drawTime)/.04,0,1)),
-  bladeEase(clamp((duration-age-.027)/.09,0,1))):0;
+ const {exposed,follow}=drawing?b306ShigureBladePhase(z):{exposed:0,follow:0};
  const angle=sheath.angle+Math.atan2(Math.sin(p.angle-sheath.angle),Math.cos(p.angle-sheath.angle))*follow;
  const ux=Math.cos(angle),uy=Math.sin(angle),[rx,ry]=p.def.rear;
  const separation=9 + (8 + 3*follow)*exposed;

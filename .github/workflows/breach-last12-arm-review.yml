@@ -27,6 +27,7 @@ jobs:
       - name: Capture candidate portraits and combat
         run: |
           python breach/tests/browser_last12_arm_review.py --out /tmp/breach-last12-candidate
+          python breach/tests/browser_last12_arm_review.py --shigure-chain --out /tmp/breach-last12-candidate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

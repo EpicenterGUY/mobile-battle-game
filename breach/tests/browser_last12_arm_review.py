@@ -12,8 +12,45 @@ from playwright.sync_api import sync_playwright
 from browser_quality import RENDER_POSES, serve
 from browser_regression import ROOT, OBSERVE, PREPARE
 from browser_b293 import FREEZE_LOOP
-from browser_b299 import live_input
+from browser_b299 import VIEWPORTS, live_input
+from browser_b293_regular import combat, setup
 import browser_stop_review as review
+
+def shigure_chain(out):
+    with serve(ROOT) as url, sync_playwright() as pw, pw.chromium.launch(executable_path="/usr/bin/chromium") as browser:
+        for width,height in VIEWPORTS:
+            with browser.new_context(viewport={"width":width,"height":height}, is_mobile=width!=1280,
+                                     has_touch=width!=1280) as context:
+                page=context.new_page()
+                setup(page,url,58,None)
+                result=combat(page, """({a,b,require,reset,step,position})=>{
+                 const rows=[];
+                 const advance=t=>{for(let i=0;i<Math.ceil(t/STEP);i++){clearInput();tick(STEP);}};
+                 for(const side of [1,-1])for(const slot of [0,1,2]){
+                  reset(86);a.sgVisual=a.sgUltVisual=null;position(b,a.x+side*86,a.y);
+                  a.angle=side===1?0:Math.PI;syncFacing(a);
+                  b67fMark(a,b);
+                  require(basic(a),'basic');
+                  advance(.205);
+                  const before=b306ShigureBladePhase(a.sgVisual);
+                  require(before.exposed>.85,'blade extended after basic');
+                  require(skill(a,slot),'follow-up skill '+slot+' at '+b493Wait(a));
+                  const z=slot===2?a.sgUltVisual:a.sgVisual;
+                  const now=b306ShigureBladePhase(z);
+                  require(Math.abs(now.exposed-before.exposed)<1e-9&&Math.abs(now.follow-before.follow)<1e-9,'no pop on chained input');
+                  qa.poses.length=0;render(1,0);
+                  require(qa.poses.at(-1)?.coordinates.every(Number.isFinite),'render rig at chain entry');
+                  advance(z.dur+.06);
+                  const finish=b306ShigureBladePhase(z);
+                  require(!finish.exposed&&!finish.follow,'returns to sheath');
+                  rows.push([side,slot,before.exposed,now.exposed,finish.exposed]);
+                 }
+                 return rows;
+                }""")
+                assert len(result)==6
+                page.screenshot(path=out/f"shigure-chain-{width}.png")
+                print(f"Shigure {width}×{height}: six chain entries and returns checked", flush=True)
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -21,7 +58,12 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--actions", action="store_true", help="Include 32 rendered action poses per hero and live input on PC/Fold")
     p.add_argument("--actions-only", action="store_true", help="Reuse existing portrait and stop reports, capture action poses and live input only")
+    p.add_argument("--shigure-chain", action="store_true", help="Check six live blade continuities in each viewport")
     args=p.parse_args()
+    if args.shigure_chain:
+        args.out.mkdir(parents=True,exist_ok=True)
+        shigure_chain(args.out)
+        return
     root=args.root.resolve()
     roster=[h for _,h in json.loads((root/"breach/standards/roster-order.json").read_text())["order"]]
     assert len(roster)==70 and roster[58]=="shigure" and roster[-1]=="glyph"
