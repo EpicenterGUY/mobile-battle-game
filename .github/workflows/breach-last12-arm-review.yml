@@ -23,14 +23,12 @@ jobs:
           python -m playwright install --with-deps chromium
           executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
           if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
-      - name: Capture public B306 portraits and combat
+      - name: Capture candidate portraits and combat
         run: |
-          git fetch --depth=1 origin main
-          git worktree add --detach /tmp/breach-public FETCH_HEAD
-          python breach/tests/browser_last12_arm_review.py --root /tmp/breach-public --out /tmp/breach-last12-public
+          python breach/tests/browser_last12_arm_review.py --out /tmp/breach-last12-candidate
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: breach-last12-public
-          path: /tmp/breach-last12-public
+          name: breach-last12-candidate
+          path: /tmp/breach-last12-candidate
           if-no-files-found: error
