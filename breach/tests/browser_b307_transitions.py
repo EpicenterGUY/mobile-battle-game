@@ -64,6 +64,32 @@ PROBE = """({prepare,side,low,current})=>{
   ok(!a.sgAction&&b.hp===hp&&frames.at(-1).blade===0,'interrupted '+kind+' '+JSON.stringify([!!a.sgAction,b.hp,hp,frames.at(-1).blade,hitFrame.knock]));
   table[kind]=frames;
  }
+ // Focused state regression: re-chain before the .085s visual bridge ends,
+ // then interrupt and resume before the .22s sheath return completes.
+ if(current){
+  ok(typeof b307ShigureSample==='function','current Shigure transition sampler');
+  const [a,b]=reset('shigure');const frames=[];
+  const equalPose=(x,y)=>x.every((v,i)=>Math.abs(v-y[i])<1e-8);
+  a.sgVisual=b306ShigureAction(a,'basic',.32,a.angle);
+  elapsed+=.13;read(frames,true);
+  a.sgVisual=b306ShigureAction(a,'echo',.38,a.angle);
+  elapsed+=.025;
+  const previous=b307ShigureSample(a.sgVisual);
+  ok(!equalPose(previous,b306ShigureTrack(a.sgVisual)),'bridge fixture distinguishes displayed and authored pose');
+  a.sgVisual=b306ShigureAction(a,'dash',.42,a.angle);
+  ok(equalPose(a.sgVisual.carry.pose,previous)&&equalPose(b307ShigureSample(a.sgVisual),previous),'second chain keeps blended pose');
+  elapsed+=.025;read(frames,true);
+  const interrupted=b307ShigureSample(a.sgVisual),hp=b.hp;
+  a.knock=.2;b293ShigureTick(a,STEP);
+  ok(a.sgReturn&&equalPose(a.sgReturn.pose,interrupted),'interruption stores blended pose');
+  ok(!a.sgAction&&b.hp===hp,'visual interruption does not add damage');
+  elapsed+=.055;a.knock=0;read(frames,true);
+  const returning=b307ShigureReturn(a),expected=returning.pose.map(v=>v*returning.swing);
+  a.sgVisual=b306ShigureAction(a,'basic',.32,a.angle);
+  ok(equalPose(a.sgVisual.carry.pose,expected)&&equalPose(b307ShigureSample(a.sgVisual),expected),'resume from partial sheath return');
+  read(frames,true);
+  table['shigure-repeat-chain']=frames;
+ }
  for(const kind of ['vark-shift','vark-x','vark-q']){
   const [a,b]=reset('vark');const frames=[];const z=b132State(a);
   z.form=1;z.n=2;read(frames,true);
