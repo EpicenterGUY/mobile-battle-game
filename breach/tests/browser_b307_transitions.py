@@ -62,7 +62,14 @@ PROBE = """({prepare,side,low,current})=>{
    row.weaponAxis={x:p.ux,y:p.uy};
    row.motion={angle:a.angle,face:a.face,castAngle:a.castAngle,castKind:a.castKind,castTime:a.castTime,dash:a.dash,bridge:!!p.b437r?.bridge,locked:typeof b307VarkCastAim==='function'&&!!b307VarkCastAim(a)};
    row.weaponTip=points[2];
-   row.elbows=shoulders.map((sh,i)=>{const hand=points[i],j=b306LateFold(a,sh.x,sh.y,hand,yaw,i===1);return {joint:j,upper:Math.hypot(j.x-sh.x,j.y-sh.y),lower:Math.hypot(j.x-hand.x,j.y-hand.y)};});
+   row.shoulders=shoulders;row.yaw=yaw;
+   const painted=B169_WRISTS.get(a);
+   row.elbows=shoulders.map((sh,i)=>{
+    const hand=points[i],arm=painted.find(v=>v.support===(i===1)&&Math.hypot(v.x-hand.x,v.y-hand.y)<.001);
+    ok(arm,'painted Vark arm ends on the held weapon');
+    const j={x:arm.ex,y:arm.ey};
+    return {joint:j,upper:Math.hypot(j.x-sh.x,j.y-sh.y),lower:Math.hypot(j.x-hand.x,j.y-hand.y)};
+   });
    ok(row.elbows.every(e=>Number.isFinite(e.upper)&&Number.isFinite(e.lower)),'finite Vark elbow lengths');
    if(current)ok(row.elbows.every(e=>Math.min(e.upper,e.lower)>3.5),'Vark visible live elbow segments '+JSON.stringify(row.elbows));
   }
@@ -148,7 +155,7 @@ PROBE = """({prepare,side,low,current})=>{
    ok(Math.min(upper,lower)>(d<=3?3.8:3.5)&&Math.max(upper,lower)<=12.6,'Vark close grip keeps two visible arm segments '+JSON.stringify({face,yaw,support,d,n,upper,lower}));
   }
   // Probe the shortest-angle branch cut directly; a coarse angle grid only checks lengths.
-  // Diagnostic, not a visual approval: preserve the known failure until the renderer is fixed.
+  // The old angle interpolation jumped across this boundary with a stationary grip.
   let seamPeak={jump:0};
   for(const face of [-1,1])for(const yaw of [-1,-.5,0,.5,1])for(const support of [false,true])for(const d of [3.25,3.5,4,4.5,4.75,5,6,9]){
    foldActor.face=face;
@@ -159,6 +166,7 @@ PROBE = """({prepare,side,low,current})=>{
    ok(Number.isFinite(jump),'finite Vark branch cut probe');
    if(jump>seamPeak.jump)seamPeak={jump,face,yaw,support,d,t,before:a,after:b};
   }
+  ok(seamPeak.jump<.06,'Vark elbows stay continuous across the former shortest-angle cut');
   table['vark-shift'][0].foldSeam=seamPeak;
   for(const input of ['shift','x','e'])for(const form of [0,1,2]){
    const [a,b]=reset('vark');const z=b132State(a),frames=[];
@@ -200,6 +208,28 @@ PROBE = """({prepare,side,low,current})=>{
    if(input!=='x')ok(lockedSamples>0,'follow-through was actually sampled '+input+' '+form);
    if(input==='shift')ok(dashSamples>0,'own shift dash direction was actually sampled '+form);
    table['vark-air-'+input+'-'+form]=frames;
+  }
+  // Moving attacks and the airborne scheduled strikes use the same sockets as the switch.
+  for(const [label,form,move,k] of [['advance',1,side,1],['retreat',0,-side,-1],['air-q',2,-side,2]]){
+   const [a,b]=reset('vark'),z=b132State(a),frames=[];
+   z.form=form;z.n=3;
+   const air=k===2;
+   place(a,a.x,air?677:750);place(b,a.x+side*85,air?677:750);b.hp=2000;
+   const moveTick=()=>{
+    clearInput();keys.add(move>0?'d':'a');
+    mouse.active=true;mouse.x=(a.x+side*360-camX)*scale;mouse.y=(a.y-28-camY)*scale;
+    aim={x:side,y:0};tick(STEP);
+   };
+   for(let i=0;i<9;i++)moveTick();
+   place(b,a.x+side*61,a.y);a.angle=side===1?0:Math.PI;syncFacing(a);
+   const before=read(frames,true),health=b.hp;
+   ok(Math.sign(a.vx)===move&&before.ground!==air,'Vark movement supplied actual velocity and contact state');
+   if(k<0)ok(basic(a),'moving basic');else use(a,k);
+   read(frames,true);
+   for(let i=0;i<90;i++){moveTick();read(frames,i%6===0||i===89);}
+   ok(frames.every(r=>r.grip!==null)&&!z.jobs.length,'Vark moving attacks finish with two attached palms');
+   ok(b.hp<health,'Vark moving attacks reached a target '+label);
+   table['vark-move-'+label]=frames;
   }
   // Re-enter from the longest grip even if the currently drawn form came from a Q stage.
   const [a,b]=reset('vark'),z=b132State(a);
