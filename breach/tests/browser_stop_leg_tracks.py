@@ -13,10 +13,10 @@ def replace_once(s,old,new):
 run=review.RUN
 run=replace_once(run,"const originalArm=b162PaintArm,originalBoot=drawWardrobeBoot;",
 """const originalArm=b162PaintArm,originalBoot=drawWardrobeBoot,originalLeg=b66d1gLegPose;
- const tracks=new WeakMap();
+ const tracks=new WeakMap();let trackActor=null;
  b66d1gLegPose=function(actor,rig,offset,...rest){
    const pose=originalLeg.apply(this,arguments);
-   if(actor===a&&pose?.p){
+   if(actor===trackActor&&pose?.p){
      const rifle=rig.b293RifleLower,prism=rig.b291Prism;
      const slot=rifle&&rifle.face<0?1-offset:offset;
      tracks.set(pose.p,{slot,mode:rifle?'rifle':prism?'prism':'render-slot',
@@ -25,7 +25,7 @@ run=replace_once(run,"const originalArm=b162PaintArm,originalBoot=drawWardrobeBo
    }
    return pose;
  };""")
-# The wrapper closes over a, which is initialized before any explicit draw.
+run=replace_once(run,"const a=me;platforms=", "const a=me;trackActor=a;platforms=")
 run=replace_once(run,"boots.push({far,foot:[p.x,p.y],knee:[j.x,j.y]})",
                  "boots.push({far,foot:[p.x,p.y],knee:[j.x,j.y],track:tracks.get(p)??null})")
 run=replace_once(run,"drawWardrobeBoot=originalBoot;Math.random=oldRandom;",
