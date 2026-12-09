@@ -12,6 +12,7 @@ from browser_b293 import FREEZE_LOOP
 from browser_b299 import VIEWPORTS
 from browser_quality import serve
 from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
+from compare_b307_tracks import air_failures, measure
 
 PROBE = """({prepare,side,low,current,focus})=>{
  const setup=eval(prepare),table={};
@@ -476,7 +477,7 @@ PROBE = """({prepare,side,low,current,focus})=>{
 }"""
 
 
-def capture(browser, root, viewport, side, current, focus=None):
+def capture(browser, root, viewport, side, current, focus=None, probe=PROBE):
     width, height = viewport
     with serve(root) as url, browser.new_context(viewport={'width': width, 'height': height},
                                               is_mobile=width != 1280, has_touch=width != 1280) as context:
@@ -488,7 +489,7 @@ def capture(browser, root, viewport, side, current, focus=None):
         select_hero(page, 58)
         page.evaluate(OBSERVE)
         page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
-        result = page.evaluate(PROBE, dict(prepare=PREPARE, side=side, low=width != 1280, current=current, focus=focus))
+        result = page.evaluate(probe, dict(prepare=PREPARE, side=side, low=width != 1280, current=current, focus=focus))
         assert not errors, errors
         return result
 
@@ -503,37 +504,21 @@ def sheet(path, images):
     canvas.save(path)
 
 
-def vark_track_summary(samples):
+def vark_track_summary(samples, track=None):
     """Report pose-derived measurements, not a visual approval or a physics verdict."""
     from math import atan2, hypot, degrees
 
     def dist(a, b):
         return hypot(a['x'] - b['x'], a['y'] - b['y'])
 
-    valid = [r for r in samples if 'elbows' in r]
-    assert len(valid) == len(samples), 'missing unhurt Vark elbow samples'
-    lengths = [e[k] for r in valid for e in r['elbows'] for k in ('upper', 'lower')]
-    max_delta, max_excess, max_axis, max_tip = 0., 0., 0., 0.
-    peak_frame = axis_peak_frame = tip_peak_frame = segment_peak_frame = None
-    for i, (a, b) in enumerate(zip(samples, samples[1:]), 1):
-        # First two samples may straddle an intentional weapon-form change.
-        for role, hand in enumerate(('rear', 'front')):
-            e, f = a['elbows'][role], b['elbows'][role]
-            delta = max(abs(e[k] - f[k]) for k in ('upper', 'lower'))
-            excess = max(0., dist(e['joint'], f['joint']) - dist(a[hand], b[hand]))
-            if excess > max_excess:
-                max_excess, peak_frame = excess, i
-            if delta > max_delta:
-                max_delta, segment_peak_frame = delta, i
-        u, v = a['weaponAxis'], b['weaponAxis']
-        axis = abs(degrees(atan2(u['x']*v['y']-u['y']*v['x'],
-                                 u['x']*v['x']+u['y']*v['y'])))
-        if axis > max_axis:
-            max_axis, axis_peak_frame = axis, i
-        if a['tip'] == b['tip']:
-            tip_step = dist(a['weaponTip'], b['weaponTip'])
-            if tip_step > max_tip:
-                max_tip, tip_peak_frame = tip_step, i
+    if track is None:
+        track = measure(samples, 'Levant capture')
+    lengths = [e[k] for r in samples for e in r['elbows'] for k in ('upper', 'lower')]
+    max_delta, segment_peak_frame = track['max_segment_step']
+    max_excess, peak_frame = track['max_elbow_excess']
+    max_axis, axis_peak_frame = track['max_axis_step_deg']
+    max_tip, tip_peak_frame = track['max_same_form_tip_step']
+
     def pair(frame):
         if frame is None:
             return None
@@ -584,11 +569,11 @@ def main():
                         print('VARK_FOLD_SEAM ' + json.dumps(dict(width=viewport[0], side=side,
                               **samples[0]['foldSeam'])), flush=True)
                     if name.startswith('vark-air-'):
-                        metrics = vark_track_summary(samples)
+                        track = measure(samples, f'{prefix}/{name}')
                         if not args.baseline:
-                            assert metrics['max_segment_step'] <= 3.074, (prefix, name, metrics['max_segment_step'])
-                        if name == 'vark-air-shift-1':
-                            assert metrics['max_segment_step'] < 2.6, (prefix, metrics['max_segment_step'])
+                            failures = air_failures(name, track)
+                            assert not failures, (prefix, name, failures)
+                        metrics = vark_track_summary(samples, track)
                         print('VARK_TRACK ' + json.dumps(dict(width=viewport[0], side=side,
                               path=name, **metrics)), flush=True)
                 (args.out / f'{prefix}-tracks.json').write_text(json.dumps(result, indent=2))
