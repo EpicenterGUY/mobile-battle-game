@@ -156,9 +156,8 @@ PROBE = """({prepare,side,low,current})=>{
   // Very close hand targets still need visible upper and lower arm segments.
   const [foldActor]=reset('vark');
   for(const face of [-1,1])for(const yaw of [-1,-.5,0,.5,1])for(const support of [false,true])for(let k=0;k<=36;k++)for(let n=0;n<32;n++){
-   foldActor.face=face;
    const d=k/4,t=n*Math.PI/16,hand={x:d*Math.cos(t),y:d*Math.sin(t)};
-   const joint=b306LateFold(foldActor,0,0,hand,yaw,support);
+   const joint=b306LateFold({hero:foldActor.hero,face},0,0,hand,yaw,support);
    const upper=Math.hypot(joint.x,joint.y),lower=Math.hypot(joint.x-hand.x,joint.y-hand.y);
    ok(Math.min(upper,lower)>(d<=3?3.8:3.5)&&Math.max(upper,lower)<=12.6,'Vark close grip keeps two visible arm segments '+JSON.stringify({face,yaw,support,d,n,upper,lower}));
   }
@@ -171,7 +170,8 @@ PROBE = """({prepare,side,low,current})=>{
    const t=start+Math.PI-sign*Math.PI/2,eps=.001;
    const probeActor={hero:foldActor.hero,face};
    const sample=(angle)=>b306LateFold(probeActor,0,0,{x:d*Math.cos(angle),y:d*Math.sin(angle)},yaw,support);
-   const a=sample(t-eps),b=sample(t+eps),jump=Math.hypot(a.x-b.x,a.y-b.y);
+   const a=sample(t-eps);elapsed+=STEP;
+   const b=sample(t+eps),jump=Math.hypot(a.x-b.x,a.y-b.y);
    ok(Number.isFinite(jump),'finite Vark branch cut probe');
    if(jump>seamPeak.jump)seamPeak={jump,face,yaw,support,d,t,before:a,after:b};
   }

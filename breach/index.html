@@ -6899,24 +6899,31 @@ function b307VarkElbow(a,ax,ay,hand,yaw,support){
  const along=d*.48,reach=Math.sqrt(Math.max(0,12.5**2-Math.max(along,d-along)**2));
  const height=Math.min(reach,d*.60,6);
  const x=ax+dx*.48,y=ay+dy*.48;
- let heading=null;
- if(d>3&&d<9){
-  // Transport each elbow around its wrist bearing. The bearing stays on the
-  // same turn through ±π, even when the input faces the other way.
-  const guide=Math.atan2(5.5,side*2.5),target=Math.atan2(dy,dx)+side*Math.PI/2;
-  const previous=current?.tucked?current.heading??guide:guide;
-  heading=previous+b437rDelta(previous,target);
+ const guide=Math.atan2(5.5,side*2.5),previous=current?.side===side?current.heading:guide;
+ // Keep the last open elbow as the pole when the grip approaches the shoulder.
+ // Transport the wrist bearing through ±π instead of returning to a fixed
+ // rest angle when a strike pulls the grip in close.
+ const pole=d<5?current?.pole??previous:null;
+ const target=Math.atan2(dy,dx)+side*Math.PI/2;
+ const heading=d>3?previous+b437rDelta(previous,target):previous;
+ const rise=bladeEase(clamp((d-6)/3,0,1)),normal=lerp(side*6.4,opening*height,rise);
+ const curl=bladeEase(clamp((d-3)/2,0,1));
+ const desired=d<5?lerp(pole,heading,curl):Math.atan2(dy,dx)+Math.sign(normal)*Math.PI/2;
+ let radius=d<5?6.4:Math.abs(normal),angle=desired;
+ if(current&&radius>2&&d<10.5){
+  // A close grip can pass under the shoulder in a tick. Sweep the elbow
+  // around it while the shoulder and both palms keep their authored paths.
+  const advance=bladeEase(clamp((d-7.5)/3,0,1));
+  const turn=lerp(.42,Math.PI,advance)*Math.max(0,(elapsed-current.at)/STEP);
+  angle=current.angle+clamp(b437rDelta(current.angle,desired),-turn,turn);
+  const ux=Math.cos(angle),uy=Math.sin(angle),dot=dx*ux+dy*uy,cross=dx*uy-dy*ux;
+  const clearance=(along,across)=>Math.hypot(radius-along,across)<4.1?
+   along+Math.sqrt(Math.max(0,4.1**2-across**2)):radius;
+  radius=Math.max(radius,clearance(-dot*.48,cross*.48),clearance(dot*.52,cross*.52));
  }
- arms[index]={at:elapsed,tucked:d<9,side,heading};
+ arms[index]={at:elapsed,tucked:d<9,side,heading,pole,angle};
  B307_VARK_ELBOW.set(a,arms);
- if(d<5){
-  const guide=Math.atan2(5.5,side*2.5),t=bladeEase(clamp((d-3)/2,0,1));
-  const bend=lerp(guide,heading??guide,t);
-  return {x:x+Math.cos(bend)*6.4,y:y+Math.sin(bend)*6.4};
- }
- const rise=bladeEase(clamp((d-6)/3,0,1));
- const bend=lerp(side*6.4,opening*height,rise)/d;
- return {x:x-dy*bend,y:y+dx*bend};
+ return {x:x+Math.cos(angle)*radius,y:y+Math.sin(angle)*radius};
 }
 function b306LateFold(a,ax,ay,hand,yaw,support){
  if(a.hero===66)return b307VarkElbow(a,ax,ay,hand,yaw,support);
