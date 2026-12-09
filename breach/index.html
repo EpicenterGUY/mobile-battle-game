@@ -6612,7 +6612,7 @@ function b1833Joint(ax,ay,h,yaw,support=false){
  const along=d*.49,maxBend=Math.sqrt(Math.max(0,12.5*12.5-Math.max(along,d-along)**2)),height=Math.min(maxBend,d*(support?.31:.38)+1.4,7.2),bend=height*t*(1.5-.5*t*t);
  return {x:ax+ux*along+nx*bend,y:ay+uy*along+ny*bend};
 }
-// B306 motion candidate: limit abrupt projected elbow branch flips on audited heroes.
+// B306 motion candidate 2: choose the continuous planar IK branch without shortening segments.
 const B306_ELBOW_REVIEW_IDS=new Set(['banneret','quiver','monolith','shigure','inertia','graven']);
 const B306_ELBOW_TRACK=new WeakMap();
 function b306ReviewElbow(a,ax,ay,h,j,w){
@@ -6625,23 +6625,19 @@ function b306ReviewElbow(a,ax,ay,h,j,w){
  const old=s.arms[key],dx=h.x-ax,dy=h.y-ay,d=Math.hypot(dx,dy);
  let result=j;
  if(old&&d>.001&&!b652Mounted(a)&&!b653Frame(a)){
-  const ux=dx/d,uy=dy/d,nx=-uy,ny=ux;
-  const along=(j.x-ax)*ux+(j.y-ay)*uy,target=(j.x-ax)*nx+(j.y-ay)*ny;
-  const previous=old.x*nx+old.y*ny,handStep=Math.hypot(dx-old.dx,dy-old.dy);
-  const dt=clamp(elapsed-old.at,0,.05);
-  // Only attenuate an opposite-side bend or an already active crossing.
-  // Keep the target's axial position and both hand/shoulder anchors unchanged.
-  const crossing=old.crossing||previous*target<0&&Math.abs(previous-target)>6;
-  if(crossing){
-   const cap=Math.abs(target),start=clamp(previous,-cap,cap);
-   const budget=240*dt+handStep;
-   const bend=start+clamp(target-start,-budget,budget);
-   result={x:ax+ux*along+nx*bend,y:ay+uy*along+ny*bend};
-   s.arms[key]={x:result.x-ax,y:result.y-ay,dx,dy,at:elapsed,crossing:Math.abs(target-bend)>.01};
-   s.at=elapsed;return result;
+  const nx=-dy/d,ny=dx/d;
+  const target=(j.x-ax)*nx+(j.y-ay)*ny;
+  const reflected={x:j.x-2*nx*target,y:j.y-2*ny*target};
+  const distance=p=>Math.hypot(p.x-ax-old.x,p.y-ay-old.y);
+  // Reflection in the shoulder-hand axis preserves both original projected
+  // segment lengths. Prefer the authored pole when its cost is nearly equal.
+  // Do not interpolate through the axis: the first candidate collapsed the arm.
+  const previous=old.x*nx+old.y*ny;
+  if(previous*target<0&&distance(reflected)+2<distance(j)){
+   result=reflected;
   }
  }
- s.at=elapsed;s.arms[key]={x:result.x-ax,y:result.y-ay,dx,dy,at:elapsed,crossing:false};
+ s.at=elapsed;s.arms[key]={x:result.x-ax,y:result.y-ay};
  return result;
 }
 function b162PaintArm(a,ax,ay,hand,preferred,c,w,b212Authored=false){
