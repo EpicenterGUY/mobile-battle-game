@@ -6867,7 +6867,14 @@ function b306LateFold(a,ax,ay,hand,yaw,support){
  const along=d*.48,cap=Math.sqrt(Math.max(0,12.5**2-Math.max(along,d-along)**2));
  const height=Math.min(cap,d*(a.hero===66?.60:a.hero===67?.44:.52),a.hero===65?7:6);
  const bend=f*(support?-1:1)*height/Math.max(.001,d);
- return {x:ax+dx*.48-dy*bend,y:ay+dy*.48+dx*bend};
+ const j={x:ax+dx*.48-dy*bend,y:ay+dy*.48+dx*bend};
+ if(a.hero===66&&d<9){
+  // A hand passing close to its shoulder must fold, not collapse the two arm segments.
+  // Blend to a downward, slightly outward elbow in shoulder space; keep both hands on the rigid shaft.
+  const w=1-bladeEase(clamp((d-3)/6,0,1)),foldX=ax+dx*.48+f*(support?-1:1)*2.5,foldY=ay+dy*.48+5.5;
+  return {x:lerp(j.x,foldX,w),y:lerp(j.y,foldY,w)};
+ }
+ return j;
 }
 function b162CommonRig(a,p){
  if(p.b652r||!p.point)return p;if(a.hero===15&&!p.b437r?.bridge)p=b205BowPose(a,p.body,p);if(a.hero===17&&p.b212Aurora&&!p.b437r?.bridge)p=b212AuroraPose(a,p.body,p);
