@@ -64,6 +64,27 @@ jobs:
         run: |
           python breach/tests/browser_combat_turn_review.py --hero caliber --assert-seam --out /tmp/breach-combat-turn
           python breach/tests/browser_combat_turn_review.py --hero vantage --hero chronos --scenario mouse-turn --scenario mouse-arc --scenario mouse-lower-arc --assert-seam --out /tmp/breach-combat-turn/representatives
+      - name: Residual vertical aim and painted joint evidence
+        run: |
+          python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --hero aegis --hero switchback --scenario mouse-arc --scenario mouse-lower-arc --out /tmp/breach-joint-reference
+          python breach/tests/browser_combat_turn_review.py --hero aegis --hero switchback --scenario mouse-arc --scenario mouse-lower-arc --out /tmp/breach-joint-candidate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def load(root):
+              report=json.loads(Path(root,'combat-turn-report.json').read_text())
+              cases={(c['hero'],c['scenario'],c['side']):c for c in report['cases']}
+              expected={(h,s,d) for h in ('aegis','switchback') for s in ('mouse-arc','mouse-lower-arc') for d in (1,-1)}
+              assert set(cases)==expected and len(report['cases'])==8
+              assert all(c['frames']==60 and c['images']>0 and 'joint_screen' in c for c in cases.values())
+              return cases
+          before=load('/tmp/breach-joint-reference')
+          after=load('/tmp/breach-joint-candidate')
+          rows=[{'hero':k[0],'scenario':k[1],'side':k[2],
+                 'before':before[k],'after':after[k]} for k in sorted(before)]
+          Path('/tmp/breach-joint-candidate/comparison.json').write_text(json.dumps(rows,indent=2))
+          print(json.dumps({'cases':len(rows),'frames_per_build':480,'visual_approval':'not assigned'}))
+          PY
       - name: Full gun roster baseline and candidate mouse screen
         run: |
           python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --gun-screen --out /tmp/breach-gun-baseline
@@ -133,4 +154,6 @@ jobs:
             /tmp/breach-combat-turn/
             /tmp/breach-gun-baseline/
             /tmp/breach-gun-candidate/
+            /tmp/breach-joint-reference/
+            /tmp/breach-joint-candidate/
           if-no-files-found: warn
