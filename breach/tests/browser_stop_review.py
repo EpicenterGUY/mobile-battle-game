@@ -37,6 +37,10 @@ RUN = """({prepare,id,side,reduced})=>{
    return originalBoot.apply(this,arguments);
   };
   const capture=new Set([0,12,23,24,30,40,59,60,72,83,84,96,107,108,120,143]);
+  // Evidence windows from the 65b58dd full-roster continuity log.
+  // Retain the original sampling and capture five neighboring frames at each measured peak.
+  const peakFrames={anchor:[130],bloom:[60,142],ballast:[140],intercept:[135],tecton:[125],parallax:[60],inertia:[107],quiver:[60],monolith:[60],arcanum:[60]};
+  for(const peak of peakFrames[id]||[])for(let n=peak-2;n<=peak+2;n++)capture.add(n);
   if(id==='vark')for(const n of [100,101,102,103])capture.add(n);
   for(let n=0;n<144;n++){
    const moving=n<24||n>=60&&n<84,dir=n<60?side:-side;
