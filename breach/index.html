@@ -5679,11 +5679,11 @@ function b437rLocked(a){return !!b209SweepActive(a)||a.hero===15&&a.b207DrawAt!=
 function b180MoveTurn(oldAngle,target,dir){
  return !!dir&&Number.isFinite(oldAngle)&&Number.isFinite(target)&&Math.abs(Math.sin(target))<.025&&Math.cos(target)*dir>.98&&Math.cos(oldAngle)*dir<.65;
 }
-function b437rUpdate(a,dt){
+function b437rUpdate(a,dt,studyMove=0){
  b437r2Clock(a,dt);if(a.hp<=0||a.dead>0){B437R_TURNS.delete(a);B437R2_HISTORY.delete(a);return;}
  const old=B437R_TURNS.get(a),locked=b437rLocked(a),target=a.angle;
  if(!Number.isFinite(target))return;
- const directional=a===me&&!locked&&!mouse.active&&!firing&&!fireQueued&&!touchAimHeld&&!qaSkillAim&&movementIntent(keys,movePointers);
+ const directional=a===me&&!locked&&!mouse.active&&!firing&&!fireQueued&&!touchAimHeld&&!qaSkillAim&&(studyMove||movementIntent(keys,movePointers));
  if(old&&b180MoveTurn(old.angle,target,directional)){
   B437R2_HISTORY.delete(a);B170_ELBOW.delete(a);
   B437R_TURNS.set(a,{angle:target,dir:directional,hero:a.hero,x:a.x,y:a.y,locked:false});return;
@@ -14800,10 +14800,18 @@ function b298MotionStudy(){
    const input=config.fixed?drive*220/(b66m1Speed(HERO[actor.hero],form)*form.speed):drive;
    elapsed+=STEP;
    physics(actor,STEP,input,config.scenario==='jump'&&frame===100,false);
-   b651Update(actor,STEP);b437rUpdate(actor,STEP);frame++;
+   b651Update(actor,STEP);
+   // Scripted direction reversals model movement input, not a circular mouse sweep.
+   b437rUpdate(actor,STEP,config.scenario==='turn'?drive:0);frame++;
   }
   return {frame,x:actor.x-startX,y:ground-actor.y,vx:actor.vx,ground:actor.ground,facing:actor.face,
-   armor:b653Frame(actor)};
+   armor:b653Frame(actor),aimAngle:actor.angle,turnAngle:B437R_TURNS.get(actor)?.angle??actor.angle,framing:framing()};
+ }
+ function framing(){
+  // Keep the floor anchored while fitting airborne character and weapon silhouettes.
+  const groundPx=world.height*.82,margin=12,extent=85+Math.max(0,ground-actor.y);
+  const cameraScale=config.scenario==='jump'?Math.min(scale,(groundPx-margin)/extent):scale;
+  return {scale:cameraScale,groundPx,topBudgetPx:groundPx-extent*cameraScale};
  }
  function paint(guides){
   const originalContext=ctx,drawLeg=drawSilhouetteLeg,legs=[];
@@ -14813,11 +14821,13 @@ function b298MotionStudy(){
   };
   ctx=canvas;canvas.save();
   try{
-   const dx=world.width*.5-actor.x*scale,dy=world.height*.82-ground*scale;
+   const view=framing(),cameraScale=view.scale;
+   const dx=world.width*.5-actor.x*cameraScale,dy=view.groundPx-ground*cameraScale;
    canvas.fillStyle='#14222d';canvas.fillRect(0,0,world.width,world.height);
-   canvas.translate(dx,dy);canvas.scale(scale,scale);
-   const span=world.width*.5/scale,first=Math.floor((actor.x-span)/20)*20;
-   for(let x=first;x<actor.x+span;x+=20)line(x,ground-100,x,ground+20,'#293f50',.34);
+   canvas.translate(dx,dy);canvas.scale(cameraScale,cameraScale);
+   const span=world.width*.5/cameraScale,first=Math.floor((actor.x-span)/20)*20;
+   const gridTop=ground-view.groundPx/cameraScale;
+   for(let x=first;x<actor.x+span;x+=20)line(x,gridTop,x,ground+20,'#293f50',.34);
    line(first,ground,actor.x+span,ground,'#7295a3',.65);
    drawActor(actor,1);
    for(const leg of legs){
