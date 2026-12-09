@@ -5684,9 +5684,12 @@ function b437rUpdate(a,dt,studyMove=0){
  const old=B437R_TURNS.get(a),locked=b437rLocked(a),target=a.angle;
  if(!Number.isFinite(target))return;
  const directional=a===me&&!locked&&!mouse.active&&!firing&&!fireQueued&&!touchAimHeld&&!qaSkillAim&&(studyMove||movementIntent(keys,movePointers));
- if(old&&b180MoveTurn(old.angle,target,directional)){
+ // Near-horizontal mouse teleports across the actor are side changes, not a vertical aim arc.
+ // Limit to idle player guns; continuous vertical aiming and locked actions keep their existing path.
+ const mouseSide=a===me&&!locked&&mouse.active&&!firing&&!fireQueued&&!touchAimHeld&&!qaSkillAim&&a.reload<=0&&B147_EQUIPMENT[a.hero]==='gun'&&old&&Math.abs(Math.sin(old.angle))<.20&&Math.abs(Math.sin(target))<.20&&Math.cos(old.angle)*Math.cos(target)<-.96?Math.sign(Math.cos(target)):0;
+ if(old&&(b180MoveTurn(old.angle,target,directional)||mouseSide)){
   B437R2_HISTORY.delete(a);B170_ELBOW.delete(a);
-  B437R_TURNS.set(a,{angle:target,dir:directional,hero:a.hero,x:a.x,y:a.y,locked:false});return;
+  B437R_TURNS.set(a,{angle:target,dir:directional||mouseSide,hero:a.hero,x:a.x,y:a.y,locked:false});return;
  }
  if(old&&(old.hero!==a.hero||Math.hypot(a.x-old.x,a.y-old.y)>140))B437R2_HISTORY.delete(a);
  if(!old||locked||old.hero!==a.hero||Math.hypot(a.x-old.x,a.y-old.y)>140){
