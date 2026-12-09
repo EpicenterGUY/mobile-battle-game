@@ -37,6 +37,7 @@ RUN = """({prepare,id,side,reduced})=>{
    return originalBoot.apply(this,arguments);
   };
   const capture=new Set([0,12,23,24,30,40,59,60,72,83,84,96,107,108,120,143]);
+  if(id==='vark')for(const n of [100,101,102,103])capture.add(n);
   for(let n=0;n<144;n++){
    const moving=n<24||n>=60&&n<84,dir=n<60?side:-side;
    const pitch=n>=108?Math.PI/2*(n-108)/35:0;
@@ -141,7 +142,7 @@ def summarize(case,out):
         raw=row.pop("image")
         if raw:
             images.append((row,Image.open(io.BytesIO(base64.b64decode(raw))).convert("RGB")))
-    sheet=Image.new("RGB",(1040,4*238),"#101b26")
+    sheet=Image.new("RGB",(1040,((len(images)+3)//4)*238),"#101b26")
     draw=ImageDraw.Draw(sheet)
     for i,(row,img) in enumerate(images):
         x=i%4*260;y=i//4*238
@@ -161,6 +162,7 @@ def main():
     p.add_argument("--all",action="store_true")
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--root",type=Path,default=ROOT)
+    p.add_argument("--vark-grip",action="store_true",help="Reject folded Levant arm segments while checking movement and attacks")
     args=p.parse_args()
     root=args.root.resolve()
     roster=[h for _,h in json.loads((root/"breach/standards/roster-order.json").read_text(encoding="utf-8"))["order"]]
@@ -192,6 +194,13 @@ def main():
             "matched":m["matched"],"skipped":m["skipped"],"elbow":m["top_elbow"][:1],
             "excess":m["top_excess"][:1],"quiet_foot_max":m["quiet_foot_max"],
             "quiet_frames":m["quiet_frames"]},separators=(",",":")),flush=True)
+    if args.vark_grip:
+        vark_cases=[c for c in cases if c["id"]=="vark"]
+        assert len(vark_cases)==4, "Vark grip comparison expects both sides and motion settings"
+        for c in vark_cases:
+            shortest=min((min(arm["upper"],arm["lower"]), row["n"])
+                         for row in c["rows"] for arm in row["arms"])
+            assert shortest[0]>3.5, (c["side"],c["reduced"],shortest)
     assert all(not c["invalid"] and c["movement"]["initial_peak"]>0 and c["movement"]["restart_peak"]>0 and c["movement"]["stop_speed"]<.1 for c in cases)
 
 if __name__=="__main__":

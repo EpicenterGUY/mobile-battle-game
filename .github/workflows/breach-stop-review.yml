@@ -20,7 +20,7 @@ jobs:
           - batch: representative
             args: ''
           - batch: elbow-outliers
-            args: '--hero banneret --hero quiver --hero monolith --hero shigure --hero inertia --hero graven'
+            args: '--hero banneret --hero quiver --hero monolith --hero shigure --hero inertia --hero graven --hero vark --vark-grip'
           - batch: roster-70
             args: '--all'
     env:

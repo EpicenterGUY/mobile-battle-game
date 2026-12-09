@@ -6888,24 +6888,38 @@ function b306LateWeaponRest(a,p){
  return {...p,ox:p.ox+dx,oy:p.oy+dy,point,rear:point(...p.def.rear),
   front:p.def.front?point(...p.def.front):p.front};
 }
-function b307VarkElbow(ax,ay,hand,yaw,support){
- const dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy),side=clamp(yaw,-1,1)*(support?-1:1);
- const midX=ax+dx*.5,midY=ay+dy*.5;
- // A tucked elbow follows a shoulder-relative pole. Both arms share the same
- // rigid weapon frame, but their elbows open on opposite sides of the chest.
- const poleLength=Math.hypot(side*.35,1),px=-side*.35/poleLength,py=1/poleLength;
- const axial=(dx*px+dy*py)*.5,cross=(dy*px-dx*py)*.5;
- const softAxial=Math.hypot(axial,.18);
- const far=Math.sqrt(Math.max(0,12.55**2-cross**2))-softAxial;
- const near=softAxial+Math.sqrt(Math.max(0,3.65**2-cross**2));
- const tuck=Math.max(0,Math.min(far,Math.max(5.45,near)));
- const spread=bladeEase(clamp((d-9)/2,0,1));
- const normal=Math.min(6,Math.sqrt(Math.max(0,12.55**2-d*d*.25)));
- const bend=d>0?side*normal/d:0;
- return {x:midX+lerp(px*tuck,-dy*bend,spread),y:midY+lerp(py*tuck,dx*bend,spread)};
+const B307_VARK_ELBOW=new WeakMap();
+function b307VarkElbow(a,ax,ay,hand,yaw,support){
+ const dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy);
+ const arms=B307_VARK_ELBOW.get(a)||[null,null],index=Number(support),old=arms[index];
+ const current=old&&elapsed>=old.at&&elapsed-old.at<.18?old:null;
+ const role=support?-1:1,face=Math.sign(yaw)||a.face||1;
+ const side=d<9&&current?.tucked?current.side:face*role;
+ const opening=clamp(yaw,-1,1)*role;
+ const along=d*.48,reach=Math.sqrt(Math.max(0,12.5**2-Math.max(along,d-along)**2));
+ const height=Math.min(reach,d*.60,6);
+ const x=ax+dx*.48,y=ay+dy*.48;
+ let heading=null;
+ if(d>3&&d<9){
+  // Transport each elbow around its wrist bearing. The bearing stays on the
+  // same turn through ±π, even when the input faces the other way.
+  const guide=Math.atan2(5.5,side*2.5),target=Math.atan2(dy,dx)+side*Math.PI/2;
+  const previous=current?.tucked?current.heading??guide:guide;
+  heading=previous+b437rDelta(previous,target);
+ }
+ arms[index]={at:elapsed,tucked:d<9,side,heading};
+ B307_VARK_ELBOW.set(a,arms);
+ if(d<5){
+  const guide=Math.atan2(5.5,side*2.5),t=bladeEase(clamp((d-3)/2,0,1));
+  const bend=lerp(guide,heading??guide,t);
+  return {x:x+Math.cos(bend)*6.4,y:y+Math.sin(bend)*6.4};
+ }
+ const rise=bladeEase(clamp((d-6)/3,0,1));
+ const bend=lerp(side*6.4,opening*height,rise)/d;
+ return {x:x-dy*bend,y:y+dx*bend};
 }
 function b306LateFold(a,ax,ay,hand,yaw,support){
- if(a.hero===66)return b307VarkElbow(ax,ay,hand,yaw,support);
+ if(a.hero===66)return b307VarkElbow(a,ax,ay,hand,yaw,support);
  const dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy),f=clamp(yaw,-1,1);
  const along=d*.48,cap=Math.sqrt(Math.max(0,12.5**2-Math.max(along,d-along)**2));
  const height=Math.min(cap,d*(a.hero===67?.44:.52),a.hero===65?7:6);

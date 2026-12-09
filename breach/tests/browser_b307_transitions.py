@@ -169,7 +169,8 @@ PROBE = """({prepare,side,low,current})=>{
    foldActor.face=face;
    const sign=face*(support?-1:1),start=Math.atan2(5.5,sign*2.5);
    const t=start+Math.PI-sign*Math.PI/2,eps=.001;
-   const sample=(angle)=>b306LateFold(foldActor,0,0,{x:d*Math.cos(angle),y:d*Math.sin(angle)},yaw,support);
+   const probeActor={hero:foldActor.hero,face};
+   const sample=(angle)=>b306LateFold(probeActor,0,0,{x:d*Math.cos(angle),y:d*Math.sin(angle)},yaw,support);
    const a=sample(t-eps),b=sample(t+eps),jump=Math.hypot(a.x-b.x,a.y-b.y);
    ok(Number.isFinite(jump),'finite Vark branch cut probe');
    if(jump>seamPeak.jump)seamPeak={jump,face,yaw,support,d,t,before:a,after:b};
