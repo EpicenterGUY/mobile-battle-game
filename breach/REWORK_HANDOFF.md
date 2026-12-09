@@ -5,6 +5,8 @@
 
 ## B307 통합 후보 · 후반 20인 품질 재감사
 
+- 일반 GPT 격리 검수 `breach-b307-motion-audit`: 코덱스 제한 당시 미푸시 수정 보호를 위해 65b58dd에서 분기했다. 공개 main 9c10ba0 및 통합 후보 65b58dd에는 변경하지 않았다. 기준 [70인 정지/급반전 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48272920712) 성공, roster-70 실제 CONTINUITY 로그 280경로 분석. 팔꿈치 초과 이동 최댓값 anchor 19.198px(130), bloom 18.872px(142), ballast 17.199px(140), intercept 16.947px(135), tecton 16.749px(125), parallax 15.887px(60), inertia 14.872px(107). 승인된 quiver 8.359px, monolith 7.885px도 60번 프레임에서 후보 재검토. arcanum 8.230px(60). 지표는 실제 팔 움직임 후보 선별이며 시각적 결함 확정 또는 승인 취소가 아니다. `ce0692e` 기존 정지/재시작 검사에 10인의 실제 피크 전후 2프레임 캡처 추가, `4a273d1` 격리 브랜치 CI 연결. 새 결과 및 실제 시각 검수 미완료. 다음: 캡처에서 공통 굽힘 분기 불연속과 캐릭터 특유 자세를 구분하고, 코덱스 미푸시 수정과 대조한 뒤 필요한 런타임만 수정·통합. 포포 복귀 승인과 아르카눔/바리온 수정은 사용자 화면에서 보고되었으나 원격 확인 전이며 수치/승인은 원격 기준 2/12, 42/70 유지.
+
 ### 레반트 관절·포포 복귀 후속
 
 - 원격 공개판 B306 `9c10ba0`, 통합 기준 `9487c19`를 확인했다. `aa61fb2`의 [전환 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48261656414)와 `9487c19` [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48261701582)가 성공했다. 기준의 실제 캡처는 동일 소스로 Chromium에서 다시 생성했다. [현행 후보 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Abreach-b307-quality-integration)
