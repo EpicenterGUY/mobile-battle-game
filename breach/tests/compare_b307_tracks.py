@@ -1,7 +1,7 @@
 """Compare saved B307 transition tracks without launching Chromium again.
 
 Usage: python breach/tests/compare_b307_tracks.py BASELINE_DIR CANDIDATE_DIR
-Both directories must be full, same-scenario browser_b307_transitions.py outputs.
+Both directories must be full, same-scenario browser_b307_transitions.py outputs.\nDo not use --baseline or --focus when generating those tracks.
 This is a numerical regression screen, never a visual approval.
 """
 import argparse
@@ -11,7 +11,7 @@ from pathlib import Path
 import unittest
 
 PREFIXES = {f"{w}{s}" for w in (1280, 360, 656) for s in ("", "-mirror")}
-AIR_PATHS = {f"vark-air-{action}-{form}" for action in ("shift", "e", "q") for form in range(3)}
+AIR_PATHS = {f"vark-air-{action}-{form}" for action in ("shift", "x", "e") for form in range(3)}
 SEGMENT_STEP_LIMIT = 3.074
 SEGMENT_MIN = 3.5
 
@@ -106,7 +106,7 @@ class SelfTest(unittest.TestCase):
             return dict(x=x, y=y)
         def row(step):
             return dict(phase="tick", elbows=[dict(upper=8+step, lower=7, joint=p(4))]*2,
-                        rear=p(10), front=p(10), weaponAxis=p(1), weaponTip=p(20), tip=[20,0])
+                        rear=p(10), front=p(10), weaponAxis=p(1), weaponTip=p(20), tip=20)
         return {prefix: {path: [row(0), row(delta)] for path in AIR_PATHS} for prefix in PREFIXES}
 
     def test_complete(self):
