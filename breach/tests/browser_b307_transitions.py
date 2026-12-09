@@ -29,10 +29,21 @@ PROBE = """({prepare,side,low,current})=>{
  const spot=document.createElement('canvas');spot.width=300;spot.height=224;
  const tile=spot.getContext('2d');
  const original=b170BeginArms;
- let posed;
+ let posed,beastInk=null;
+ const drawBeast=b133DrawBeast,drawLine=line;
+ b133DrawBeast=function(a,rig,ink){
+  if(a!==me||a.hero!==64)return drawBeast.apply(this,arguments);
+  const alpha=ctx.globalAlpha,detail=[];
+  line=function(x1,y1,x2,y2,col,w){
+   if(col==='#fff2df'&&w===.95)detail.push(ctx.globalAlpha);
+   return drawLine.apply(this,arguments);
+  };
+  try{return drawBeast.apply(this,arguments);}
+  finally{line=drawLine;beastInk={alpha,detail};}
+ };
  b170BeginArms=function(a,p,preview){if(a===me)posed=p;return original.apply(this,arguments);};
  const read=(frames,save)=>{
-  posed=null;qa.poses.length=0;
+  posed=null;beastInk=null;qa.poses.length=0;
   const a=me;camX=a.x-vw/scale*.5;camY=a.y-vh/scale*.61;shake=0;render(1,0);
   const p=posed,arms=armPresentation(a,p),points=[arms.rear,arms.front,p.point(p.def.tip)];
   ok(points.every(h=>Number.isFinite(h.x)&&Number.isFinite(h.y)),'finite grip and tip');
@@ -49,7 +60,13 @@ PROBE = """({prepare,side,low,current})=>{
    row.elbows=shoulders.map((sh,i)=>{const hand=points[i],j=b306LateFold(a,sh.x,sh.y,hand,yaw,i===1);return {joint:j,upper:Math.hypot(j.x-sh.x,j.y-sh.y),lower:Math.hypot(j.x-hand.x,j.y-hand.y)};});
    ok(row.elbows.every(e=>Number.isFinite(e.upper)&&Number.isFinite(e.lower)),'finite Vark elbow lengths');
   }
-  if(a.hero===64&&current)row.returnMix=b307PopoReturnMix(row.returning);
+  if(a.hero===64&&current){
+   row.returnMix=b307PopoReturnMix(row.returning);
+   row.beastInk=beastInk;
+   if(row.returning>0&&beastInk){
+    ok(beastInk.detail.every(alpha=>Math.abs(alpha-beastInk.alpha*.8)<1e-8),'familiar fur detail inherits return opacity');
+   }
+  }
   if(save){
    tile.fillStyle='#182638';tile.fillRect(0,0,300,224);
    tile.drawImage(cv,cv.width*.5-120*(cv.width/vw),cv.height*.61-100*(cv.height/vh),
@@ -120,7 +137,7 @@ PROBE = """({prepare,side,low,current})=>{
   for(const input of ['shift','x','e'])for(const form of [0,1,2]){
    const [a,b]=reset('vark');const z=b132State(a),frames=[];
    z.form=form;z.n=2;place(a,a.x,650);place(b,b.x,650);b.hp=2000;
-   read(frames,true);
+   read(frames,true).phase='pre-input';
    if(input==='x')ok(mobility(a),'airborne X switch');else use(a,input==='e'?1:0);
    const to=input==='e'?form:(form+1)%3,committedAngle=a.castAngle,committedFace=a.b307VarkCastFace;
    ok(z.form===to,'airborne weapon form '+input+' '+form);
@@ -129,12 +146,15 @@ PROBE = """({prepare,side,low,current})=>{
     if(a.knock>0||a.reload>0||(a.dash>0&&input!=='shift'))ok(b307VarkCastAim(a)===null,'interrupt takes priority '+input);
     else ok(b307VarkCastAim(a)?.face===committedFace,'eligible cast exposes committed face '+input);
    }
+   // Explicitly sample the actual cast entry before tick mutates aim or movement.
+   read(frames,true).phase='cast-entry';
    let lockedSamples=0,dashSamples=0;
    for(let i=0;i<48;i++){
     clearInput();
     const x=(i%12<6?side:-side)*.08,y=i%24<12?-1:1;
     aim={x,y};tick(STEP);
     const row=read(frames,i%4===0||i===47),v=b172Form(a,true),grip=b307VarkGrip(a);
+    row.phase=i===0?'first-tick':'follow-through';
     if(input!=='x'&&a.castTime>0&&a.knock<=0&&(a.dash<=0||input==='shift')&&a.reload<=0){
      lockedSamples++;
      if(a.dash>0)dashSamples++;
@@ -166,6 +186,7 @@ PROBE = """({prepare,side,low,current})=>{
   ok(!b133Beast(a)&&((b.hp<health)===(kind==='popo-manual')),'return damage only on manual finish');
   if(current){
    ok(frames.some(r=>r.returning>.5)&&frames.at(-1).returning===0,'return blend completes');
+   if(visualDensity<2)ok(frames.some(r=>r.returning>0&&r.beastInk?.detail.length),'rendered returning fur detail sampled');
    const start=b307PopoReturnMix(1),end=b307PopoReturnMix(0);
    ok(start.beast===1&&start.body===0&&start.scale===1&&end.beast===0&&end.body===1,'return endpoints');
    let prior=start;
@@ -259,12 +280,13 @@ def vark_track_summary(samples):
     def pair(frame):
         if frame is None:
             return None
-        return [dict(motion=r.get('motion'), form=r.get('form'), tip=r.get('tip'),
+        return [dict(phase=r.get('phase'), motion=r.get('motion'), form=r.get('form'), tip=r.get('tip'),
                      elbows=r.get('elbows')) for r in samples[frame-1:frame+1]]
 
     min_frame = min(range(len(samples)), key=lambda i: min(e[k] for e in samples[i]['elbows'] for k in ('upper', 'lower')))
     return dict(samples=len(samples), min_segment=round(min(lengths), 3),
                 min_segment_frame=min_frame,
+                min_segment_phase=samples[min_frame].get('phase'),
                 elbow_peak_state=pair(peak_frame), axis_peak_state=pair(axis_peak_frame),
                 tip_peak_state=pair(tip_peak_frame),
                 max_segment=round(max(lengths), 3), max_segment_step=round(max_delta, 3),
