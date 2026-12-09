@@ -45,13 +45,15 @@ PROBE = """({prepare,id,side,scenario})=>{
    const direction=frame<12?side:-side;
    for(let k=0;k<4;k++){
     keys.clear();edges.clear();fireQueued=false;firing=false;
-    const moving=scenario!=='mouse-turn'&&(scenario!=='turn-shot'||frame<13);
+    const moving=!['mouse-turn','mouse-arc'].includes(scenario)&&(scenario!=='turn-shot'||frame<13);
     if(moving)keys.add(direction===1?'d':'a');
-    mouse.active=scenario==='mouse-turn'||scenario==='retreat';
+    mouse.active=['mouse-turn','mouse-arc','retreat'].includes(scenario);
     if(mouse.active){
      const heading=scenario==='retreat'?side:direction;
-     mouse.x=(a.x+heading*150-camX)*scale;
-     mouse.y=(a.y+bodyPose(a).sh-camY)*scale;
+     const arc=scenario==='mouse-arc'?Math.PI*Math.max(0,Math.min(1,(frame-11)/24)):0;
+     const dx=scenario==='mouse-arc'?side*Math.cos(arc):heading;
+     mouse.x=(a.x+dx*150-camX)*scale;
+     mouse.y=(a.y+bodyPose(a).sh-150*Math.sin(arc)-camY)*scale;
     }
     if(scenario==='turn-shot'&&frame===13&&k===0)firing=true;
     tick(STEP);
@@ -98,6 +100,13 @@ def review(trace):
         assert any(r["vx"]*side < -10 for r in rows[16:]), "reverse velocity not observed"
     if scenario == "mouse-turn":
         assert change["face"] == -side, "mouse aim did not change"
+        assert angle_error(change["angle"],change["turn"]) < 1e-7, "horizontal mouse turn swept vertically"
+        assert max(math.degrees(angle_error(r["pose"]["angle"],r["angle"])) for r in rows[12:24]) < 25, "visual turn error remains excessive"
+    if scenario == "mouse-arc":
+        assert rows[-1]["face"] == -side, "continuous aim did not cross sides"
+        assert min(math.sin(r["angle"]) for r in rows[12:36]) < -.95, "vertical aiming not exercised"
+        assert max(angle_error(a["angle"],b["angle"]) for a,b in zip(rows,rows[1:])) < .2, "continuous aim fixture jumped"
+        assert max(angle_error(a["turn"],b["turn"]) for a,b in zip(rows,rows[1:])) < .25, "continuous aim interpolation jumped"
     if scenario == "turn-shot":
         assert rows[-1]["ammo"] < pre["ammo"], "turn shot did not consume ammunition"
         assert rows[-1]["hp"] < pre["hp"], "turn shot did not hit"
@@ -113,6 +122,7 @@ def main():
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--hero",action="append")
+    p.add_argument("--scenario",action="append",choices=("keyboard-turn","retreat","mouse-turn","turn-shot","mouse-arc"))
     args=p.parse_args()
     heroes=tuple(dict.fromkeys(args.hero or ("caliber",)))
     args.out.mkdir(parents=True,exist_ok=True)
@@ -131,7 +141,7 @@ def main():
             roster=page.evaluate("HERO.map(h=>h.id)")
             assert len(roster)==70 and set(heroes)<=set(roster)
             for hero in heroes:
-                for scenario in ("keyboard-turn","retreat","mouse-turn","turn-shot"):
+                for scenario in tuple(dict.fromkeys(args.scenario or ("keyboard-turn","retreat","mouse-turn","turn-shot","mouse-arc"))):
                     for side in (1,-1):
                         trace=page.evaluate(PROBE,dict(prepare=PREPARE,id=hero,side=side,scenario=scenario))
                         assert not errors,errors
