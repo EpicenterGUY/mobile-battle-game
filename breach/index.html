@@ -6046,7 +6046,33 @@ function b169CombatSole(a,rig,i,p){
    return b291PelvisLeg(a,rig.body,b200Sole(a,b,offset),offset,b.b200Plant?.w>.5?.9:.65,flex);
   }
   const va=rig.b437r?.actor||a,{idle,hip,hipX}=rig.body,sole=bike?b652Foot(a,rig,offset):b169CombatSole(va,rig,offset,b124aBasicSole(va,rig,offset,b66d2cSole(va,rig,offset,b66d1Sole(va,rig,offset)))),boot=bootPose(va,sole,offset),p={...sole,x:boot.x,y:boot.y,boot},ax=idle?0:hipX,len=rig.body.loco?13:a.crouch?11:13,stretch=Math.max(1,Math.hypot(p.x-ax,p.y-hip)/(len*2-.1)),j=rig.b66d1?b66d1Knee(ax,hip,p,len,stretch,rig.b66d1.weight):idle?{x:lerp(ax,p.x,.5),y:lerp(hip,p.y,.5)}:joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);
+  // B306 Nox candidate: retain the authored leg lengths when choosing the continuous knee branch.
+  if(a.hero===67&&!bike&&a.ground&&!a.crouch&&a.knock<=0&&a.dash<=0&&a.castTime<=0&&!b653Frame(a)&&!b652Mounted(a)){
+   return {ax,hip,j:b306NoxKnee(a,ax,hip,j,p,offset),p};
+  }
   return {ax,hip,j,p};
+ }
+ const B306_NOX_KNEES=new WeakMap();
+ function b306NoxKnee(a,ax,ay,j,p,slot){
+  let state=B306_NOX_KNEES.get(a);
+  if(!state||state.life!==a.lifeStart||elapsed<state.at||elapsed-state.at>.10){
+   state={life:a.lifeStart,at:elapsed,slots:[]};B306_NOX_KNEES.set(a,state);
+  }
+  const old=state.slots[slot],dx=p.x-ax,dy=p.y-ay,d=Math.hypot(dx,dy);
+  let out=j;
+  if(old&&elapsed>old.at&&d>.001){
+   const nx=-dy/d,ny=dx/d,side=(j.x-ax)*nx+(j.y-ay)*ny,previous=old.x*nx+old.y*ny;
+   const mirror={x:j.x-2*nx*side,y:j.y-2*ny*side};
+   const cost=k=>Math.hypot(k.x-ax-old.x,k.y-ay-old.y);
+   // Only use the reflected solution during slow grounded transitions, never during full stride.
+   if(Math.abs(a.vx)<115&&previous*side<0&&cost(mirror)+2<cost(j))out=mirror;
+  }else if(old&&elapsed===old.at&&d>.001){
+   // Repeated paint / clipping passes in the same tick must use the same branch.
+   const nx=-dy/d,ny=dx/d,side=(j.x-ax)*nx+(j.y-ay)*ny;
+   if(old.reflected)out={x:j.x-2*nx*side,y:j.y-2*ny*side};
+  }
+  state.at=elapsed;state.slots[slot]={at:elapsed,x:out.x-ax,y:out.y-ay,reflected:out!==j};
+  return out;
  }
  function b66d1gClipLegs(a,rig,q){
   if(q<.008||b652Mounted(a)||b653Frame(a))return;
