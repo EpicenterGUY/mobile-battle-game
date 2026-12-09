@@ -13175,7 +13175,7 @@ function b133DrawBeast(a,rig,ink){
  if(visualDensity<2){for(const x of [-12,12]){arcLine(x,h-10,5.4,-2.6,-.5,'#ffe6dd',1.25);b134Star(x,h-10,2.5,1.1,gold,dark);}}
  // Sculpted fur and body, cream belly with a two-tone mantle.
  const mid=(sh+hip)*.5;ell(0,mid,17.5,Math.max(13,(hip-sh)*.5+7),grad(0,mid,17,pink,rose));
- if(visualDensity<2){ctx.save();ctx.globalAlpha=.8;for(let j=0;j<3;j++){const x=-13+j*3,y=mid-5+j*4;line(x,y,x-2,y+3,cream,.95);}ctx.restore();}
+ if(visualDensity<2){ctx.save();ctx.globalAlpha*=.8;for(let j=0;j<3;j++){const x=-13+j*3,y=mid-5+j*4;line(x,y,x-2,y+3,cream,.95);}ctx.restore();}
  ell(4,mid+3,11.5,12.5,grad(4,mid,12,cream,'#e7b6aa'),null);
  fur([[-16,sh+1],[-11,sh-3],[-7,sh+2],[-2,sh+3],[-6,sh+8],[-11,sh+6],[-14,sh+9]],cream);
  ell(9-walk*4,-5-leap-Math.max(0,-walk)*3,8.8,5.8,grad(9,-5,6,cream,rose));
