@@ -6458,6 +6458,15 @@ function b144GunLimb(a,rig,ax,ay,hand,c,w,support=false){
  const f=clamp(rig.b437r?.yaw??rig.flip,-1,1),dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy);
  const l=armElbow(ax,ay,hand.x,hand.y,-1),r=armElbow(ax,ay,hand.x,hand.y,1),m=bladeEase((f+1)/2);
  const j={x:lerp(l.x,r.x,m),y:lerp(l.y,r.y,m)},weight=clamp(1-Math.abs(rig.uy),0,1)*clamp((25-d)/12,0,1);
+ // B306 late rifle candidate: project the close trigger arm in depth, rather
+ // than drawing a full-length elbow above/behind the shoulder. Keep both grip
+ // anchors and the existing support/reload/weapon transforms unchanged.
+ if(!support&&rig.def.front&&(a.hero===59||a.hero===68)){
+  const along=d*.5,cap=Math.sqrt(Math.max(0,12.5**2-along**2));
+  const bend=f*Math.min(a.hero===59?6:5.5,d*.70,cap),inv=1/Math.max(d,1e-6);
+  const elbow={x:ax+dx*.5-dy*inv*bend,y:ay+dy*.5+dx*inv*bend};
+  b162PaintArm(a,ax,ay,hand,elbow,c,w,'b231');return true;
+ }
  const kind=b151GunProfile(a.hero),kick=reduceMotion?0:clamp(a.flash/.075,0,1),brace=kind==='precision'?1.4:kind==='heavy'?2.0:kind==='carbine'?.7:0;
  const bend=support?(kind==='precision'?.52:.48):kind==='sidearm'?.43:.35;
  j.x=lerp(j.x,ax+dx*bend,weight*.65);
