@@ -147,8 +147,10 @@ PROBE = """({prepare,side,low,current})=>{
     else ok(b307VarkCastAim(a)?.face===committedFace,'eligible cast exposes committed face '+input);
    }
    // Explicitly sample the actual cast entry before tick mutates aim or movement.
+   if(input!=='x')ok(b307VarkEntryWeight(a)<1e-8,'immediate hit starts with no visual impulse');
+   else ok(b307VarkEntryWeight(a)===1,'X switch does not use cast entry easing');
    read(frames,true).phase='cast-entry';
-   let lockedSamples=0,dashSamples=0;
+   let lockedSamples=0,dashSamples=0,lastEntry=0;
    for(let i=0;i<48;i++){
     clearInput();
     const x=(i%12<6?side:-side)*.08,y=i%24<12?-1:1;
@@ -157,6 +159,9 @@ PROBE = """({prepare,side,low,current})=>{
     row.phase=i===0?'first-tick':'follow-through';
     if(input!=='x'&&a.castTime>0&&a.knock<=0&&(a.dash<=0||input==='shift')&&a.reload<=0){
      lockedSamples++;
+     const entry=b307VarkEntryWeight(a);
+     ok(entry>=lastEntry-1e-8&&entry<=1,'cast entry ease is monotonic');lastEntry=entry;
+     if(a.castDur-a.castTime>=.045)ok(entry===1,'full follow-through after entry ease');
      if(a.dash>0)dashSamples++;
      const committed=b307VarkCastAim(a);
      ok(committed&&Math.abs(b437rDelta(committed.angle,committedAngle))<1e-8&&committed.face===committedFace,'committed cast direction survives live aim reversal');
@@ -283,8 +288,14 @@ def vark_track_summary(samples):
         return [dict(phase=r.get('phase'), motion=r.get('motion'), form=r.get('form'), tip=r.get('tip'),
                      elbows=r.get('elbows')) for r in samples[frame-1:frame+1]]
 
+    entry_a, entry_b = samples[:2]
+    u, v = entry_a['weaponAxis'], entry_b['weaponAxis']
+    entry_axis = abs(degrees(atan2(u['x']*v['y']-u['y']*v['x'], u['x']*v['x']+u['y']*v['y'])))
+    entry_tip = dist(entry_a['weaponTip'], entry_b['weaponTip']) if entry_a['tip'] == entry_b['tip'] else None
     min_frame = min(range(len(samples)), key=lambda i: min(e[k] for e in samples[i]['elbows'] for k in ('upper', 'lower')))
-    return dict(samples=len(samples), min_segment=round(min(lengths), 3),
+    return dict(samples=len(samples), entry_axis_deg=round(entry_axis, 3),
+                entry_same_form_tip_px=round(entry_tip, 3) if entry_tip is not None else None,
+                min_segment=round(min(lengths), 3),
                 min_segment_frame=min_frame,
                 min_segment_phase=samples[min_frame].get('phase'),
                 elbow_peak_state=pair(peak_frame), axis_peak_state=pair(axis_peak_frame),
