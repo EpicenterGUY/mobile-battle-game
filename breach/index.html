@@ -6698,7 +6698,8 @@ function b1833Joint(ax,ay,h,yaw,support=false){
  return {x:ax+ux*along+nx*bend,y:ay+uy*along+ny*bend};
 }
 // B306 motion candidate 2: choose the continuous planar IK branch without shortening segments.
-const B306_ELBOW_REVIEW_IDS=new Set(['banneret','quiver','monolith','shigure','inertia','graven']);
+// Isolated B307 candidate: apply the existing length-preserving branch selection to three measured outliers.
+const B306_ELBOW_REVIEW_IDS=new Set(['banneret','quiver','monolith','shigure','inertia','graven','anchor','bloom','intercept']);
 const B306_ELBOW_TRACK=new WeakMap();
 function b306ReviewElbow(a,ax,ay,h,j,w){
  if(!a||!B306_ELBOW_REVIEW_IDS.has(HERO[a.hero]?.id)||B170_FRAME.get(a)?.preview)return j;
