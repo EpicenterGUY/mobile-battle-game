@@ -1,7 +1,7 @@
 name: Breach release readiness
 on:
   push:
-    branches: [breach-release-b297-1, main]
+    branches: [breach-release-b297-1, breach-b307-quality-integration, main]
     paths:
       - 'breach/**'
       - '.github/workflows/breach-release-ready.yml'

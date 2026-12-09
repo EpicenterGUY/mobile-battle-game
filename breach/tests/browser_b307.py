@@ -134,7 +134,7 @@ PROBE = """({prepare,current,low,side})=>{
   expectPose();
   out['bloom-'+type]={images,hp:[a.hp,c.hp,extra.hp],ward:c.wardT,seeded};
  }
- for(const type of ['advance','reserve','carry','blocked','steps','broken','expired']){
+ for(const type of ['advance','reserve','carry','blocked','steps','broken','expired','dodge']){
   const [a,b,c]=init('banneret',300,true);capture=type==='advance'||type==='steps';
   a.mutations[0]=type==='carry'?2:0;
   check(skill(a,0),'wall installs');
@@ -148,7 +148,7 @@ PROBE = """({prepare,current,low,side})=>{
    step(.23);
    check(!b66nShield(a),'real incoming projectile breaks wall');
   }else if(type==='expired')step(3.05);
-  else if(type==='advance'||type==='steps')move(a,a.x-side*50);
+  else if(['advance','steps','dodge'].includes(type))move(a,a.x-side*50);
   else step(.32);
   ready(a);face(a,type==='reserve'?-side:side);
   if(type==='blocked')walls=[wall(a.x+side*83)];
@@ -159,13 +159,16 @@ PROBE = """({prepare,current,low,side})=>{
   const x=a.x,images=[frame()];
   check(skill(a,2),'siege casts');
   const fields=heroFields.filter(f=>f.type==='nBannerFault');
-  step(.12);images.push(frame());step(.17);images.push(frame());step(.52);images.push(frame());
+  step(.12);images.push(frame());
+  if(type==='dodge'){platforms.push({x:b.x-46,y:550,w:92});move(b,b.x,550);}
+  step(.17);images.push(frame());step(.52);images.push(frame());
   if(current){
-   const anchored=['advance','steps'].includes(type);
+   const anchored=['advance','steps','dodge'].includes(type);
    check(!!cue('b307BannerLaunch')===anchored,'shield branch '+type);
    check(!!b66nShield(a)===['reserve','blocked'].includes(type),'cover retained '+type);
    if(anchored)check(fields.length===4&&fields[0].x===shield.x+side*65,'first site comes from shield');
    if(type==='steps')check(fields[0].y===686,'site follows its upper surface');
+   if(type==='dodge')check(b.hp===2000,'elevation avoids staged fault');
    check(fields.every((f,i)=>f.b307Banner.stage===i+1),'staged cues '+type);
   }
   expectPose();
@@ -209,17 +212,21 @@ def bloom_aim_input(browser, out):
                 page.evaluate("""() => {
                  platforms=[{x:0,y:750,w:W}];
                  const b=actors[2];
-                 b.x=b.px=me.x-95;
+                 b.x=b.px=me.x-120;
                  b.hp=maxHP(b)*.35;
+                 const near=make(0,0,me.x-63);
+                 resetIdentity(near);
+                 Object.assign(near,{dummy:true,y:750,py:750,ground:true,protect:0,hp:maxHP(near)*.35});
+                 actors.splice(2,0,near);
                  me.level=10;me.ultLock=0;
                 }""")
                 if mobile:
                     page.locator('#touchSkill1').tap()
                 else:
                     page.keyboard.press('ShiftLeft')
-                page.wait_for_function('b493Wait(me)<=0 && me.b78Seeds?.some(z=>z.b===actors[2])')
+                page.wait_for_function('b493Wait(me)<=0 && [actors[2],actors[3]].every(b=>me.b78Seeds?.some(z=>z.b===b))')
                 point = page.evaluate("""() => ({
-                 x:(actors[2].x-camX)*scale,y:(actors[2].y-28-camY)*scale
+                 x:(actors[3].x-camX)*scale,y:(actors[3].y-28-camY)*scale
                 })""")
                 if mobile:
                     button = page.locator('#touchUlt').bounding_box()
@@ -233,7 +240,7 @@ def bloom_aim_input(browser, out):
                 else:
                     page.mouse.move(point['x'], point['y'])
                     page.keyboard.press('KeyQ')
-                page.wait_for_function("heroFields.some(f=>f.b307Seed?.b===actors[2])")
+                page.wait_for_function("heroFields.some(f=>f.b307Seed?.b===actors[3])")
                 page.wait_for_function("qa.cues.some(c=>c.style==='b307BloomPulse')")
                 print(f'Bloom {width}×{height}: real aiming input transferred the pulse', flush=True)
 

@@ -1,0 +1,161 @@
+"""Compare air interruption, weapon changes, and familiar return in the live renderer."""
+import argparse
+from base64 import b64decode
+from io import BytesIO
+import json
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+from playwright.sync_api import sync_playwright
+
+from browser_b293 import FREEZE_LOOP
+from browser_b299 import VIEWPORTS
+from browser_quality import serve
+from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
+
+PROBE = """({prepare,side,low,current})=>{
+ const setup=eval(prepare),table={};
+ const ok=(v,label)=>{if(!v)throw Error(label);};
+ const place=(a,x,y)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
+ const reset=(id)=>{
+  elapsed=35;clearInput();setup({id,side,dist:104,transcend:true});
+  platforms=[{x:0,y:750,w:W},{x:580,y:625,w:150}];reduceMotion=low;
+  for(const a of actors)a.locomotion=makeLocomotion(a);
+  me.level=8;me.ultLock=0;aim={x:side,y:0};me.angle=side===1?0:Math.PI;syncFacing(me);
+  return actors;
+ };
+ const use=(a,k)=>{ok(skill(a,k),'cast '+k);};
+ const go=(t,dir=side)=>{for(let i=0;i<t;i++){clearInput();aim={x:dir,y:0};tick(STEP);}};
+ const spot=document.createElement('canvas');spot.width=300;spot.height=224;
+ const tile=spot.getContext('2d');
+ const original=b170BeginArms;
+ let posed;
+ b170BeginArms=function(a,p,preview){if(a===me)posed=p;return original.apply(this,arguments);};
+ const read=(frames,save)=>{
+  posed=null;qa.poses.length=0;
+  const a=me;camX=a.x-vw/scale*.5;camY=a.y-vh/scale*.61;shake=0;render(1,0);
+  const p=posed,arms=armPresentation(a,p),points=[arms.rear,arms.front,p.point(p.def.tip)];
+  ok(points.every(h=>Number.isFinite(h.x)&&Number.isFinite(h.y)),'finite grip and tip');
+  const grip=p.def.front&&!arms.free?Math.hypot(p.point(...p.def.front).x-arms.front.x,p.point(...p.def.front).y-arms.front.y):null;
+  if(grip!=null)ok(grip<.26,'linked grip on painted handle');
+  const row={blade:p.b293Blade??null,knock:a.knock,ground:a.ground,tip:p.def.tip,grip,
+   returning:typeof b307PopoReturnWeight==='function'?b307PopoReturnWeight(a):0,
+   rear:arms.rear,front:arms.front,y:a.y,form:a.b132?.form,hp:actors[1].hp,weaponFacing:Math.sign(p.ux)};
+  if(save){
+   tile.fillStyle='#182638';tile.fillRect(0,0,300,224);
+   tile.drawImage(cv,cv.width*.5-120*(cv.width/vw),cv.height*.61-100*(cv.height/vh),
+     240*(cv.width/vw),180*(cv.height/vh),0,0,300,224);
+   row.image=spot.toDataURL().split(',')[1];
+  }
+  frames.push(row);return row;
+ };
+ const samples=(frames,count,interval=4)=>{for(let i=0;i<count;i++){go(1);read(frames,i%interval===0||i===count-1);}};
+ for(const kind of ['shigure-basic','shigure-dash','shigure-q']){
+  const [a,b]=reset('shigure');const frames=[];
+  place(a,a.x,681);place(b,b.x,681);b.hp=2000;
+  if(kind==='shigure-basic')basic(a);else use(a,kind==='shigure-dash'?0:2);
+  go(kind==='shigure-dash'?9:11);
+  const before=read(frames,true),hp=b.hp;
+  ok(!before.ground&&before.blade>.6,'airborne exposed blade');
+  hit(b,a,12,-side*180,-135);go(1);
+  const hitFrame=read(frames,true);
+  if(current)ok(hitFrame.blade>=before.blade*.8&&hitFrame.knock>0,'interrupted weapon continuity '+kind+' '+JSON.stringify([before.blade,hitFrame.blade,hitFrame.knock]));
+  samples(frames,51);
+  ok(!a.sgAction&&b.hp===hp&&frames.at(-1).blade===0,'interrupted '+kind+' '+JSON.stringify([!!a.sgAction,b.hp,hp,frames.at(-1).blade,hitFrame.knock]));
+  table[kind]=frames;
+ }
+ for(const kind of ['vark-shift','vark-x','vark-q']){
+  const [a,b]=reset('vark');const frames=[];const z=b132State(a);
+  z.form=1;z.n=2;read(frames,true);
+  if(kind==='vark-x')ok(mobility(a),'X switch');else use(a,kind==='vark-shift'?0:2);
+  read(frames,true);samples(frames,96,8);
+  if(kind!=='vark-q')ok(z.form===2,'spear to hammer');else ok(b.hp<2000&&z.jobs.length===0,'completed weapons');
+  if(current)ok(new Set(frames.map(r=>Math.round(r.tip))).size>1,'different weapon lengths');
+  table[kind]=frames;
+ }
+ for(const kind of ['popo-manual','popo-expiry']){
+  const [a,b]=reset('popo');const frames=[];const z=b132State(a);
+  z.n=2;use(a,2);go(180);
+  place(a,a.x,678);place(b,b.x,681);read(frames,true);
+  const health=b.hp;
+  if(kind==='popo-manual')use(a,2);else z.until=elapsed+STEP*.5;
+  samples(frames,65,5);
+  ok(!b133Beast(a)&&((b.hp<health)===(kind==='popo-manual')),'return damage only on manual finish');
+  if(current)ok(frames.some(r=>r.returning>.5)&&frames.at(-1).returning===0,'return blend completes');
+  table[kind]=frames;
+ }
+ {
+  const [a,b]=reset('tessen');const frames=[];
+  b75bState(a).open=true;
+  use(a,2);go(4);
+  const first=read(frames,true);
+  for(let i=0;i<85;i++){go(1,-side);read(frames,i%7===0);}
+  if(current)ok(frames.slice(0,22).every(f=>f.weaponFacing===first.weaponFacing),'Tessen fan stays on committed side during aim reversal');
+  table['tessen-turn']=frames;
+ }
+ {
+  const [a,b]=reset('baryon');const frames=[];
+  const z=b132State(a);z.n=3;
+  use(a,1);go(4);read(frames,true);
+  const shield=z.shield;hit(b,a,28,0,0);go(3);read(frames,true);
+  ok(z.shield<shield&&z.absorbed>0,'shield absorbs with its original collision');
+  go(75);samples(frames,35,4);
+  use(a,2);samples(frames,49,5);
+  ok(z.absorbed===0&&b.hp<2000,'shield investment discharged with Q');
+  table['baryon-shield']=frames;
+ }
+ b170BeginArms=original;
+ return table;
+}"""
+
+
+def capture(browser, root, viewport, side, current):
+    width, height = viewport
+    with serve(root) as url, browser.new_context(viewport={'width': width, 'height': height},
+                                              is_mobile=width != 1280, has_touch=width != 1280) as context:
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.add_init_script(FREEZE_LOOP)
+        page.goto(url)
+        select_hero(page, 58)
+        page.evaluate(OBSERVE)
+        page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
+        result = page.evaluate(PROBE, dict(prepare=PREPARE, side=side, low=width != 1280, current=current))
+        assert not errors, errors
+        return result
+
+
+def sheet(path, images):
+    canvas = Image.new('RGB', (5*300, ((len(images)+4)//5)*244), '#182638')
+    draw = ImageDraw.Draw(canvas)
+    for i, image in enumerate(images):
+        x, y = i % 5 * 300, i // 5 * 244
+        canvas.paste(Image.open(BytesIO(b64decode(image))).convert('RGB'), (x, y+20))
+        draw.text((x+4, y+4), str(i+1), fill='white')
+    canvas.save(path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--width', type=int)
+    parser.add_argument('--baseline', action='store_true')
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p, p.chromium.launch(executable_path='/usr/bin/chromium') as browser:
+        for viewport in VIEWPORTS:
+            if args.width and args.width != viewport[0]:
+                continue
+            side = -1 if viewport[0] == 360 else 1
+            result = capture(browser, args.root, viewport, side, not args.baseline)
+            for name, samples in result.items():
+                images = [r.pop('image') for r in samples if 'image' in r]
+                sheet(args.out / f'{viewport[0]}-{name}.png', images)
+            (args.out / f'{viewport[0]}-tracks.json').write_text(json.dumps(result, indent=2))
+            print(f'{viewport}: {len(result)} live transition paths', flush=True)
+
+
+if __name__ == '__main__':
+    main()
