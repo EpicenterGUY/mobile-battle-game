@@ -1,0 +1,70 @@
+"""B307 Rivet E: verify first contact on a steep line and cover in the live game."""
+import argparse
+from base64 import b64decode
+import json
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from browser_b307_transitions import ROOT, VIEWPORTS, capture
+
+PROBE = """({prepare,side,low,current})=>{
+ const setup=eval(prepare),out={};
+ const ok=(v,msg)=>{if(!v)throw Error(msg);};
+ for(const scenario of ['mixed','cover','protected']){
+  elapsed=35;clearInput();setup({id:'rivet',side,dist:80,charge:2});
+  platforms=[{x:0,y:750,w:W}];walls=[];reduceMotion=low;visualDensity=low?2:0;
+  const [a,standing,ally]=actors;
+  const crouched=make(0,1,a.x+side*8);
+  resetIdentity(crouched);actors.push(crouched);
+  const place=(b,y,crouch)=>Object.assign(b,{x:a.x+side*8,px:a.x+side*8,y,py:y,
+      crouch,ground:false,vx:0,vy:0,protect:0,hp:2000,dummy:true});
+  place(standing,656,false);place(crouched,650,true);
+  a.level=10;a.angle=Math.atan2(-1,side*.08);a.ultLock=0;
+  aim={x:side*.08,y:-1};syncFacing(a);
+  if(scenario==='cover')walls=[{id:13001,x:a.x-45,y:676,w:90,h:12,hp:1000,max:1000}];
+  if(scenario==='protected')crouched.protect=2;
+  const target=b66h1bHookTarget(a,195);
+  const expected=scenario==='cover'?null:scenario==='mixed'&&current?crouched:standing;
+  ok((target||null)===expected,'first target '+scenario+' '+JSON.stringify({current,actual:target?.id,expected:expected?.id}));
+  ok(skill(a,1),'Rivet E accepted');
+  const chain=B643W_CHAIN.get(a),lock=fx.find(f=>f.style==='b271RivetLock'&&f.owner===a.id);
+  ok(chain?.kind==='hook','actual E creates hook');
+  if(expected){
+   ok(expected.hp<2000&&(expected===standing?crouched:standing).hp===2000,'only selected enemy damaged');
+   ok(chain.hooked?.actor===expected&&!!lock,'actual target has chain and lock');
+   const y=expected.y-(current&&expected.crouch?20:28);
+   ok(Math.abs(chain.target.y-y)<1e-8&&Math.abs(lock.y-y)<1e-8,'contact and lock use target point');
+  }else{
+   ok(standing.hp===2000&&crouched.hp===2000&&!lock&&!chain.hooked,'cover prevents latch and damage');
+   ok(clearLine(a.x,a.y-28,chain.target.x,chain.target.y),'miss ends before cover');
+  }
+  elapsed+=.10;camX=a.x-vw/scale*.50;camY=a.y-vh/scale*.71;shake=0;render(1,0);
+  out[scenario]={selected:expected===crouched?'crouched':expected===standing?'standing':null,
+    standingDamage:2000-standing.hp,crouchedDamage:2000-crouched.hp,
+    chain:chain.target,lock:lock?{x:lock.x,y:lock.y}:null,image:cv.toDataURL().split(',')[1]};
+ }
+ return out;
+}"""
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root',type=Path,default=ROOT)
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--baseline',action='store_true')
+    args=parser.parse_args()
+    args.out.mkdir(parents=True,exist_ok=True)
+    with sync_playwright() as p, p.chromium.launch(executable_path='/usr/bin/chromium') as browser:
+        for viewport in VIEWPORTS:
+            for side in (1,-1):
+                result=capture(browser,args.root,viewport,side,not args.baseline,probe=PROBE)
+                key=f'{viewport[0]}-{side:+d}'
+                for name,row in result.items():
+                    (args.out/f'{key}-{name}.png').write_bytes(b64decode(row.pop('image')))
+                (args.out/f'{key}.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+                print(key,{name:row['selected'] for name,row in result.items()},flush=True)
+
+
+if __name__=='__main__':
+    main()
