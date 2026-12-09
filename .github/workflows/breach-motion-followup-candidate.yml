@@ -61,7 +61,9 @@ jobs:
           print('Caliber baseline/candidate action traces match; reload rendering changed. Visual approval remains pending.')
           PY
       - name: Actual combat turn and post-turn hit pilot
-        run: python breach/tests/browser_combat_turn_review.py --hero caliber --out /tmp/breach-combat-turn
+        run: |
+          python breach/tests/browser_combat_turn_review.py --hero caliber --out /tmp/breach-combat-turn
+          python breach/tests/browser_combat_turn_review.py --hero vantage --hero chronos --scenario mouse-turn --scenario mouse-arc --out /tmp/breach-combat-turn/representatives
       - name: Confirm pilot evidence coverage
         run: |
           python - <<'PY'
