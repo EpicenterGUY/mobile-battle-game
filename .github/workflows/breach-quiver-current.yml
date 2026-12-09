@@ -1,0 +1,28 @@
+name: Breach current Quiver regression
+on:
+  push:
+    branches: [breach-b307-quality-integration, main]
+    paths:
+      - 'breach/tests/browser_b300.py'
+      - 'breach/tests/browser_quiver_combat.py'
+      - '.github/workflows/breach-quiver-current.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quiver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser setup
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0
+          python -m playwright install --with-deps chromium
+          executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
+      - name: Current Quiver action paths and combat contract
+        run: python breach/tests/browser_b300.py --only quiver-current
