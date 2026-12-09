@@ -150,7 +150,9 @@ def main():
             roster = selectors.first.locator("option").evaluate_all("(opts)=>opts.map(o=>o.value)")
             if len(roster)!=70 or len(set(roster))!=70 or not set(heroes)<=set(roster):
                 raise ValueError("unexpected roster or hero ID")
-            build = page.evaluate("document.querySelector('iframe').contentWindow.BREACH_BUILD")
+            build = page.evaluate("document.querySelector('iframe').contentWindow.eval('BREACH_BUILD')")
+            if not isinstance(build,str) or not build:
+                raise ValueError("motion-study build identity unavailable")
             page.locator("#speed").select_option("native")
             for i in range(0,len(heroes),2):
                 pair = heroes[i:i+2]
