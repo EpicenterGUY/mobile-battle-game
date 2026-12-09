@@ -3,6 +3,7 @@ on:
   push:
     branches: [breach-stop-review-b306]
     paths:
+      - 'breach/index.html'
       - 'breach/tests/browser_stop_leg_tracks.py'
       - '.github/workflows/breach-stop-leg-tracks.yml'
   workflow_dispatch:
