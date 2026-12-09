@@ -42,3 +42,9 @@ PR #106은 초안 유지. B307 후보의 변경과 최신 main을 대조한 뒤 
 - 원인 후보: b437rMix에서 좌우의 낮은 대기 총기 각을 최단 호로 혼합하면 상향 조준 seam에서도 하향 중앙각을 통과할 수 있다. 예: L=π−0.13, R=0.13, view=−π/2에서 최단 호 중앙은 +π/2. 실제 trace/이미지로 최종 원인 검증 필요. [런타임 후보 304d81b](https://github.com/EpicenterGUY/mobile-battle-game/commit/304d81bb0715ef03d8dc450354ecf73ea257bbdd)는 gun 분류에서 서로 반대편의 큰 각도 차이에 한해 의도한 view에 가까운 호를 선택한다. 짧은 각도 및 비총기 경로 유지; 손과 총구의 기존 rigid transform 유지. 전투 로직 변경 없음.
 - [검사 cc30110](https://github.com/EpicenterGUY/mobile-battle-game/commit/cc30110c3ff3e595bd85588130d958058b1e4489): 실제 rig.point(0)→tip 축, rig.angle과 축 차이, 수직 프레임 오차, 상향/하향 반원 조준 추가. 대표 3인 후보의 수직 반대 반구 금지와 각도 함수 fixture를 검사한다. 기준판에서는 새 gate를 적용하지 않고 비교 수치를 수집한다. [CI 5f9c225 / 48208743538](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48208743538) 조회 시 queued. 신규 수정 효과 및 전수 결과 미확정.
 - 다음: 신규 CI와 대표 수직 프레임 및 수치 확인. 전후 PNG 판독, 손·팔꿈치·레이어 자연스러움과 비대상 회귀, 저품질/모바일/실기기, 감속·정지·재출발 후속. 신규 후보는 PR #106 초안에만 기록; 공개판과 Codex 변경 없음.
+
+## 전 총기군 선별 결과와 관절 검수 게이트
+- [이전 전수 CI 48208291226](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48208291226) job 147977692854 success. 로그의 비교 요약: 총기 분류 23명, 92조건, 빌드당 5,520프레임(기준+후보 11,040), review_count 46, regression_candidates 0. 수평 급반전 후보의 비교 회귀 플래그 0이며 상향 반원에서 남은 높은 오차를 포함한 선별이다. 시각 승인 없음.
+- [수직 seam 후보 CI 48208743538](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48208743538) job 147979233149: 실제 motion/attack/reload, B306 대비 캘리버 전투, 방향전환·반전 직후 명중 파일럿 단계 success. 전체 총기군 기준/후보 비교 단계 조회 시 in_progress. 최종 CI 및 전수 수치 미확정.
+- 다음 관절 검수는 캘리버·밴티지·크로노스의 좌우 상하 반원, 수직 전후 seam 프레임을 우선 비교한다. 손과 무기 손잡이 접점, 양손 무기의 보조 손 접점, 어깨→팔꿈치→손목의 길이·굴곡 연속성, 총기 축과 발사 방향, 몸통/팔 레이어 순서를 각각 확인한다. 한손 무기의 반대팔은 별도 자연 자세를 판정하고 양손 파지를 강제하지 않는다. 정상적인 관절 가동과 반동을 오차로 오인하지 않도록 장전/공격/대기 상태를 분리한다. 전후 캡처를 실제 판독하기 전에는 자동 수치 통과만으로 자연스러움 승인을 하지 않는다.
+- 이후 감속→완전 정지→재출발과 반전, 70인 비대상 회귀 및 최신 main/Codex 대조. 현재는 문서 갱신만 수행하며 추가 런타임 수정, 공개판 통합, 실기기 확인은 하지 않았다.
