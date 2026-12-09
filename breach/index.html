@@ -6977,7 +6977,7 @@ function drawActor(a,alpha,presentation=null,previewRig=null){
  if(forge)stickStroke(lean,sh,headX,head+6.5,ink,4.1);else b124sNeck(a,rig,ink);drawWardrobeTorso(a,rig);if(a.hero>=64)b134Costume(a,rig,false);else b66dTorso(a,rig);if(forge)b651DrawFrame(a,rig);
  // Off-hand grips the fore-end; trigger hand remains on the grip.
  b66FxScope(1.25,()=>{if(rig.blade&&!rig.b61Turn)drawBladeRibbon(a,rig);if(rig.b61Turn)b61Edge(a,rig);if(a.hero===13)drawHammerContact(a,rig);if(a.hero===45)b484Contact(a,rig);});
- const headLast=a.hero===2||a.hero===3||a.hero===4||a.hero===5||a.hero===10||b197MirageQuiet(a)||b217SingleGun(a,rig)&&a.castTime<=0&&a.knock<=0&&a.dash<=0||b124oHeadLast(a)||(!forge&&a.reload>0&&HERO[a.hero].ammo>0&&!rig.blade&&!rig.gauntlet&&!b75aMagic(a.hero)),headUnit=()=>{if(forge)b653Helmet(a,rig);else {drawWardrobeHead(a,headX,head,rig.flip,ink,rig.b437r?.side??rig.flip,b437r3Depth(rig),rig.b437r?.yaw??rig.flip);if(a.hero>=64)b134Head(a,rig);}};
+ const headLast=a.hero===59||a.hero===68||a.hero===2||a.hero===3||a.hero===4||a.hero===5||a.hero===10||b197MirageQuiet(a)||b217SingleGun(a,rig)&&a.castTime<=0&&a.knock<=0&&a.dash<=0||b124oHeadLast(a)||(!forge&&a.reload>0&&HERO[a.hero].ammo>0&&!rig.blade&&!rig.gauntlet&&!b75aMagic(a.hero)),headUnit=()=>{if(forge)b653Helmet(a,rig);else {drawWardrobeHead(a,headX,head,rig.flip,ink,rig.b437r?.side??rig.flip,b437r3Depth(rig),rig.b437r?.yaw??rig.flip);if(a.hero>=64)b134Head(a,rig);}};
  // The main arm, held weapon and attached fingers are one depth unit. Active strikes can cross the head; idle equipment cannot.
  if(!headLast)headUnit();
  if(!farMain)b437r4Behind(a,rig,'main',mainUnit);
