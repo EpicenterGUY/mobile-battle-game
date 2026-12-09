@@ -92,6 +92,28 @@ jobs:
           print(json.dumps([{'hero':r['hero'],'scenario':r['scenario'],'side':r['side'],'old_vertical':r['before']['vertical_axis_error_deg'],'new_vertical':r['after']['vertical_axis_error_deg'],'stages':r['after']['vertical_stages'],'joints':r['after']['joint_screen']} for r in rows]))
           print(json.dumps({'cases':len(rows),'frames_per_build':480,'visual_approval':'not assigned'}))
           PY
+      - name: Actual acceleration stop restart representative screen
+        run: |
+          python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --hero caliber --hero aegis --hero switchback --scenario stop-restart --out /tmp/breach-stop-reference
+          python breach/tests/browser_combat_turn_review.py --hero caliber --hero aegis --hero switchback --scenario stop-restart --out /tmp/breach-stop-candidate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def load(root):
+              report=json.loads(Path(root,'combat-turn-report.json').read_text())
+              cases={(c['hero'],c['side']):c for c in report['cases']}
+              assert set(cases)=={(h,d) for h in ('caliber','aegis','switchback') for d in (1,-1)}
+              assert len(report['cases'])==6 and all(c['frames']==120 and c['images']>0 for c in cases.values())
+              return cases
+          a=load('/tmp/breach-stop-reference')
+          b=load('/tmp/breach-stop-candidate')
+          for k in a:
+              for metric in ('stop_frame','restart_frame','peak_speed_px_s','peak_stop_displacement_px'):
+                  assert abs(a[k][metric]-b[k][metric])<1e-6,(k,metric,a[k][metric],b[k][metric])
+          rows=[{'hero':k[0],'side':k[1],'before':a[k],'after':b[k]} for k in sorted(a)]
+          Path('/tmp/breach-stop-candidate/comparison.json').write_text(json.dumps(rows,indent=2))
+          print(json.dumps({'cases':len(rows),'frames_per_build':720,'simulation_motion_match':True,'visual_approval':'not assigned'}))
+          PY
       - name: Full gun roster baseline and candidate mouse screen
         run: |
           python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --gun-screen --out /tmp/breach-gun-baseline
@@ -163,4 +185,6 @@ jobs:
             /tmp/breach-gun-candidate/
             /tmp/breach-joint-reference/
             /tmp/breach-joint-candidate/
+            /tmp/breach-stop-reference/
+            /tmp/breach-stop-candidate/
           if-no-files-found: warn
