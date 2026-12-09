@@ -59,6 +59,7 @@ PROBE = """({prepare,side,low,current})=>{
    row.weaponTip=points[2];
    row.elbows=shoulders.map((sh,i)=>{const hand=points[i],j=b306LateFold(a,sh.x,sh.y,hand,yaw,i===1);return {joint:j,upper:Math.hypot(j.x-sh.x,j.y-sh.y),lower:Math.hypot(j.x-hand.x,j.y-hand.y)};});
    ok(row.elbows.every(e=>Number.isFinite(e.upper)&&Number.isFinite(e.lower)),'finite Vark elbow lengths');
+   if(current)ok(row.elbows.every(e=>Math.min(e.upper,e.lower)>3.5),'Vark visible live elbow segments '+JSON.stringify(row.elbows));
   }
   if(a.hero===64&&current){
    row.returnMix=b307PopoReturnMix(row.returning);
@@ -129,10 +130,12 @@ PROBE = """({prepare,side,low,current})=>{
  if(current){
   // Very close hand targets still need visible upper and lower arm segments.
   const [foldActor]=reset('vark');
-  for(const yaw of [-1,0,1])for(const support of [false,true])for(const d of [0,1,2,3])for(let n=0;n<16;n++){
-   const t=n*Math.PI/8,hand={x:d*Math.cos(t),y:d*Math.sin(t)};
+  for(const face of [-1,1])for(const yaw of [-1,-.5,0,.5,1])for(const support of [false,true])for(let k=0;k<=36;k++)for(let n=0;n<32;n++){
+   foldActor.face=face;
+   const d=k/4,t=n*Math.PI/16,hand={x:d*Math.cos(t),y:d*Math.sin(t)};
    const joint=b306LateFold(foldActor,0,0,hand,yaw,support);
-   ok(Math.hypot(joint.x,joint.y)>3.8&&Math.hypot(joint.x-hand.x,joint.y-hand.y)>3.8,'Vark close grip keeps two visible arm segments');
+   const upper=Math.hypot(joint.x,joint.y),lower=Math.hypot(joint.x-hand.x,joint.y-hand.y);
+   ok(Math.min(upper,lower)>(d<=3?3.8:3.5)&&Math.max(upper,lower)<=12.6,'Vark close grip keeps two visible arm segments '+JSON.stringify({face,yaw,support,d,n,upper,lower}));
   }
   for(const input of ['shift','x','e'])for(const form of [0,1,2]){
    const [a,b]=reset('vark');const z=b132State(a),frames=[];
