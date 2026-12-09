@@ -1,0 +1,152 @@
+"""Actual combat input turn/shot evidence. No visual approval.
+Run: python breach/tests/browser_combat_turn_review.py --out /tmp/breach-combat-turn
+"""
+import argparse
+import json
+import math
+from base64 import b64decode
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+from browser_b293 import FREEZE_LOOP
+from browser_quality import serve
+from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
+
+PROBE = """({prepare,id,side,scenario})=>{
+ const setup=eval(prepare),rows=[],images=[];
+ elapsed=35;clearInput();
+ setup({id,side:-side,dist:160,charge:0,transcend:false});
+ const a=me,b=actors[1];
+ a.arrivalAt=-100;a.angle=side===1?0:Math.PI;aim={x:side,y:0};syncFacing(a);
+ platforms=[{x:0,y:750,w:W}];
+ for(const t of actors)t.locomotion=makeLocomotion(t);
+ const original=b170BeginArms;
+ let pose=null;
+ b170BeginArms=function(t,rig,preview){
+  if(t===a&&!preview){
+   const tip=rig.point(rig.def.tip);
+   pose={angle:rig.angle,tip:[tip.x,tip.y],rear:[rig.rear.x,rig.rear.y],
+    front:[rig.front.x,rig.front.y],flip:rig.flip,bridge:!!rig.b437r?.bridge};
+  }
+  return original.apply(this,arguments);
+ };
+ const savedPaused=paused,savedRunning=running;
+ paused=false;running=true;
+ const capture=(frame)=>{
+  const w=Math.round(180*scale*dpr),h=Math.round(145*scale*dpr);
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d');g.fillStyle='#182533';g.fillRect(0,0,w,h);
+  g.drawImage(cv,Math.round((a.x-camX)*scale*dpr-w/2),
+   Math.round((a.y-camY)*scale*dpr-h*.78),w,h,0,0,w,h);
+  images.push({frame,data:c.toDataURL('image/png').split(',')[1]});
+ };
+ try{
+  for(let frame=0;frame<60;frame++){
+   const direction=frame<12?side:-side;
+   for(let k=0;k<4;k++){
+    keys.clear();edges.clear();fireQueued=false;firing=false;
+    const moving=scenario!=='mouse-turn'&&(scenario!=='turn-shot'||frame<13);
+    if(moving)keys.add(direction===1?'d':'a');
+    mouse.active=scenario==='mouse-turn'||scenario==='retreat';
+    if(mouse.active){
+     const heading=scenario==='retreat'?side:direction;
+     mouse.x=(a.x+heading*150-camX)*scale;
+     mouse.y=(a.y+bodyPose(a).sh-camY)*scale;
+    }
+    if(scenario==='turn-shot'&&frame===13&&k===0)firing=true;
+    tick(STEP);
+   }
+   shake=0;pose=null;qa.poses.length=0;
+   // A positive render delta matters: paused render(1,0) freezes turn interpolation.
+   render(1,STEP*4);
+   rows.push({frame,x:a.x,y:a.y,vx:a.vx,angle:a.angle,face:a.face,
+    turn:B437R_TURNS.get(a)?.angle??a.angle,ammo:a.ammo,hp:b.hp,
+    phase:{attack:a.attack,flash:a.flash,reload:a.reload},pose});
+   if(frame>=9&&frame<=23||frame===0||frame===59)capture(frame);
+  }
+ }finally{
+  b170BeginArms=original;clearInput();paused=savedPaused;running=savedRunning;
+ }
+ return {id,side,scenario,rows,images};
+}"""
+
+
+def angle_error(a, b):
+    return abs(math.atan2(math.sin(a-b), math.cos(a-b)))
+
+
+def review(trace):
+    rows = trace["rows"]
+    side, scenario = trace["side"], trace["scenario"]
+    assert len(rows) == 60 and [r["frame"] for r in rows] == list(range(60))
+    for r in rows:
+        p = r["pose"]
+        assert p is not None, (trace["id"], scenario, r["frame"], "missing render rig")
+        values = [r[k] for k in ("x","y","vx","angle","turn","ammo","hp")]
+        values += [p["angle"], *p["tip"], *p["rear"], *p["front"]]
+        assert all(math.isfinite(v) for v in values), (scenario, r["frame"], "nonfinite geometry")
+    pre, change = rows[11], rows[12]
+    assert pre["face"] == side, (scenario, "initial facing")
+    if scenario in ("keyboard-turn","turn-shot"):
+        assert change["face"] == -side, (scenario, "movement direction did not change")
+        assert angle_error(change["angle"],change["turn"]) < 1e-7, (scenario, "directional turn became aim sweep")
+        assert all(angle_error(r["angle"],r["turn"]) < 1e-7 for r in rows[12:13])
+    if scenario == "retreat":
+        assert all(r["face"] == side for r in rows), "retreat changed aim facing"
+        assert any(r["vx"]*side < -10 for r in rows[16:]), "retreat movement not observed"
+    if scenario == "keyboard-turn":
+        assert any(r["vx"]*side < -10 for r in rows[16:]), "reverse velocity not observed"
+    if scenario == "mouse-turn":
+        assert change["face"] == -side, "mouse aim did not change"
+    if scenario == "turn-shot":
+        assert rows[-1]["ammo"] < pre["ammo"], "turn shot did not consume ammunition"
+        assert rows[-1]["hp"] < pre["hp"], "turn shot did not hit"
+    window = rows[12:24]
+    return {"peak_visual_angle_error_deg":max(math.degrees(angle_error(r["pose"]["angle"],r["angle"])) for r in window),
+            "lowest_tip_clearance_px":min(-r["pose"]["tip"][1] for r in window),
+            "shot_damage":pre["hp"]-rows[-1]["hp"],
+            "visual_approval":"not assigned"}
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",type=Path,default=ROOT)
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--hero",action="append")
+    args=p.parse_args()
+    heroes=tuple(dict.fromkeys(args.hero or ("caliber",)))
+    args.out.mkdir(parents=True,exist_ok=True)
+    summary=[]
+    with serve(args.root.resolve()) as url, sync_playwright() as pw:
+        with pw.chromium.launch(executable_path="/usr/bin/chromium") as browser:
+            page=browser.new_page(viewport={"width":1280,"height":800},service_workers="block")
+            errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.add_init_script(FREEZE_LOOP)
+            page.goto(url)
+            select_hero(page,34)
+            page.evaluate(OBSERVE)
+            page.evaluate("window.qaManualFrames=true;Math.random=()=>.37")
+            build=page.evaluate("BREACH_BUILD")
+            roster=page.evaluate("HERO.map(h=>h.id)")
+            assert len(roster)==70 and set(heroes)<=set(roster)
+            for hero in heroes:
+                for scenario in ("keyboard-turn","retreat","mouse-turn","turn-shot"):
+                    for side in (1,-1):
+                        trace=page.evaluate(PROBE,dict(prepare=PREPARE,id=hero,side=side,scenario=scenario))
+                        assert not errors,errors
+                        folder=args.out/f"{hero}-{scenario}-{side}"
+                        folder.mkdir(exist_ok=True)
+                        images=trace.pop("images")
+                        for im in images:
+                            (folder/f"{im['frame']:03d}.png").write_bytes(b64decode(im["data"]))
+                        (folder/"trace.json").write_text(json.dumps(trace,allow_nan=False),encoding="utf-8")
+                        result=review(trace)
+                        summary.append(dict(hero=hero,scenario=scenario,side=side,frames=60,images=len(images),**result))
+    report={"build":build,"cases":summary,"limits":"Actual practice tick/render, PC base form; visual angle and clearance are measurements, not aesthetic approval."}
+    (args.out/"combat-turn-report.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
+    print(json.dumps(report))
+
+
+if __name__=="__main__":
+    main()
