@@ -13,7 +13,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -64,6 +64,38 @@ jobs:
         run: |
           python breach/tests/browser_combat_turn_review.py --hero caliber --out /tmp/breach-combat-turn
           python breach/tests/browser_combat_turn_review.py --hero vantage --hero chronos --scenario mouse-turn --scenario mouse-arc --out /tmp/breach-combat-turn/representatives
+      - name: Full gun roster baseline and candidate mouse screen
+        run: |
+          python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --gun-screen --out /tmp/breach-gun-baseline
+          python breach/tests/browser_combat_turn_review.py --gun-screen --out /tmp/breach-gun-candidate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def load(root):
+              r=json.loads(Path(root,'combat-turn-report.json').read_text())
+              cases={(c['hero'],c['scenario'],c['side']):c for c in r['cases']}
+              expected={(h,s,d) for h in r['heroes'] for s in ('mouse-turn','mouse-arc') for d in (1,-1)}
+              assert set(cases)==expected and len(cases)==len(r['cases'])
+              assert all(c['frames']==60 and c['images']==0 for c in cases.values())
+              return cases
+          a=load('/tmp/breach-gun-baseline')
+          b=load('/tmp/breach-gun-candidate')
+          assert a.keys()==b.keys()
+          rows=[]
+          for key in sorted(a):
+              old,new=a[key],b[key]
+              metric='peak_visual_angle_error_deg'
+              delta=new[metric]-old[metric]
+              rows.append({'hero':key[0],'scenario':key[1],'side':key[2],
+                           'before':old,'after':new,'delta_deg':delta,
+                           'review':new[metric]>=25 or delta>1})
+          report={'cases':len(rows),'frames_per_build':60*len(rows),
+                  'review_count':sum(r['review'] for r in rows),
+                  'regression_candidates':sum(r['delta_deg']>1 for r in rows),
+                  'rows':rows,'visual_approval':'not assigned'}
+          Path('/tmp/breach-gun-candidate/comparison.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k!='rows'}))
+          PY
       - name: Confirm pilot evidence coverage
         run: |
           python - <<'PY'
@@ -99,4 +131,6 @@ jobs:
             /tmp/breach-action-reference/
             /tmp/breach-caliber-combat/
             /tmp/breach-combat-turn/
+            /tmp/breach-gun-baseline/
+            /tmp/breach-gun-candidate/
           if-no-files-found: warn
