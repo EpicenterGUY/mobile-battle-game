@@ -20,7 +20,7 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
  ctx.save();
  try{
   ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.lineJoin=ctx.lineCap='round';
-  ctx.globalAlpha*=warn?.86:Math.pow(1-q,.53);
+  ctx.globalAlpha*=warn||k==='b291StakeWarning'?.86:Math.pow(1-q,.53);
   if(warn||k==='b291DeckImpact'){
    arc(r,0,Math.PI*2,dark,5);
    if(art.stack){
@@ -97,8 +97,22 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
    if(prep)ctx.setLineDash(rival?[4,5]:[7,4]);
    arc(r,0,Math.PI*2,dark,5);
    arc(r,0,Math.PI*2,team,2.4);
-   if(inner)arc(inner,0,Math.PI*2,'#ffd091',2.8);
+   if(inner){
+    ctx.setLineDash([3,5]);arc(inner,0,Math.PI*2,'#ffe4b8',2.9);
+   }
    ctx.setLineDash([]);
+   if(prep){
+    const stage=art.stage||1,start=-Math.PI/2;
+    arc(r-6,start,start+q*Math.PI*2,light,3.6);
+    for(let i=0;i<(art.count||2);i++){
+     const x=(i-(art.count||2)/2+.5)*13,y=-r*.56;
+     poly([[x-4,y],[x,y-5],[x+4,y],[x,y+4]],i===stage-1?light:dark,team,1.6);
+    }
+    if(stage===3)for(const sign of [-1,1]){
+     line(0,0,sign*r*.31,-12,dark,6);line(sign*r*.31,-12,sign*r*.62,7,team,3);
+     line(sign*r*.62,7,sign*r*.80,-8,team,2.8);
+    }
+   }
    const stone=prep?3:low?4:7;
    for(let i=0;i<stone;i++){
     ctx.save();ctx.rotate(i*Math.PI*2/stone+.15);

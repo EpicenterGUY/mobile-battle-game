@@ -313,7 +313,7 @@ def labs_and_cache(page, url, screenshots):
         else:
             page.wait_for_function("document.querySelectorAll('canvas').length>0")
     page.goto(b284_lab)
-    page.wait_for_function("document.querySelectorAll('canvas').length===31")
+    page.wait_for_function("document.querySelectorAll('canvas').length===36")
     pixel_script = """() => [...document.querySelectorAll('canvas')].map(c => {
       const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
       return a.some((v,i)=>i%4===3 && v>0);
@@ -381,7 +381,7 @@ def labs_and_cache(page, url, screenshots):
     assert all(page.evaluate(pixel_script)), "unpainted compact B290 effect"
     screenshot(page, screenshots, "b290-effects")
     page.goto(url + "fx-b291.html")
-    page.wait_for_function("document.querySelectorAll('canvas').length===18")
+    page.wait_for_function("document.querySelectorAll('canvas').length===20")
     assert all(page.evaluate(pixel_script)), "unpainted B291 effect"
     page.locator("#team").select_option("1")
     page.locator("#density").select_option("low")

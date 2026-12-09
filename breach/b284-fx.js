@@ -3,7 +3,7 @@
 // Shared by the combat renderer and the FX lab.
 function drawB284Effect(ctx, effect, ownTeam, low = false) {
  const {style = '', x, y, r, angle = 0, art = {}, team} = effect;
- const match = /^b(254|255|256)(Strike|Rush|Barrier|Absorb|Resolve|Link|Intercept|Ward|Ult|Charge|Ammo|Launch|Hit|Basic|Drive|Crush|Armor|Aid|Speed|Warning)$/.exec(style);
+ const match = /^b(254|255|256)(Strike|Rush|Barrier|Absorb|Resolve|Link|Intercept|Ward|Ult|Charge|Ammo|Launch|Hit|Lock|Recoil|Vent|Basic|Drive|Crush|Armor|Aid|Speed|Warning)$/.exec(style);
  if (!match) return false;
  const [, family, kind] = match;
  const rampart = family === '254', caliber = family === '255';
@@ -93,7 +93,32 @@ function drawB284Effect(ctx, effect, ownTeam, low = false) {
    ctx.rotate(angle);
    const k = a.k ?? -1, size = kind === 'Hit' ? r*(.50+.50*q) : r;
    const width = k === 2 ? 8 : k === 1 && !a.twin ? 7 : 3.5;
-   if (kind === 'Launch') {
+   if(kind==='Lock'){
+    const gap=15-8*q;
+    for(const d of sides){
+     plate([[d*gap,-12],[d*(gap+7),-8],[d*(gap+7),8],[d*gap,12],[d*(gap-4),7],[d*(gap-4),-7]],dark,color,2.8);
+     line(d*(gap+1),-6,d*(gap+1),6,light,2);
+    }
+    line(-5,0,5,0,light,3.2);
+   }else if(kind==='Recoil'){
+    for(let i=0;i<(low?2:3);i++){
+     const x=r*(.18+.23*i+.26*q);
+     plate([[x-13,-9],[x,-3],[x-13,2],[x-6,-3]],dark,color,2.4);
+    }
+   }else if(kind==='Vent'){
+    const x=r*(.48+.52*q),w=a.asc?10:8;
+    plate([[0,-4],[x*.30,-w],[x,0],[x*.30,w],[0,4]],'#73514188',color,2.8);
+    line(1,0,x,0,light,3.1);
+    if(!low)for(const d of sides)line(x*.22,d*3,x*.61,d*w,edge,1.4);
+   }else if(a.sealed){
+    const x=kind==='Launch'?r:size*.83;
+    for(const d of sides){
+     plate([[0,d*5],[x*.21,d*12],[x*.56,d*12],[x*.72,d*5],[x*.36,d*3]],dark,color,3);
+     line(x*.24,d*9,x*.53,d*9,light,2);
+    }
+    if(kind==='Launch')line(2,0,x,0,light,4);
+    else{line(-8,0,x*.73,0,light,3);line(0,-11,0,11,edge,3);}
+   }else if (kind === 'Launch') {
     plate([[0,-width*.45],[size*.4,-width],[size,0],[size*.4,width],[0,width*.45]],dark,color);
     line(0,0,size*.88,0,light,k === 1 ? 3.5 : 2.4);
     if(k===2){
@@ -112,6 +137,7 @@ function drawB284Effect(ctx, effect, ownTeam, low = false) {
      }
     }
     else if (a.twin) for (const d of sides) line(size*.18,d*5,size*.75,d*4,light,1.8);
+    else if(k===1)for(const d of sides)line(-8,d*3,1,d*9,color,2.3);
    } else {
     for (const d of sides) {
      line(0,0,size*.86,d*size*.45,dark,8);
