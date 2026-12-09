@@ -10939,9 +10939,9 @@ function b66t1Spec(a,k){
  if(h===55&&k!==1)return {reach:k===2?380:alt?220:170,radius:0,kind:'direction'};
  if(h===39)return k===1?{reach:a.b46Burst?v===1?238:alt?176:210:v===1?670:alt?405:590,radius:0,kind:'direction'}:null;
  if(h===60){
-  const z=b75bState(a),fire=k===2&&(z.runes===1||z.runes===3&&z.lastRune===1);
+  const z=b75bState(a),fire=k===2&&b307ArcFire(z.runes,z.lastRune);
   return {reach:k===0?650:280,radius:k===0?0:k===1?v===1?125:105:fire?z.runes===3?44:38:155,
-   kind:k===0?'direction':fire?'lane':'circle'};
+   kind:k===0?'direction':fire?'lane':'circle',arcFire:fire};
  }
  if(h===61&&k===0)return {reach:240,radius:95,kind:'circle'};
  if(h===62&&k===0)return {reach:300,radius:55,kind:'circle'};
@@ -10956,9 +10956,9 @@ function b66t1Spec(a,k){
  const lineMap={4:[700,null,850],12:[1000,null,1150],15:[980,812,null],22:[alt?null:255,null,null],28:[900,700,950],30:[980,880,1050],34:[836,884,973],43:[725,720,653],47:[475,null,600],51:[1237,1210,1519]};
  const d=lineMap[h]?.[k];return d?{reach:d,radius:0,kind:'direction'}:null;
 }
-function b66t1Clamp(a,p,d){
+function b66t1Clamp(a,p,d,clipCover=true){
  const ox=a.x,oy=a.y-28,dx=p.x-ox,dy=p.y-oy,len=Math.hypot(dx,dy),t=Math.min(1,d/Math.max(.001,len)),q={x:clamp(ox+dx*t,20,W-20),y:clamp(oy+dy*t,AIR_TOP,730)};
- if(clearLine(ox,oy,q.x,q.y))return q;
+ if(!clipCover||clearLine(ox,oy,q.x,q.y))return q;
  let lo=0,hi=1;for(let i=0;i<15;i++){const m=(lo+hi)/2;if(clearLine(ox,oy,lerp(ox,q.x,m),lerp(oy,q.y,m)))lo=m;else hi=m;}
  return {x:lerp(ox,q.x,lo),y:lerp(oy,q.y,lo)};
 }
@@ -10988,7 +10988,7 @@ function b66t1Finish(x,y){
  if(!z.touch&&mouse.active&&Number.isFinite(x)&&Number.isFinite(y))b66t1MoveRelease(z,x,y);
  if(z.touch&&z.moved&&(x<0||x>vw||y<0||y>vh||Math.hypot(x-z.startX,y-z.startY)<8))return false;
  const manual=b66t1Manual(z);
- const p=manual?(z.spec.kind==='leap'?{x:clamp(z.point.x,me.x-z.spec.reach,me.x+z.spec.reach),y:z.point.y}:b66t1Clamp(me,z.point,z.spec.reach)):null,angle=manual?Math.atan2(z.point.y-(me.y-28),z.point.x-me.x):z.snap.angle;
+ const p=manual?(z.spec.kind==='leap'?{x:clamp(z.point.x,me.x-z.spec.reach,me.x+z.spec.reach),y:z.point.y}:b66t1Clamp(me,z.point,z.spec.reach,!z.spec.arcFire)):null,angle=manual?Math.atan2(z.point.y-(me.y-28),z.point.x-me.x):z.snap.angle;
  const entry=manual?{angle,targetId:null,dir:0,point:z.spec.kind==='direction'?null:p}:z.snap;
  touchEdgeAim.set(z.key,entry);edges.add(z.key);return true;
 }
@@ -10996,6 +10996,10 @@ function b66t1MoveRelease(z,x,y){z.point=b66t1World(x,y);z.moved=true;}
 function b66t1Manual(z){return z.moved||!z.touch&&z.id==='keyboard'&&mouse.active;}
 function b66t1Preview(a,z){
  const spec=z.spec,o={x:a.x,y:a.y-28},manual=b66t1Manual(z),target=!manual&&actors.find(b=>b.id===z.snap.targetId&&validTouchTarget(a,b)),angle=manual?Math.atan2(z.point.y-o.y,z.point.x-o.x):target?touchTargetAngle(a,target):z.snap.angle;
+ if(spec.arcFire){
+  const point=manual?z.point:target?{x:target.x,y:target.y-(target.crouch?20:29)}:null;
+  return {p:b307ArcAim(a,point,angle,null),angle};
+ }
  const p=spec.kind==='leap'?{x:b66nLeapTarget({...a,angle,autoTargetId:target?.id??null},manual?z.point:target),y:manual?z.point.y:a.y-28}:spec.kind==='direction'?b66t1Clamp(a,{x:o.x+Math.cos(angle)*spec.reach,y:o.y+Math.sin(angle)*spec.reach},spec.reach):manual?b66t1Clamp(a,z.point,spec.reach):orbAimPoint({...a,angle,autoTargetId:target?.id??null,qaCastPoint:null},spec.reach);
  return {p,angle};
 }
@@ -11010,6 +11014,13 @@ function b66t1BlastPreview(a,k,p,angle,r){
 }
 function b66t1Draw(){
  const z=qaSkillAim;if(!z||!b47Live(me)||paused||!running)return;const spec=z.spec,o={x:me.x,y:me.y-28},preview=b66t1Preview(me,z),ang=preview.angle,p=preview.p,ground=spec.kind==='ground'?b66qa3bAnchorGround(me,p):null,ready=abilityState(me,z.k)[0]==='ready',c=ready&&(spec.kind!=='ground'||ground)&&(spec.kind!=='platform'||b66nSite(me,p,spec.radius*2))?'#80e7d6':'#ff9385',an=Math.atan2(p.y-o.y,p.x-o.x);
+ if(spec.arcFire){
+  const from=muzzle(me),lane=b307ArcLane(from,p),end=lane.end;
+  drawB294Effect(ctx,{style:'b294ArcWarn',x:(from.x+end.x)/2,y:(from.y+end.y)/2,
+   angle:Math.atan2(p.y-from.y,p.x-from.x),r:lane.length/2,life:1,max:1,
+   team:me.team,art:{width:spec.radius,blocked:lane.blocked}},me.team,reduceMotion||visualDensity===2);
+  return;
+ }
  if(spec.kind==='bloomRelay'){
   const seed=b307BloomPreviewTarget(me,z,preview),b=seed?.b||me,x=b.x,y=b.y-28;
   ctx.save();
@@ -11956,7 +11967,25 @@ function b75bBlood(a){const z=b75bState(a);if(z.blood>=3)return 0;const cost=Mat
 function b75bLeech(a,p,r,n,heal){const list=nearbyAt(a,p.x,p.y,r).filter(b=>clearLine(p.x,p.y,b.x,b.y-28)).map(b=>[b,b.hp]);for(const [b] of list)hit(a,b,n,0,0,p);b654AreaDamage(a,p.x,p.y,r,n);coreArea(a,p.x,p.y,r,n);const dealt=list.reduce((v,[b,hp])=>v+Math.max(0,hp-Math.max(0,b.hp)),0);b221DirectHeal(a,Math.min(heal,dealt*.4));b75bFx(a,r===165?'b75cEclipse':'b75cDrain',p,r,0,r===165?.72:.5);return list.some(([b,hp])=>!b.b71Neutral&&b.hp<hp);}
 function b75bQueue(a,p,r,n,slow,delay,kind){b75bState(a).jobs.push({x:p.x,y:p.y,r,n,slow,at:elapsed+delay,kind});b75bFx(a,'b75bWarn',p,r,0,delay);}
 function b75bSkill(a,k){const h=a.hero,z=b75bState(a),v=k===2?Number(a.transcend):a.mutations[k],alt=v===2,o={x:a.x,y:a.y-28},c=HERO[h].color;
- if(h===60){if(k===0){z.runes|=1;z.lastRune=1;fire(a,a.angle,alt?25:v===1?36:30,1250,.52,'#f3a56c',false,{b75bSpell:true,b79aFire:true,pierce:alt?1:0});const shot=shots.at(-1);if(shot?.a===a)b75bFx(a,'b79aFireCast',{x:shot.launchX,y:shot.launchY},30,Math.atan2(shot.vy,shot.vx),.34);}else if(k===1){z.runes|=2;z.lastRune=2;const p=orbAimPoint(a,280);b76aRelease(a,Math.atan2(p.y-o.y,p.x-o.x));pulseAt(a,p.x,p.y,v===1?125:105,alt?31:23,alt?.6:1.4);b79aTrace(a,muzzle(a),p,'b79aIceTrace',.27);b75bFx(a,'b79aIce',p,v===1?125:105,0,.58);}else{const both=z.runes===3,n=46+(z.runes?8:0)+(both?14:0)+(v?8:0),p=orbAimPoint(a,280);const runes=z.runes;z.runes=0;b76aRelease(a,Math.atan2(p.y-o.y,p.x-o.x));b79bArcUlt(a,p,n,runes,z.lastRune);b79aTrace(a,muzzle(a),p,'b79aRuneTrace',.35);}}
+ if(h===60){
+  if(k===0){
+   z.runes|=1;z.lastRune=1;
+   fire(a,a.angle,alt?25:v===1?36:30,1250,.52,'#f3a56c',false,{b75bSpell:true,b79aFire:true,pierce:alt?1:0});
+   const shot=shots.at(-1);
+   if(shot?.a===a)b75bFx(a,'b79aFireCast',{x:shot.launchX,y:shot.launchY},30,Math.atan2(shot.vy,shot.vx),.34);
+  }else if(k===1){
+   z.runes|=2;z.lastRune=2;
+   const p=orbAimPoint(a,280);
+   b76aRelease(a,Math.atan2(p.y-o.y,p.x-o.x));pulseAt(a,p.x,p.y,v===1?125:105,alt?31:23,alt?.6:1.4);
+   b79aTrace(a,muzzle(a),p,'b79aIceTrace',.27);b75bFx(a,'b79aIce',p,v===1?125:105,0,.58);
+  }else{
+   const runes=z.runes,n=46+(runes?8:0)+(runes===3?14:0)+(v?8:0);
+   const p=b307ArcFire(runes,z.lastRune)?b307ArcAim(a):orbAimPoint(a,280);
+   z.runes=0;b76aRelease(a,Math.atan2(p.y-o.y,p.x-o.x));
+   const trace=b79bArcUlt(a,p,n,runes,z.lastRune);
+   b79aTrace(a,muzzle(a),trace,'b79aRuneTrace',.35);
+  }
+ }
  else if(h===61){if(k===0){const full=z.blood>=3,paid=b75bBlood(a),p=orbAimPoint(a,240);pulseAt(a,p.x,p.y,95,(alt?20:v===1?32:26)+(paid?8:full?4:0),alt?1.8:.7);b75bFx(a,'b75bBlood',p,95,0,.46);}else if(k===1){const n=z.blood;z.blood=0;const struck=b75bLeech(a,o,v===1?150:125,(alt?30:24)+n*6,(alt?12:20)+n*8);if(n===3&&struck&&b47Live(a)){giveAuxSpeed(a,.12,1.4);a.cool[0]=Math.max(0,a.cool[0]-b125hMidRefund(a.level));}}else{const n=z.blood;z.blood=0;b294BloodCast(a,o,n,v);}}
  else if(h===62){if(k===0){const p=orbAimPoint(a,300),stars=b75bStars(a);stars.push({...p,until:elapsed+(v===1?10:7)});z.stars=stars.slice(-(alt?1:2));pulseAt(a,p.x,p.y,65,alt?30:22,.8);b75bFx(a,'b75bStar',p,65);}else if(k===1){const stars=b75bStars(a);if(stars.length){for(const p of stars)b75bQueue(a,p,v===1?125:105,alt?32:27,alt?2:1.2,.20,'b75cCollapse');z.stars=[];}else{const p=orbAimPoint(a,180);pulseAt(a,p.x,p.y,95,18,.8);b75bFx(a,'b75cCollapse',p,95,0,.42);}}else{let stars=b75bStars(a);let p=stars.length?{x:stars.reduce((n,p)=>n+p.x,0)/stars.length,y:stars.reduce((n,p)=>n+p.y,0)/stars.length}:orbAimPoint(a,240);const directed=a.qaCastPoint||(!a.isPlayer&&a.brain?.supportPoint);if(directed&&stars.length){const q=orbAimPoint(a,240);if(Math.hypot(q.x-p.x,q.y-p.y)>(v?155:130)){b79bStarUlt(a,[],q,v);return;}}z.stars=[];b79bStarUlt(a,stars,p,v);}}
  else{if(k===0){z.open=!z.open;const r=mode==='survival'?(z.open?165:120):b100Team(a)?(z.open?150:110):z.open?135:100;area(a,r,(alt?24:28)+(v===1?6:0),{cone:true,knock:mode==='survival'?25:z.open?25:125,wall:15});if((mode==='survival'||b100Team(a))&&z.open)giveAuxSpeed(a,mode==='survival'?.28:.18,2);b75bFx(a,'b75cFanOpen',o,r,a.angle,.36);}else if(k===1){const r=mode==='survival'?(z.open?190:140):b100Team(a)?(z.open?170:125):z.open?155:115;area(a,r,(alt?30:24)+(v===1?6:0),{cone:true,knock:mode==='survival'?35:z.open?60:35,wall:20});if(z.open)for(const b of nearbyAt(a,o.x,o.y,r))if(bodyContact(o.x,o.y,b,r,a.angle)&&b.protect<=0&&clearLine(o.x,o.y,b.x,b.y-28))b.slow=Math.max(b.slow,mode==='survival'?1.2:.8);if(!z.open)a.auxArmorT=Math.max(a.auxArmorT,alt?3:1.6);else giveAuxSpeed(a,.14,1.3);b75bFx(a,'b75cFanDrive',o,r,a.angle,.42);}else{b79bFanStart(a,z.open,v);}}}
@@ -12506,6 +12535,15 @@ function b79aArt(f){
 }
 
 
+function b307ArcFire(runes,lastRune){
+ return runes===1||runes===3&&lastRune===1;
+}
+function b307ArcAim(a,point=a.qaCastPoint,angle=a.angle,target=point?null:autoTarget(a)){
+ const support=a.isPlayer?null:a.brain?.supportPoint;
+ const goal=point||support||(target?{x:target.x,y:target.y-(target.crouch?20:29)}:
+  {x:a.x+Math.cos(angle)*280,y:a.y-28+Math.sin(angle)*280});
+ return b66t1Clamp(a,goal,280,false);
+}
 function b307ArcLane(from,to){
  const length=Math.hypot(to.x-from.x,to.y-from.y);
  let hit=Infinity;
@@ -12526,18 +12564,19 @@ function b307ArcWarning(f){
 }
 // B79b: ult follow-up phases are earned by resources or windup, not free damage.
 function b79bArcUlt(a,p,n,runes,lastRune){
- const dual=runes===3, fire=runes===1||(dual&&lastRune===1), o=muzzle(a);
+ const dual=runes===3,fire=b307ArcFire(runes,lastRune),o=muzzle(a);
  if(fire&&Math.hypot(p.x-o.x,p.y-o.y)>28){
-  if(dual)b75bQueue(a,p,110,18,1.5,.31,'b79bArcFinal');
-  const at=dual?.68:.46, r=dual?44:38;
+  if(dual)b75bQueue(a,orbAimPoint(a,280),110,18,1.5,.31,'b79bArcFinal');
+  const at=dual?.68:.46, r=dual?44:38,lane=b307ArcLane(o,p);
   b75bState(a).jobs.push({kind:'b294ArcFire',at:elapsed+at,from:o,to:p,r,
    n:dual?n-18:n,slow:.4});
-  b307ArcLaneCue(a,o,p,'b294ArcWarn',at,r);
-  return;
+  b307ArcLaneCue(a,o,p,'b294ArcWarn',at,r,lane);
+  return lane.end;
  }
  b75bQueue(a,p,155,dual?n-18:n,runes&2?1.5:.5,.4,'b79aConfluence');
  b75bState(a).jobs.at(-1).b79aRunes=runes;
  if(dual)b75bQueue(a,p,b125hArcRadius(a.level),18,2,.76,'b79bArcFinal');
+ return p;
 }
 function b294BloodCast(a,o,n,v){
  const targets=nearbyAt(a,o.x,o.y,165).filter(b=>

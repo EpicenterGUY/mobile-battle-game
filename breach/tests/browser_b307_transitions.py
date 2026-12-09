@@ -279,8 +279,20 @@ PROBE = """({prepare,side,low,current})=>{
    const far=make(0,b.team,farX);actors.push(far);place(far,farX,a.y);far.dummy=true;far.hp=2000;far.protect=0;
    const z=b75bState(a);z.runes=1;z.lastRune=1;
    const wall={id:10000,x:a.x+side*145-8,y:a.y-95,w:16,h:95,hp:500,max:500};
-   if(mode==='preblocked')walls=[wall];
-   a.qaCastPoint={x:a.x+side*235,y:a.y-28};use(a,2);a.qaCastPoint=null;
+   const aim={x:a.x+side*235,y:a.y-28};
+   if(mode==='preblocked'){
+    walls=[wall];
+    const drag={id:'keyboard',key:'q',k:2,spec:b66t1Spec(a,2),snap:{angle:a.angle},
+      stamp:b126aStamp(a,2),touch:false,moved:true,point:aim};
+    const preview=b66t1Preview(a,drag);
+    ok(Math.abs(preview.p.x-aim.x)<1e-8&&b307ArcLane(muzzle(a),preview.p).blocked,
+       'Arcanum drag retains the requested direction and clips the shown corridor');
+    qaSkillAim=drag;
+    ok(b66t1Finish()&&touchEdgeAim.get('q')?.point?.x===aim.x,
+       'Release preserves the same fire corridor aim');
+    clearInput();
+   }
+   a.qaCastPoint=aim;use(a,2);a.qaCastPoint=null;
    const warn=fx.find(f=>f.style==='b294ArcWarn');
    ok(warn&&(mode==='preblocked'?warn.art.blocked:warn.r>80),'Arcanum announced the fire corridor');
    go(8);walls=[wall];
