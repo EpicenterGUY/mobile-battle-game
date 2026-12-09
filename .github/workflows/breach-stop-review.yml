@@ -3,6 +3,7 @@ on:
   push:
     branches: [breach-stop-review-b306]
     paths:
+      - 'breach/index.html'
       - 'breach/tests/browser_stop_review.py'
       - '.github/workflows/breach-stop-review.yml'
   workflow_dispatch:
@@ -18,6 +19,8 @@ jobs:
         include:
           - batch: representative
             args: ''
+          - batch: elbow-outliers
+            args: '--hero banneret --hero quiver --hero monolith --hero shigure --hero inertia --hero graven'
           - batch: roster-70
             args: '--all'
     env:
