@@ -107,22 +107,24 @@ PROBE = """({prepare,side,low,current})=>{
   if(current)ok(new Set(frames.map(r=>Math.round(r.tip))).size>1,'different weapon lengths');
   table[kind]=frames;
  }
- // Test all three switch directions on both actual inputs, with airborne aim reversals.
+ // Test all three switch directions and E follow-through, with airborne aim reversals.
  if(current){
-  for(const input of ['shift','x'])for(const form of [0,1,2]){
+  for(const input of ['shift','x','e'])for(const form of [0,1,2]){
    const [a,b]=reset('vark');const z=b132State(a),frames=[];
    z.form=form;z.n=2;place(a,a.x,650);place(b,b.x,650);b.hp=2000;
    read(frames,true);
-   if(input==='x')ok(mobility(a),'airborne X switch');else use(a,0);
-   const to=(form+1)%3,committedAngle=a.castAngle,committedFace=a.b307VarkCastFace;
-   ok(z.form===to,'airborne form switch '+input+' '+form);
-   if(input==='shift')ok(b307VarkCastAim(a)?.face===committedFace,'shift stores committed cast face');
+   if(input==='x')ok(mobility(a),'airborne X switch');else use(a,input==='e'?1:0);
+   const to=input==='e'?form:(form+1)%3,committedAngle=a.castAngle,committedFace=a.b307VarkCastFace;
+   ok(z.form===to,'airborne weapon form '+input+' '+form);
+   if(input!=='x')ok(b307VarkCastAim(a)?.face===committedFace,'cast stores committed face '+input);
+   let lockedSamples=0;
    for(let i=0;i<48;i++){
     clearInput();
     const x=(i%12<6?side:-side)*.08,y=i%24<12?-1:1;
     aim={x,y};tick(STEP);
     const row=read(frames,i%4===0||i===47),v=b172Form(a,true),grip=b307VarkGrip(a);
-    if(input==='shift'&&a.castTime>0&&a.knock<=0&&a.dash<=0&&a.reload<=0){
+    if(input!=='x'&&a.castTime>0&&a.knock<=0&&a.dash<=0&&a.reload<=0){
+     lockedSamples++;
      const committed=b307VarkCastAim(a);
      ok(committed&&Math.abs(b437rDelta(committed.angle,committedAngle))<1e-8&&committed.face===committedFace,'committed cast direction survives live aim reversal');
     }
@@ -131,6 +133,7 @@ PROBE = """({prepare,side,low,current})=>{
     ok(grip[0]>=-5&&grip[0]<=-3,'rear palm stays on shaft');
     ok(row.grip!==null,'two handed grip remains linked');
    }
+   if(input!=='x')ok(lockedSamples>0,'follow-through was actually sampled '+input+' '+form);
    table['vark-air-'+input+'-'+form]=frames;
   }
   // Re-enter from the longest grip even if the currently drawn form came from a Q stage.
@@ -219,7 +222,7 @@ def vark_track_summary(samples):
     assert len(valid) == len(samples), 'missing unhurt Vark elbow samples'
     lengths = [e[k] for r in valid for e in r['elbows'] for k in ('upper', 'lower')]
     max_delta, max_excess, max_axis, max_tip = 0., 0., 0., 0.
-    peak_frame = None
+    peak_frame = axis_peak_frame = tip_peak_frame = segment_peak_frame = None
     for i, (a, b) in enumerate(zip(samples, samples[1:]), 1):
         # First two samples may straddle an intentional weapon-form change.
         for role, hand in enumerate(('rear', 'front')):
@@ -228,16 +231,23 @@ def vark_track_summary(samples):
             excess = max(0., dist(e['joint'], f['joint']) - dist(a[hand], b[hand]))
             if excess > max_excess:
                 max_excess, peak_frame = excess, i
-            max_delta = max(max_delta, delta)
+            if delta > max_delta:
+                max_delta, segment_peak_frame = delta, i
         u, v = a['weaponAxis'], b['weaponAxis']
-        max_axis = max(max_axis, abs(degrees(atan2(u['x']*v['y']-u['y']*v['x'],
-                                                     u['x']*v['x']+u['y']*v['y']))))
+        axis = abs(degrees(atan2(u['x']*v['y']-u['y']*v['x'],
+                                 u['x']*v['x']+u['y']*v['y'])))
+        if axis > max_axis:
+            max_axis, axis_peak_frame = axis, i
         if a['tip'] == b['tip']:
-            max_tip = max(max_tip, dist(a['weaponTip'], b['weaponTip']))
+            tip_step = dist(a['weaponTip'], b['weaponTip'])
+            if tip_step > max_tip:
+                max_tip, tip_peak_frame = tip_step, i
     return dict(samples=len(samples), min_segment=round(min(lengths), 3),
                 max_segment=round(max(lengths), 3), max_segment_step=round(max_delta, 3),
                 max_elbow_excess=round(max_excess, 3), peak_frame=peak_frame,
-                max_axis_step_deg=round(max_axis, 3), max_same_form_tip_step=round(max_tip, 3))
+                max_axis_step_deg=round(max_axis, 3), max_same_form_tip_step=round(max_tip, 3),
+                axis_peak_frame=axis_peak_frame, tip_peak_frame=tip_peak_frame,
+                segment_peak_frame=segment_peak_frame)
 
 
 def main():
