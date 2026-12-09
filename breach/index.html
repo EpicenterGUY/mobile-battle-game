@@ -6874,10 +6874,18 @@ function b306LateFold(a,ax,ay,hand,yaw,support){
  const bend=f*(support?-1:1)*height/Math.max(.001,d);
  const j={x:ax+dx*.48-dy*bend,y:ay+dy*.48+dx*bend};
  if(a.hero===66&&d<9){
-  // A hand passing close to its shoulder must fold, not collapse the two arm segments.
-  // Blend to a downward, slightly outward elbow in shoulder space; keep both hands on the rigid shaft.
-  const w=1-bladeEase(clamp((d-3)/6,0,1)),foldX=ax+dx*.48+f*(support?-1:1)*2.5,foldY=ay+dy*.48+5.5;
-  return {x:lerp(j.x,foldX,w),y:lerp(j.y,foldY,w)};
+  // Close-grip fold: rotate an offset of fixed length instead of cancelling two Cartesian offsets.
+  // Keep the close fold on the committed facing side; restore the ordinary perpendicular bend
+  // only at larger separation, where the midpoint itself has two visible segments.
+  const sign=(a.face<0?-1:1)*(support?-1:1),radius=6.4;
+  if(d<5){
+   const start=Math.atan2(5.5,sign*2.5),target=Math.atan2(dy,dx)+sign*Math.PI/2;
+   const delta=Math.atan2(Math.sin(target-start),Math.cos(target-start));
+   const angle=start+delta*bladeEase(clamp((d-3)/2,0,1));
+   return {x:ax+dx*.48+Math.cos(angle)*radius,y:ay+dy*.48+Math.sin(angle)*radius};
+  }
+  const w=bladeEase(clamp((d-6)/3,0,1)),h=lerp(sign*radius,f*(support?-1:1)*height,w);
+  return {x:ax+dx*.48-dy/d*h,y:ay+dy*.48+dx/d*h};
  }
  return j;
 }
