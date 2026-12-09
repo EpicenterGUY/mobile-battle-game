@@ -29,7 +29,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: breach-stop-review-elbow-outliers
-          run-id: '48214780675'
+          run-id: '48215803558'
           github-token: ${{ github.token }}
           path: /tmp/candidate
       - name: Compare existing browser evidence
@@ -47,7 +47,36 @@ jobs:
               assert c['anchor_max']<=1e-6, c
               assert c['excess_after']<=c['excess_before']+1e-6, c
               assert c['quiet_foot_after']<=c['quiet_foot_before']+1e-6, c
-          print('Coverage, anchor preservation and displacement checks passed; projected length loss requires review.')
+          PY
+      - name: Gate two-sided segment length preservation
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, math, runpy
+          from pathlib import Path
+          helper=runpy.run_path('breach/tests/compare_stop_reports.py')
+          old=helper['load'](Path('/tmp/baseline/report.json'))
+          new=helper['load'](Path('/tmp/candidate/report.json'))
+          results=[]
+          for key,b in sorted(new.items()):
+              a=old[key]
+              rows={r['n']:r for r in a['rows']}
+              deltas=[]
+              for y in b['rows']:
+                  aa=helper['roles'](rows[y['n']])
+                  bb=helper['roles'](y)
+                  for role in aa.keys() & bb.keys():
+                      for u,v in [('shoulder','elbow'),('elbow','hand')]:
+                          before=math.dist(aa[role][u],aa[role][v])
+                          after=math.dist(bb[role][u],bb[role][v])
+                          deltas.append(abs(after-before))
+              results.append(dict(id=key[0],side=key[1],reduced=key[2],samples=len(deltas),max_abs_delta=max(deltas)))
+          Path('/tmp/comparison/length-preservation.json').write_text(json.dumps(results,indent=2))
+          for r in results:
+              print(r)
+          # Allow 0.02px for coordinate serialization; reject shortening AND stretching.
+          assert all(r['samples']==576 and r['max_abs_delta']<=0.02 for r in results), 'Projected arm length regression'
+          print('Projected length gate passed; visual elbow direction still requires review.')
           PY
       - name: Store paired existing image sheets
         if: always()
