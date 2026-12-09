@@ -114,13 +114,18 @@ PROBE = """({prepare,side,low,current})=>{
    z.form=form;z.n=2;place(a,a.x,650);place(b,b.x,650);b.hp=2000;
    read(frames,true);
    if(input==='x')ok(mobility(a),'airborne X switch');else use(a,0);
-   const to=(form+1)%3;
+   const to=(form+1)%3,committedAngle=a.castAngle,committedFace=a.b307VarkCastFace;
    ok(z.form===to,'airborne form switch '+input+' '+form);
+   if(input==='shift')ok(b307VarkCastAim(a)?.face===committedFace,'shift stores committed cast face');
    for(let i=0;i<48;i++){
     clearInput();
     const x=(i%12<6?side:-side)*.08,y=i%24<12?-1:1;
     aim={x,y};tick(STEP);
     const row=read(frames,i%4===0||i===47),v=b172Form(a,true),grip=b307VarkGrip(a);
+    if(input==='shift'&&a.castTime>0&&a.knock<=0&&a.dash<=0&&a.reload<=0){
+     const committed=b307VarkCastAim(a);
+     ok(committed&&Math.abs(b437rDelta(committed.angle,committedAngle))<1e-8&&committed.face===committedFace,'committed cast direction survives live aim reversal');
+    }
     ok(grip[2]===[43,54,37][v],'visible form tip matches active head');
     ok(grip[1]<=(v===0?3.5:v===1?7:5)+1e-8,'support palm clears guard');
     ok(grip[0]>=-5&&grip[0]<=-3,'rear palm stays on shaft');
