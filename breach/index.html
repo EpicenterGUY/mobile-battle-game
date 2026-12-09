@@ -6984,9 +6984,10 @@ function drawActor(a,alpha,presentation=null,previewRig=null){
  const beastArt=!presentation&&(!previewRig||a.b142LabBeast)&&b143BeastArt(a);
  const returnWeight=!presentation&&!previewRig?b307PopoReturnWeight(a):0;
  if(returnWeight>0){
-  ctx.save();ctx.globalAlpha*=returnWeight;ctx.scale(1,.69+.31*returnWeight);
-  b133DrawBeast(a,rig,ink);ctx.restore();
-  ctx.save();ctx.globalAlpha*=1-returnWeight;
+  const mix=b307PopoReturnMix(returnWeight);
+  if(mix.beast>0){ctx.save();ctx.globalAlpha*=mix.beast;ctx.scale(mix.scale,mix.scale);
+  b133DrawBeast(a,rig,ink);ctx.restore();}
+  ctx.save();ctx.globalAlpha*=mix.body;
  }
  if(beastArt&&!returnWeight){b133DrawBeast(a,rig,ink);}else if(bike){b652rRider(a,rig,ink,far);}else{drawWardrobeBack(a,rig);if(a.hero>=64)b134Costume(a,rig,true);else{drawIdentityBack(a,rig);b66dBack(a,rig);drawB38Kit(a,rig);}if(forge)b653Back(a,rig);if(a.hero===58)b293DrawSheath(rig);
  if(a.hero===59&&!presentation&&!previewRig){
@@ -12974,6 +12975,11 @@ function b307PopoReturnWeight(a){
  if(!z||elapsed<z.at||elapsed>=z.at+z.dur||b133Beast(a))return 0;
  return 1-bladeEase((elapsed-z.at)/z.dur);
 }
+// Separate silhouette handoff: keep the feet anchored and avoid two full-size ghost bodies.
+function b307PopoReturnMix(weight){
+ const phase=1-clamp(weight,0,1);
+ return {beast:1-bladeEase(clamp(phase/.65,0,1)),body:bladeEase(clamp((phase-.35)/.65,0,1)),scale:lerp(1,.48,bladeEase(clamp(phase/.72,0,1)))};
+}
 function b143BeastArt(a){return b133Beast(a)||a.hero===64&&a.castTime>0&&a.castKind===2&&a.b137BeastAction?.kind==='finish'&&elapsed-a.b137BeastAction.at>=0&&elapsed-a.b137BeastAction.at<a.b137BeastAction.duration;}
 function b133QInput(a){return b133Beast(a)||(ultReady(a)&&(a.hero!==64||b132State(a).n>0));}
 function b137Refund(a,k,v){a.cool[k]=Math.max(0,a.cool[k]-v);}
@@ -13129,9 +13135,9 @@ function b307PopoReturnArt(a,rig,weight){
  const x=lerp(rig.body.lean,tip.x,phase),y=lerp(rig.body.sh-4,tip.y,phase);
  ctx.save();
  try{
-  ctx.globalAlpha*=Math.sin(Math.PI*phase)*.92;
+  ctx.globalAlpha*=Math.sin(Math.PI*phase)*.98;
   arcLine(x,y,12*weight+3,-2.2,1.20,edge,2.3);
-  b134Star(x,y,5+4*weight,2.5,light,rose);
+  b134Star(x,y,5+7*Math.sin(Math.PI*phase),3,light,rose);
   if(!reduceMotion&&visualDensity<2)b134Star(lerp(x,rig.body.lean,.38),y-6,4,1.6,rose,edge);
  }finally{ctx.restore();}
 }
