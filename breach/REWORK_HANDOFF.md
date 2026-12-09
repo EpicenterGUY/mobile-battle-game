@@ -27,6 +27,8 @@
 
 - 전체 CI 48219593376의 70인/대표/팔꿈치 집중 job 모두 성공 확인. 녹스 원인 후보: b66d1Weight가 0에서 양수로 전환되면 일반 joint와 b66d1Knee(가중치 0에서 중점)의 굽힘이 불연속일 수 있음. `7a5152d`는 효과 없었던 반사/WeakMap 후보를 제거하고 녹스의 조용한 지상 이동에서 full gait IK→기존 ready knee를 bladeEase(weight)로 보간한다. 발·골반 앵커 및 고속/공중/스킬 분기 유지 의도. 중간 분절 길이는 보간에 따라 달라질 수 있으므로 길이 보존 검증 필요. `fb07cc8` 집중 테스트에서 실제 hero/readyWeight/idle/bend/stride, 상하 분절 길이 및 인접 프레임 길이 차를 기록한다. 새 후보의 CI·수치·실제 이미지 검수 미확인. 방향 전환 발 급변은 별도 미수정. main 통합 금지.
 
+- `7a5152d` 집중 CI [48220170217](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48220170217) 성공. 동일 slot 최대 무릎 초과 변위: 녹스 감속 9.727→0.583, 정지 0.296→0.490(회귀), 재출발 7.281→2.374px. 나머지 3인 동일. 재출발 접지면 추정 최대 녹스 14.946, 이지스 18.687px 미해결. 녹스 재출발 팔꿈치 초과 8.708px 별도 검토. 전체 CI 48220170298 대표/팔꿈치 성공, 70인 진행 중; 분절 CI 48220193022 진행 중. 캡처 16244074686 생성, 육안 미검수. 정지 회귀 및 분절 길이 검증 전 main 통합 금지.
+
 ## B306 캘리버 심층 리워크와 40–42번 정규 2차
 
 - 기준 공개 B305 `fa871cf`. 사용자 실플레이에서 드러난 캘리버의 공격 선택과 연출 부족을 특별 리워크로 다뤘다. [전투 재현과 비교 프레임](./tests/browser_b306.py) · [정규·케른 재현](./tests/browser_b306_followup.py) · [출시·Pages 실행](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Amain)
