@@ -137,6 +137,19 @@ PROBE = """({prepare,side,low,current})=>{
    const upper=Math.hypot(joint.x,joint.y),lower=Math.hypot(joint.x-hand.x,joint.y-hand.y);
    ok(Math.min(upper,lower)>(d<=3?3.8:3.5)&&Math.max(upper,lower)<=12.6,'Vark close grip keeps two visible arm segments '+JSON.stringify({face,yaw,support,d,n,upper,lower}));
   }
+  // Probe the shortest-angle branch cut directly; a coarse angle grid only checks lengths.
+  // Diagnostic, not a visual approval: preserve the known failure until the renderer is fixed.
+  let seamPeak={jump:0};
+  for(const face of [-1,1])for(const yaw of [-1,-.5,0,.5,1])for(const support of [false,true])for(const d of [3.25,3.5,4,4.5,4.75,5,6,9]){
+   foldActor.face=face;
+   const sign=face*(support?-1:1),start=Math.atan2(5.5,sign*2.5);
+   const t=start+Math.PI-sign*Math.PI/2,eps=.001;
+   const sample=(angle)=>b306LateFold(foldActor,0,0,{x:d*Math.cos(angle),y:d*Math.sin(angle)},yaw,support);
+   const a=sample(t-eps),b=sample(t+eps),jump=Math.hypot(a.x-b.x,a.y-b.y);
+   ok(Number.isFinite(jump),'finite Vark branch cut probe');
+   if(jump>seamPeak.jump)seamPeak={jump,face,yaw,support,d,t,before:a,after:b};
+  }
+  table['vark-shift'][0].foldSeam=seamPeak;
   for(const input of ['shift','x','e'])for(const form of [0,1,2]){
    const [a,b]=reset('vark');const z=b132State(a),frames=[];
    z.form=form;z.n=2;place(a,a.x,650);place(b,b.x,650);b.hp=2000;
@@ -158,7 +171,7 @@ PROBE = """({prepare,side,low,current})=>{
     clearInput();
     const x=(i%12<6?side:-side)*.08,y=i%24<12?-1:1;
     aim={x,y};tick(STEP);
-    const row=read(frames,i%4===0||i===47),v=b172Form(a,true),grip=b307VarkGrip(a);
+    const row=read(frames,i%4===0||i===47||(input==='shift'&&form!==0&&i>=5&&i<=12)),v=b172Form(a,true),grip=b307VarkGrip(a);
     row.phase=i===0?'first-tick':'follow-through';
     if(input!=='x'&&a.castTime>0&&a.knock<=0&&(a.dash<=0||input==='shift')&&a.reload<=0){
      lockedSamples++;
@@ -329,6 +342,9 @@ def main():
                 for name, samples in result.items():
                     images = [r.pop('image') for r in samples if 'image' in r]
                     sheet(args.out / f'{prefix}-{name}.png', images)
+                    if name == 'vark-shift' and 'foldSeam' in samples[0]:
+                        print('VARK_FOLD_SEAM ' + json.dumps(dict(width=viewport[0], side=side,
+                              **samples[0]['foldSeam'])), flush=True)
                     if name.startswith('vark-air-'):
                         print('VARK_TRACK ' + json.dumps(dict(width=viewport[0], side=side,
                               path=name, **vark_track_summary(samples))), flush=True)
