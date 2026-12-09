@@ -78,6 +78,63 @@ jobs:
           assert all(r['samples']==576 and r['max_abs_delta']<=0.02 for r in results), 'Projected arm length regression'
           print('Projected length gate passed; visual elbow direction still requires review.')
           PY
+      - name: Download pinned full candidate report
+        uses: actions/download-artifact@v4
+        with:
+          name: breach-stop-review-roster-70
+          run-id: '48215803558'
+          github-token: ${{ github.token }}
+          path: /tmp/full-candidate
+      - name: Compare all 280 paths without rerendering
+        run: |
+          python - <<'PY'
+          import json, math, runpy
+          from pathlib import Path
+          h=runpy.run_path('breach/tests/compare_stop_reports.py')
+          old=h['load'](Path('/tmp/baseline/report.json'))
+          new=h['load'](Path('/tmp/full-candidate/report.json'))
+          assert old.keys()==new.keys() and len(new)==280
+          targets={'banneret','quiver','monolith','shigure','inertia','graven'}
+          results=[]
+          for key,b in sorted(new.items()):
+              a=old[key]
+              c=h['compare'](a,b)
+              failures=[]
+              if key[0] not in targets:
+                  # Candidate must not alter any recorded pose on untouched heroes.
+                  if a['rows']!=b['rows']:
+                      failures.append('untouched pose changed')
+              else:
+                  if c['matched_segments']!=576 or c['unmatched_roles'] or c['anchor_max']>1e-6:
+                      failures.append('coverage or anchor regression')
+                  ar={r['n']:r for r in a['rows']}
+                  delta=0.
+                  for y in b['rows']:
+                      aa=h['roles'](ar[y['n']])
+                      bb=h['roles'](y)
+                      for role in aa.keys() & bb.keys():
+                          for u,v in [('shoulder','elbow'),('elbow','hand')]:
+                              delta=max(delta,abs(math.dist(aa[role][u],aa[role][v])-math.dist(bb[role][u],bb[role][v])))
+                  if delta>0.02:
+                      failures.append('segment length regression')
+              for before,after in [('excess_before','excess_after'),('quiet_foot_before','quiet_foot_after')]:
+                  if c[before] is None or c[after] is None:
+                      if c[before]!=c[after]:
+                          failures.append(after+' availability changed')
+                  elif c[after]>c[before]+1e-6:
+                      failures.append(after+' regression')
+              if c['invalid_after']!=c['invalid_before'] or c['missing_after']!=c['missing_before'] or c['grip_after']!=c['grip_before']:
+                  failures.append('validity or grip changed')
+              results.append(dict(id=key[0],side=key[1],reduced=key[2],target=key[0] in targets,failures=failures,excess_before=c['excess_before'],excess_after=c['excess_after']))
+          out=Path('/tmp/comparison/full-roster.json')
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(results,indent=2,allow_nan=False))
+          bad=[r for r in results if r['failures']]
+          print('Full paths:',len(results),'untouched:',sum(not r['target'] for r in results),'failed:',len(bad))
+          for r in bad:
+              print(r)
+          assert not bad, 'Full roster regression'
+          PY
       - name: Store paired existing image sheets
         if: always()
         run: |
