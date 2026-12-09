@@ -6537,7 +6537,9 @@ function b307VarkGrip(a){
  if(!swap||swap.to!==form||age>=.15)return next;
  const slide=bladeEase(clamp(age/.15,0,1));
  // The new head is active as soon as the shift strike lands. The fingers slide along the shaft.
- return [lerp(swap.grip[0],next[0],slide),lerp(swap.grip[1],next[1],slide),next[2]];
+ // Sword guard begins at x=6; keep the support palm behind it even on spear-to-sword changes.
+ const supportMax=form===0?3.5:form===1?7:5;
+ return [clamp(lerp(swap.grip[0],next[0],slide),-5,-3),clamp(lerp(swap.grip[1],next[1],slide),3,supportMax),next[2]];
 }
 function b307VarkSwitch(a,z){
  const grip=b307VarkGrip(a),to=(z.form+1)%3;
@@ -13580,7 +13582,7 @@ function b135UltLayer(f){if((f.hero>=65&&f.hero<=69)||f.type!=='ult'&&f.type!=='
 // B138: weapon finish in local grip space. The projectile tip stays at p.def.tip.
 function b138Projection(p){const x=b437r4Projection(p);return (x<0?-1:1)*Math.max(.34,Math.abs(x));}
 function b132Weapon(a,p){
- const live=b132State(a),z=a.hero===66&&Number.isInteger(a.b136SwingForm)&&elapsed-a.b134SwingAt>=0&&elapsed-a.b134SwingAt<.20?{...live,form:a.b136SwingForm}:live,[c,d,l]=IDENTITIES[a.hero],tip=p.def.tip,metal='#d9e2e7',shade='#687782';
+ const live=b132State(a),z=a.hero===66?{...live,form:b172Form(a,true)}:live,[c,d,l]=IDENTITIES[a.hero],tip=p.def.tip,metal='#d9e2e7',shade='#687782';
  // Use exactly the same local transform as the visible hand endpoints, including recoil.
  const O=p.point(0,0),X=p.point(1,0),Y=p.point(0,1);ctx.save();ctx.transform(X.x-O.x,X.y-O.y,Y.x-O.x,Y.y-O.y,O.x,O.y);
  const P=(pts,f=d,e=l,w=.9)=>poly(pts,f,e,w),L=(x,y,X,Y,col,w=1)=>line(x,y,X,Y,col,w);
