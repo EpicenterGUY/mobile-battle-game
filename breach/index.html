@@ -10907,18 +10907,17 @@ function b293SheathLine(rig){
  const b=rig.body,f=rig.flip;
  return {x:b.hipX-f*4,y:b.hip-1,angle:f>0?-2.62:-.52};
 }
-// B306 Shigure posture experiment: solve both sheath arms from the visible grip
-// instead of treating the sheath hand as a relaxed, foreshortened free arm.
+// B306 Shigure projected-arm candidate: use a continuous signed bend, not
+// a frame-by-frame choice between two distant full-length IK solutions.
+// In the close cross-body sheath pose the arms are projected in depth.
 function b306ShigureElbow(ax,ay,hand,yaw,support){
  const dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy);
- if(d<1e-6)return b162Joint(ax,ay,hand,{x:ax+(support?-1:1)*yaw*6,y:ay+12});
- const nx=-dy/d,ny=dx/d,f=clamp(yaw,-1,1);
- const plus=b162Joint(ax,ay,hand,{x:ax+nx*12,y:ay+ny*12});
- const minus=b162Joint(ax,ay,hand,{x:ax-nx*12,y:ay-ny*12});
- // Prefer the lower elbow; give the sheath-side arm a modest rearward bias.
- // Both choices keep the shoulder and hand sockets and full projected lengths.
- const score=j=>(j.y-ay)+(support?-.62:.28)*f*(j.x-ax);
- return score(plus)>=score(minus)?plus:minus;
+ const f=clamp(yaw,-1,1),along=d*.5;
+ const cap=Math.sqrt(Math.max(0,12.5**2-along**2));
+ const bend=(support?1:-1)*f*Math.min(6,d*.55,cap);
+ // d near zero must not introduce a discontinuous normal.
+ const inv=1/Math.max(d,1e-6);
+ return {x:ax+dx*.5-dy*inv*bend,y:ay+dy*.5+dx*inv*bend};
 }
 function b293ShigureSheath(a,p){
  const f=p.flip,z=a.sgVisual,ult=a.sgUltVisual;
