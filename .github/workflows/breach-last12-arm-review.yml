@@ -3,6 +3,7 @@ on:
   push:
     branches: [breach-stop-review-b306]
     paths:
+      - 'breach/index.html'
       - 'breach/tests/browser_last12_arm_review.py'
       - '.github/workflows/breach-last12-arm-review.yml'
   workflow_dispatch:
