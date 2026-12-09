@@ -234,12 +234,23 @@ def bloom_aim_input(browser, out):
                     session.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [
                         {'x': button['x']+button['width']/2, 'y': button['y']+button['height']/2}]})
                     session.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [point]})
-                    page.wait_for_function("qaSkillAim?.spec.kind==='bloomRelay' && qaSkillAim.moved")
-                    page.screenshot(path=out / f'{width}-bloom-drag-preview.png')
-                    session.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
                 else:
                     page.mouse.move(point['x'], point['y'])
-                    page.keyboard.press('KeyQ')
+                    page.keyboard.down('KeyQ')
+                page.wait_for_function("qaSkillAim?.spec.kind==='bloomRelay' && b66t1Manual(qaSkillAim)")
+                marks = page.evaluate("""() => {
+                  const paint=poly, colors=[];
+                  poly=(_points,_fill,stroke)=>colors.push(stroke);
+                  try{ for(const a of actors.slice(2,4))b307BloomSeedMark(a); }
+                  finally{ poly=paint; }
+                  return colors;
+                }""")
+                assert marks == ['#a6dcbd', '#fff2cf'], (width, marks)
+                page.screenshot(path=out / f'{width}-bloom-aim-preview.png')
+                if mobile:
+                    session.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+                else:
+                    page.keyboard.up('KeyQ')
                 page.wait_for_function("heroFields.some(f=>f.b307Seed?.b===actors[3])")
                 page.wait_for_function("qa.cues.some(c=>c.style==='b307BloomPulse')")
                 print(f'Bloom {width}×{height}: real aiming input transferred the pulse', flush=True)

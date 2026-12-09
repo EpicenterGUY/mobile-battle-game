@@ -7618,7 +7618,9 @@ function b307BloomSeedMark(a){
  if(a.team!==me?.team||me.hero!==44)return;
  const seed=me.b78Seeds?.find(z=>z.b===a&&z.life===a.lifeStart&&z.until>elapsed);
  if(!seed)return;
- const selected=b307BloomTarget(me)===seed,edge=selected?'#fff2cf':'#a6dcbd',h=-58;
+ const aim=qaSkillAim;
+ const target=aim?.spec.kind==='bloomRelay'?b307BloomPreviewTarget(me,aim):b307BloomTarget(me);
+ const selected=target===seed,edge=selected?'#fff2cf':'#a6dcbd',h=-58;
  poly([[0,h-6],[5,h],[0,h+6],[-5,h]],selected?'#6c8261':'#233f3a',edge,2);
  if(selected)arcLine(0,h,10,-2.6,-.54,edge,2.5);
 }
@@ -10892,6 +10894,9 @@ function b66t1Preview(a,z){
  const p=spec.kind==='leap'?{x:b66nLeapTarget({...a,angle,autoTargetId:target?.id??null},manual?z.point:target),y:manual?z.point.y:a.y-28}:spec.kind==='direction'?b66t1Clamp(a,{x:o.x+Math.cos(angle)*spec.reach,y:o.y+Math.sin(angle)*spec.reach},spec.reach):manual?b66t1Clamp(a,z.point,spec.reach):orbAimPoint({...a,angle,autoTargetId:target?.id??null,qaCastPoint:null},spec.reach);
  return {p,angle};
 }
+function b307BloomPreviewTarget(a,z,preview=b66t1Preview(a,z)){
+ return b307BloomTarget(a,preview.angle,b66t1Manual(z)?preview.p:null);
+}
 function b66t1BlastPreview(a,k,p,angle,r){
  const out=[{...p,r}];if(k!==2)return out;
  if(a.hero===21){for(const [i,off] of [95,-95,...(a.transcend?[180]:[])].entries()){const q=clippedWire(p,angle+(off<0?Math.PI:0),Math.abs(off));out.push({...q,r:i===2?105:120});}}
@@ -10901,7 +10906,7 @@ function b66t1BlastPreview(a,k,p,angle,r){
 function b66t1Draw(){
  const z=qaSkillAim;if(!z||!b47Live(me)||paused||!running)return;const spec=z.spec,o={x:me.x,y:me.y-28},preview=b66t1Preview(me,z),ang=preview.angle,p=preview.p,ground=spec.kind==='ground'?b66qa3bAnchorGround(me,p):null,ready=abilityState(me,z.k)[0]==='ready',c=ready&&(spec.kind!=='ground'||ground)&&(spec.kind!=='platform'||b66nSite(me,p,spec.radius*2))?'#80e7d6':'#ff9385',an=Math.atan2(p.y-o.y,p.x-o.x);
  if(spec.kind==='bloomRelay'){
-  const seed=b307BloomTarget(me,ang,b66t1Manual(z)?p:null),b=seed?.b||me,x=b.x,y=b.y-28;
+  const seed=b307BloomPreviewTarget(me,z,preview),b=seed?.b||me,x=b.x,y=b.y-28;
   ctx.save();
   try{
    ctx.setLineDash([5,5]);arcLine(x,y,spec.radius,0,TAU,c,2);ctx.setLineDash([]);

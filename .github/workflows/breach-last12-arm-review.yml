@@ -6,6 +6,7 @@ on:
       - 'breach/index.html'
       - 'breach/tests/browser_last12_arm_review.py'
       - 'breach/tests/browser_b307_transitions.py'
+      - 'breach/tests/browser_b307.py'
       - '.github/workflows/breach-last12-arm-review.yml'
   workflow_dispatch:
 permissions:
@@ -33,7 +34,7 @@ jobs:
         if: github.ref_name == 'breach-b307-quality-integration'
         run: |
           python breach/tests/browser_b307_transitions.py --out /tmp/breach-last12-candidate/transitions
-          python breach/tests/browser_b307.py --paths-only --out /tmp/breach-last12-candidate/combat
+          python breach/tests/browser_b307.py --out /tmp/breach-last12-candidate/combat
       - uses: actions/upload-artifact@v4
         if: always()
         with:
