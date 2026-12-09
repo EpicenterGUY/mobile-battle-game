@@ -6846,6 +6846,11 @@ function b306LateHand(a,p){
  const front=b162ClampHand(shoulder,goal,22.2);
  return {...p,front,b162Arms:{...ar,front,b306LateFree:true},...(p.b75e?{b75e:{...p.b75e,off:front}}:{})};
 }
+// Immediate-hit skills keep their combat event; ease only the presentation response.
+function b307VarkEntryWeight(a){
+ if(a.hero!==66||a.castTime<=0||a.castKind<0||a.castKind>1||a.castDur<=0)return 1;
+ return bladeEase(clamp((a.castDur-a.castTime)/.045,0,1));
+}
 function b306LateWeaponRest(a,p){
  const vark=a.hero===66,nox=a.hero===67,staff=a.hero===64||a.hero===69;
  if(!vark&&!nox&&!staff||a.knock>0||!p.def.rear||!p.point||staff&&b133Beast(a))return p;
@@ -6854,7 +6859,7 @@ function b306LateWeaponRest(a,p){
  const contact=clamp(1-(elapsed-(a.b134SwingAt??-100))/.18,0,1);
  const shotAge=elapsed-(a.b122cVisualShot?.at??-100);
  const firing=staff?Math.max(Number(a.flash>0),clamp((.16-shotAge)/.085,0,1)):0;
- const rest=1-Math.max(cast,swing,contact,firing),f=clamp(p.b437r?.yaw??p.flip,-1,1);
+ const rest=1-Math.max(cast,swing,contact*b307VarkEntryWeight(a),firing),f=clamp(p.b437r?.yaw??p.flip,-1,1);
  const dx=f*(vark?6.5:nox?2.8:a.hero===64?4.5:3.8)*rest;
  const bottom=Math.max(p.point(p.def.tip,-5).y,p.point(p.def.tip,5).y,p.point(0,5).y);
  const dy=Math.min((vark?4.6:nox?3.7:3)*rest,a.ground?Math.max(0,-1-bottom):Infinity);
@@ -13253,7 +13258,7 @@ function b134Pose(a,p){
   else track=[[0,[0,0,0]],[.22,[-3,0,-.09]],[.48,[3,-1,.08]],[1,[0,0,0]]];
  }
  else track=[[0,[0,0,0]],[.25,[-3,-6,-.5]],[.52,[5,-3,.2]],[.75,[2,-2,.1]],[1,[0,0,0]]];
- const e=sampleHeavy(track,q);return b61Turn(a,b61Shift(p,f*e[0],e[1],Math.min(.85,Math.abs(e[0])/11)),e[2]);
+ const w=b307VarkEntryWeight(a),e=sampleHeavy(track,q).map(x=>x*w);return b61Turn(a,b61Shift(p,f*e[0],e[1],Math.min(.85,Math.abs(e[0])/11)),e[2]);
 }
 function b134Projectile(s){const h=s.a.hero,c=s.color,l=IDENTITIES[h]?.[2]||'#fff3df';if(h===64){line(-18,0,-4,0,c,2.5);b134Star(1,0,6,2.8,l,c);line(-11,-4,-5,-2,l,1);line(-11,4,-5,2,l,1);return true;}if(h===68){if(s.bQReturnPhase!==undefined){const back=s.bQReturnPhase===1,tone=back?'#ffd4a0':l;line(-52,0,10,0,c,6);line(-42,0,9,0,tone,2.8);for(const d of [-1,1]){line(-34,d*9,-7,d*3,c,2);line(-22,d*7,9,0,tone,1.4);}poly([[-8,-5],[3,-7],[12,0],[3,7],[-8,5]],tone,c,1.5);// Keep one projectile head; its phase is expressed by a tapered wake.
  const low=reduceMotion||visualDensity>=2;
