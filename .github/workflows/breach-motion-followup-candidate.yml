@@ -1,0 +1,68 @@
+name: Breach motion followup candidate
+on:
+  push:
+    branches: ['design/caliber-playability-followup']
+    paths:
+      - 'breach/tests/browser_action_motion_review.py'
+      - 'breach/tests/browser_motion_transitions.py'
+      - '.github/workflows/breach-motion-followup-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python syntax
+        run: python -m py_compile breach/tests/browser_motion_transitions.py breach/tests/browser_action_motion_review.py
+      - name: Install pinned browser dependencies
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0 jsonschema==4.25.1
+          python -m playwright install --with-deps chromium
+          executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
+      - name: Transition fixtures
+        run: python breach/tests/browser_motion_transitions.py --self-test
+      - name: Actual motion study pilot
+        run: python breach/tests/browser_motion_transitions.py --hero caliber --out /tmp/breach-transition-pilot
+      - name: Actual attack and reload pilot
+        run: python breach/tests/browser_action_motion_review.py --hero caliber --action basic --action reload --out /tmp/breach-action-pilot
+      - name: Confirm pilot evidence coverage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          t = Path('/tmp/breach-transition-pilot')
+          a = Path('/tmp/breach-action-pilot')
+          tr = json.loads((t/'transition-report.json').read_text())
+          ar = json.loads((a/'action-motion-report.json').read_text())
+          assert tr['build'] == ar['build'] and tr['build']
+          assert len(tr['cases']) == 8 and len(ar['cases']) == 4
+          for c in tr['cases']:
+              folder = t/c['folder']
+              trace = json.loads((folder/'states.json').read_text())
+              assert len(trace['capture_ticks']) == c['frames']
+              assert all((folder/f'{tick:03d}.png').is_file() for tick in trace['capture_ticks'])
+              if c['scenario'] == 'jump':
+                  events = {k for e in trace['events'] for k in e['kinds']}
+                  assert {'takeoff', 'landing'} <= events, c
+          for c in ar['cases']:
+              assert c['frames'] == c['images'] == 94
+              assert c['coverage'] == 'observed-signal', c
+              assert (a/c['folder']/'trace.json').is_file()
+          print('Pilot capture coverage verified; visual and gameplay approval NOT assigned.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-followup-pilot
+          path: |
+            /tmp/breach-transition-pilot/
+            /tmp/breach-action-pilot/
+          if-no-files-found: warn
