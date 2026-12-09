@@ -21,7 +21,11 @@ run=replace_once(run,"const originalArm=b162PaintArm,originalBoot=drawWardrobeBo
      const slot=rifle&&rifle.face<0?1-offset:offset;
      tracks.set(pose.p,{slot,mode:rifle?'rifle':prism?'prism':'render-slot',
        lowerFacing:rifle?.face??prism?.facing??actor.face,
-       hip:[pose.ax,pose.hip],soleY:pose.p.boot?.soleY??null});
+       hip:[pose.ax,pose.hip],soleY:pose.p.boot?.soleY??null,
+       hero:actor.hero,readyWeight:rig.b66d1?.weight??0,idle:!!rig.body.idle,
+       bend:pose.p.bend??null,stride:rig.body.stride??0,
+       upperLength:Math.hypot(pose.j.x-pose.ax,pose.j.y-pose.hip),
+       lowerLength:Math.hypot(pose.p.x-pose.j.x,pose.p.y-pose.j.y)});
    }
    return pose;
  };""")
@@ -56,7 +60,9 @@ def rank(case):
                 result.append(dict(n=n,physical=physical,role=role,dx=dx,
                     knee_excess=max(0,knee-foot),sole_contact=abs(p["soleY"])<=.05 and abs(q["soleY"])<=.05,
                     from_slot=p["slot"],to_slot=q["slot"],facing=[p["lowerFacing"],q["lowerFacing"]],
-                    vx=b["vx"]))
+                    vx=b["vx"], ready=[p["readyWeight"],q["readyWeight"]],
+                    bend=[p["bend"],q["bend"]],idle=[p["idle"],q["idle"]],
+                    length_delta=max(abs(q[k]-p[k]) for k in ("upperLength","lowerLength"))))
     out={}
     for phase,lo,hi in (("decel",24,40),("stop",40,60),("restart",60,84)):
         for physical in (False,True):
@@ -64,7 +70,8 @@ def rank(case):
             out[f"{phase}_{physical}"]=dict(
                 max_step=sorted(seq,key=lambda r:abs(r["dx"]),reverse=True)[:3],
                 contact_step=sorted((r for r in seq if r["sole_contact"]),key=lambda r:abs(r["dx"]),reverse=True)[:3],
-                knee=sorted(seq,key=lambda r:r["knee_excess"],reverse=True)[:3])
+                knee=sorted(seq,key=lambda r:r["knee_excess"],reverse=True)[:3],
+                lengths=sorted(seq,key=lambda r:r["length_delta"],reverse=True)[:3])
     return dict(id=case["id"],side=case["side"],reduced=case["reduced"],results=out)
 
 if __name__=="__main__":
