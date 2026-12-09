@@ -62,6 +62,7 @@ PROBE = """({prepare,side,low,current})=>{
    row.weaponAxis={x:p.ux,y:p.uy};
    row.motion={angle:a.angle,face:a.face,castAngle:a.castAngle,castKind:a.castKind,castTime:a.castTime,dash:a.dash,bridge:!!p.b437r?.bridge,locked:typeof b307VarkCastAim==='function'&&!!b307VarkCastAim(a)};
    row.weaponTip=points[2];
+   if(a.castKind===2)row.impacts=fx.filter(f=>f.hero===66&&f.owner===a.id&&f.style==='b149Hit').map(f=>[f.stage,f.form]);
    row.shoulders=shoulders;row.yaw=yaw;
    const painted=B169_WRISTS.get(a);
    row.elbows=shoulders.map((sh,i)=>{
@@ -139,7 +140,14 @@ PROBE = """({prepare,side,low,current})=>{
   z.form=1;z.n=2;read(frames,true);
   if(kind==='vark-x')ok(mobility(a),'X switch');else use(a,kind==='vark-shift'?0:2);
   read(frames,true);samples(frames,96,8);
-  if(kind!=='vark-q')ok(z.form===2,'spear to hammer');else ok(b.hp<2000&&z.jobs.length===0,'completed weapons');
+  if(kind!=='vark-q')ok(z.form===2,'spear to hammer');
+  else{
+   ok(b.hp<2000&&z.jobs.length===0,'completed weapons');
+   if(current){
+    const impacts=new Map(frames.flatMap(r=>r.impacts||[]));
+    ok(impacts.size>=2&&[...impacts].every(([stage,form])=>form===(1+stage)%3),'Q hit sparks carry each landed weapon form');
+   }
+  }
   if(current)ok(new Set(frames.map(r=>Math.round(r.tip))).size>1,'different weapon lengths');
   table[kind]=frames;
  }
@@ -230,6 +238,16 @@ PROBE = """({prepare,side,low,current})=>{
    ok(frames.every(r=>r.grip!==null)&&!z.jobs.length,'Vark moving attacks finish with two attached palms');
    ok(b.hp<health,'Vark moving attacks reached a target '+label);
    table['vark-move-'+label]=frames;
+  }
+  {
+   const [a,b]=reset('vark'),z=b132State(a),frames=[];
+   z.form=0;z.n=3;use(a,2);
+   // The opponent clears the initial sector before the first scheduled hit.
+   place(b,a.x-side*185,a.y);
+   const health=b.hp;
+   samples(frames,83,7);
+   ok(b.hp===health&&frames.every(r=>!r.impacts?.length),'evading the sector prevents damage and contact sparks');
+   table['vark-q-evade']=frames;
   }
   // Re-enter from the longest grip even if the currently drawn form came from a Q stage.
   const [a,b]=reset('vark'),z=b132State(a);

@@ -13064,12 +13064,12 @@ function b132Melee(a,r,n,full=false,angle=a.angle,form,stage,spearSlow=false,pul
  let landed=false,marks=0;
  for(const b of actors){if(b.team===a.team||!seen.has(b.id))continue;landed=true;
  if(b47Live(b)&&!b.b71Neutral){if(spearSlow)b.slow=Math.max(b.slow||0,Math.hypot(b.x-a.x,b.y-a.y)>=100?2:1.5);if(pull)b.vx+=(a.x-b.x)*pull;}
- if(tracked?.has(b)&&b.hp<tracked.get(b)&&marks++<4){if(Number.isInteger(stage))b149HitMark(a,b,stage,angle);else b155HitMark(a,b,angle,form);}
+ if(tracked?.has(b)&&b.hp<tracked.get(b)&&marks++<4){if(Number.isInteger(stage))b149HitMark(a,b,stage,angle,form);else b155HitMark(a,b,angle,form);}
  }return landed;
 }
-function b149HitMark(a,b,stage,angle){
+function b149HitMark(a,b,stage,angle,form){
  const life=stage===2?.24:.16;
- fx.push({kind:'followArt',style:'b149Hit',hero:a.hero,team:a.team,owner:a.id,x:b.x,y:b.y-28,r:stage===2?17:11,angle,stage,life,max:life,color:HERO[a.hero].color,vx:0,vy:0});
+ fx.push({kind:'followArt',style:'b149Hit',hero:a.hero,team:a.team,owner:a.id,x:b.x,y:b.y-28,r:stage===2?17:11,angle,stage,form,life,max:life,color:HERO[a.hero].color,vx:0,vy:0});
 }
 function b155HitMark(a,b,angle,form){
  const life=.18;fx.push({kind:'followArt',style:'b155Hit',hero:a.hero,team:a.team,owner:a.id,x:b.x,y:b.y-28,r:12,angle,form:form??b132State(a).form,life,max:life,color:HERO[a.hero].color,vx:0,vy:0});
@@ -13089,8 +13089,26 @@ function b149HitArt(f){
  if(f.style!=='b149Hit')return false;
  const q=clamp(1-f.life/f.max,0,1),r=f.r*(.65+.35*q),l=IDENTITIES[f.hero][2],fin=f.stage===2;
  ctx.save();try{ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.globalAlpha*=1-q;
- for(const d of [-1,1]){line(-r*.65,d*r*.48,r*.65,-d*r*.25,l,fin?2.2:1.5);if(fin)line(-r*.25,d*r*.72,r*.45,d*r*.45,f.color,1.4);}
- if(fin)arcLine(0,0,r,0,TAU,f.color,1.5);
+ if(f.hero===66){
+  const team=f.team===me?.team?'#9be9ff':'#ffad91',width=fin?3:2;
+  // Contact sparks follow the weapon that actually hit, regardless of its Q slot.
+  if(f.form===1){
+   line(-r*.85,0,r*.80,0,l,width);
+   for(const d of [-1,1])line(-r*.15,d*r*.43,r*.78,0,team,1.7);
+  }else if(f.form===2){
+   line(0,-r*.42,0,r*.17,l,width);
+   for(const d of [-1,1]){
+    line(0,r*.10,d*r*.52,r*.56,team,width);
+    line(d*r*.52,r*.56,d*r*.86,r*.30,team,1.6);
+   }
+  }else{
+   line(-r*.65,r*.62,r*.65,-r*.62,l,width);
+   line(-r*.35,r*.78,r*.82,-r*.32,team,1.7);
+  }
+ }else{
+  for(const d of [-1,1]){line(-r*.65,d*r*.48,r*.65,-d*r*.25,l,fin?2.2:1.5);if(fin)line(-r*.25,d*r*.72,r*.45,d*r*.45,f.color,1.4);}
+  if(fin)arcLine(0,0,r,0,TAU,f.color,1.5);
+ }
  }finally{ctx.restore();}return true;
 }
 function b132Heal(a,n){
