@@ -478,6 +478,8 @@ def main():
                               **samples[0]['foldSeam'])), flush=True)
                     if name.startswith('vark-air-'):
                         metrics = vark_track_summary(samples)
+                        if not args.baseline:
+                            assert metrics['max_segment_step'] <= 3.074, (prefix, name, metrics['max_segment_step'])
                         if name == 'vark-air-shift-1':
                             assert metrics['max_segment_step'] < 2.6, (prefix, metrics['max_segment_step'])
                         print('VARK_TRACK ' + json.dumps(dict(width=viewport[0], side=side,

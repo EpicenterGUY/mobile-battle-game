@@ -6944,9 +6944,12 @@ function b307VarkElbow(a,ax,ay,hand,yaw,support){
   const ux=Math.cos(angle),uy=Math.sin(angle),dot=dx*ux+dy*uy,cross=dx*uy-dy*ux;
   const clearance=(along,across)=>Math.hypot(radius-along,across)<4.1?
    along+Math.sqrt(Math.max(0,4.1**2-across**2)):radius;
-  radius=Math.max(radius,clearance(-dot*.48,cross*.48),clearance(dot*.52,cross*.52));
+  // Release the extra bend clearance over several air frames. Removing it in
+  // one tick makes the elbow recoil inward as the blade leaves the shoulder.
+  const carried=a.ground?0:current.radius-.8*ticks;
+  radius=Math.max(radius,carried,clearance(-dot*.48,cross*.48),clearance(dot*.52,cross*.52));
  }
- arms[index]={at:elapsed,tucked:d<9,side,heading,pole,angle,turnRate};
+ arms[index]={at:elapsed,tucked:d<9,side,heading,pole,angle,turnRate,radius};
  B307_VARK_ELBOW.set(a,arms);
  return {x:x+Math.cos(angle)*radius,y:y+Math.sin(angle)*radius};
 }
