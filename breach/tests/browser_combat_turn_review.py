@@ -20,8 +20,17 @@ PROBE = """({prepare,id,side,scenario,metricsOnly})=>{
  a.arrivalAt=-100;a.angle=side===1?0:Math.PI;aim={x:side,y:0};syncFacing(a);
  platforms=[{x:0,y:750,w:W}];
  for(const t of actors)t.locomotion=makeLocomotion(t);
- const original=b170BeginArms;
- let pose=null;
+ const original=b170BeginArms,paintArm=b162PaintArm;
+ let pose=null,arms=[];
+ b162PaintArm=function(t,ax,ay,hand,preferred,c,w,authored){
+  const before=B169_WRISTS.get(t)?.length??0;
+  const result=paintArm.apply(this,arguments);
+  if(t===a){
+   const wrist=B169_WRISTS.get(t)?.[before];
+   if(wrist)arms.push({support:w<4,shoulder:[ax,ay],elbow:[wrist.ex,wrist.ey],hand:[wrist.x,wrist.y]});
+  }
+  return result;
+ };
  b170BeginArms=function(t,rig,preview){
   if(t===a&&!preview){
    const tip=rig.point(rig.def.tip),origin=rig.point(0);
@@ -60,16 +69,16 @@ PROBE = """({prepare,id,side,scenario,metricsOnly})=>{
     if(scenario==='turn-shot'&&frame===13&&k===0)firing=true;
     tick(STEP);
    }
-   shake=0;pose=null;qa.poses.length=0;
+   shake=0;pose=null;arms=[];qa.poses.length=0;
    // A positive render delta matters: paused render(1,0) freezes turn interpolation.
    render(1,STEP*4);
    rows.push({frame,x:a.x,y:a.y,vx:a.vx,angle:a.angle,face:a.face,
     turn:B437R_TURNS.get(a)?.angle??a.angle,ammo:a.ammo,hp:b.hp,
-    phase:{attack:a.attack,flash:a.flash,reload:a.reload},pose});
+    phase:{attack:a.attack,flash:a.flash,reload:a.reload},pose,arms:arms.slice(),grips:qa.poses.slice()});
    if(!metricsOnly&&(frame>=9&&frame<=(scenario.endsWith('arc')?38:23)||frame===0||frame===59))capture(frame);
   }
  }finally{
-  b170BeginArms=original;clearInput();paused=savedPaused;running=savedRunning;
+  b170BeginArms=original;b162PaintArm=paintArm;clearInput();paused=savedPaused;running=savedRunning;
  }
  return {id,side,scenario,rows,images};
 }"""
@@ -77,6 +86,57 @@ PROBE = """({prepare,id,side,scenario,metricsOnly})=>{
 
 def angle_error(a, b):
     return abs(math.atan2(math.sin(a-b), math.cos(a-b)))
+
+
+def joint_screen(rows, is_arc):
+    """Actual painted shoulder/elbow/hand evidence; no aesthetic or anatomy approval."""
+    observed = 0
+    linked = 0
+    grip_peak = None
+    max_upper = max_fore = 0.0
+    jump = {"main": None, "support": None}
+    missing = []
+    duplicate = []
+    prior = {}
+    for row in rows:
+        frame = row["frame"]
+        current = {}
+        for arm in row["arms"]:
+            role = "support" if arm["support"] else "main"
+            shoulder, elbow, hand = (arm[k] for k in ("shoulder", "elbow", "hand"))
+            assert all(math.isfinite(v) for p in (shoulder, elbow, hand) for v in p), ("arm geometry", frame, role)
+            max_upper = max(max_upper, math.dist(shoulder, elbow))
+            max_fore = max(max_fore, math.dist(elbow, hand))
+            if role in current:
+                duplicate.append({"frame": frame, "role": role})
+                continue
+            current[role] = [elbow[0]-shoulder[0], elbow[1]-shoulder[1]]
+        if not current:
+            missing.append(frame)
+        else:
+            observed += 1
+        # Only compare consecutive samples with a unique role in each; abrupt turns
+        # and continuous arcs are reported separately by scenario, not hard-gated.
+        duplicates = {d["role"] for d in duplicate if d["frame"] == frame}
+        for role, point in current.items():
+            if role in prior and role not in duplicates:
+                delta = math.dist(prior[role], point)
+                if jump[role] is None or delta > jump[role]["delta_px"]:
+                    jump[role] = {"frame": frame, "delta_px": delta}
+        prior = {k:v for k,v in current.items() if k not in duplicates}
+        for grip in row["grips"]:
+            if grip["linked"]:
+                v = grip["grip"]
+                assert isinstance(v, (int, float)) and math.isfinite(v), ("invalid linked grip", frame)
+                linked += 1
+                grip_peak = v if grip_peak is None else max(grip_peak, v)
+    return {"observed_frames": observed, "missing_frames": missing,
+            "duplicate_role_samples": duplicate,
+            "linked_samples": linked, "max_linked_grip_gap_px": grip_peak,
+            "max_upper_projected_px": max_upper if observed else None,
+            "max_forearm_projected_px": max_fore if observed else None,
+            "peak_relative_elbow_step": jump, "continuous_arc": is_arc,
+            "limits": "b162PaintArm paths only; projected lengths and jumps are screening metrics; other render paths and layer/wrist appearance need image review"}
 
 
 def review(trace, observe_horizontal=False, assert_seam=False):
@@ -130,6 +190,7 @@ def review(trace, observe_horizontal=False, assert_seam=False):
             "peak_turn_angle_error_deg":max(math.degrees(angle_error(r["turn"],r["angle"])) for r in window),
             "lowest_tip_clearance_px":min(-r["pose"]["tip"][1] for r in window),
             "shot_damage":pre["hp"]-rows[-1]["hp"],
+            "joint_screen":joint_screen(rows,is_arc),
             "visual_approval":"not assigned"}
 
 
