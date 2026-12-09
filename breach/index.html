@@ -5579,7 +5579,8 @@ function b174Stage(a,now=elapsed){
 }
 function b307VarkCastAim(a){
  // SHIFT/E hit on entry: preserve that committed direction through visual follow-through.
- if(a.hero!==66||a.castTime<=0||a.castKind<0||a.castKind>1||a.knock>0||a.reload>0||a.dash>0||!Number.isFinite(a.castAngle))return null;
+ // SHIFT owns its initial dash; keep its committed visual aim without suppressing dash pose or velocity.
+ if(a.hero!==66||a.castTime<=0||a.castKind<0||a.castKind>1||a.knock>0||a.reload>0||(a.dash>0&&a.castKind!==0)||!Number.isFinite(a.castAngle))return null;
  const c=Math.cos(a.castAngle),face=Math.abs(c)>.12?Math.sign(c):a.b307VarkCastFace||a.face||1;
  return {angle:a.castAngle,face};
 }
