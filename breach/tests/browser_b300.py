@@ -15,7 +15,7 @@ from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
 ROSTER = ((66, 'vark'), (67, 'nox'), (68, 'quiver'),
           (30, 'meridian'), (31, 'updraft'), (32, 'lattice'))
 
-COMBAT = """({prepare,heroes,capture,current})=>{
+COMBAT = """({prepare,heroes,capture,current,quiverMode='legacy',includeBaryon=true})=>{
  const result={}, baseline=eval(prepare), random=Math.random;
  const frames=[0,10,18,28,42,57,76,100,130,168,228];
  const snapshot=()=>{
@@ -27,7 +27,7 @@ COMBAT = """({prepare,heroes,capture,current})=>{
  };
  Math.random=()=>.37;
  try{
-  for(const id of [...heroes,'baryon'])for(let variant=0;variant<3;variant++){
+  for(const id of includeBaryon?[...heroes,'baryon']:heroes)for(let variant=0;variant<3;variant++){
    if(id==='baryon'&&variant===0)continue;
    const side=variant===1?-1:1,alt=variant===2;
    for(const action of id==='baryon'?['q']:['basic','shift','e','q','aux']){
@@ -86,8 +86,24 @@ COMBAT = """({prepare,heroes,capture,current})=>{
     const cue=fx.find(f=>f.kind==='b134'&&f.type===(action==='q'?'ult':action)&&f.hero===a.hero);
     if(current&&id==='quiver'&&['q','e','aux'].includes(action)){
      const cost=action==='aux'?a.ammo-ammo:ammo-a.ammo;
-     if(!cost||cue?.stage!==cost)throw Error(key+' round tally');
-     if(action==='q'&&shots.filter(s=>s.a===a).length!==(variant?cost:1))throw Error(key+' fired rounds');
+     if(quiverMode==='current'&&action!=='aux'){
+      const owned=shots.filter(s=>s.a===a);
+      const expected=action==='q'?Math.min(4,ammo):(variant?3:1);
+      const type=action==='q'?'quiverQLaunch':variant?'quiverVolley':'quiverPrecisionLaunch';
+      const launch=fx.filter(f=>f.kind==='b134'&&f.hero===a.hero&&f.type===type);
+      if(cost!==expected||owned.length!==1||launch.length!==1||cue)throw Error(key+' current round tally');
+      const shot=owned[0],mark=launch[0];
+      if(Math.hypot(mark.x-shot.launchX,mark.y-shot.launchY)>1e-6||
+         Math.cos(mark.angle-Math.atan2(shot.vy,shot.vx))<.999)throw Error(key+' muzzle');
+      if(action==='q'&&(mark.stage!==cost||shot.bQReturnPhase!==0))throw Error(key+' Q return tally');
+      if(action==='e'&&variant&&(!bQVolleyActive(a)||shot.bQVolleyStage!==0||
+         fx.filter(f=>f.kind==='b134'&&f.hero===a.hero&&f.type==='quiverReserve').length!==1))
+         throw Error(key+' volley reservation');
+      if(action==='e'&&!variant&&!shot.bQRecover)throw Error(key+' precision recovery');
+     }else{
+      if(!cost||cue?.stage!==cost)throw Error(key+' round tally');
+      if(action==='q'&&shots.filter(s=>s.a===a).length!==(variant?cost:1))throw Error(key+' fired rounds');
+     }
     }
     if(current&&['vark','nox'].includes(id)&&action==='q'){
      const marks=[],real=b88Boundary;
@@ -133,7 +149,7 @@ COMBAT = """({prepare,heroes,capture,current})=>{
 }"""
 
 
-def combat(browser, root, capture, current):
+def combat(browser, root, capture, current, *, quiver_mode='legacy', quiver_only=False):
     with serve(root) as url, browser.new_context(viewport={'width': 1280, 'height': 800},
                                                  service_workers='block') as context:
         page = context.new_page()
@@ -142,8 +158,9 @@ def combat(browser, root, capture, current):
         select_hero(page, 66)
         page.evaluate(OBSERVE)
         page.evaluate('window.qaManualFrames=true')
-        return page.evaluate(COMBAT, dict(prepare=PREPARE, heroes=[name for _, name in ROSTER],
-                                          capture=capture, current=current))
+        return page.evaluate(COMBAT, dict(prepare=PREPARE, heroes=['quiver'] if quiver_only else [name for _, name in ROSTER],
+                                          capture=capture, current=current, quiverMode=quiver_mode,
+                                          includeBaryon=not quiver_only))
 
 
 def compare(browser, reference, out):
@@ -214,13 +231,28 @@ def previous(browser, reference, motion_checks):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--reference', type=Path, required=True)
+    parser.add_argument('--reference', type=Path)
     parser.add_argument('--out', type=Path)
-    parser.add_argument('--only', choices=('combat', 'prior', 'input', 'upgrade', 'aim'))
+    parser.add_argument('--only', choices=('combat', 'prior', 'input', 'upgrade', 'aim', 'quiver-current'))
     args = parser.parse_args()
+    if args.only != 'quiver-current' and args.reference is None:
+        parser.error('--reference is required for historical comparison')
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(executable_path='/usr/bin/chromium') as browser:
+        if args.only == 'quiver-current':
+            from browser_quiver_combat import CASES
+            results = combat(browser, ROOT, False, True, quiver_mode='current', quiver_only=True)
+            assert len(results) == 15, 'current Quiver fixture coverage'
+            with serve(ROOT) as url, browser.new_context(service_workers='block') as context:
+                page = context.new_page()
+                page.add_init_script(FREEZE_LOOP)
+                page.goto(url)
+                select_hero(page, 68)
+                page.evaluate(OBSERVE)
+                page.evaluate('window.qaManualFrames=true')
+                print(json.dumps(page.evaluate(CASES, PREPARE)), flush=True)
+            print('15 current Quiver action paths and dedicated combat cases passed', flush=True)
         if args.only in (None, 'combat'):
             compare(browser, args.reference, args.out)
         if args.only in (None, 'aim'):
