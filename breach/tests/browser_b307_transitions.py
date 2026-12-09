@@ -116,7 +116,11 @@ PROBE = """({prepare,side,low,current})=>{
    if(input==='x')ok(mobility(a),'airborne X switch');else use(a,input==='e'?1:0);
    const to=input==='e'?form:(form+1)%3,committedAngle=a.castAngle,committedFace=a.b307VarkCastFace;
    ok(z.form===to,'airborne weapon form '+input+' '+form);
-   if(input!=='x')ok(b307VarkCastAim(a)?.face===committedFace,'cast stores committed face '+input);
+   if(input!=='x'){
+    ok(committedFace===side&&Number.isFinite(committedAngle),'cast stores committed direction '+input);
+    if(a.dash>0||a.knock>0||a.reload>0)ok(b307VarkCastAim(a)===null,'interrupt takes priority '+input);
+    else ok(b307VarkCastAim(a)?.face===committedFace,'eligible cast exposes committed face '+input);
+   }
    let lockedSamples=0;
    for(let i=0;i<48;i++){
     clearInput();
