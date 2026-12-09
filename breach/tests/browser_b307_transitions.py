@@ -47,9 +47,9 @@ PROBE = """({prepare,side,low,current})=>{
   finally{line=drawLine;beastInk={...draw,detail};}
  };
  b170BeginArms=function(a,p,preview){if(a===me)posed=p;return original.apply(this,arguments);};
- const read=(frames,save)=>{
+ const read=(frames,save,look=0,span=240)=>{
   posed=null;beastInk=bodyInk=null;qa.poses.length=0;
-  const a=me;camX=a.x-vw/scale*.5;camY=a.y-vh/scale*.61;shake=0;render(1,0);
+  const a=me;camX=a.x+look-vw/scale*.5;camY=a.y-vh/scale*.61;shake=0;render(1,0);
   const p=posed,arms=armPresentation(a,p),points=[arms.rear,arms.front,p.point(p.def.tip)];
   ok(points.every(h=>Number.isFinite(h.x)&&Number.isFinite(h.y)),'finite grip and tip');
   const grip=p.def.front&&!arms.free?Math.hypot(p.point(...p.def.front).x-arms.front.x,p.point(...p.def.front).y-arms.front.y):null;
@@ -88,13 +88,14 @@ PROBE = """({prepare,side,low,current})=>{
   }
   if(save){
    tile.fillStyle='#182638';tile.fillRect(0,0,300,224);
-   tile.drawImage(cv,cv.width*.5-120*(cv.width/vw),cv.height*.61-100*(cv.height/vh),
-     240*(cv.width/vw),180*(cv.height/vh),0,0,300,224);
+   const crop=span/240;
+   tile.drawImage(cv,cv.width*.5-span*.5*(cv.width/vw),cv.height*.61-100*crop*(cv.height/vh),
+     span*(cv.width/vw),180*crop*(cv.height/vh),0,0,300,224);
    row.image=spot.toDataURL().split(',')[1];
   }
   frames.push(row);return row;
  };
- const samples=(frames,count,interval=4)=>{for(let i=0;i<count;i++){go(1);read(frames,i%interval===0||i===count-1);}};
+ const samples=(frames,count,interval=4,look=0,span=240)=>{for(let i=0;i<count;i++){go(1);read(frames,i%interval===0||i===count-1,look,span);}};
  for(const kind of ['shigure-basic','shigure-dash','shigure-q']){
   const [a,b]=reset('shigure');const frames=[];
   place(a,a.x,681);place(b,b.x,681);b.hp=2000;
@@ -198,7 +199,7 @@ PROBE = """({prepare,side,low,current})=>{
     clearInput();
     const x=(i%12<6?side:-side)*.08,y=i%24<12?-1:1;
     aim={x,y};tick(STEP);
-    const row=read(frames,i%4===0||i===47||(input==='shift'&&form!==0&&i>=5&&i<=12)),v=b172Form(a,true),grip=b307VarkGrip(a);
+    const row=read(frames,i%4===0||i===47||(input==='shift'&&form!==0&&i>=5&&i<=18)),v=b172Form(a,true),grip=b307VarkGrip(a);
     row.phase=i===0?'first-tick':'follow-through';
     if(input!=='x'&&a.castTime>0&&a.knock<=0&&(a.dash<=0||input==='shift')&&a.reload<=0){
      lockedSamples++;
@@ -256,14 +257,58 @@ PROBE = """({prepare,side,low,current})=>{
   b307VarkSwitch(a,z);a.b136SwingForm=null;
   ok(z.form===0&&b307VarkGrip(a)[1]<=3.5,'spear visual to sword guard clearance');
  }
- for(const kind of ['popo-manual','popo-expiry']){
+ if(current&&typeof b307ArcLane==='function'){
+  {
+   const [a,b]=reset('shigure'),frames=[];
+   b.hero=65;resetIdentity(b);place(b,a.x+side*82,a.y);b.hp=2000;b.protect=0;
+   b67fMark(a,b);a.cool[0]=8;use(a,1);go(18);
+   ok(a.sgEchoes.length===1,'Shigure armed a fixed echo');
+   const mark=fx.find(f=>f.style==='b293DrawEchoWarn');
+   read(frames,true,side*34,250);
+   ok(mark&&mark.x===a.sgEchoes[0].x,'Shigure warning is anchored to queued echo');
+   const hp=b.hp,cool=a.cool[0],z=b132State(b);z.shield=80;z.shieldUntil=elapsed+1;
+   samples(frames,38,3,side*34,250);
+   ok(b.hp===hp&&z.shield<80&&fx.some(f=>f.style==='b293DrawEchoGuard')&&a.cool[0]>cool-.5,
+      'A shield absorbs the echo without Shigure gaining a recovery bonus');
+   table['shigure-guard-echo']=frames;
+  }
+  for(const mode of ['preblocked','blocked','reopened']){
+   const [a,b,ally]=reset('arcanum'),frames=[];
+   const hitX=a.x+side*83, farX=a.x+side*208;
+   place(b,hitX,a.y);b.hp=2000;b.dummy=true;
+   const far=make(0,b.team,farX);actors.push(far);place(far,farX,a.y);far.dummy=true;far.hp=2000;far.protect=0;
+   const z=b75bState(a);z.runes=1;z.lastRune=1;
+   const wall={id:10000,x:a.x+side*145-8,y:a.y-95,w:16,h:95,hp:500,max:500};
+   if(mode==='preblocked')walls=[wall];
+   a.qaCastPoint={x:a.x+side*235,y:a.y-28};use(a,2);a.qaCastPoint=null;
+   const warn=fx.find(f=>f.style==='b294ArcWarn');
+   ok(warn&&(mode==='preblocked'?warn.art.blocked:warn.r>80),'Arcanum announced the fire corridor');
+   go(8);walls=[wall];
+   const blocked=b307ArcWarning(warn);
+   ok(blocked.art.blocked&&(mode==='preblocked'?blocked.r===warn.r:blocked.r<warn.r),
+      'Live fire warning stops at cover');
+   read(frames,true,side*110,340);
+   if(mode==='reopened'){
+    go(8);wall.hp=0;
+    ok(!b307ArcWarning(warn).art.blocked&&b307ArcWarning(warn).r===warn.r,'fire warning reopens on cover destruction');
+   }
+   samples(frames,57,4,side*110,340);
+   const impact=fx.find(f=>f.style==='b294ArcStrike');
+   ok(b.hp<2000&&(far.hp<2000)===(mode==='reopened')&&impact?.art.blocked===(mode!=='reopened'),
+      'Actual fire stops at cover while the clear portion still hits');
+   ok(Math.abs(impact.r-(mode==='reopened'?warn.r:blocked.r))<1e-8,'fire warning matches impact geometry');
+   table['arcanum-'+mode]=frames;
+  }
+ }
+ for(const kind of ['popo-manual','popo-expiry','popo-ground-manual','popo-ground-expiry']){
   const [a,b]=reset('popo');const frames=[];const z=b132State(a);
   z.n=2;use(a,2);go(180);
-  place(a,a.x,678);place(b,b.x,681);read(frames,true);
+  const ground=kind.includes('-ground-'),manual=kind.endsWith('-manual');
+  place(a,a.x,ground?750:678);place(b,b.x,ground?750:681);read(frames,true);
   const health=b.hp;
-  if(kind==='popo-manual')use(a,2);else z.until=elapsed+STEP*.5;
+  if(manual)use(a,2);else z.until=elapsed+STEP*.5;
   samples(frames,65,2);
-  ok(!b133Beast(a)&&((b.hp<health)===(kind==='popo-manual')),'return damage only on manual finish');
+  ok(!b133Beast(a)&&((b.hp<health)===manual),'return damage only on manual finish');
   if(current){
    ok(frames.some(r=>r.returning>.5)&&frames.at(-1).returning===0,'return blend completes');
    if(visualDensity<2)ok(frames.some(r=>r.returning>0&&r.beastInk?.detail.length),'rendered returning fur detail sampled');
@@ -295,6 +340,14 @@ PROBE = """({prepare,side,low,current})=>{
   use(a,1);go(4);read(frames,true);
   const shield=z.shield;hit(b,a,28,0,0);go(3);read(frames,true);
   ok(z.shield<shield&&z.absorbed>0,'shield absorbs with its original collision');
+  if(current&&typeof b307BaryonShieldHit==='function'){
+   const absorb=fx.find(f=>f.style==='b307BaryonShield');
+   ok(absorb&&!absorb.art.broken&&Math.cos(absorb.angle)*side>.9,'shield absorbs in the source direction');
+   go(7);const health=a.hp;hit(b,a,180,0,0);go(1);
+   const broken=fx.find(f=>f.style==='b307BaryonShield'&&f.art.broken);
+   ok(broken&&z.shield===0&&a.hp<health&&z.absorbed>0,'broken shield displays a tell and retains spendable charge');
+   read(frames,true);
+  }
   go(75);samples(frames,35,4);
   use(a,2);samples(frames,49,5);
   ok(z.absorbed===0&&b.hp<2000,'shield investment discharged with Q');
@@ -393,6 +446,7 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--width', type=int)
+    parser.add_argument('--side', type=int, choices=(-1, 1), help='Replay one direction while iterating')
     parser.add_argument('--baseline', action='store_true')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -401,7 +455,7 @@ def main():
             if args.width and args.width != viewport[0]:
                 continue
             primary = -1 if viewport[0] == 360 else 1
-            for side in (primary, -primary):
+            for side in (args.side,) if args.side else (primary, -primary):
                 prefix = str(viewport[0]) if side == primary else f'{viewport[0]}-mirror'
                 result = capture(browser, args.root, viewport, side, not args.baseline)
                 for name, samples in result.items():
@@ -411,8 +465,11 @@ def main():
                         print('VARK_FOLD_SEAM ' + json.dumps(dict(width=viewport[0], side=side,
                               **samples[0]['foldSeam'])), flush=True)
                     if name.startswith('vark-air-'):
+                        metrics = vark_track_summary(samples)
+                        if name == 'vark-air-shift-1':
+                            assert metrics['max_segment_step'] < 2.6, (prefix, metrics['max_segment_step'])
                         print('VARK_TRACK ' + json.dumps(dict(width=viewport[0], side=side,
-                              path=name, **vark_track_summary(samples))), flush=True)
+                              path=name, **metrics)), flush=True)
                 (args.out / f'{prefix}-tracks.json').write_text(json.dumps(result, indent=2))
                 print(f'{viewport} side={side}: {len(result)} live transition paths', flush=True)
 

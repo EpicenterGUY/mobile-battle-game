@@ -14,7 +14,7 @@ from browser_b293 import FREEZE_LOOP
 from browser_quality import serve
 from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
 
-RUN = """({prepare,id,side,reduced})=>{
+RUN = """({prepare,id,side,reduced,liveTurn=false})=>{
  const oldRandom=Math.random;let seed=2026;
  Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const originalArm=b162PaintArm,originalBoot=drawWardrobeBoot;
@@ -47,6 +47,7 @@ RUN = """({prepare,id,side,reduced})=>{
    mouse.y=(a.y+bodyPose(a).sh+Math.sin(aim)*155-camY)*scale;
    firing=n>=84&&n<108;
    tick(STEP);
+   if(liveTurn)b437rUpdate(a,STEP);
    qa.poses.length=0;arms=[];boots=[];
    scratch.setTransform(1,0,0,1,0,0);scratch.fillStyle='#182635';scratch.fillRect(0,0,260,210);
    scratch.strokeStyle='#64748b';scratch.beginPath();scratch.moveTo(0,180);scratch.lineTo(260,180);scratch.stroke();
@@ -58,7 +59,7 @@ RUN = """({prepare,id,side,reduced})=>{
      grip:qa.poses.filter(p=>p.linked).map(p=>p.grip),
      image:capture.has(n)?canvas.toDataURL().split(',')[1]:null});
   }
-  return {id,side,reduced,build:BREACH_BUILD,step:STEP,rows};
+  return {id,side,reduced,build:BREACH_BUILD,step:STEP,liveTurn,rows};
  }finally{b162PaintArm=originalArm;drawWardrobeBoot=originalBoot;Math.random=oldRandom;}
 }"""
 
@@ -160,6 +161,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--hero",action="append")
     p.add_argument("--all",action="store_true")
+    p.add_argument("--live-turn", action="store_true", help="Advance the renderer turn clock during fixed-step playback")
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--vark-grip",action="store_true",help="Reject folded Levant arm segments while checking movement and attacks")
@@ -182,7 +184,7 @@ def main():
                 page.evaluate(OBSERVE);page.evaluate("window.qaManualFrames=true")
                 for side in (1,-1):
                     for reduced in (False,True):
-                        data=page.evaluate(RUN,dict(prepare=PREPARE,id=hero,side=side,reduced=reduced))
+                        data=page.evaluate(RUN,dict(prepare=PREPARE,id=hero,side=side,reduced=reduced,liveTurn=args.live_turn))
                         if errors:raise RuntimeError(str(errors))
                         cases.append(summarize(data,args.out))
     report={"cases":cases,"limits":"Base forms, fixed steps, PC viewport, actor-local captures; numeric screening only, not motion quality approval."}

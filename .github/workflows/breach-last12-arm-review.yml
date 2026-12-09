@@ -4,6 +4,9 @@ on:
     branches: [breach-stop-review-b306, breach-b307-quality-integration]
     paths:
       - 'breach/index.html'
+      - 'breach/b293-fx.js'
+      - 'breach/b294-fx.js'
+      - 'breach/effects/contact-cues.js'
       - 'breach/tests/browser_last12_arm_review.py'
       - 'breach/tests/browser_b307_transitions.py'
       - 'breach/tests/browser_b307.py'

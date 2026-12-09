@@ -30,10 +30,34 @@ function drawB294Effect(ctx,f,team,low) {
    case 'b294ArcWarn':
    case 'b294ArcStrike': {
     const warning=style.endsWith('Warn'),color=red?'#ff9793':'#ffc484';
-    b294LineArt(ctx,-r,r,f.art?.width||43,color,q,warning);
-    if(!warning){
-     ctx.strokeStyle='#fff4d6';ctx.lineWidth=low?4:8*(1-q)+2;
-     line(-r,0,r,0);
+    const width=f.art?.width||43;
+    if(r>3){
+     b294LineArt(ctx,-r,r,width,color,q,warning);
+     if(!warning){
+      ctx.strokeStyle='#fff4d6';ctx.lineWidth=low?4:8*(1-q)+2;
+      line(-r,0,r,0);
+     }
+    }
+    if(f.art?.blocked){
+     const span=Math.min(width,18),back=Math.min(r,8);
+     ctx.strokeStyle=warning?color:'#fff4d6';ctx.lineWidth=warning?3:4;
+     line(r,-span,r,span);
+     for(const side of [-1,1])line(r,side*span,r-back,side*(span-5));
+    }
+    break;
+   }
+   case 'b294ArcFreeze': {
+    const edge=red?'#ffb292':'#9de6ff';
+    const reach=r*(.56+.44*q);
+    ctx.strokeStyle=edge;ctx.lineWidth=2.5;arc(0,0,r,0,Math.PI*2);
+    const spokes=low?4:8;
+    for(let i=0;i<spokes;i++){
+     const a=i*Math.PI*2/spokes,ux=Math.cos(a),uy=Math.sin(a),x=ux*reach,y=uy*reach;
+     const shoulder=reach*.62,wing=reach*.12;
+     ctx.strokeStyle='#e0f5ff';ctx.lineWidth=2.4;
+     line(ux*reach*.17,uy*reach*.17,x,y);
+     line(ux*shoulder-uy*wing,uy*shoulder+ux*wing,x,y);
+     line(x,y,ux*shoulder+uy*wing,uy*shoulder-ux*wing);
     }
     break;
    }
