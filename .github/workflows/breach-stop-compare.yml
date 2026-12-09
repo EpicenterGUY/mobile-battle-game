@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/breach-stop-compare.yml'
       - 'breach/tests/compare_stop_reports.py'
+      - 'breach/tests/analyze_stop_legs.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -135,6 +136,8 @@ jobs:
               print(r)
           assert not bad, 'Full roster regression'
           PY
+      - name: Rank lower-body transition anomalies
+        run: python breach/tests/analyze_stop_legs.py /tmp/full-candidate/report.json --out /tmp/comparison/leg-transition-ranking.json
       - name: Store paired existing image sheets
         if: always()
         run: |
