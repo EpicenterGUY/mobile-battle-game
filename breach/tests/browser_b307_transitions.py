@@ -203,6 +203,38 @@ def sheet(path, images):
     canvas.save(path)
 
 
+def vark_track_summary(samples):
+    """Report pose-derived measurements, not a visual approval or a physics verdict."""
+    from math import atan2, hypot, degrees
+
+    def dist(a, b):
+        return hypot(a['x'] - b['x'], a['y'] - b['y'])
+
+    valid = [r for r in samples if 'elbows' in r]
+    assert len(valid) == len(samples), 'missing unhurt Vark elbow samples'
+    lengths = [e[k] for r in valid for e in r['elbows'] for k in ('upper', 'lower')]
+    max_delta, max_excess, max_axis, max_tip = 0., 0., 0., 0.
+    peak_frame = None
+    for i, (a, b) in enumerate(zip(samples, samples[1:]), 1):
+        # First two samples may straddle an intentional weapon-form change.
+        for role, hand in enumerate(('rear', 'front')):
+            e, f = a['elbows'][role], b['elbows'][role]
+            delta = max(abs(e[k] - f[k]) for k in ('upper', 'lower'))
+            excess = max(0., dist(e['joint'], f['joint']) - dist(a[hand], b[hand]))
+            if excess > max_excess:
+                max_excess, peak_frame = excess, i
+            max_delta = max(max_delta, delta)
+        u, v = a['weaponAxis'], b['weaponAxis']
+        max_axis = max(max_axis, abs(degrees(atan2(u['x']*v['y']-u['y']*v['x'],
+                                                     u['x']*v['x']+u['y']*v['y']))))
+        if a['tip'] == b['tip']:
+            max_tip = max(max_tip, dist(a['weaponTip'], b['weaponTip']))
+    return dict(samples=len(samples), min_segment=round(min(lengths), 3),
+                max_segment=round(max(lengths), 3), max_segment_step=round(max_delta, 3),
+                max_elbow_excess=round(max_excess, 3), peak_frame=peak_frame,
+                max_axis_step_deg=round(max_axis, 3), max_same_form_tip_step=round(max_tip, 3))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
@@ -215,13 +247,18 @@ def main():
         for viewport in VIEWPORTS:
             if args.width and args.width != viewport[0]:
                 continue
-            side = -1 if viewport[0] == 360 else 1
-            result = capture(browser, args.root, viewport, side, not args.baseline)
-            for name, samples in result.items():
-                images = [r.pop('image') for r in samples if 'image' in r]
-                sheet(args.out / f'{viewport[0]}-{name}.png', images)
-            (args.out / f'{viewport[0]}-tracks.json').write_text(json.dumps(result, indent=2))
-            print(f'{viewport}: {len(result)} live transition paths', flush=True)
+            primary = -1 if viewport[0] == 360 else 1
+            for side in (primary, -primary):
+                prefix = str(viewport[0]) if side == primary else f'{viewport[0]}-mirror'
+                result = capture(browser, args.root, viewport, side, not args.baseline)
+                for name, samples in result.items():
+                    images = [r.pop('image') for r in samples if 'image' in r]
+                    sheet(args.out / f'{prefix}-{name}.png', images)
+                    if name.startswith('vark-air-'):
+                        print('VARK_TRACK ' + json.dumps(dict(width=viewport[0], side=side,
+                              path=name, **vark_track_summary(samples))), flush=True)
+                (args.out / f'{prefix}-tracks.json').write_text(json.dumps(result, indent=2))
+                print(f'{viewport} side={side}: {len(result)} live transition paths', flush=True)
 
 
 if __name__ == '__main__':
