@@ -35,11 +35,18 @@ function drawB292Effect(ctx,f,ownTeam,low=false){
   }else if(k==='b292Screen'||k==='b292ScreenMiss'){
    const h=a.width||55,miss=k==='b292ScreenMiss',width=miss?1.8:2.5;
    if(miss)ctx.setLineDash([5,8]);
-   poly([[0,-h],[r,-h],[r,h],[0,h]],miss?null:enemy?'#b5574520':'#6cc6df1b',team,width);
+   const corners=[[0,-h],[r,-h],[r,h],[0,h]],fill=miss?null:enemy?'#b5574520':'#6cc6df1b';
+   if(a.fixed){
+    poly(corners,fill);
+    for(const side of [-1,1]){
+     const y=side*h;
+     line(0,y,r,y,team,width);line(0,y,0,y-side*17,paper,3);
+    }
+    line(r,-h-7,r,h+7,paper,3);
+   }else poly(corners,fill,team,width);
    for(const y of [-h,h])for(let x=18;x<r;x+=low?72:42){
     line(x,y,x+8,y-Math.sign(y)*7,team,width);
    }
-   if(a.fixed){line(0,-h-7,0,h+7,paper,3);line(r,-h-7,r,h+7,paper,3);}
    if(!miss)for(let i=0;i<Math.min(10,a.count||0);i++)line(6+i*6,-h-6,9+i*6,-h-6,paper,3);
   }else if(k==='b292ScreenCatch'||k==='b292ScreenReply'){
    const reply=k==='b292ScreenReply',s=r*(.55+.45*progress);

@@ -4,6 +4,7 @@ on:
     branches: [breach-stop-review-b306, breach-b307-quality-integration]
     paths:
       - 'breach/index.html'
+      - 'breach/b292-fx.js'
       - 'breach/b293-fx.js'
       - 'breach/b294-fx.js'
       - 'breach/effects/contact-cues.js'
