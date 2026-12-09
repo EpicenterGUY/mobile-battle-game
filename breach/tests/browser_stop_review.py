@@ -64,6 +64,55 @@ RUN = """({prepare,id,side,reduced})=>{
 def finite_point(p):
     return len(p)==2 and all(type(v) in (int,float) and math.isfinite(v) for v in p)
 
+def continuity(rows):
+    # Compare the same uniquely identified painted arm between adjacent ticks.
+    # Shoulder-relative coordinates remove whole-body translation. Branch changes
+    # and duplicated paint roles are not silently treated as corresponding limbs.
+    pairs=[]
+    skipped=0
+    def roles(row):
+        groups={}
+        for arm in row["arms"]:
+            groups.setdefault(arm["support"],[]).append(arm)
+        return {k:v[0] for k,v in groups.items() if len(v)==1}
+    def relative(arm,key):
+        return tuple(x-y for x,y in zip(arm[key],arm["shoulder"]))
+    for before,after in zip(rows,rows[1:]):
+        left,right=roles(before),roles(after)
+        for role in set(left)|set(right):
+            if role not in left or role not in right:
+                skipped+=1
+                continue
+            a,b=left[role],right[role]
+            if not all(finite_point(t[k]) for t in (a,b) for k in ("shoulder","elbow","hand")):
+                skipped+=1
+                continue
+            elbow=math.dist(relative(a,"elbow"),relative(b,"elbow"))
+            hand=math.dist(relative(a,"hand"),relative(b,"hand"))
+            pairs.append({"n":after["n"],"phase":after["phase"],"support":role,
+                "elbow_step":elbow,"hand_step":hand,
+                "excess":max(0,elbow-hand),
+                "upper_change":abs(a["upper"]-b["upper"]),
+                "lower_change":abs(a["lower"]-b["lower"])})
+    def top(key):
+        return sorted(pairs,key=lambda p:p[key],reverse=True)[:5]
+    # Stable standstill only; exclude the deceleration and reversal windows.
+    quiet=[r for r in rows[40:60] if abs(r["vx"])<.1 and r["ground"]]
+    foot_steps=[]
+    for a,b in zip(quiet,quiet[1:]):
+        if b["n"]!=a["n"]+1:continue
+        for far in (False,True):
+            x=[p for p in a["boots"] if p["far"]==far]
+            y=[p for p in b["boots"] if p["far"]==far]
+            if len(x)!=1 or len(y)!=1:continue
+            if not finite_point(x[0]["foot"]) or not finite_point(y[0]["foot"]):continue
+            foot_steps.append(math.dist((x[0]["foot"][0]+a["x"],x[0]["foot"][1]),
+                                        (y[0]["foot"][0]+b["x"],y[0]["foot"][1])))
+    return {"matched":len(pairs),"skipped":skipped,"top_elbow":top("elbow_step"),
+            "top_excess":top("excess"),"top_upper_change":top("upper_change"),
+            "top_lower_change":top("lower_change"),"quiet_frames":len(quiet),
+            "quiet_foot_pairs":len(foot_steps),"quiet_foot_max":max(foot_steps,default=None)}
+
 def summarize(case,out):
     rows=case["rows"]
     assert len(rows)==144
@@ -100,7 +149,7 @@ def summarize(case,out):
         draw.text((x+4,y+5),f'{row["n"]:03} {row["phase"]} vx={row["vx"]:.1f}',fill="white")
     name=f'{case["id"]}-{case["side"]:+d}-{int(case["reduced"])}'
     sheet.save(out/(name+".png"))
-    case.update(sheet=name+".png",invalid=sorted(set(invalid)),missing=missing,grip_review=sorted(set(review)),
+    case.update(continuity=continuity(rows),sheet=name+".png",invalid=sorted(set(invalid)),missing=missing,grip_review=sorted(set(review)),
         movement={"initial_peak":max(abs(r["vx"]) for r in rows[:24]),
                   "stop_speed":abs(rows[59]["vx"]),
                   "restart_peak":max(abs(r["vx"]) for r in rows[60:84])})
@@ -138,7 +187,12 @@ def main():
     (args.out/"report.json").write_text(json.dumps(report,ensure_ascii=False,allow_nan=False),encoding="utf-8")
     for c in cases:
         print(c["id"],c["side"],c["reduced"],c["movement"],"missing",len(c["missing"]),"grip flags",len(c["grip_review"]),flush=True)
-    assert all(not c["invalid"] and c["movement"]["initial_peak"]>0 and c["movement"]["restart_peak"]>0 for c in cases)
+        m=c["continuity"]
+        print("CONTINUITY",json.dumps({"id":c["id"],"side":c["side"],"reduced":c["reduced"],
+            "matched":m["matched"],"skipped":m["skipped"],"elbow":m["top_elbow"][:1],
+            "excess":m["top_excess"][:1],"quiet_foot_max":m["quiet_foot_max"],
+            "quiet_frames":m["quiet_frames"]},separators=(",",":")),flush=True)
+    assert all(not c["invalid"] and c["movement"]["initial_peak"]>0 and c["movement"]["restart_peak"]>0 and c["movement"]["stop_speed"]<.1 for c in cases)
 
 if __name__=="__main__":
     main()
