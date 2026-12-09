@@ -1,0 +1,36 @@
+name: Breach last twelve arm visual audit
+on:
+  push:
+    branches: [breach-stop-review-b306]
+    paths:
+      - 'breach/tests/browser_last12_arm_review.py'
+      - '.github/workflows/breach-last12-arm-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser setup
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0
+          python -m playwright install --with-deps chromium
+          executable=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          if [ ! -x /usr/bin/chromium ]; then sudo ln -s "$executable" /usr/bin/chromium; fi
+      - name: Capture public B306 portraits and combat
+        run: |
+          git fetch --depth=1 origin main
+          git worktree add --detach /tmp/breach-public FETCH_HEAD
+          python breach/tests/browser_last12_arm_review.py --root /tmp/breach-public --out /tmp/breach-last12-public
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breach-last12-public
+          path: /tmp/breach-last12-public
+          if-no-files-found: error
