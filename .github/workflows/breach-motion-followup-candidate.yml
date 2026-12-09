@@ -3,6 +3,7 @@ on:
   push:
     branches: ['design/caliber-playability-followup']
     paths:
+      - 'breach/index.html'
       - 'breach/tests/browser_action_motion_review.py'
       - 'breach/tests/browser_motion_transitions.py'
       - '.github/workflows/breach-motion-followup-candidate.yml'
@@ -33,6 +34,31 @@ jobs:
         run: python breach/tests/browser_motion_transitions.py --hero caliber --out /tmp/breach-transition-pilot
       - name: Actual attack and reload pilot
         run: python breach/tests/browser_action_motion_review.py --hero caliber --action basic --action reload --out /tmp/breach-action-pilot
+      - name: Caliber actual combat regression against B306
+        run: |
+          git fetch --no-tags --depth=1 origin 9c10ba0ed0f7417b64903af027c218d9f6e51e0f
+          git worktree add --detach /tmp/breach-reference FETCH_HEAD
+          python breach/tests/browser_action_motion_review.py --root /tmp/breach-reference --hero caliber --action basic --action reload --out /tmp/breach-action-reference
+          python breach/tests/browser_b306.py --reference /tmp/breach-reference --out /tmp/breach-caliber-combat --width 1280
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          base=Path('/tmp/breach-action-reference')
+          cand=Path('/tmp/breach-action-pilot')
+          for action in ('basic','reload'):
+              for side in (1,-1):
+                  p=f'caliber-{action}-{side}/trace.json'
+                  a=json.loads((base/p).read_text())
+                  b=json.loads((cand/p).read_text())
+                  def simulation(r):
+                      return [{k:row[k] for k in ('frame','time','x','y','vx','vy','ground','facing','angle','phase','cueCount','hp')} for row in r['rows']]
+                  assert simulation(a)==simulation(b),p
+                  assert a['cues']==b['cues'],p
+                  assert not b['review']['geometry_review_flags'],p
+                  if action=='reload':
+                      assert any(x.read_bytes()!=(cand/p).parent.joinpath(x.name).read_bytes() for x in (base/p).parent.glob('*.png')),p
+          print('Caliber baseline/candidate action traces match; reload rendering changed. Visual approval remains pending.')
+          PY
       - name: Confirm pilot evidence coverage
         run: |
           python - <<'PY'
@@ -65,4 +91,6 @@ jobs:
           path: |
             /tmp/breach-transition-pilot/
             /tmp/breach-action-pilot/
+            /tmp/breach-action-reference/
+            /tmp/breach-caliber-combat/
           if-no-files-found: warn
