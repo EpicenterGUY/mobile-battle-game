@@ -62,8 +62,8 @@ jobs:
           PY
       - name: Actual combat turn and post-turn hit pilot
         run: |
-          python breach/tests/browser_combat_turn_review.py --hero caliber --out /tmp/breach-combat-turn
-          python breach/tests/browser_combat_turn_review.py --hero vantage --hero chronos --scenario mouse-turn --scenario mouse-arc --out /tmp/breach-combat-turn/representatives
+          python breach/tests/browser_combat_turn_review.py --hero caliber --assert-seam --out /tmp/breach-combat-turn
+          python breach/tests/browser_combat_turn_review.py --hero vantage --hero chronos --scenario mouse-turn --scenario mouse-arc --scenario mouse-lower-arc --assert-seam --out /tmp/breach-combat-turn/representatives
       - name: Full gun roster baseline and candidate mouse screen
         run: |
           python breach/tests/browser_combat_turn_review.py --root /tmp/breach-reference --gun-screen --out /tmp/breach-gun-baseline
@@ -74,7 +74,7 @@ jobs:
           def load(root):
               r=json.loads(Path(root,'combat-turn-report.json').read_text())
               cases={(c['hero'],c['scenario'],c['side']):c for c in r['cases']}
-              expected={(h,s,d) for h in r['heroes'] for s in ('mouse-turn','mouse-arc') for d in (1,-1)}
+              expected={(h,s,d) for h in r['heroes'] for s in ('mouse-turn','mouse-arc','mouse-lower-arc') for d in (1,-1)}
               assert set(cases)==expected and len(cases)==len(r['cases'])
               assert all(c['frames']==60 and c['images']==0 for c in cases.values())
               return cases
@@ -84,7 +84,7 @@ jobs:
           rows=[]
           for key in sorted(a):
               old,new=a[key],b[key]
-              metric='peak_visual_angle_error_deg'
+              metric='peak_axis_error_deg'
               delta=new[metric]-old[metric]
               rows.append({'hero':key[0],'scenario':key[1],'side':key[2],
                            'before':old,'after':new,'delta_deg':delta,
