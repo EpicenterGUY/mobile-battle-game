@@ -110,6 +110,13 @@ PROBE = """({prepare,side,low,current})=>{
  }
  // Test all three switch directions and E follow-through, with airborne aim reversals.
  if(current){
+  // Very close hand targets still need visible upper and lower arm segments.
+  const [foldActor]=reset('vark');
+  for(const yaw of [-1,0,1])for(const support of [false,true])for(const d of [0,1,2,3])for(let n=0;n<16;n++){
+   const t=n*Math.PI/8,hand={x:d*Math.cos(t),y:d*Math.sin(t)};
+   const joint=b306LateFold(foldActor,0,0,hand,yaw,support);
+   ok(Math.hypot(joint.x,joint.y)>3.8&&Math.hypot(joint.x-hand.x,joint.y-hand.y)>3.8,'Vark close grip keeps two visible arm segments');
+  }
   for(const input of ['shift','x','e'])for(const form of [0,1,2]){
    const [a,b]=reset('vark');const z=b132State(a),frames=[];
    z.form=form;z.n=2;place(a,a.x,650);place(b,b.x,650);b.hp=2000;
@@ -249,7 +256,17 @@ def vark_track_summary(samples):
             tip_step = dist(a['weaponTip'], b['weaponTip'])
             if tip_step > max_tip:
                 max_tip, tip_peak_frame = tip_step, i
+    def pair(frame):
+        if frame is None:
+            return None
+        return [dict(motion=r.get('motion'), form=r.get('form'), tip=r.get('tip'),
+                     elbows=r.get('elbows')) for r in samples[frame-1:frame+1]]
+
+    min_frame = min(range(len(samples)), key=lambda i: min(e[k] for e in samples[i]['elbows'] for k in ('upper', 'lower')))
     return dict(samples=len(samples), min_segment=round(min(lengths), 3),
+                min_segment_frame=min_frame,
+                elbow_peak_state=pair(peak_frame), axis_peak_state=pair(axis_peak_frame),
+                tip_peak_state=pair(tip_peak_frame),
                 max_segment=round(max(lengths), 3), max_segment_step=round(max_delta, 3),
                 max_elbow_excess=round(max_excess, 3), peak_frame=peak_frame,
                 max_axis_step_deg=round(max_axis, 3), max_same_form_tip_step=round(max_tip, 3),
