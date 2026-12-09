@@ -1,7 +1,7 @@
 name: Breach stop and elbow review candidate
 on:
   push:
-    branches: [breach-stop-review-b306, breach-b307-quality-integration]
+    branches: [breach-stop-review-b306, breach-b307-quality-integration, breach-b307-motion-audit]
     paths:
       - 'breach/index.html'
       - 'breach/tests/browser_stop_review.py'
