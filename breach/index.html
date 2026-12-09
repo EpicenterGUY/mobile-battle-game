@@ -4456,6 +4456,12 @@ function b71bhGunArm(a,rig,ax,ay){
  return {front:{x:lerp(rest.x,ax-yaw*4,w),y:lerp(rest.y,ay+17,w)},rear:rig.rear,ax,ay,free:true,assist:0};
 }
 function drawFarArm(a,rig,p,far,withHand=true){
+ if(a.hero===58&&rig.b293Blade!=null&&a.knock<=0){
+  const j=b306ShigureElbow(p.ax,p.ay,p.front,rig.b437r?.yaw??rig.flip,true);
+  b162PaintArm(a,p.ax,p.ay,p.front,j,far,3.8,'b231');
+  if(withHand)circle(p.front.x,p.front.y,2.2,far,'#14202a',.8);
+  return;
+ }
  if(p.b289){
   const j=b1833Joint(p.ax,p.ay,p.front,rig.b437r.yaw,true);
   b162PaintArm(a,p.ax,p.ay,p.front,j,far,3.8,'b231');
@@ -6872,7 +6878,11 @@ function drawActor(a,alpha,presentation=null,previewRig=null){
   }
  }
  drawWardrobeHairBack(a,headX,head,rig.flip,rig.b437r?.yaw??rig.flip);const arms=armPresentation(rig.b437r?.actor||a,rig),rear=arms.rear,front=arms.front,armInk=a.hit>0?'#eee1d3':REAR_ARM_COLORS[a.hero];const paired=b66d1dPaired(a),offDepth=paired?b472OffDepth(a,rig):0,farPair=paired&&offDepth>=.999,mainDepth=forge?0:b437r4Occlusion(a,rig,'main'),farMain=mainDepth>=.999,linkedSupport=b66h3bLinked(a,rig,arms,mainDepth,forge),rearFree=b91RearFree(a,rig,arms,paired,linkedSupport),freeNear=!rearFree&&!linkedSupport&&!paired&&(a.hero===2||!!B474_FREE[a.hero]||arms.b286Free)&&arms.free&&b474FreeDepth(a,rig,arms)<.999;
- const mainArm=()=>{if(rig.b289){
+ const mainArm=()=>{if(a.hero===58&&rig.b293Blade!=null&&a.knock<=0){
+  const yaw=rig.b437r?.yaw??rig.flip,ax=lean+yaw*1.5,ay=sh;
+  const j=b306ShigureElbow(ax,ay,rear,yaw,false);
+  b162PaintArm(a,ax,ay,rear,j,ink,4.1,'b231');return;
+ }if(rig.b289){
   const ax=lean+rig.b437r.yaw*1.6,ay=sh+1.6,j=b1833Joint(ax,ay,rear,rig.b437r.yaw);
   b162PaintArm(a,ax,ay,rear,j,ink,4.1,'b231');return;
  }if(forge){b653Arm(a,rig,rear);return;}if(b161Limb(a,rig,lean+(rig.b437r?.yaw??rig.flip)*1.5,sh,rear,ink,4.1)||b144GunLimb(a,rig,lean+(rig.b437r?.yaw??rig.flip)*1.5,sh,rear,ink,4.1)||b145HeldLimb(a,rig,lean+(rig.b437r?.yaw??rig.flip)*1.5,sh,rear,ink,4.1))return;if(rig.b437r?.legs)b437r2Arm(a,rig,lean+rig.b437r.yaw*1.5,sh,rear,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high);else if(rig.overhead||rig.shadeStep!=null||rig.meleeIK)drawMeleeArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.b123dBend??rig.flip,ink,4.1,a);else drawArm(lean+rig.flip*1.5,sh,rear.x,rear.y,rig.flip,ink,4.1,false,rig.blade?0:clamp((rig.uy-.5)/.5,0,1),rig.high,a);};
@@ -10895,7 +10905,20 @@ function b67fPose(a,p){if(a.hero>=64)return b134Pose(a,p);if(a.hero>=60)return b
 }else{if(a.mlShot){const z=a.mlShot,q=clamp((elapsed-z.start)/Math.max(.01,z.at-z.start),0,1);return b61Shift(p,-f*(2+2*q),2+q*2,.35+q*.35);}const shot=B437QA_FLASH.get(a)?.[0],age=shot?elapsed-shot.at:10;if(age>.075&&age<.32){const e=Math.sin(Math.PI*(age-.075)/.245),braced=b293MonolithBase(a);return b61Shift(p,-p.ux*(braced?5:10)*e,-Math.abs(p.uy)*3*e,.5);}if(a.mlBrace>elapsed)return b61Shift(p,-f*2,3,.3);}return p;}
 function b293SheathLine(rig){
  const b=rig.body,f=rig.flip;
- return {x:b.hipX-f*4,y:b.hip-4,angle:f>0?-2.62:-.52};
+ return {x:b.hipX-f*4,y:b.hip-1,angle:f>0?-2.62:-.52};
+}
+// B306 Shigure posture experiment: solve both sheath arms from the visible grip
+// instead of treating the sheath hand as a relaxed, foreshortened free arm.
+function b306ShigureElbow(ax,ay,hand,yaw,support){
+ const dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy);
+ if(d<1e-6)return b162Joint(ax,ay,hand,{x:ax+(support?-1:1)*yaw*6,y:ay+12});
+ const nx=-dy/d,ny=dx/d,f=clamp(yaw,-1,1);
+ const plus=b162Joint(ax,ay,hand,{x:ax+nx*12,y:ay+ny*12});
+ const minus=b162Joint(ax,ay,hand,{x:ax-nx*12,y:ay-ny*12});
+ // Prefer the lower elbow; give the sheath-side arm a modest rearward bias.
+ // Both choices keep the shoulder and hand sockets and full projected lengths.
+ const score=j=>(j.y-ay)+(support?-.62:.28)*f*(j.x-ax);
+ return score(plus)>=score(minus)?plus:minus;
 }
 function b293ShigureSheath(a,p){
  const f=p.flip,z=a.sgVisual,ult=a.sgUltVisual;
