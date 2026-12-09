@@ -99,6 +99,33 @@ PROBE = """({prepare,side,low,current})=>{
   if(current)ok(new Set(frames.map(r=>Math.round(r.tip))).size>1,'different weapon lengths');
   table[kind]=frames;
  }
+ // Test all three switch directions on both actual inputs, with airborne aim reversals.
+ if(current){
+  for(const input of ['shift','x'])for(const form of [0,1,2]){
+   const [a,b]=reset('vark');const z=b132State(a),frames=[];
+   z.form=form;z.n=2;place(a,a.x,650);place(b,b.x,650);b.hp=2000;
+   read(frames,true);
+   if(input==='x')ok(mobility(a),'airborne X switch');else use(a,0);
+   const to=(form+1)%3;
+   ok(z.form===to,'airborne form switch '+input+' '+form);
+   for(let i=0;i<48;i++){
+    clearInput();
+    const x=(i%12<6?side:-side)*.08,y=i%24<12?-1:1;
+    aim={x,y};tick(STEP);
+    const row=read(frames,i%4===0||i===47),v=b172Form(a,true),grip=b307VarkGrip(a);
+    ok(grip[2]===[43,54,37][v],'visible form tip matches active head');
+    ok(grip[1]<=(v===0?3.5:v===1?7:5)+1e-8,'support palm clears guard');
+    ok(grip[0]>=-5&&grip[0]<=-3,'rear palm stays on shaft');
+    ok(row.grip!==null,'two handed grip remains linked');
+   }
+   table['vark-air-'+input+'-'+form]=frames;
+  }
+  // Re-enter from the longest grip even if the currently drawn form came from a Q stage.
+  const [a,b]=reset('vark'),z=b132State(a);
+  z.form=2;a.b136SwingForm=1;a.b134SwingAt=elapsed;
+  b307VarkSwitch(a,z);a.b136SwingForm=null;
+  ok(z.form===0&&b307VarkGrip(a)[1]<=3.5,'spear visual to sword guard clearance');
+ }
  for(const kind of ['popo-manual','popo-expiry']){
   const [a,b]=reset('popo');const frames=[];const z=b132State(a);
   z.n=2;use(a,2);go(180);
