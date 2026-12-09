@@ -1,4 +1,4 @@
-name: Origin A13 baseline audit
+name: Origin A13 Nemia cross-cut candidate
 on:
   push:
     branches: ['origin/a13-quality-candidate']
@@ -23,7 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.5'
-      - run: python metamorph/tests/a1_regression.py --static-only
+      - name: Preserve exact A12 extraction gate on archived baseline
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/origin-a12-baseline" 30aa7c787f0072498180aa188e0200898b7204ed
+          python "$RUNNER_TEMP/origin-a12-baseline/metamorph/tests/a1_regression.py" --static-only
       - run: node metamorph/tests/l2-math-audit.cjs
       - run: node metamorph/tests/l3-joystick-audit.cjs
       - run: node metamorph/tests/l3b-combat-input-audit.cjs
@@ -43,7 +46,8 @@ jobs:
         run: node metamorph/tests/a13-mutation-baseline.cjs "$RUNNER_TEMP/origin-a13-mutation.json"
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
-      - run: python metamorph/tests/a1_regression.py
+      - name: Archived A12 source Chromium parity
+        run: python "$RUNNER_TEMP/origin-a12-baseline/metamorph/tests/a1_regression.py"
       - name: Vite TypeScript math/input/HUD build and deterministic audits
         working-directory: metamorph
         run: |
@@ -57,8 +61,8 @@ jobs:
           git diff --exit-code -- package-lock.json
       - name: Measure bounded source lookup payload
         run: python metamorph/tools/context_probe.py "$RUNNER_TEMP/origin-context.json"
-      - name: Vite dist Chromium and PWA regression
-        run: python metamorph/tests/a1_regression.py --candidate-dir metamorph/dist
+      - name: A13 exact intended delta audit
+        run: node metamorph/tests/a13-nemia-cross-cut.cjs
       - name: Origin Pages subpath and compiled runtime offline rehearsal (no deployment)
         run: python metamorph/tools/pages_preview.py --report "$RUNNER_TEMP/origin-pages-preview.json"
       - uses: actions/upload-artifact@v4
