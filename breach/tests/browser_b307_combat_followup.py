@@ -350,6 +350,20 @@ PROBE = """({prepare,side,low,current,focus})=>{
     assert(target.hp<before,'second shot deals real HP damage '+kind);
     assert(tenthCharge(a)===charge+(kind==='cross'?1:0),'only new angle on same target grants charge '+kind);
     assert(frames.some(r=>r.cross)===(kind==='cross'),'cross effect follows valid reward '+kind);
+    // Continue through actual ticks: simulateShots alone does not advance the pose clock.
+    const launchAt=elapsed;
+    let recovery=false;
+    for(let i=0;i<24;i++){
+     tickAt(a,actualAngle);
+     const row=snap(a,frames,a,[4,8,12,18,23].includes(i));
+     const p=b66RangedPose(a,weaponPose(a,false)),recoil=p.b307LensRecoil;
+     row.lensRecoil=recoil?.kind??null;row.lensRecoilWeight=recoil?.e??0;
+     if(recoil){
+      assert(!low&&recoil.kind==='second'&&recoil.e>0&&recoil.e<=1&&elapsed-launchAt>.075&&elapsed-launchAt<.28,'second-shot recovery follows launch clock');
+      recovery=true;
+     }
+    }
+    assert(low?!recovery:recovery,'second-shot recovery respects motion setting');
     cases['parallax-cross-'+kind]=frames;
    }
   }
