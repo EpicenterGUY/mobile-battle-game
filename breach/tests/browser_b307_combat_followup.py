@@ -526,12 +526,16 @@ PROBE = """({prepare,side,low,current,focus})=>{
      assert(a.b56Window===w&&w.until===deadline,'vertical movement does not refresh window '+kind);
     }
     assert(fired,'vertical reposition yields legal cross shot '+kind);
-    let cross=false;
+    let cross=null;
     for(let i=0;i<25;i++){
      input();const row=snap(a,frames,a,[0,3,6,10].includes(i));row.y=a.y;
-     row.cross=!!cue(a,'b307ParallaxCross');cross=cross||row.cross;
+     const c=cue(a,'b307ParallaxCross');row.cross=!!c;cross=cross||c;
     }
-    assert(fired.seen.has(b.id)&&b.hp<before&&cross&&tenthCharge(a)===charge+1,'vertical recast hits original target and earns exactly one charge '+kind);
+    // The lens recast does not pierce: simulateShots removes it on the first actor
+    // contact without adding that actor to seen. Prove the contact by the consumed
+    // projectile, the cross cue on the original target's hitbox and its HP loss.
+    const onTarget=!!cross&&Math.abs(cross.x-b.x)<=16&&cross.y>=b.y-60&&cross.y<=b.y+3;
+    assert(!shots.includes(fired)&&onTarget&&b.hp<before&&tenthCharge(a)===charge+1,'vertical recast hits original target and earns exactly one charge '+kind+' '+JSON.stringify({consumed:!shots.includes(fired),cross:cross&&[cross.x,cross.y],target:[b.x,b.y],hp:b.hp,before}));
     cases['parallax-stride-input-'+kind]=frames;
    }
    // Exercise variant-specific bot decisions through the real cast entry point.

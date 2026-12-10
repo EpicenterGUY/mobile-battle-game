@@ -903,13 +903,20 @@ function updateLocomotion(a,dt,m,wasGround,oldVX,impact){
  v.air=blend(v.air,a.ground?0:clamp(a.vy/760,-1,1),18);v.clock=(v.clock+dt*(p[8]*1.4+.4))%TAU;
 }
 function bodyPose(a,visual=false,lowerOnly=false){
- const b=legacyBodyPose(a,lowerOnly);if(!visual||reduceMotion||!a.locomotion||!lowerOnly&&(a.flash>0||a.attack>0||a.castTime>0||a.reload>0))return b;
+ const b=legacyBodyPose(a,lowerOnly),gated=!lowerOnly&&(a.flash>0||a.attack>0||a.castTime>0||a.reload>0),k=gated?b307LocoReturn(a):1;if(!visual||reduceMotion||!a.locomotion||k<=0)return b;
  const v=a.locomotion,p=LOCOMOTION[a.hero],face=a.face||1,move=Math.abs(a.vx)>15?a.moveFace:face,ground=a.ground,step=b.stride,breath=(1-step)*Math.sin(v.clock)*p[5],land=Math.sin(Math.PI*v.land)*v.landPower*p[4],rise=ground?0:Math.max(0,-v.air),fall=ground?0:Math.max(0,v.air),launch=ground?0:v.launch*p[3],turn=Math.sin(Math.PI*v.turn),dash=clamp(a.dash*3,0,1);
  // Softly blend stance height; physical crouch hitbox switches as before.
  const crouchDelta=v.crouch-(a.crouch?1:0),drop=ground?land*5.5+v.brake*2.1+step*1.6*p[0]:launch*2.6+fall*.7;
  const lean=clamp(v.drive*2.7*p[2]-move*v.brake*2.3+move*(launch*1.9+dash*3.4)+face*turn*.9,-6,6);
- b.lean+=lean;b.headX+=lean*.77;b.hipX-=lean*.24;b.hip+=crouchDelta*10+drop;b.sh+=crouchDelta*13+drop*.84+breath;b.head+=crouchDelta*18+drop*.73+breath*.8;
+ b.lean+=lean*k;b.headX+=lean*.77*k;b.hipX-=lean*.24*k;b.hip+=(crouchDelta*10+drop)*k;b.sh+=(crouchDelta*13+drop*.84+breath)*k;b.head+=(crouchDelta*18+drop*.73+breath*.8)*k;
+ if(k<1)return b;
  b.idle=b.idle&&v.brake<.025&&v.land<=0&&Math.abs(crouchDelta)<.035&&v.turn<=0;b.loco={v,p,land,rise,fall,launch,turn,dash,move,crouchDelta};return b;
+}
+// B307 Parallax: the exact launch flash still ignores locomotion, but after it the landing,
+// brake and breath offsets return over the remaining basic attack instead of in one frame.
+function b307LocoReturn(a){
+ if(a.hero!==51||a.flash>0||a.castTime>0||a.reload>0||!(a.attack>0))return 0;
+ const q=clamp(1-a.attack/Math.max(.01,(a.attackDur||.17)-.075),0,1);return q*q*(3-2*q);
 }
 function legPose(a,b,offset){
  const out=legacyLegPose(a,b,offset);if(b.motionStep&&!reduceMotion){const face=a.face||1,w=b.motionStep*(1-b.stride*.8),spread=['rail','guard','drop'].includes(b.motionName)?13:10;out.x=lerp(out.x,face*(offset?-spread:spread+3),w);out.y=lerp(out.y,a.ground?-1:offset?-9:-4,w*.8);const dy=out.y-b.hip,cap=Math.sqrt(Math.max(0,26**2-dy**2));out.x=clamp(out.x,b.hipX-cap,b.hipX+cap);if(a.ground)out.y=Math.min(-1,out.y);}if(!b.loco)return out;
@@ -1484,6 +1491,22 @@ function b205VolleyField(f,enemy){
  if(f.finish)arcLine(0,0,r*.62,0,TAU,'#fff4b9',2.5);
  }finally{ctx.restore();}
 }
+// B307: a steep downward aim keeps its muzzle above the surface the actor will land on.
+// The grounded clearance already did this; applying the same rule by the actual floor gap
+// while airborne removes the muzzle-through-floor dip and the landing/takeoff gun snap.
+function b307FloorGap(a){
+ if(a.ground)return 0;if(!Number.isFinite(a.x)||!Number.isFinite(a.y))return Infinity;
+ let y=Infinity;
+ for(const p of [...platforms,...b66nPlatforms()])if(a.x>p.x-8&&a.x<p.x+p.w+8&&p.y>=a.y-.1&&(a.drop<=0||p.y===750))y=Math.min(y,p.y);
+ for(const w of walls)if(w.hp>0&&a.x+10>w.x&&a.x-10<w.x+w.w&&w.y>=a.y-.1)y=Math.min(y,w.y);
+ return y-a.y;
+}
+// Grounded: the exact existing cap. Airborne: the cap eases in a few pixels early, so the
+// approaching floor raises the barrel over several frames, never below the hard limit.
+function b307SoftCap(v,cap,gap){
+ const r=clamp(gap*.6,0,10);if(r<=.01)return Math.min(v,cap);
+ const x=(cap-v)/r;return x>30?v:cap-r*Math.log1p(Math.exp(x));
+}
 function weaponPose(a,visual=false){if(a.hero===39)return b289RiflePose(a,a.angle,!!visual);if(a.hero===15)return b205BowPose(a,bodyPose(a,visual===true));if(a.hero===17)return b212AuroraPose(a,bodyPose(a,visual===true));if(a.hero===19)return b215VectorPose(a,bodyPose(a,false));if(visual===true&&a.hero===22)return onyxArtPose(a);if(visual===true&&a.hero===16)return talonArtPose(a);if(visual===true&&a.hero===38){const p=heavyOverheadPose(a);if(p)return b437dPose(a,p);}if(visual&&[1,6,13,18].includes(a.hero))return bladePose(a,true);if(visual===true){if(a.flash>0&&a.hero!==15)return weaponPose(a,false);return basicBodyArt(a,castBodyArt(a,finishWeaponArt(a,weaponPose(a,'art'))));}if([1,6,13,18].includes(a.hero))return bladePose(a,false);const def=RIGS[a.hero],face=a.face||1,b=bodyPose(a,visual==='art'),st=STANCES[a.hero],carry=CARRY[a.hero],t=clamp(a.attack/(a.attackDur||.17),0,1),rp=reloadPose(a),load=rp.q;
  const melee=a.hero===1||a.hero===6,localAim=Math.atan2(Math.sin(a.angle),Math.cos(a.angle)*face),active=a.attack>0||a.flash>0,cast=a.castTime>0&&a.castKind>=0?(evolutionArt(a.hero,a.castKind,a.castVariant)?.slice(2)||CHOREO[a.hero][a.castKind]):null,q=cast?clamp(1-a.castTime/a.castDur,0,1):0,envelope=cast?Math.sin(Math.PI*q):0;
  const ready=active||cast||a.reload>0||a.guard>0||b165GunCycle(a)?1:clamp(Math.max(a.readyPose||0,(a.hero===2||a.hero===4)&&a.knock<=0&&a.ground&&Math.abs(a.vx)<18?1:0,a.hero===2&&a.knock<=0?1:0),0,1),castAmp=a.flash>0||a.reload>0?0:envelope,tilt=a.flash>0?0:rp.env*({pump:.20,core:-.35,pistol:-.62,bolt:.12,mag:-.42,tank:.28,clock:-.5}[rp.type]||0);
@@ -1496,13 +1519,13 @@ function weaponPose(a,visual=false){if(a.hero===39)return b289RiflePose(a,a.angl
  let shiftX=0,shiftY=0;if(down>0){const grips=[{p:raw(...def.rear),shoulder:1.5,reach:25}];if(def.front)grips.push({p:raw(def.front[0]-Math.sin(load*Math.PI)*6,def.front[1]+Math.sin(load*Math.PI)*5),shoulder:-1.5,reach:27});const tip=raw(def.tip),minX=Math.min(...grips.map(g=>(g.p.x-ex-b.lean)*face),(tip.x-ex-b.lean)*face);
  // Steep downward aim: keep the entire barrel outside the legs, not just the trigger hand.
  const target=down*(def.front?13:11),desiredX=Math.max(0,target-minX)+down*7,highTarget=lerp(b.hip+8,sh+15,down);
- let desiredY=Math.min(0,highTarget-Math.max(...grips.map(g=>g.p.y-ey)));if(a.ground)desiredY=Math.min(desiredY,-5-(tip.y-ey));
+ let desiredY=Math.min(0,highTarget-Math.max(...grips.map(g=>g.p.y-ey)));const floorGap=b307FloorGap(a);if(floorGap<Infinity)desiredY=b307SoftCap(desiredY,floorGap-5-(tip.y-ey),floorGap);
  // Find a reachable vertical interval for both grip points with the same rigid transform.
  let best=null;for(let n=0;n<=8;n++){const sx=desiredX-n*1.5*down;let low=-Infinity,high=Infinity;for(const g of grips){const dx=(g.p.x-ex-b.lean)*face+sx-g.shoulder,dy=g.p.y-ey-sh;if(Math.abs(dx)>g.reach){low=1;high=0;break;}const ry=Math.sqrt(g.reach*g.reach-dx*dx);low=Math.max(low,-ry-dy);high=Math.min(high,ry-dy);}if(low>high)continue;const sy=clamp(desiredY,low,high),cost=Math.abs(sx-desiredX)*2+Math.abs(sy-desiredY)*3;if(!best||cost<best.cost)best={sx,sy,cost};}
  shiftX=face*(best?best.sx:desiredX);shiftY=best?best.sy:desiredY;}
  // A hanging arm is the default for near-vertical shooting, rather than a forward thrust.
  const hang=(!melee&&a.reload<=0)?clamp((uy-.70)/.28,0,1)*ready:0;
- if(hang>0){const rearRaw=raw(...def.rear),frontRaw=def.front?raw(...def.front):rearRaw,tipRaw=raw(def.tip),anchor=def.front?frontRaw:rearRaw;const gx=def.front?12:10.5,gy=sh+(def.front?22:24);let sx=face*gx+b.lean-(anchor.x-ex),sy=gy-(anchor.y-ey);const points=[{p:rearRaw,shoulder:1.5,reach:25}];if(def.front)points.push({p:frontRaw,shoulder:-1.5,reach:27});let lo=-Infinity,hi=Infinity;for(const g of points){const dx=(g.p.x-ex+sx-b.lean)*face-g.shoulder,dy=g.p.y-ey-sh,limit=Math.sqrt(Math.max(0,g.reach*g.reach-dx*dx));lo=Math.max(lo,-limit-dy);hi=Math.min(hi,limit-dy);}if(a.ground)hi=Math.min(hi,-5-(tipRaw.y-ey));if(lo<=hi){sy=clamp(sy,lo,hi);shiftX=lerp(shiftX,sx,hang);shiftY=lerp(shiftY,sy,hang);}}
+ if(hang>0){const rearRaw=raw(...def.rear),frontRaw=def.front?raw(...def.front):rearRaw,tipRaw=raw(def.tip),anchor=def.front?frontRaw:rearRaw;const gx=def.front?12:10.5,gy=sh+(def.front?22:24);let sx=face*gx+b.lean-(anchor.x-ex),sy=gy-(anchor.y-ey);const points=[{p:rearRaw,shoulder:1.5,reach:25}];if(def.front)points.push({p:frontRaw,shoulder:-1.5,reach:27});let lo=-Infinity,hi=Infinity;for(const g of points){const dx=(g.p.x-ex+sx-b.lean)*face-g.shoulder,dy=g.p.y-ey-sh,limit=Math.sqrt(Math.max(0,g.reach*g.reach-dx*dx));lo=Math.max(lo,-limit-dy);hi=Math.min(hi,limit-dy);}const hangFloor=b307FloorGap(a);if(hangFloor<Infinity)hi=b307SoftCap(hi,hangFloor-5-(tipRaw.y-ey),hangFloor);if(lo<=hi){sy=clamp(sy,lo,hi);shiftX=lerp(shiftX,sx,hang);shiftY=lerp(shiftY,sy,hang);}}
 
 
  const high=highGuard(a,b,def,raw,ex,ey,ux,uy,face,load,ready);shiftX+=high.x;shiftY+=high.y;
@@ -4664,9 +4687,11 @@ const CLOTH_STYLE=[
  [17,.32,.32,.60],[18,.22,.26,.48],[16,.30,.40,.62],[9,.75,1.12,1.04],
  [13,.45,.53,1.18],[13,.48,.88,.86],[11,.54,.99,.96]
 ];
-function resetCloth(a){clothMotion.delete(a);B435_HITS.delete(a);B437_X.delete(a);B437B_X.delete(a);B437C_SHOTS.delete(a);B437C_X.delete(a);B437D_X.delete(a);B437R_TURNS.delete(a);B437R2_HISTORY.delete(a);B437QA_FLASH.delete(a);}
+// B307: reduced motion disables cloth and pose smoothing every tick, but must keep the
+// actual launch record; otherwise the true-muzzle flash never draws in low quality.
+function resetCloth(a,keepLaunch=false){clothMotion.delete(a);B435_HITS.delete(a);B437_X.delete(a);B437B_X.delete(a);B437C_SHOTS.delete(a);B437C_X.delete(a);B437D_X.delete(a);B437R_TURNS.delete(a);B437R2_HISTORY.delete(a);if(!keepLaunch)B437QA_FLASH.delete(a);}
 function updateCloth(a,dt){
- if(reduceMotion||a.hp<=0||a.dead>0){resetCloth(a);return;}
+ if(reduceMotion||a.hp<=0||a.dead>0){resetCloth(a,reduceMotion&&a.hp>0&&!(a.dead>0));return;}
  const p=CLOTH_STYLE[a.hero],v=clothMotion.get(a)||{x:0,y:0,tx:0,ty:0,hx:0,hy:0,lastVX:a.vx||0,lastVY:a.vy||0,px:a.x,py:a.y};
  if(Math.hypot(a.x-v.px,a.y-v.py)>130){resetCloth(a);return;}
  dt=clamp(dt,0,.05);if(dt<=0)return;
@@ -7039,8 +7064,15 @@ function b162CommonRig(a,p){
  if(Math.hypot(v.x,v.y)>1e-7){
   if(firing){
    // Preserve the actual launch frame; move shoulder/head presentation rather than the muzzle.
-   const dx=-v.x,dy=-v.y,body={...b,lean:b.lean+dx,sh:b.sh+dy,headX:b.headX+dx,head:b.head+dy,hipX:b.hipX+dx*.38,hip:b.hip+dy*.32};
+   // B307 Parallax: after the firing tick the settling lens rifle hands the reach correction
+   // from the torso back to the weapon, matching the post-flash rig without a one-frame jump.
+   const settle=p.b307LensSettle>0&&!p.b75e&&!p.b437r?clamp(p.b307LensSettle,0,1):0,k=1-settle;
+   const dx=-v.x*k,dy=-v.y*k,body={...b,lean:b.lean+dx,sh:b.sh+dy,headX:b.headX+dx,head:b.head+dy,hipX:b.hipX+dx*.38,hip:b.hip+dy*.32};
    q={...p,body,sh:body.sh,b162BodyShift:{x:dx,y:dy}};sh1=move(primary,dx,dy);sh2=move(secondary,dx,dy);
+   if(settle>0){
+    const wx=v.x*settle,wy=v.y*settle;rear=move(rear,wx,wy);if(shared)front=move(front,wx,wy);
+    q={...q,ox:p.ox+wx,oy:p.oy+wy,point:(x,y=0)=>move(p.point(x,y),wx,wy),rear,front,b162WeaponShift:{x:wx,y:wy}};
+   }
   }else{
    const frame=p.b437r,bridge=frame?.ribbonMap,g=p.b75e;
    rear=move(rear);if(shared)front=move(front);
@@ -13285,12 +13317,36 @@ for(const d of MODULES)if(d.proc?.action==='ward'||['supportWard','criticalWard'
  }
  function b122cWithAim(a,angle,fn,poseFace=null){const old=a.angle,face=a.face,flash=a.flash;try{a.angle=angle;syncFacing(a);if(poseFace===1||poseFace===-1){a.angle=angle;a.face=poseFace;}a.flash=.075;return fn();}finally{a.angle=old;a.face=face;a.flash=flash;}}
  function b122cMonolithPreview(a,z){return b122cWithAim(a,z.angle,()=>projectileStart(a,z.angle,false));}
+ // B307 Parallax: the lens rifle keeps the exact launch pose on the firing tick only.
+ // Through the rest of the 75 ms flash it settles into the real shot recovery, instead of
+ // holding a forward-reached launch pose and snapping 8 px back when the flash expires.
+ // Simulation, projectile origin and the world-space launch art are unchanged.
+ function b307LensSettle(a){
+  const shot=a.b122cVisualShot,age=shot?elapsed-shot.at:Infinity;
+  if(a.hero!==51||reduceMotion||a.knock>0||a.reload>0||!(age>0&&age<=.075))return 0;
+  const q=clamp(age/.075,0,1);return q*q*(3-2*q);
+ }
+ function b307LensMix(a,from,to,w){
+  if(!from?.point||!to?.point||from.def!==to.def||(from.flip||1)!==(to.flip||1)||from.b437r||to.b437r)return null;
+  const mix=(x,y)=>x+(y-x)*w,def=to.def,side=to.flip||1,body={...to.body},out={...to};
+  for(const k in to.body)if(typeof to.body[k]==='number'&&Number.isFinite(from.body[k]))body[k]=mix(from.body[k],to.body[k]);
+  for(const k of ['load','ready','hang','high'])if(Number.isFinite(from[k])&&Number.isFinite(to[k]))out[k]=mix(from[k],to[k]);
+  const angle=from.angle+b437rDelta(from.angle,to.angle)*w,ux=Math.cos(angle),uy=Math.sin(angle),r=def.rear;
+  const rear={x:mix(from.rear.x,to.rear.x),y:mix(from.rear.y,to.rear.y)};
+  const ox=rear.x-ux*r[0]+uy*side*r[1],oy=rear.y-uy*r[0]-ux*side*r[1];
+  const point=(x,y=0)=>({x:ox+ux*x-uy*y*side,y:oy+uy*x+ux*y*side});
+  const front=def.front?point(...def.front):{x:mix(from.front.x,to.front.x),y:mix(from.front.y,to.front.y)};
+  return {...out,body,sh:body.sh,angle,ux,uy,ox,oy,point,rear,front,recoil:0,b307LensSettle:w};
+ }
  function combatArtPose(a){
   if(a.hero===59&&a.mlShot)return b122cWithAim(a,a.mlShot.angle,()=>weaponPose(a,false));
   const shot=a.b122cVisualShot,age=shot?elapsed-shot.at:Infinity;
   if(a.hero===61&&a.b76aRelease&&elapsed-a.b76aRelease.at>=0&&elapsed-a.b76aRelease.at<.20&&!(shot&&age>=0&&age<=.075))return b122cWithAim(a,a.b76aRelease.angle,()=>weaponPose(a,false),a.b76aRelease.face);
   if(!shot||age<0||age>.075||B437QA_MELEE.has(a.hero))return b122cArtCore(a);
-  return b122cWithAim(a,shot.poseAngle??shot.angle,()=>weaponPose(a,false),shot.poseFace);
+  const launch=b122cWithAim(a,shot.poseAngle??shot.angle,()=>weaponPose(a,false),shot.poseFace),w=b307LensSettle(a);
+  if(w<=0)return launch;
+  const flash=a.flash;let art;try{a.flash=0;art=b122cArtCore(a);}finally{a.flash=flash;}
+  return b307LensMix(a,launch,art,w)||launch;
  }
  function b124xBasicReach(a,s){if(a.hero===64&&b133Beast(a))return 115;if(a.hero===66)return [112,156,95][b132State(a).form];if(a.hero===63){const open=b75bState(a).open;return mode==='survival'?(open?155:115):(open?125:92);}if(a.hero===1&&b67hSword(a)>0)return 145;if(a.hero===33&&rampartShield(a)>=24&&a.hp/maxHP(a)>=.35)return 128;if(a.hero===46)return B55_PUNCH[elapsed<=(a.b55ChainUntil||0)?(a.b55Next||0):0]?.r??s.fire;if(a.hero===22)return a.onyxRipUntil>elapsed?115:100;return s.fire;}
  function b122cCanEngage(a,b,s){return (BOT_MELEE.includes(a.hero)||b133Beast(a))?bodyContact(a.x,a.y-28,b,b124xBasicReach(a,s)):Math.hypot(b.x-a.x,b.y-a.y)<=s.fire&&clearLine(a.x,a.y-28,b.x,b.y-29);}
