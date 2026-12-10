@@ -6435,6 +6435,12 @@ function b124bUpper(a,p){if(a.hero===14||a.hero===15)return p;
 }
 // B124o: draw the whole idle head last, rather than approximating its hair/helmet outline with a mask.
 function b124oHeadLast(a){return a.flash<=0&&a.attack<=0&&a.castTime<=0&&a.reload<=0&&a.dash<=0&&a.guard<=0&&!(a.basicArt&&a.basicArtT>0)&&!b61Active(a);}
+// B308 Parallax: below-horizontal basic fire keeps the head over the lens rifle, as the steady
+// hold already does. Steep down the rifle body sits at head height, so drawing it over the head
+// covered the face for each shot and recoil (~0.35 s) and uncovered it between shots. Below
+// uy .35 the rifle clears the head by >16 px, so the order change there is not visible. Casts,
+// reload, dash, knock and upward fire keep the shared order. Pose and launch are unchanged.
+function b308ParallaxHeadLast(a,rig){return a?.hero===51&&!!rig&&(rig.uy??0)>.35&&a.castTime<=0&&a.reload<=0&&a.dash<=0&&a.knock<=0&&a.guard<=0&&!b61Active(a)&&!rig.blade&&!rig.gauntlet&&!rig.b473Reload;}
 function b126dRearGunHand(a,rig,arms){return !!(HERO[a.hero]?.ammo>0&&!b75aMagic(a.hero)&&![3,19].includes(a.hero)&&!rig.blade&&!rig.gauntlet&&!rig.def.front&&!rig.b473Reload&&a.reload<=0&&arms.free&&arms.assist<.2&&(b165GunCycle(a)||a.castTime<=0&&a.knock<=0&&a.dash<=0&&a.guard<=0&&b177GunHold(a)>.001||a.flash>0||a.attack>0&&a.castTime<=0));}
 function b91RearFree(a,rig,arms,paired,linked){return !paired&&!linked&&!arms.b66Brace&&!rig.b473Reload&&a.reload<=0&&arms.free&&arms.assist<.2&&!rig.gauntlet&&b474FreeDepth(a,rig,arms)>=.999;}
 // B140: separate limb/held-object order from actor depth mask. No pose or launch coordinates changed.
@@ -7214,7 +7220,7 @@ function drawActor(a,alpha,presentation=null,previewRig=null){
  if(forge)stickStroke(lean,sh,headX,head+6.5,ink,4.1);else b124sNeck(a,rig,ink);drawWardrobeTorso(a,rig);if(a.hero>=64)b134Costume(a,rig,false);else b66dTorso(a,rig);if(forge)b651DrawFrame(a,rig);
  // Off-hand grips the fore-end; trigger hand remains on the grip.
  b66FxScope(1.25,()=>{if(rig.blade&&!rig.b61Turn)drawBladeRibbon(a,rig);if(rig.b61Turn)b61Edge(a,rig);if(a.hero===13)drawHammerContact(a,rig);if(a.hero===45)b484Contact(a,rig);});
- const headLast=a.hero===59||a.hero===68||a.hero===2||a.hero===3||a.hero===4||a.hero===5||a.hero===10||b197MirageQuiet(a)||b217SingleGun(a,rig)&&a.castTime<=0&&a.knock<=0&&a.dash<=0||b124oHeadLast(a)||(!forge&&a.reload>0&&HERO[a.hero].ammo>0&&!rig.blade&&!rig.gauntlet&&!b75aMagic(a.hero)),headUnit=()=>{if(forge)b653Helmet(a,rig);else {drawWardrobeHead(a,headX,head,rig.flip,ink,rig.b437r?.side??rig.flip,b437r3Depth(rig),rig.b437r?.yaw??rig.flip);if(a.hero>=64)b134Head(a,rig);}};
+ const headLast=a.hero===59||a.hero===68||a.hero===2||a.hero===3||a.hero===4||a.hero===5||a.hero===10||b197MirageQuiet(a)||b217SingleGun(a,rig)&&a.castTime<=0&&a.knock<=0&&a.dash<=0||b124oHeadLast(a)||b308ParallaxHeadLast(a,rig)||(!forge&&a.reload>0&&HERO[a.hero].ammo>0&&!rig.blade&&!rig.gauntlet&&!b75aMagic(a.hero)),headUnit=()=>{if(forge)b653Helmet(a,rig);else {drawWardrobeHead(a,headX,head,rig.flip,ink,rig.b437r?.side??rig.flip,b437r3Depth(rig),rig.b437r?.yaw??rig.flip);if(a.hero>=64)b134Head(a,rig);}};
  // The main arm, held weapon and attached fingers are one depth unit. Active strikes can cross the head; idle equipment cannot.
  if(!headLast)headUnit();
  if(!farMain)b437r4Behind(a,rig,'main',mainUnit);
