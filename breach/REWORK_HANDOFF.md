@@ -14,6 +14,14 @@
 - **회귀(로컬, 이 브랜치):** syntax, last12 팔 검수(+시구레 연쇄), compare self-test, transitions, finish, b307 전투, combat followup 6조합(PARALLAX_TRACK 발사 2·누락 0·1280 착지 팔꿈치 0.65px로 B307 기록과 동일), rivet, check_hero_standard 통과. 전체 게이트 결과는 AI_RESUME 참조. 원격 CI·소유자 육안·실기기 미확인.
 - 재현: `python breach/tests/browser_b308_steep_down.py --out <경로>` (기준선은 `--root <fc10815 체크아웃>`). `--patch`는 페이지 내 임시 시험용이며 런타임 변경이 아니다.
 
+### B308 P2 공용 돌진 접촉 경계
+
+- 원인: `area()`가 시전 중 호출마다 `b88ContactCue`를 남긴다. `startDashStrike`→`dashStrikeTick`은 돌진 동안 tick마다 `area()`를 불러 팀색 초승달 25–48개가 경로를 따라 관처럼 쌓였다(70명 조사에서 9명 10시전, 나머지 다단 타격은 12 tick 이상 간격이라 정상).
+- 수정: `area()` `cue` 선택지(기본 참, `dashStrikeTick`만 거짓) + `b308DashCue(a,d,before)` — 같은 게이트(`n>0`·시전 중)·반경·각도·호로 경계 1개를 만들어 `d.cue`에 두고 매 tick 시전자 위치·각도로 옮긴다. 새 접촉(`d.seen` 증가) 때 수명을 다시 채우고, 사라진 뒤에는 새 접촉 때만 새로 만든다. 공용 그리기(`b88Boundary`·`contactCueArt`)와 팀 색·점선은 그대로.
+- 검증: `browser_b308_dash_contact.py --survey --reference d7739fc`(280시전 적 피해·시전 결과 동일, 동시 4개 이상 0), 1280·360·656 × 좌우 × 아군/적 시점 전후 시트. 상세 [B308_LATE20_AUDIT](./B308_LATE20_AUDIT.md#p2-공용-돌진-접촉-경계-수정).
+
+- **검증(로컬 Chromium):** syntax·full 프로필 통과, 대상 회귀 11종(followup 6조합, last12+시구레, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛, b306 followup `--reference d7739fc`)·`browser_contact_cues.py --reference d7739fc`(경계 그리기 90표본·전투 12타임라인 동일) exit 0. 원격 CI는 아래 기록 전까지 미실행.
+
 ### B308 후반 20인 12개 기준 감사·케른/배너렛 해머 팔꿈치
 
 - 소유자 육안(2026-12-10): 손 경로 1 승인, 모로우 R1 승인. 이후 B308 마지막 단계로 51–70 12개 기준 감사를 했다. 전체 등급·결함·우선순위·증거는 [B308_LATE20_AUDIT](./B308_LATE20_AUDIT.md)에 있다. 승인 수 변화 없음.

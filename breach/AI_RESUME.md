@@ -1,5 +1,12 @@
 # BREACH AI 재개 카드 · B308 진행 중 (공개본 B307)
 
+## B308 P2 공용 돌진 접촉 경계 · 2026-12-10
+- **기준:** `d7739fc`(CI 48622807264·48622810810 `4cfbc02` 성공, 소유자 확인). 케른 육안은 별도 진행 중(미확인).
+- **조사:** 신규 `tests/browser_b308_dash_contact.py --survey` — 70명 기본·S/E/Q 280시전. 돌진 타격(`dashStrikeTick`이 tick마다 `area()`)만 경계가 25–48개 쌓였다: 템페스트 E, 이지스 S, 탈론 S·Q, 오닉스 S, 램파트 S, 이너시아 S, 리벳 S, 배너렛 E, 녹스 S.
+- **수정:** `area(…,{cue})` 선택지 + `b308DashCue` — 돌진 타격당 경계 1개가 시전자와 함께 이동, 새 접촉 때 다시 밝아짐. 판정·피해·넉백 불변(280시전 적 피해·시전 결과 기준선과 동일). 상세 [B308_LATE20_AUDIT P2](./B308_LATE20_AUDIT.md#p2-공용-돌진-접촉-경계-수정), 증거 [evidence/b308/dash-contact](./evidence/b308/README.md#p2-공용-돌진-접촉-경계-b308).
+- **검증(로컬 Chromium):** syntax·full 프로필 통과, 대상 회귀 11종(followup 6조합, last12+시구레, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛, b306 followup `--reference d7739fc`)·`browser_contact_cues.py --reference d7739fc`(경계 그리기 90표본·전투 12타임라인 동일) exit 0. 원격 CI는 아래 기록 전까지 미실행.
+- **승인 수 변화 없음**(후반 종합 0/20, 상체 3/12, 정규 2차 42/70). 소유자 육안·실기기 미확인.
+
 ## B308 후반 20인 12개 기준 감사 · 2026-12-10
 - **소유자 육안(이 단계 전):** 손 경로 후보 1 승인(공중 총 높이 유지), 모로우 R1 승인(엄폐 X·피격 깨진 등불 360 판독). CI 48614031693·48614037181(`ae3a62f`) 성공.
 - **감사:** [B308_LATE20_AUDIT](./B308_LATE20_AUDIT.md) — 51–70 영웅별 12개 기준 잠정 등급(S/A/B/C/D/?)·결함·우선순위. 신규 도구 `tests/browser_b308_late20_audit.py`(20명 × 1280/360/656 × 좌우, 이동·점프·기본·S/E/Q, 실제 `drawActor` 관절 기록, pop/flip/분절/총구 원점/시전 결과). 증거 [evidence/b308/late20](./evidence/b308/README.md#후반-20인-12개-기준-감사-b308-마지막-단계).
