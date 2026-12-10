@@ -93,6 +93,37 @@ for(const team of [0,1])for(const face of [-1,1])for(const v of [0,1]){
  for(const f of fx.filter(f=>f.kind==='followArt'&&f.style?.startsWith('b307Morrow')))for(const life of [f.max,f.max*.5,.01]){f.life=life;ok(b307MorrowArt(f),'art '+f.style);}
  report.rescue.push(row);
 }
+// Stage 4: E guide light. Directional speed toward home, immediate heal, arrival payoff; knockback cuts it.
+report.guide=[];
+for(const team of [0,1])for(const face of [-1,1]){
+ const mk=(v=0)=>{const a=setup(face);a.team=team;a.mutations[1]=v;return a;},row={team,face};
+ // S1 tag -> E: patient gets speed only when moving toward Morrow.
+ let a=mk(),u=unit(a,face*200,team,.3),w=unit(a,face*60,team,.5);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.3);
+ ok(b307MorrowTagged(a)?.target===w,'nearest injured on line is tagged');
+ a=mk();u=unit(a,face*200,team,.3);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.3);a.tenthCharge=2;a.tenthUntil=elapsed+7;
+ let h0=u.hp;ok(cast(a,1,{x:u.x,y:u.y-28}),'E cast');let t=b307MorrowTagged(a);ok(t?.guide&&!t.fromE&&u.hp>h0,'guide on rescue tag');row.eImmediate=+(u.hp-h0).toFixed(2);
+ u.auxSpeedT=0;u.vx=-face*200;run(1/120);ok(u.auxSpeedT>0&&u.auxSpeedValue>=.29,'speed toward Morrow');
+ u.auxSpeedT=0;u.vx=face*200;run(1/120);ok(u.auxSpeedT<=0,'no speed away from Morrow');
+ a.auxSpeedT=0;a.vx=face*200;run(1/120);ok(a.auxSpeedT>0,'Morrow speed toward patient');
+ // Guided arrival pays the E heal and splash to an ally beside the patient.
+ const side=unit(a,face*215,team,.5),s0=side.hp;h0=u.hp;u.vx=0;a.vx=0;
+ const walk=(b,toX,t)=>{for(let j=0;j<Math.round(t*120);j++){const d=toX-b.x;if(Math.abs(d)>1)b.x=b.px=b.x+Math.sign(d)*Math.min(Math.abs(d),3);tick(1/120);}};
+ const hu=u.hp;walk(a,u.x-face*40,.7);ok(a.b307Morrow.last?.result==='save'&&a.b307Morrow.last.guided,'guided save');row.guidedSave=+(u.hp-hu).toFixed(2);ok(side.hp>s0,'arrival splash');row.splash=+(side.hp-s0).toFixed(2);
+ // Knockback cuts the guide: arrival still rescues but without the E payoff.
+ a=mk();u=unit(a,face*200,team,.3);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.3);cast(a,1,{x:u.x,y:u.y-28});a.knock=.3;run(1/120);
+ ok(b307MorrowTagged(a).guide.cut&&fx.some(f=>f.style==='b307MorrowGuideCut'),'knockback cuts guide');a.knock=0;
+ const hc=u.hp;u.x=u.px=a.x+face*40;run(.3);ok(a.b307Morrow.last?.result==='save'&&!a.b307Morrow.last.guided,'cut guide save without E payoff');row.cutSave=+(u.hp-hc).toFixed(2);
+ // E without a flare tag guides the injured ally nearest the aim point; success pays only the E part.
+ a=mk(1);u=unit(a,face*180,team,.6);w=unit(a,face*-160,team,.2);h0=u.hp;cast(a,1,{x:u.x,y:u.y-28});t=b307MorrowTagged(a);ok(t?.target===u&&t.fromE&&t.guide,'E picks aimed ally');
+ const he=u.hp;u.x=u.px=a.x+face*40;run(.4);ok(a.b307Morrow.last?.result==='save'&&a.b307Morrow.last.guided&&u.wardT>=1.5,'E-only rescue with extended ward');row.eOnlySave=+(u.hp-he).toFixed(2);
+ // Nobody injured: Morrow lights his own way.
+ a=mk();a.hp=maxHP(a)*.6;h0=a.hp;cast(a,1,{x:a.x+face*100,y:a.y-28});ok(a.hp>h0&&a.auxSpeedT>0&&!b307MorrowTagged(a),'self guide');
+ // Alternate E and survival mode keep the previous behaviour.
+ a=mk(2);const foe=unit(a,face*120,1-team,1);h0=foe.hp;cast(a,1,{x:foe.x,y:foe.y-28});ok(foe.hp<h0&&!b307MorrowTagged(a),'alt E damage unchanged');
+ for(const f of fx.filter(f=>f.kind==='followArt'&&f.style?.startsWith('b307Morrow')))for(const life of [f.max,f.max*.5,.01]){f.life=life;ok(b307MorrowArt(f),'art '+f.style);}
+ report.guide.push(row);
+}
+{const old=mode;mode='survival';const a=setup(1),foe=unit(a,120,1,1),h0=foe.hp;a.tenthCharge=1;a.tenthUntil=elapsed+7;cast(a,1,{x:foe.x,y:foe.y-28});ok(foe.hp<h0&&!a.b307Morrow?.tag,'survival E unchanged');mode=old;}
 return {checks,report};`;
 const r=runEngine(mock,body);
 console.log(JSON.stringify(r,null,1));

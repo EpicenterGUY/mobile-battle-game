@@ -109,6 +109,43 @@ def pc(page, url, out):
         page.evaluate("paused=false")
         ready(page)
     print("PC keyboard: Morrow walks in for rescue success; expiry failure both directions", flush=True)
+    for side, label in ((1, "right"), (-1, "left")):
+        # S1 tag -> E guide (real key) -> Morrow walks in: guided rescue.
+        scene(page, side, 210)
+        page.evaluate("me.tenthCharge=2;me.tenthUntil=elapsed+7")
+        aim(page, side, 210)
+        page.keyboard.press("ShiftLeft")
+        page.wait_for_function("!!b307MorrowTagged(me)")
+        ready(page)
+        page.keyboard.press("KeyE")
+        page.wait_for_function("!!b307MorrowTagged(me)?.guide")
+        freeze(page)
+        step(page, .12)
+        shot(page, out, f"pc-{label}-guide")
+        shot(page, out, f"pc-{label}-guide-low", low=True)
+        page.evaluate("paused=false")
+        key = "KeyD" if side == 1 else "KeyA"
+        page.keyboard.down(key)
+        page.wait_for_function("me.b307Morrow?.last?.result==='save'", timeout=4000)
+        page.keyboard.up(key)
+        assert page.evaluate("me.b307Morrow.last.guided")
+        ready(page)
+        # Knockback fixture on Morrow cuts the guide.
+        scene(page, side, 210)
+        aim(page, side, 210)
+        page.keyboard.press("ShiftLeft")
+        page.wait_for_function("!!b307MorrowTagged(me)")
+        ready(page)
+        page.keyboard.press("KeyE")
+        page.wait_for_function("!!b307MorrowTagged(me)?.guide")
+        freeze(page)
+        page.evaluate("me.knock=.25")
+        step(page, .1)
+        assert page.evaluate("b307MorrowTagged(me).guide.cut")
+        shot(page, out, f"pc-{label}-guide-cut")
+        page.evaluate("me.knock=0;paused=false")
+        ready(page)
+    print("PC keyboard: E guide, guided rescue walk-in and knockback cut both directions", flush=True)
 
 
 def fold(browser, url, out):
