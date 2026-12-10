@@ -1605,7 +1605,7 @@ function b437qaLabKind(a,p,m){
 }
 function fire(a,angle,n,speed,life,color,explosive=false,extra={}){b437cShot(a,extra);syncFacing(a);if(a.flash<=0)a.flashHands=0;a.flashHands=(a.flashHands||0)|(extra.offhand?2:1);a.flash=.075;if(b75aMagic(a.hero)&&a.hero!==41)b76aRelease(a,angle);const ballistic=a.hero===21&&extra.barrageRange?{speed,g:extra.b218Heavy?190:180}:null,launch=projectileStart(a,angle,extra.offhand,ballistic),m=launch.m;angle=launch.angle;shots.push({a,b126Life:a.lifeStart,x:m.x,y:m.y,px:m.x,py:m.y,launchX:m.x,launchY:m.y,b123aPoseAngle:launch.poseAngle,b125cPoseFace:launch.poseFace,b123aBlocked:launch.blocked,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,b243Gravity:ballistic?.g||0,n,life,color,explosive,...extra,b94Ult:a.hero===30?b94ActiveUlt:null,b58Token:a.b58Capture||null,evolution:a.visualCast,b88Basic:!!a.basicArt&&a.castTime<=0,b187VoltStamp:a.hero===4&&a.basicArt&&a.castTime<=0&&voltCells(a)===2?a.voltUntil:null,seen:new Set()});b437qaRemember(a,shots.at(-1),extra.offhand);
  if(extra.mlRound&&!launch.blocked)b73Cue(a,'b293SiegeMuzzle',m.x,m.y,extra.rail?104:extra.b293Siege?70:42,angle,.24,{ult:extra.rail,planted:extra.b293Siege});
- if(a.hero===51&&!launch.blocked){if(extra.b307ParallaxE)b73Cue(a,'b307ParallaxELaunch',m.x,m.y,extra.b307ParallaxE==='heavy'?42:34,angle,.26,{variant:extra.b307ParallaxE});else b73Cue(a,'b291LensLaunch',m.x,m.y,extra.b66h2Rail?49:extra.b66h1Range?34:24,angle,extra.b66h2Rail?.26:.19,{range:!!extra.b66h1Range,ult:!!extra.b66h2Rail});}
+ if(a.hero===51&&!launch.blocked){if(extra.b307ParallaxE)b73Cue(a,'b307ParallaxELaunch',m.x,m.y,extra.b307ParallaxE==='heavy'?42:34,angle,.26,{variant:extra.b307ParallaxE});else if(!extra.b73Rail)b73Cue(a,'b291LensLaunch',m.x,m.y,extra.b66h2Rail?49:extra.b66h1Range?34:24,angle,extra.b66h2Rail?.26:.19,{range:!!extra.b66h1Range,ult:!!extra.b66h2Rail});}
  if(!launch.blocked&&extra.b289Center){
   const burst=extra.b289Round==='burst';
   b73Cue(a,burst?'b289BurstShot':'b289PrecisionShot',m.x,m.y,burst?27:42,a.angle,.17);
@@ -7707,7 +7707,12 @@ function b307CombatArt(f){
  try{
   ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.globalAlpha*=Math.sqrt(1-q);
   if(f.style==='b307ParallaxCross'){
-   const z=r*(.72+.28*q);for(const d of [-1,1]){line(-z*.75,d*z*.55,-z*.18,d*z*.18,dark,7);line(-z*.75,d*z*.55,-z*.18,d*z*.18,team,3);line(-z*.18,d*z*.18,z*.55,-d*z*.40,light,2.6);}poly([[0,-7],[7,0],[0,7],[-7,0]],dark,light,2);if(!low)arcLine(0,0,z*.88,-.9,.9,team,2);
+   // Actual observation bearing (dashed) and current shot axis (solid).
+   const z=r*(.72+.28*q),turn=f.art?.signedTurn??0,ux=Math.cos(turn),uy=-Math.sin(turn);
+   for(const [lo,hi] of [[.96,.75],[.67,.46],[.38,.17]]){line(-z*lo*ux,-z*lo*uy,-z*hi*ux,-z*hi*uy,dark,5);line(-z*lo*ux,-z*lo*uy,-z*hi*ux,-z*hi*uy,team,2.5);}
+   line(-z*.94,0,z*.62,0,dark,6);line(-z*.94,0,z*.62,0,light,2.8);
+   const h=7+q*3;poly([[0,-h],[h,0],[0,h],[-h,0]],dark,team,2.5);line(-3,0,3,0,light,2);
+   if(!low&&Math.abs(turn)>.12)arcLine(0,0,z*.72,Math.min(Math.PI,Math.PI-turn),Math.max(Math.PI,Math.PI-turn),team,1.6);
   }else if(f.style==='b307ParallaxELaunch'||f.style==='b307ParallaxEHit'){
    const heavy=f.art?.variant==='heavy',stride=f.art?.variant==='stride',impact=f.style==='b307ParallaxEHit',z=r*(impact?.55+.45*q:1-.25*q);
    for(const d of [-1,1]){
@@ -10371,9 +10376,9 @@ function b307ParallaxBot(a,b,d,recover,w){
 function b307ParallaxContact(s,target){
  const a=s.a,p=s.b307Parallax;
  if(!p||s.b307ParallaxSpent||s.reflected||s.b123aBlocked||a.hero!==51||!b47Live(a)||target.b71Neutral||p.target!==target||p.life!==target.lifeStart)return false;
- const angle=Math.atan2(s.vy,s.vx),turn=Math.abs(Math.atan2(Math.sin(angle-p.angle),Math.cos(angle-p.angle)));
+ const angle=Math.atan2(s.vy,s.vx),signedTurn=Math.atan2(Math.sin(angle-p.angle),Math.cos(angle-p.angle)),turn=Math.abs(signedTurn);
  if(!b307ParallaxAngle(p,s.launchX,s.launchY,angle))return false;
- s.b307ParallaxSpent=true;tenthGain(a);b73Cue(a,'b307ParallaxCross',s.x,s.y,42,angle,.42,{delta:turn});return true;
+ s.b307ParallaxSpent=true;tenthGain(a);b73Cue(a,'b307ParallaxCross',s.x,s.y,42,angle,.42,{delta:turn,signedTurn});return true;
 }
 function b66h2RailBonus(s,target){return s.b66h2Rail&&s.b305RailHit&&!target.b71Neutral?18:0;}
 function b66h2RailContact(s,target,damaged){
