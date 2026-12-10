@@ -79,6 +79,34 @@ PROBE = """({prepare,side,low,current})=>{
    out[scenario]={selected:expected===near?'near':'next',damage:[near,next,far,ally,ally2].map(b=>2000-b.hp),
     chain:chain.target,lock:{x:lock.x,y:lock.y},image:cv.toDataURL().split(',')[1]};
   }
+  // Once the active attachment is lost it must never jump or relatch.
+  if(current)for(const scenario of ['range','cover','life']){
+   elapsed=39;clearInput();setup({id:'rivet',side,dist:100,charge:2});
+   platforms=[{x:0,y:750,w:W}];walls=[];
+   const [a,b]=actors;
+   const place=dx=>Object.assign(b,{x:a.x+side*dx,px:a.x+side*dx,y:750,py:750,
+      ground:true,crouch:false,vx:0,vy:0,knock:0,protect:0,dummy:true,hp:2000});
+   place(100);a.level=10;a.angle=side===1?0:Math.PI;aim={x:side,y:0};syncFacing(a);
+   ok(skill(a,1),'release fixture E');
+   const z=B643W_CHAIN.get(a);
+   ok(z?.hooked?.actor===b,'initial attachment');
+   for(let i=0;i<7;i++)tick(STEP);
+   place(120);tick(STEP);
+   const last={...z.target};
+   ok(z.hooked?.actor===b&&Math.hypot(last.x-b.x,last.y-(b.y-(b.crouch?20:28)))<1e-6,'tracks moved target on simulation step');
+   if(scenario==='range')place(350);
+   else if(scenario==='cover')walls=[{id:13003,x:a.x+side*60-3,y:700,w:6,h:50,hp:1000,max:1000}];
+   else b.lifeStart+=1;
+   tick(STEP);
+   ok(z.releaseAt!=null&&!z.hooked&&!z.contact,'one-way release '+scenario);
+   ok(z.target.x===last.x&&z.target.y===last.y,'release keeps last valid endpoint');
+   const releasedAt=z.releaseAt;
+   walls=[];place(80);tick(STEP);tick(STEP);
+   ok(!z.hooked&&z.releaseAt===releasedAt&&z.target.x===last.x&&z.target.y===last.y,'return to range cannot relatch');
+   camX=a.x-vw/scale*.50;camY=a.y-vh/scale*.71;shake=0;render(1,0);
+   out['release-'+scenario]={selected:'released',chain:z.target,releaseAt:releasedAt,
+      releaseScale:z.releaseScale,image:cv.toDataURL().split(',')[1]};
+  }
   elapsed=40;clearInput();setup({id:'rivet',side,dist:280});
   platforms=[{x:0,y:750,w:W}];walls=[];
   const a=me,origin={x:a.x-side*72,y:a.y-28};
