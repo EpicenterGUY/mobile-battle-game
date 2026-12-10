@@ -32,6 +32,8 @@ for(const face of [-1,1]){
  const u1=u.hp,v1=v.hp;u.x=a.x+face*420;run(.6);
  report.qRetarget.push({face,firstPulse:first,followCritical:+(u.hp-u1).toFixed(2),followOther:+(v.hp-v1).toFixed(2),
   failCue:fx.some(f=>/Fail|Lost/.test(f.style||f.type||''))});
+ // Stage 5 fixed this: no retarget to the other ally, explicit failure cue instead.
+ ok(report.qRetarget.at(-1).followOther===0&&report.qRetarget.at(-1).failCue,'Q pushed-out lock fails without retarget '+face);
 }
 // Stage 2: S1 rescue flare. Direct body contact tags that ally; terrain or full range plants a beacon.
 report.s1=[];
@@ -124,6 +126,32 @@ for(const team of [0,1])for(const face of [-1,1]){
  report.guide.push(row);
 }
 {const old=mode;mode='survival';const a=setup(1),foe=unit(a,120,1,1),h0=foe.hp;a.tenthCharge=1;a.tenthUntil=elapsed+7;cast(a,1,{x:foe.x,y:foe.y-28});ok(foe.hp<h0&&!a.b307Morrow?.tag,'survival E unchanged');mode=old;}
+// Stage 5: Q locks its follow-up rescue at cast.
+report.q=[];
+for(const team of [0,1])for(const face of [-1,1]){
+ const mk=()=>{const a=setup(face);a.team=team;return a;},row={team,face};
+ // Locked patient stays in the zone: rescued with the full follow-up.
+ let a=mk(),u=unit(a,face*120,team,.2),w=unit(a,face*190,team,.5);cast(a,2,{x:a.x+face*150,y:a.y-28});
+ let f=heroFields.find(f=>f.type==='b66MedRescue');ok(f?.lock?.target===u,'Q locks most critical at cast');
+ b66h2cWarning(f,.5);u.hp=maxHP(u)*.2;w.hp=maxHP(w)*.1;let uh=u.hp,wh=w.hp;run(.6);
+ ok(u.hp>uh&&w.hp===wh&&u.wardT>=1.5,'locked rescue ignores later-critical ally');row.follow=+(u.hp-uh).toFixed(2);ok(fx.some(f=>f.style==='b307MorrowSave'&&f.art?.via==='rally'),'rally save cue');
+ // Active rescue patient takes priority over a more critical ally.
+ a=mk();u=unit(a,face*120,team,.5);w=unit(a,face*200,team,.15);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);ok(b307MorrowTagged(a)?.target===u,'tag first');
+ cast(a,2,{x:a.x+face*150,y:a.y-28});ok(heroFields.find(f=>f.type==='b66MedRescue').lock.target===u,'Q prefers rescue patient');
+ // Locked patient goes behind cover: fail.
+ a=mk();u=unit(a,face*120,team,.2);cast(a,2,{x:a.x+face*120,y:a.y-28});walls.push({id:1,x:a.x+face*170-(face<0?18:0),y:645,w:18,h:105,hp:999,max:999});u.x=u.px=a.x+face*215;uh=u.hp;run(.6);
+ ok(u.hp===uh&&fx.some(f=>f.style==='b307MorrowFail'&&f.art?.reason==='out'),'cover breaks locked rescue');
+ // Locked patient dies: fail.
+ a=mk();u=unit(a,face*120,team,.2);cast(a,2,{x:a.x+face*120,y:a.y-28});defeatActor(u,null);run(.6);ok(fx.some(f=>f.style==='b307MorrowFail'&&f.art?.reason==='patient'),'dead lock fails');
+ // Locked patient topped up by another source before impact: fall back to the most critical (no wasted rescue).
+ a=mk();u=unit(a,face*110,team,.2),w=unit(a,face*190,team,.6);cast(a,2,{x:a.x+face*150,y:a.y-28});ok(heroFields.find(f=>f.type==='b66MedRescue').lock.target===u,'lock before top-up');
+ u.hp=maxHP(u);wh=w.hp;run(.6);ok(w.hp>wh,'full lock falls back');
+ // Nobody injured at cast: the follow-up picks at impact (previous behaviour); ascended echo still retargets.
+ a=mk();a.transcend=true;u=unit(a,face*120,team,1);cast(a,2,{x:a.x+face*120,y:a.y-28});ok(!heroFields.find(f=>f.type==='b66MedRescue').lock,'no lock without patient');u.hp=maxHP(u)*.3;uh=u.hp;run(.6);ok(u.hp>uh,'impact pick without lock');
+ u.hp=maxHP(u);w=unit(a,face*150,team,.4);wh=w.hp;run(.6);ok(w.hp>wh,'ascended echo retargets');
+ for(const f of fx.filter(f=>f.kind==='followArt'&&f.style?.startsWith('b307Morrow')))for(const life of [f.max,f.max*.5,.01]){f.life=life;ok(b307MorrowArt(f),'art '+f.style);}
+ report.q.push(row);
+}
 return {checks,report};`;
 const r=runEngine(mock,body);
 console.log(JSON.stringify(r,null,1));
