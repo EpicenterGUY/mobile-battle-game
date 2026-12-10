@@ -1946,7 +1946,7 @@ function b207Player(a,cast){if(cast||a.knock>0||b66s2Left(a,'disarm')>0||edges.h
  if(firing&&a.b207Hold){if(a.ammo<=0&&a.reload<=0)reload(a);if(b207CanDraw(a)&&a.b207DrawAt==null)a.b207DrawAt=elapsed;return;}
  if(a.b207Pending!=null){if(!fireQueued){a.b207Pending=null;return;}if(a.ammo<=0){reload(a);a.b207Pending=null;fireQueued=false;fireAimSnapshot=null;return;}if(b207CanDraw(a)&&b207Fire(a,a.b207Pending)){a.b207Pending=null;fireQueued=false;fireAimSnapshot=null;}}
 }
-function b207BotShot(a,d){if(a.hero!==15)return basic(a);if(a.ammo<=0){b207Cancel(a);reload(a);return false;}if(!b207CanDraw(a)){b207Cancel(a);return false;}if(a.b207BotAt==null||elapsed-a.b207BotAt>.10)a.b207DrawAt=elapsed;a.b207BotAt=elapsed;
+function b207BotShot(a,d){if(a.hero===51&&a.ammo===1){const w=a.b56Window,p=w?.gunToken?.parallax;if(w?.kind==='parallaxSecond'&&w.until>elapsed&&p&&p.target.id===a.autoTargetId&&p.life===p.target.lifeStart&&b47Live(p.target))return false;}if(a.hero!==15)return basic(a);if(a.ammo<=0){b207Cancel(a);reload(a);return false;}if(!b207CanDraw(a)){b207Cancel(a);return false;}if(a.b207BotAt==null||elapsed-a.b207BotAt>.10)a.b207DrawAt=elapsed;a.b207BotAt=elapsed;
  const p=b207ArrowProfile(arcMode(a),0),far=b207ArrowProfile(arcMode(a),1),t=clamp((d+35-p.speed*p.life)/Math.max(1,far.speed*far.life-p.speed*p.life),.10,1);
  if(b207Charge(a)+.001<t)return false;const q=b207Charge(a);b207Cancel(a);return b207Fire(a,q);}
 
