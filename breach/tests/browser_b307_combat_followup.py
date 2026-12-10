@@ -311,6 +311,39 @@ PROBE = """({prepare,side,low,current,focus})=>{
     cases['parallax-live-'+(covered?'cover':'shield')]=frames;
    }
   }
+  // A real SHIFT hit followed by a second shot from a new firing perch.
+  if(current&&focus!=='support'){
+   for(const kind of ['same','cross','different']){
+    const [a,b]=reset('parallax'),frames=[];
+    place(b,a.x+side*240);
+    const start=a.x;
+    cast(a,0);
+    for(let i=0;i<12;i++)simulateShots(STEP);
+    const token=a.b56Window?.gunToken;
+    assert(b.hp<2000&&token?.hit&&token.parallax?.target===b,'observation records real target and shot axis');
+    for(let i=0;i<45;i++)tickAt(a,angle());
+    assert(b56Ready(a,0),'second shot is available inside the real recast window');
+    if(kind!=='same')place(a,start,645);
+    let target=b;
+    if(kind==='different'){
+     place(b,start-side*300);
+     target=add(b.team,start+side*240);
+    }
+    const before=target.hp,charge=tenthCharge(a),ammo=a.ammo;
+    assert(charge<3,'cross-shot fixture leaves charge capacity');
+    cast(a,0,Math.atan2(target.y-a.y,target.x-a.x));
+    const shot=shots.at(-1);
+    assert(shot?.b307Parallax&&a.ammo===ammo-1,'recast carries observation and spends one round');
+    for(let i=0;i<20;i++){
+     simulateShots(STEP);
+     const row=snap(a,frames,a,[0,3,6,10].includes(i));row.charge=tenthCharge(a);row.cross=!!cue(a,'b307ParallaxCross');
+    }
+    assert(target.hp<before,'second shot deals real HP damage '+kind);
+    assert(tenthCharge(a)===charge+(kind==='cross'?1:0),'only new angle on same target grants charge '+kind);
+    assert(frames.some(r=>r.cross)===(kind==='cross'),'cross effect follows valid reward '+kind);
+    cases['parallax-cross-'+kind]=frames;
+   }
+  }
   return cases;
  }finally{b170BeginArms=begin;}
 }"""
