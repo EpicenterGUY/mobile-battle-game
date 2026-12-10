@@ -60,6 +60,39 @@ for(const team of [0,1])for(const face of [-1,1]){
  a=mk();cast(a,0,{x:a.x+face*200,y:a.y-28});a.hp=maxHP(a)*.5;const ah=a.hp;cast(a,0,{x:a.x+face*20,y:a.y-28});run(.2);ok(a.hp>ah,'self heal without other patient');
  report.s1.push(row);
 }
+// Stage 3: rescue resolution. Minimum (failure) = tag heal; success adds bonus, ward, charge and cleanse.
+report.rescue=[];
+const walk=(b,toX,speed,t)=>{for(let j=0;j<Math.round(t*120);j++){const d=toX-b.x;if(Math.abs(d)>1)b.x=b.px=b.x+Math.sign(d)*Math.min(Math.abs(d),speed/120);tick(1/120);}};
+for(const team of [0,1])for(const face of [-1,1])for(const v of [0,1]){
+ const mk=()=>{const a=setup(face);a.team=team;a.mutations[0]=v;return a;},row={team,face,v};
+ // Patient retreats to Morrow.
+ let a=mk(),u=unit(a,face*150,team,.3),h0=u.hp;cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);ok(b307MorrowTagged(a)?.target===u,'tag before rescue');
+ const tagHeal=u.hp-h0,c0=tenthCharge(a);walk(u,a.x+face*40,300,.6);
+ ok(a.b307Morrow.last?.result==='save'&&a.b307Morrow.last.via==='morrow','ally reaches Morrow');ok(u.wardT>0&&tenthCharge(a)===c0+1,'save ward and charge');
+ row.failMin=+tagHeal.toFixed(2);row.saveTotal=+(u.hp-h0).toFixed(2);ok(row.saveTotal>row.failMin,'save adds heal');
+ ok(fx.some(f=>f.style==='b307MorrowSave'),'save cue');
+ // Morrow closes the gap himself.
+ a=mk();u=unit(a,face*170,team,.3);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);walk(a,u.x-face*40,320,.6);ok(a.b307Morrow.last?.result==='save','Morrow reaches ally');
+ // Beacon rescue: the patient moves onto the beacon instead of Morrow.
+ a=mk();u=unit(a,face*235,team,.25);cast(a,0,{x:a.x+face*150,y:a.y+20});run(.3);let t=b307MorrowTagged(a);ok(t?.beacon&&t.open.beacon,'beacon tag');walk(u,t.beacon.x,300,.5);
+ ok(a.b307Morrow.last?.result==='save'&&a.b307Morrow.last.via==='beacon','ally reaches beacon');
+ // Already together: no free rescue bonus; the tag heal still applies.
+ a=mk();u=unit(a,face*45,team,.3);h0=u.hp;cast(a,0,{x:a.x+face*240,y:a.y-28});run(.6);ok(b307MorrowTagged(a)&&!a.b307Morrow.tag.open.morrow&&!a.b307Morrow.last&&u.hp>h0,'adjacent patient gets no free bonus');
+ // Expiry: the patient never comes; heal stays at the tag minimum.
+ a=mk();u=unit(a,face*170,team,.3);h0=u.hp;cast(a,0,{x:a.x+face*240,y:a.y-28});run(4.2);
+ ok(a.b307Morrow.last?.result==='fail'&&a.b307Morrow.last.reason==='expire'&&fx.some(f=>f.style==='b307MorrowFail'),'expire fails');ok(Math.abs((u.hp-h0)-tagHeal)<1e-6,'fail keeps minimum');
+ // A wall between them blocks the rescue even at close range.
+ a=mk();u=unit(a,face*150,team,.3);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);walls.push({id:1,x:a.x+face*22-(face<0?18:0)-9,y:645,w:18,h:105,hp:999,max:999});u.x=u.px=a.x+face*50;run(.5);
+ ok(!a.b307Morrow.last&&b307MorrowTagged(a),'wall blocks rescue');
+ // Patient death and Morrow death both fail the rescue.
+ a=mk();u=unit(a,face*150,team,.3);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);defeatActor(u,null);run(.02);ok(a.b307Morrow.last?.reason==='patient','patient death fails');
+ a=mk();u=unit(a,face*150,team,.3);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);const failCues=fx.filter(f=>f.style==='b307MorrowFail').length;defeatActor(a,null);ok(fx.filter(f=>f.style==='b307MorrowFail').length===failCues+1,'Morrow death fails');
+ // A rescue after the cast window expired still earns the cleanse recast.
+ a=mk();u=unit(a,face*170,team,.3);cast(a,0,{x:a.x+face*240,y:a.y-28});run(2.6);ok(!b56Ready(a,0),'cast window gone');u.slow=1.5;walk(u,a.x+face*40,400,.5);
+ ok(a.b307Morrow.last?.result==='save'&&b56Ready(a,0),'rescue reopens cleanse');ok(skill(a,0)&&u.slow<=0,'rescued ally cleansed');
+ for(const f of fx.filter(f=>f.kind==='followArt'&&f.style?.startsWith('b307Morrow')))for(const life of [f.max,f.max*.5,.01]){f.life=life;ok(b307MorrowArt(f),'art '+f.style);}
+ report.rescue.push(row);
+}
 return {checks,report};`;
 const r=runEngine(mock,body);
 console.log(JSON.stringify(r,null,1));

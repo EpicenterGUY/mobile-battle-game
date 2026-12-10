@@ -67,7 +67,7 @@ def pc(page, url, out):
         page.evaluate("paused=false")
         ready(page)
         # Beacon: the flare strikes the floor and the patient near the impact is tagged.
-        scene(page, side, 205, .25)
+        scene(page, side, 235, .25)
         aim_at(page, side*150, 748)
         page.keyboard.press("ShiftLeft")
         page.wait_for_function("!!me.b307Morrow?.flare||!!me.b307Morrow?.tag")
@@ -78,6 +78,37 @@ def pc(page, url, out):
         page.evaluate("paused=false")
         ready(page)
     print("PC keyboard/mouse: S1 direct tag and beacon both directions", flush=True)
+    for side, label in ((1, "right"), (-1, "left")):
+        # Morrow walks to the tagged patient with real movement keys: rescue success.
+        scene(page, side, 170)
+        aim(page, side, 170)
+        page.keyboard.press("ShiftLeft")
+        page.wait_for_function("!!b307MorrowTagged(me)")
+        key = "KeyD" if side == 1 else "KeyA"
+        page.keyboard.down(key)
+        page.wait_for_function("me.b307Morrow?.last?.result==='save'", timeout=4000)
+        page.keyboard.up(key)
+        freeze(page)
+        page.evaluate("fx=fx.filter(f=>f.style!=='b307MorrowSave');const z=me.b307Morrow.last.target;b73Cue(me,'b307MorrowSave',z.x,z.y-62,34,0,.62,{via:'morrow'})")
+        step(page, .2)
+        shot(page, out, f"pc-{label}-rescue-save")
+        assert page.evaluate("b56Ready(me,0)||me.b56Window?.kind==='morrowClear'")
+        page.evaluate("paused=false")
+        page.wait_for_timeout(250)
+        ready(page)
+        # Nobody moves: the tag expires and the rescue fails (heal from the tag stays).
+        scene(page, side, 170)
+        aim(page, side, 170)
+        page.keyboard.press("ShiftLeft")
+        page.wait_for_function("!!b307MorrowTagged(me)")
+        freeze(page)
+        step(page, 4.05)
+        assert page.evaluate("me.b307Morrow.last?.result==='fail'")
+        page.evaluate("for(let i=0;i<24;i++)tick(STEP);render(1,0)")
+        shot(page, out, f"pc-{label}-rescue-fail")
+        page.evaluate("paused=false")
+        ready(page)
+    print("PC keyboard: Morrow walks in for rescue success; expiry failure both directions", flush=True)
 
 
 def fold(browser, url, out):
