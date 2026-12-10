@@ -344,6 +344,46 @@ PROBE = """({prepare,side,low,current,focus})=>{
     cases['parallax-cross-'+kind]=frames;
    }
   }
+  // E variants preserve the damage model and expose separate launch/contact art.
+  if(current&&focus!=='support'){
+   for(const [v,variant] of [[0,'range'],[1,'heavy'],[2,'stride']]){
+    const [a,b]=reset('parallax',[0,v]),frames=[];
+    place(b,a.x+side*600);tenthGain(a);tenthGain(a);
+    cast(a,1);
+    const shot=shots.at(-1),expected=(v===2?24:v===1?28:22)+2*(v===2?5:7);
+    assert(shot?.b307ParallaxE===variant&&shot.n===expected&&tenthCharge(a)===0,'E variant preserves damage and charge '+variant);
+    assert(cue(a,'b307ParallaxELaunch')?.art.variant===variant,'E launch variant '+variant);
+    assert(!!cue(a,'b307ParallaxStride')===(v===2),'only stride grants movement cue');
+    assert(!!shot.b66h1Range===(v!==2),'only long-range variants receive distance bonus');
+    for(let i=0;i<30;i++){
+     simulateShots(STEP);
+     const row=snap(a,frames,a,[0,3,8,14,20].includes(i));row.variant=variant;row.contact=!!cue(a,'b307ParallaxEHit');
+    }
+    assert(b.hp<2000&&frames.some(r=>r.contact),'E projectile contact '+variant);
+    cases['parallax-e-'+variant]=frames;
+   }
+   // Request a hop through the bot policy, then use normal physics rather than moving the fixture.
+   const [a,b]=reset('parallax'),frames=[];
+   place(b,a.x+side*300);cast(a,0);
+   for(let i=0;i<15;i++)simulateShots(STEP);
+   for(let i=0;i<35;i++)tickAt(a,angle());
+   const w=a.b56Window,p=w?.gunToken?.parallax;
+   assert(p?.target===b&&b56Ready(a,0),'bot observation ready');
+   a.brain.plan={x:a.x,land:a.x,kind:'walk'};
+   a.angle=angle();syncFacing(a);
+   assert(b307ParallaxBot(a,b,300,false,w)&&w.b307Hop&&a.brain.plan.kind==='jump','bot requests legal hop rather than immediate recast');
+   const startY=a.y,before=b.hp,charge=tenthCharge(a);
+   for(let i=0;i<45&&a.b56Window;i++){
+    physics(a,STEP,0,i===0,false);elapsed+=STEP;
+    a.angle=Math.atan2(b.y-29-(a.y+bodyPose(a).sh),b.x-a.x);syncFacing(a);a.autoTargetId=b.id;
+    if(b56Ready(a,0))b307ParallaxBot(a,b,Math.hypot(a.x-b.x,a.y-b.y),false,w);
+    snap(a,frames,a,[0,5,10,15].includes(i));
+   }
+   assert(a.y<startY-30&&!a.b56Window,'bot policy completes reposition and recast');
+   for(let i=0;i<25;i++)simulateShots(STEP);
+   assert(b.hp<before&&tenthCharge(a)===charge+1,'bot earns crossing charge through real shot');
+   snap(a,frames,a,true);cases['parallax-bot-hop']=frames;
+  }
   return cases;
  }finally{b170BeginArms=begin;}
 }"""
