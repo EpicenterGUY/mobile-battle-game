@@ -1,6 +1,7 @@
 # BREACH AI 재개 카드 · B307 통합 품질 후보
 
 ## 패럴랙스 후속 · 2026-12-10
+- 실제 충돌 검사 `4fb8d2f`: `simulateShots(STEP)`로 보호막 흡수→두 번째 적 HP 피해→단일 후속 폭발, 별도 엄폐 경로에서 벽 피해와 적 무피해를 검증하도록 작성했다. 기존 `fb05153` 출시 CI는 성공, 시각 CI는 조회 시 진행 중. 신규 [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48455439301) · [시각 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48455439330)는 대기; 실제 신규 검사 통과와 육안 승인은 미확인. 수치·런타임 변경 및 승인 증가는 없음.
 - 리벳 이전 후보 `79a9a56`의 출시·정지/팔꿈치·후반 상체 CI는 성공. [렌더 산출물](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48425862900) 생성 확인, 육안 판정은 미완료.
 - 패럴랙스 런타임 `dc0359a`: 총구 차단 재격발 전용 FX 억제, 강화 Q 후속 폭발은 유효 적 영웅 HP 피해에만 예약. 기본 피해·쿨다운·사거리 변경 없음. 검사 `fb05153`: 실제 Q 발사 후 접촉 함수의 흡수·유효·중복 분기 확인용 테스트 추가. 실제 방벽 통과 경로 및 재격발 차단 렌더는 별도 검증 필요. [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48454966706) · [시각 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48454966669) 조회 시 대기. 신규 품질 승인 없음.
 - 다음: 리벳 육안 검수, 패럴랙스 양방향·고저차·엄폐·렌즈 전환·실제 방벽 피해/후속 폭발 및 FX 차별화, 모로우 구난 기믹, 정규 43–45 병행. main B306 `9c10ba0` 유지.
