@@ -1575,6 +1575,7 @@ function projectileStart(a,angle,offhand=false,ballistic=null){
 const B437QA_LAUNCH=new WeakMap(),B437QA_FLASH=new WeakMap(),B437QA_MELEE=new Set([1,6,13,16,18,22,27,33,35,38,40]);
 function b437qaRemember(a,s,offhand){
  const r={x:s.x,y:s.y,angle:Math.atan2(s.vy,s.vx),poseAngle:s.b123aPoseAngle,poseFace:s.b125cPoseFace??a.face,blocked:s.b123aBlocked,at:elapsed,off:!!offhand,b260Kind:s.b260Kind,b264Kind:s.b264Kind};
+ if(a.hero===51)r.b307LensRecoil=s.b73Rail?'second':s.b66h2Rail?'ultimate':s.b307ParallaxE|| (s.rail?'observation':'basic');
  if(a.hero===5||a.hero===14||a.hero===15||a.hero===17){r.b189Local={x:s.x-a.x,y:s.y-a.y};}B437QA_LAUNCH.set(s,r);let pair=B437QA_FLASH.get(a);if(!pair){pair=[null,null];B437QA_FLASH.set(a,pair);}
  const i=offhand?1:0;if(!pair[i]||pair[i].at!==elapsed)pair[i]=r;const prev=a.b122cVisualShot;if(!prev||prev.at!==elapsed||Math.abs(b437rDelta(r.poseAngle??a.angle,r.angle))<Math.abs(b437rDelta(prev.poseAngle??a.angle,prev.angle)))a.b122cVisualShot=r;
 }
@@ -9478,8 +9479,20 @@ function b66Phase(a){
  return {cast,active,q,k:cast?a.castKind:-1,e:active&&!reduceMotion?Math.sin(Math.PI*q):0};
 }
 function b66RangedPose(a,p){
- const d=B66QA2_GUN[a.hero];if(!d||reduceMotion||a.flash>0||a.reload>0||a.castTime>0)return p;
- const shot=B437QA_FLASH.get(a)?.[0],age=shot?elapsed-shot.at:Infinity,e=b66qa2Kick(age,d[1]);if(e<=0)return p;
+ const d=B66QA2_GUN[a.hero];if(!d||reduceMotion||a.flash>0||a.reload>0)return p;
+ const shot=B437QA_FLASH.get(a)?.[0],age=shot?elapsed-shot.at:Infinity;
+ // Lens rifle: a real skill launch keeps a small axial recoil during the cast,
+ // rather than relying only on the generic horizontal cast gesture.
+ if(a.hero===51&&shot?.b307LensRecoil&&shot.at>=a.lifeStart){
+  if(a.knock>0)return p;
+  const kind=shot.b307LensRecoil,e=b66qa2Kick(age,d[1]);if(e<=0)return p;
+  const special=kind!=='basic',kick=special?(kind==='ultimate'?4.8:kind==='second'?4.1:kind==='heavy'?4.4:3.2):d[0];
+  const w=kick*e*(a.ground?1:.72);
+  const q=b61Shift(p,-p.ux*w,Math.min(0,-p.uy*w-d[2]*e*.65),e*.55);
+  return {...q,b307LensRecoil:{kind,e}};
+ }
+ if(a.castTime>0)return p;
+ const e=b66qa2Kick(age,d[1]);if(e<=0)return p;
  const kick=d[0];return b61Shift(p,-p.ux*kick*e,Math.min(0,-p.uy*kick*e-d[2]*e),e*.8);
 }
 function b66Weapon(a,p){
