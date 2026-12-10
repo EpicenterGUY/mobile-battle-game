@@ -409,6 +409,56 @@ PROBE = """({prepare,side,low,current,focus})=>{
     }
     cases['parallax-e-combo-'+variant]=frames;
    }
+   // Player input edges and real physics: preserve the observation through vertical reposition.
+   for(const kind of ['jump','drop']){
+    const [a,b,c]=reset('parallax',[0,2]),frames=[];
+    const x=W*.5,y=kind==='drop'?610:750;
+    place(a,x,y);place(b,x+side*300,y);place(c,x-side*220);
+    if(kind==='drop'){
+     platforms.push({x:x-95,y,w:190},{x:b.x-75,y,w:150});
+     a.ground=b.ground=true;
+    }
+    const input=(...commands)=>{
+     clearInput();mouse.active=true;
+     mouse.x=(b.x-camX)*scale;mouse.y=(b.y-29-camY)*scale;
+     for(const key of commands)edges.add(key);
+     tick(STEP);
+    };
+    input('shift');
+    for(let i=0;i<45;i++)input();
+    const w=a.b56Window,p=w?.gunToken?.parallax;
+    assert(b.hp<2000&&p?.target===b&&b56Ready(a,0),'vertical input confirms observation '+kind);
+    const deadline=w.until;
+    input('e');
+    assert(a.b56Window===w&&w.until===deadline&&a.auxSpeedT>0,'vertical stride preserves original window '+kind);
+    assert(currentStatus(a).some(s=>s.startsWith('이동 측거 · 관측 ')),'stride observation HUD '+kind);
+    for(let i=0;i<30;i++)input();
+    const startY=a.y;
+    input(kind==='jump'?'space':'s');
+    let fired=null,charge=null,before=null;
+    for(let i=0;i<45&&elapsed<deadline-STEP;i++){
+     const dir=Math.atan2(b.y-29-(a.y+bodyPose(a).sh),b.x-a.x);
+     const launch=projectileStart(a,dir);
+     const moved=(a.y-startY)*(kind==='jump'?-1:1);
+     if(moved>45&&!launch.blocked&&b56Ready(a,0)&&b307ParallaxAngle(p,launch.m.x,launch.m.y,launch.angle)){
+      charge=tenthCharge(a);before=b.hp;const ammo=a.ammo;
+      input('shift');
+      fired=shots.find(s=>s.a===a&&s.b307Parallax?.target===b);
+      assert(fired&&a.ammo===ammo-1&&!a.b56Window,'vertical recast spends one round and window '+kind);
+      snap(a,frames,a,true);break;
+     }
+     input();const row=snap(a,frames,a,[0,5,10,15,20].includes(i));row.y=a.y;row.window=a.b56Window===w;
+     assert(a.b56Window===w&&w.until===deadline,'vertical movement does not refresh window '+kind);
+    }
+    assert(fired,'vertical reposition yields legal cross shot '+kind);
+    let cross=false;
+    for(let i=0;i<25;i++){
+     input();const row=snap(a,frames,a,[0,3,6,10].includes(i));row.y=a.y;
+     row.cross=!!cue(a,'b307ParallaxCross');cross=cross||row.cross;
+    }
+    assert(fired.seen.has(b.id)&&b.hp<before&&cross&&tenthCharge(a)===charge+1,'vertical recast hits original target and earns exactly one charge '+kind);
+    cases['parallax-stride-input-'+kind]=frames;
+   }
    // Exercise variant-specific bot decisions through the real cast entry point.
    for(const [v,kind,distance,charge,lowHP,expected] of [
     [0,'range-hold',300,1,false,false],
