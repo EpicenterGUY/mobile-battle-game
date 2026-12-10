@@ -3763,7 +3763,7 @@ if(a===me){
  if(edges.has('r'))reload(a);if(edges.has('g'))useGear(a);if(edges.has('f'))useSupply(a);
  const dropping=edges.has('s');physics(a,dt,m,jumpBuffered(a,edges.has('space'),dropping),dropping);
 }else bot(a,dt);if(a.hero===16)updateLance(a);if(a.hero===15&&a!==me&&a.b207BotAt!=null&&elapsed-a.b207BotAt>.10)b207Cancel(a);syncFacing(a);updateCloth(a,dt);}
-edges.clear();touchSkillEdges.clear();touchEdgeAim.clear();simulateShots(dt);updateHeroFields(dt);if(mode==='frontline')updateFrontline(dt);if(mode==='ascension')b71Tick(dt);if(mode==='survival')updateBR(dt);let liveFX=0;for(let i=0;i<fx.length;i++){let f=fx[i];f.life-=dt;f.x+=(f.vx||0)*dt;f.y+=(f.vy||0)*dt;if(f.life>0)fx[liveFX++]=f;}fx.length=liveFX;if(fx.length>650)fx.splice(0,fx.length-650);feed=feed.filter(f=>f.until>elapsed).slice(0,4);if(mode==='survival'){if(me.eliminated||brRemaining()<=1)end();}else if(mode==='frontline'){if(cores.some(c=>c<=0)||elapsed>=720)end();}else if(mode==='ascension'){if(b71.winner!==null||elapsed>=1500)end();}else if(mode!=='practice'&&(score.some(s=>s>=(mode==='mass'?35:20))||elapsed>=(mode==='mass'?360:240)))end();}
+edges.clear();touchSkillEdges.clear();touchEdgeAim.clear();simulateShots(dt);updateHeroFields(dt);if(mode==='frontline')updateFrontline(dt);if(mode==='ascension')b71Tick(dt);if(mode==='survival')updateBR(dt);for(const a of actors)if(a.hero===50)b307RivetTrack(a);let liveFX=0;for(let i=0;i<fx.length;i++){let f=fx[i];f.life-=dt;f.x+=(f.vx||0)*dt;f.y+=(f.vy||0)*dt;if(f.life>0)fx[liveFX++]=f;}fx.length=liveFX;if(fx.length>650)fx.splice(0,fx.length-650);feed=feed.filter(f=>f.until>elapsed).slice(0,4);if(mode==='survival'){if(me.eliminated||brRemaining()<=1)end();}else if(mode==='frontline'){if(cores.some(c=>c<=0)||elapsed>=720)end();}else if(mode==='ascension'){if(b71.winner!==null||elapsed>=1500)end();}else if(mode!=='practice'&&(score.some(s=>s>=(mode==='mass'?35:20))||elapsed>=(mode==='mass'?360:240)))end();}
 // B66.D1f: scoped skill stroke weight; actor, map, HUD outlines unchanged.
 let b66FxWeight=1;
 let b1832FxStyle=null;
@@ -9039,18 +9039,28 @@ function b643wContact(a,seen){const z=B643W_CHAIN.get(a);if(!z||z.contact||!['ba
 function b643wClip(p,q){if(clearLine(p.x,p.y,q.x,q.y))return q;let lo=0,hi=1;for(let i=0;i<10;i++){const t=(lo+hi)*.5;if(clearLine(p.x,p.y,lerp(p.x,q.x,t),lerp(p.y,q.y,t)))lo=t;else hi=t;}return {x:lerp(p.x,q.x,lo),y:lerp(p.y,q.y,lo)};}
 function b650Socket(rig){return rig.point(26,0);}
 function b650Hook(){poly([[0,-2],[4,-5],[13,-7],[18,-3],[16,4],[10,9],[6,7],[10,2],[12,-2],[5,0],[0,2]],'#513b35','#ffdda2',1.25);line(5,-3,13,-5,'#e99450',1.25);circle(2,0,1.7,'#26232c','#e8bd81',.65);}
+// Track the attachment once per simulation step, never from render or preview.
+function b307RivetExtend(q){return q<.16?lerp(.15,1,q/.16):q<.46?1:lerp(1,0,(q-.46)/.54);}
+function b307RivetTrack(a){
+ const z=B643W_CHAIN.get(a);
+ if(!z||z.kind!=='hook'||!z.hooked||z.releaseAt!=null||elapsed-z.at>=z.life||!b47Live(a))return;
+ const b=z.hooked.actor,p=b307RivetHookPoint(b),o={x:a.x,y:a.y-28};
+ if(actors.includes(b)&&b.lifeStart===z.hooked.life&&b47Live(b)&&b.team!==a.team&&b.protect<=0&&Math.hypot(p.x-o.x,p.y-o.y)<=z.r+11&&clearLine(o.x,o.y,p.x,p.y)){
+  z.target=p;return;
+ }
+ z.releaseAt=elapsed;z.releaseScale=b307RivetExtend(clamp((elapsed-z.at)/z.life,0,1));
+ z.hooked=null;z.contact=null;
+}
 function b643wGeometry(a,rig,x,y){
  const z=B643W_CHAIN.get(a);if(!z||!b47Live(a)||elapsed<z.at||elapsed-z.at>=z.life)return [];
  const q=clamp((elapsed-z.at)/z.life,0,1),root=b650Socket(rig),p={x:x+root.x,y:y+root.y},body={x,y:y-28};
- const retract=q<.16?lerp(.15,1,q/.16):q<.46?1:lerp(1,0,(q-.46)/.54),out=[];
+ const retract=z.releaseAt==null?b307RivetExtend(q):Math.min(b307RivetExtend(q),z.releaseScale*clamp((z.at+z.life-elapsed)/Math.max(.001,z.at+z.life-z.releaseAt),0,1)),out=[];
  if(!clearLine(body.x,body.y,p.x,p.y))return out;
  for(let i=0;i<1;i++){
   let angle=z.angle,length=Math.max(0,z.r-18);if(z.kind==='storm')angle+=i*Math.PI+z.dir*(q*TAU-.65);else if(['cut','basic','fixed'].includes(z.kind))angle+=z.dir*lerp(-.75,.75,q);
   let end={x:body.x+Math.cos(angle)*length,y:body.y+Math.sin(angle)*length};
   if(z.kind==='hook'&&z.target){
-   const hooked=z.hooked?.actor;
-   const live=hooked&&hooked.lifeStart===z.hooked.life&&b47Live(hooked)&&Math.hypot(hooked.x-body.x,hooked.y-28-body.y)<=z.r+11;
-   const target=live?b307RivetHookPoint(hooked):z.target;
+   const target=z.target;
    const dx=target.x-p.x,dy=target.y-p.y,d=Math.max(1,Math.hypot(dx,dy));
    end={x:target.x-dx/d*Math.min(18,d),y:target.y-dy/d*Math.min(18,d)};
   }else if(z.kind==='return'&&z.target){end={...z.target};const d=Math.hypot(end.x-p.x,end.y-p.y);if(d>230){end.x=p.x+(end.x-p.x)*230/d;end.y=p.y+(end.y-p.y)*230/d;}}
