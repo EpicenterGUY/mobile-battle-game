@@ -1,0 +1,1113 @@
+{
+ "65-B+1": {
+  "id": 65,
+  "slug": "baryon",
+  "cast": "B",
+  "rings": [
+   {
+    "t": 6,
+    "total": 9.51,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {
+     "b134:contact": 2.22,
+     "slash": 1.79
+    }
+   },
+   {
+    "t": 18,
+    "total": 9.71,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {
+     "b134:contact": 2.22,
+     "slash": 1.99
+    }
+   },
+   {
+    "t": 36,
+    "total": 5.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {}
+   },
+   {
+    "t": 60,
+    "total": 5.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "65-B-1": {
+  "id": 65,
+  "slug": "baryon",
+  "cast": "B",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "65-S+1": {
+  "id": 65,
+  "slug": "baryon",
+  "cast": "S",
+  "rings": [
+   {
+    "t": 6,
+    "total": 13.59,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b134:shift": 2.22,
+     "b134:contact": 2.22,
+     "b88Contact": 0.86,
+     "slash": 1.79
+    }
+   },
+   {
+    "t": 18,
+    "total": 13.79,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b134:shift": 2.22,
+     "b134:contact": 2.22,
+     "b88Contact": 0.86,
+     "slash": 1.99
+    }
+   },
+   {
+    "t": 36,
+    "total": 8.72,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b134:shift": 2.22
+    }
+   },
+   {
+    "t": 60,
+    "total": 5.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "65-S-1": {
+  "id": 65,
+  "slug": "baryon",
+  "cast": "S",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "65-E+1": {
+  "id": 65,
+  "slug": "baryon",
+  "cast": "E",
+  "rings": [
+   {
+    "t": 6,
+    "total": 15.67,
+    "base": 10.07,
+    "idle": 5.5,
+    "by": {
+     "actor state": 4.57,
+     "b134:e": 1,
+     "b77bWind": 2.6,
+     "ring": 2
+    }
+   },
+   {
+    "t": 18,
+    "total": 15.63,
+    "base": 10.03,
+    "idle": 5.5,
+    "by": {
+     "actor state": 4.53,
+     "b134:e": 1,
+     "b77bWind": 2.6,
+     "ring": 2
+    }
+   },
+   {
+    "t": 36,
+    "total": 15.58,
+    "base": 9.98,
+    "idle": 5.5,
+    "by": {
+     "actor state": 4.48,
+     "b134:e": 1,
+     "b77bWind": 2.6,
+     "ring": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 10.52,
+    "base": 9.92,
+    "idle": 5.5,
+    "by": {
+     "actor state": 4.42,
+     "b77bWind": 0.6
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "65-E-1": {
+  "id": 65,
+  "slug": "baryon",
+  "cast": "E",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "65-Q+1": {
+  "id": 65,
+  "slug": "baryon",
+  "cast": "Q",
+  "rings": [
+   {
+    "t": 6,
+    "total": 13.17,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b124kUlt": 0.67,
+     "b88Contact": 2,
+     "ring": 2,
+     "b134:ult": 2
+    }
+   },
+   {
+    "t": 30,
+    "total": 11.17,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b124kUlt": 0.67,
+     "ring": 2,
+     "b134:ult": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 9.17,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b124kUlt": 0.67,
+     "b134:ult": 2
+    }
+   },
+   {
+    "t": 100,
+    "total": 4.17,
+    "base": 3.5,
+    "idle": 5.5,
+    "by": {
+     "b124kUlt": 0.67
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "65-Q-1": {
+  "id": 65,
+  "slug": "baryon",
+  "cast": "Q",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "53-S+1": {
+  "id": 53,
+  "slug": "cairn",
+  "cast": "S",
+  "rings": [
+   {
+    "t": 6,
+    "total": 10.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2
+    }
+   },
+   {
+    "t": 18,
+    "total": 10.89,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2,
+     "impact": 0.39
+    }
+   },
+   {
+    "t": 36,
+    "total": 8.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "ring": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 5.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "53-S-1": {
+  "id": 53,
+  "slug": "cairn",
+  "cast": "S",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "53-E+1": {
+  "id": 53,
+  "slug": "cairn",
+  "cast": "E",
+  "rings": [
+   {
+    "t": 6,
+    "total": 13.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "ring": 4,
+     "quake": 3
+    }
+   },
+   {
+    "t": 18,
+    "total": 13.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "ring": 4,
+     "quake": 3
+    }
+   },
+   {
+    "t": 36,
+    "total": 10.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "ring": 4
+    }
+   },
+   {
+    "t": 60,
+    "total": 6.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "53-E-1": {
+  "id": 53,
+  "slug": "cairn",
+  "cast": "E",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "53-Q+1": {
+  "id": 53,
+  "slug": "cairn",
+  "cast": "Q",
+  "rings": [
+   {
+    "t": 6,
+    "total": 12.99,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "field:b66h2Seismic": 6.26
+    }
+   },
+   {
+    "t": 30,
+    "total": 18.09,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b66h2Seismic": 2,
+     "b291StakeQuake": 4,
+     "field:b66h2Seismic": 5.36
+    }
+   },
+   {
+    "t": 60,
+    "total": 16.43,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b291StakeQuake": 4,
+     "field:b66h2Seismic": 5.7
+    }
+   },
+   {
+    "t": 100,
+    "total": 10.5,
+    "base": 3.5,
+    "idle": 5.5,
+    "by": {
+     "b66h2Seismic": 2,
+     "b291StakeQuake": 5
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "53-Q-1": {
+  "id": 53,
+  "slug": "cairn",
+  "cast": "Q",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "57-E+1": {
+  "id": 57,
+  "slug": "limen",
+  "cast": "E",
+  "rings": [
+   {
+    "t": 6,
+    "total": 12.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2,
+     "b293DeckPulse": 2
+    }
+   },
+   {
+    "t": 18,
+    "total": 12.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2,
+     "b293DeckPulse": 2
+    }
+   },
+   {
+    "t": 36,
+    "total": 10.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "ring": 2,
+     "b293DeckPulse": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 5.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "57-E-1": {
+  "id": 57,
+  "slug": "limen",
+  "cast": "E",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "60-E+1": {
+  "id": 60,
+  "slug": "arcanum",
+  "cast": "E",
+  "rings": [
+   {
+    "t": 6,
+    "total": 15.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2,
+     "b79aIceTrace": 2,
+     "b79aIce": 3
+    }
+   },
+   {
+    "t": 18,
+    "total": 15.88,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2,
+     "impact": 0.38,
+     "b79aIceTrace": 2,
+     "b79aIce": 3
+    }
+   },
+   {
+    "t": 36,
+    "total": 11.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "ring": 2,
+     "b79aIce": 3
+    }
+   },
+   {
+    "t": 60,
+    "total": 6.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {
+     "b79aIce": 1
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "60-E-1": {
+  "id": 60,
+  "slug": "arcanum",
+  "cast": "E",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "60-Q+1": {
+  "id": 60,
+  "slug": "arcanum",
+  "cast": "Q",
+  "rings": [
+   {
+    "t": 6,
+    "total": 13.69,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b75bWarn": 3.19,
+     "b294ArcWarn": 2,
+     "b79aRuneTrace": 2
+    }
+   },
+   {
+    "t": 30,
+    "total": 12.33,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b75bWarn": 1.83,
+     "b294ArcWarn": 2,
+     "b79aRuneTrace": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 16.88,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b294ArcWarn": 2,
+     "b88Contact": 2,
+     "ring": 2,
+     "impact": 0.38,
+     "b79bArcFinal": 4
+    }
+   },
+   {
+    "t": 100,
+    "total": 7.88,
+    "base": 3.5,
+    "idle": 5.5,
+    "by": {
+     "b79bArcFinal": 2,
+     "impact": 0.38,
+     "b294ArcStrike": 2
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 72.4,
+  "enemy_enemy": 72.4
+ },
+ "60-Q-1": {
+  "id": 60,
+  "slug": "arcanum",
+  "cast": "Q",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 72.4,
+  "enemy_enemy": 72.4
+ },
+ "61-S+1": {
+  "id": 61,
+  "slug": "sanguis",
+  "cast": "S",
+  "rings": [
+   {
+    "t": 6,
+    "total": 11.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2,
+     "b75bBlood": 1
+    }
+   },
+   {
+    "t": 18,
+    "total": 11.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2,
+     "b75bBlood": 1
+    }
+   },
+   {
+    "t": 36,
+    "total": 9.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "ring": 2,
+     "b75bBlood": 1
+    }
+   },
+   {
+    "t": 60,
+    "total": 5.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "61-S-1": {
+  "id": 61,
+  "slug": "sanguis",
+  "cast": "S",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "61-E+1": {
+  "id": 61,
+  "slug": "sanguis",
+  "cast": "E",
+  "rings": [
+   {
+    "t": 6,
+    "total": 9.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b75cDrain": 3
+    }
+   },
+   {
+    "t": 18,
+    "total": 9.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b75cDrain": 3
+    }
+   },
+   {
+    "t": 36,
+    "total": 9.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b75cDrain": 3
+    }
+   },
+   {
+    "t": 60,
+    "total": 5.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "61-E-1": {
+  "id": 61,
+  "slug": "sanguis",
+  "cast": "E",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "62-S+1": {
+  "id": 62,
+  "slug": "astraea",
+  "cast": "S",
+  "rings": [
+   {
+    "t": 6,
+    "total": 15.01,
+    "base": 8.22,
+    "idle": 6.22,
+    "by": {
+     "actor state": 2,
+     "b75cCast0": 0.79,
+     "b88Contact": 2,
+     "ring": 2,
+     "b75bStar": 2
+    }
+   },
+   {
+    "t": 18,
+    "total": 15.01,
+    "base": 8.22,
+    "idle": 6.22,
+    "by": {
+     "actor state": 2,
+     "b75cCast0": 0.79,
+     "b88Contact": 2,
+     "ring": 2,
+     "b75bStar": 2
+    }
+   },
+   {
+    "t": 36,
+    "total": 12.22,
+    "base": 8.22,
+    "idle": 6.22,
+    "by": {
+     "actor state": 2,
+     "ring": 2,
+     "b75bStar": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 7.22,
+    "base": 7.22,
+    "idle": 6.22,
+    "by": {
+     "actor state": 1
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "62-S-1": {
+  "id": 62,
+  "slug": "astraea",
+  "cast": "S",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "62-E+1": {
+  "id": 62,
+  "slug": "astraea",
+  "cast": "E",
+  "rings": [
+   {
+    "t": 6,
+    "total": 14.01,
+    "base": 7.22,
+    "idle": 6.22,
+    "by": {
+     "actor state": 1,
+     "b75cCast1": 0.79,
+     "b88Contact": 2,
+     "ring": 2,
+     "b75cCollapse": 2
+    }
+   },
+   {
+    "t": 18,
+    "total": 14.01,
+    "base": 7.22,
+    "idle": 6.22,
+    "by": {
+     "actor state": 1,
+     "b75cCast1": 0.79,
+     "b88Contact": 2,
+     "ring": 2,
+     "b75cCollapse": 2
+    }
+   },
+   {
+    "t": 36,
+    "total": 11.22,
+    "base": 7.22,
+    "idle": 6.22,
+    "by": {
+     "actor state": 1,
+     "ring": 2,
+     "b75cCollapse": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 6.22,
+    "base": 6.22,
+    "idle": 6.22,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "62-E-1": {
+  "id": 62,
+  "slug": "astraea",
+  "cast": "E",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "64-E+1": {
+  "id": 64,
+  "slug": "popo",
+  "cast": "E",
+  "rings": [
+   {
+    "t": 6,
+    "total": 14.67,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b134:contact": 2,
+     "b88Contact": 2,
+     "slash": 4.17
+    }
+   },
+   {
+    "t": 18,
+    "total": 15.13,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1,
+     "b134:contact": 2,
+     "b88Contact": 2,
+     "slash": 4.63
+    }
+   },
+   {
+    "t": 36,
+    "total": 6.5,
+    "base": 6.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 1
+    }
+   },
+   {
+    "t": 60,
+    "total": 5.5,
+    "base": 5.5,
+    "idle": 5.5,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "64-E-1": {
+  "id": 64,
+  "slug": "popo",
+  "cast": "E",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "64-Q+1": {
+  "id": 64,
+  "slug": "popo",
+  "cast": "Q",
+  "rings": [
+   {
+    "t": 6,
+    "total": 26,
+    "base": 13.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 8,
+     "b124kUlt": 0.33,
+     "ring": 4,
+     "b134:ult": 2,
+     "b88Contact": 2,
+     "slash": 4.17
+    }
+   },
+   {
+    "t": 30,
+    "total": 19.83,
+    "base": 13.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 8,
+     "b124kUlt": 0.33,
+     "ring": 4,
+     "b134:ult": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 15.83,
+    "base": 13.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 8,
+     "b124kUlt": 0.33,
+     "b134:ult": 2
+    }
+   },
+   {
+    "t": 100,
+    "total": 10.83,
+    "base": 10.5,
+    "idle": 5.5,
+    "by": {
+     "actor state": 5,
+     "b124kUlt": 0.33
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "64-Q-1": {
+  "id": 64,
+  "slug": "popo",
+  "cast": "Q",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "69-E+1": {
+  "id": 69,
+  "slug": "glyph",
+  "cast": "E",
+  "rings": [
+   {
+    "t": 6,
+    "total": 11.26,
+    "base": 7.26,
+    "idle": 6.26,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2
+    }
+   },
+   {
+    "t": 18,
+    "total": 11.26,
+    "base": 7.26,
+    "idle": 6.26,
+    "by": {
+     "actor state": 1,
+     "b88Contact": 2,
+     "ring": 2
+    }
+   },
+   {
+    "t": 36,
+    "total": 9.26,
+    "base": 7.26,
+    "idle": 6.26,
+    "by": {
+     "actor state": 1,
+     "ring": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 6.26,
+    "base": 6.26,
+    "idle": 6.26,
+    "by": {}
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "69-E-1": {
+  "id": 69,
+  "slug": "glyph",
+  "cast": "E",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 0,
+  "enemy_enemy": 0
+ },
+ "69-Q+1": {
+  "id": 69,
+  "slug": "glyph",
+  "cast": "Q",
+  "rings": [
+   {
+    "t": 6,
+    "total": 10.51,
+    "base": 7.26,
+    "idle": 6.26,
+    "by": {
+     "actor state": 1,
+     "b124kUlt": 1,
+     "b134:glyphWarn": 2.25
+    }
+   },
+   {
+    "t": 30,
+    "total": 12.26,
+    "base": 7.26,
+    "idle": 6.26,
+    "by": {
+     "actor state": 1,
+     "b124kUlt": 1,
+     "b88Contact": 2,
+     "ring": 2
+    }
+   },
+   {
+    "t": 60,
+    "total": 11.26,
+    "base": 7.26,
+    "idle": 6.26,
+    "by": {
+     "actor state": 1,
+     "b124kUlt": 1,
+     "ring": 2,
+     "impact": 1
+    }
+   },
+   {
+    "t": 100,
+    "total": 5.26,
+    "base": 4.26,
+    "idle": 6.26,
+    "by": {
+     "b124kUlt": 1
+    }
+   }
+  ],
+  "ok": true,
+  "enemy_ally": 46.9,
+  "enemy_enemy": 46.9
+ },
+ "69-Q-1": {
+  "id": 69,
+  "slug": "glyph",
+  "cast": "Q",
+  "rings": [],
+  "ok": true,
+  "enemy_ally": 46.9,
+  "enemy_enemy": 46.9
+ }
+}

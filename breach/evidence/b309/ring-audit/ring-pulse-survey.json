@@ -1,0 +1,1542 @@
+[
+ {
+  "id": 0,
+  "slug": "rupture",
+  "ko": "럽처",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 1,
+  "slug": "tempest",
+  "ko": "템페스트",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 2,
+  "slug": "seraph",
+  "ko": "세라프",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 3,
+  "slug": "aegis",
+  "ko": "이지스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 4,
+  "slug": "volt",
+  "ko": "볼트",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 5,
+  "slug": "polaris",
+  "ko": "폴라리스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 6,
+  "slug": "shade",
+  "ko": "셰이드",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 7,
+  "slug": "weaver",
+  "ko": "위버",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 8,
+  "slug": "forge",
+  "ko": "포지",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 9,
+  "slug": "mirage",
+  "ko": "미라지",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ignis",
+  "ko": "이그니스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 11,
+  "slug": "chronos",
+  "ko": "크로노스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 2,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 12,
+  "slug": "vantage",
+  "ko": "밴티지",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 13,
+  "slug": "graven",
+  "ko": "그레이븐",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 2,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 14,
+  "slug": "orbit",
+  "ko": "오르빗",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 15,
+  "slug": "arclight",
+  "ko": "아크라이트",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 16,
+  "slug": "talon",
+  "ko": "탈론",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 17,
+  "slug": "aurora",
+  "ko": "오로라",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 18,
+  "slug": "reaper",
+  "ko": "리퍼",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 19,
+  "slug": "vector",
+  "ko": "벡터",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 20,
+  "slug": "nexus",
+  "ko": "넥서스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 4,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 21,
+  "slug": "barrage",
+  "ko": "배라지",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 22,
+  "slug": "onyx",
+  "ko": "오닉스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 2
+   }
+  }
+ },
+ {
+  "id": 23,
+  "slug": "cantor",
+  "ko": "칸토르",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 24,
+  "slug": "kestrel",
+  "ko": "케스트럴",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 25,
+  "slug": "mantis",
+  "ko": "맨티스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 26,
+  "slug": "vesper",
+  "ko": "베스퍼",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 27,
+  "slug": "anchor",
+  "ko": "앵커",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 28,
+  "slug": "ricochet",
+  "ko": "리코셰",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 29,
+  "slug": "relaya",
+  "ko": "릴레이아",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 30,
+  "slug": "meridian",
+  "ko": "메리디언",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 31,
+  "slug": "updraft",
+  "ko": "업드래프트",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 32,
+  "slug": "lattice",
+  "ko": "래티스",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 33,
+  "slug": "rampart",
+  "ko": "램파트",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 34,
+  "slug": "caliber",
+  "ko": "캘리버",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 35,
+  "slug": "tecton",
+  "ko": "텍톤",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 36,
+  "slug": "suture",
+  "ko": "수처",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 37,
+  "slug": "glacier",
+  "ko": "글레이셔",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 38,
+  "slug": "inertia",
+  "ko": "이너시아",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 39,
+  "slug": "switchback",
+  "ko": "스위치백",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 40,
+  "slug": "colossus",
+  "ko": "콜로서스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 41,
+  "slug": "trigon",
+  "ko": "트라이곤",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 42,
+  "slug": "halberd",
+  "ko": "핼버드",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 43,
+  "slug": "fulcrum",
+  "ko": "풀크럼",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 44,
+  "slug": "bloom",
+  "ko": "블룸",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 45,
+  "slug": "ballast",
+  "ko": "밸러스트",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 46,
+  "slug": "breaknot",
+  "ko": "브레이크노트",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 1
+   },
+   "Q": {
+    "ring": 3,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 47,
+  "slug": "splinter",
+  "ko": "스플린터",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 48,
+  "slug": "vitalis",
+  "ko": "비탈리스",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 49,
+  "slug": "pendulum",
+  "ko": "펜듈럼",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 50,
+  "slug": "rivet",
+  "ko": "리벳",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 51,
+  "slug": "parallax",
+  "ko": "패럴랙스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 52,
+  "slug": "morrow",
+  "ko": "모로우",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 53,
+  "slug": "cairn",
+  "ko": "케른",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 2,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 54,
+  "slug": "banneret",
+  "ko": "배너렛",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 4,
+    "pulse": 3,
+    "full": 3
+   }
+  }
+ },
+ {
+  "id": 55,
+  "slug": "intercept",
+  "ko": "인터셉트",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 56,
+  "slug": "escrow",
+  "ko": "에스크로",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 57,
+  "slug": "limen",
+  "ko": "라이멘",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 58,
+  "slug": "shigure",
+  "ko": "시구레",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 59,
+  "slug": "monolith",
+  "ko": "모노리스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 60,
+  "slug": "arcanum",
+  "ko": "아르카눔",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 61,
+  "slug": "sanguis",
+  "ko": "루베르",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 62,
+  "slug": "astraea",
+  "ko": "아스트레아",
+  "casts": {
+   "S": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 63,
+  "slug": "tessen",
+  "ko": "텟센",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 64,
+  "slug": "popo",
+  "ko": "포포",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 1
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 65,
+  "slug": "baryon",
+  "ko": "바리온",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ },
+ {
+  "id": 66,
+  "slug": "vark",
+  "ko": "레반트",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 67,
+  "slug": "nox",
+  "ko": "녹스",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 68,
+  "slug": "quiver",
+  "ko": "퀴버",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "Q": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   }
+  }
+ },
+ {
+  "id": 69,
+  "slug": "glyph",
+  "ko": "글리프",
+  "casts": {
+   "S": {
+    "ring": 0,
+    "pulse": 0,
+    "full": 0
+   },
+   "E": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   },
+   "Q": {
+    "ring": 1,
+    "pulse": 1,
+    "full": 1
+   }
+  }
+ }
+]
