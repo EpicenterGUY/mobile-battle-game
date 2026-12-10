@@ -3,6 +3,10 @@
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
 
+## B309 P3 고리 FX 감사 (Claude, 런타임 변경 없음)
+
+- 브랜치 `breach-b309-ring-fx`(main `9af86e7`). 감사·소유자 선택안은 [B309_RING_FX_AUDIT.md](./B309_RING_FX_AUDIT.md), 증거는 [evidence/b309](./evidence/b309/README.md), 요약은 AI_RESUME 최상단에 있다. 구현은 소유자 선택 후에 한다.
+
 ## B308 하향 자세 · 패럴랙스 사격 레이어 (Claude, 후보)
 
 - 브랜치 `breach-b308-steep-down`(기준 main `fc10815`, B307 공개본). 공개·main 병합은 소유자 승인 전 금지. 소유자 결정(브랜치 `breach-b307-parallax-motion-claude` `43a8b54` 문서): 공용 `weaponPose`·`b162CommonRig`·`b170Elbow`는 건드리지 않고 패럴랙스 전용으로 해결.
