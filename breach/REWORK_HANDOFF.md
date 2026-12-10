@@ -6,6 +6,8 @@
 ## B307 통합 후보 · 후반 20인 품질 재감사
 
 ### 일반 GPT 독립 후보 · 리벳 연속 갈고리 해제
+- `01c00af` [CI 48451749407](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48451749407) focused 및 full runtime/Node 성공 확인. 비교 아티팩트 16356199976 생성, 직접 육안 검수 미실시.
+- `7006bd7`: 지연된 접촉 이벤트가 이미 해제되거나 만료된 사슬에 다시 contact/hooked를 지정하지 못하게 막는다. `bddcaa7`에서 기존 실제 tick 경로에 지연 접촉 재현, 중간 수축/만료 프레임과 고정점 검사 추가. [CI 48453909277](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48453909277) 최초 조회 queued. 실제 장기 교전 및 SHIFT 연전/육안 검수는 여전히 미완료. 승인 및 공개판 변경 없음.
 - 6인 통제 배치 및 전체 런타임/Node [CI 48441113960](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48441113960) 성공. 비교 PNG 아티팩트 16352822290 확보 가능, 육안 미판정.
 - `8cd5956` 갈고리의 유효 부착점을 시뮬레이션 틱에서 추적한다. 사거리 이탈·엄폐·생명 교체·보호 또는 팀 변경 시 최초 해제부터 마지막 유효점에서 수축하며 재부착하지 않는다. 렌더는 상태를 읽기만 한다. 피해·쿨타임·복귀 이동 수치 변경 없음.
 - `01c00af` 사거리 이탈·엄폐·생명 교체 및 재진입 세 경로의 실제 tick/렌더 검사를 추가했다. [신규 CI 48451749407](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48451749407) 마지막 조회 queued, 아직 통과 미확인. 다음은 결과 및 실제 렌더, SHIFT 복귀 연전 후 패럴랙스·모로우. 공개 B306 및 승인 3/12·0/20 유지; 통합 브랜치 미병합.
