@@ -1,5 +1,10 @@
 # BREACH AI 재개 카드 · B307 통합 품질 후보
 
+## 패럴랙스 후속 · 2026-12-10
+- 리벳 이전 후보 `79a9a56`의 출시·정지/팔꿈치·후반 상체 CI는 성공. [렌더 산출물](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48425862900) 생성 확인, 육안 판정은 미완료.
+- 패럴랙스 런타임 `dc0359a`: 총구 차단 재격발 전용 FX 억제, 강화 Q 후속 폭발은 유효 적 영웅 HP 피해에만 예약. 기본 피해·쿨다운·사거리 변경 없음. 검사 `fb05153`: 실제 Q 발사 후 접촉 함수의 흡수·유효·중복 분기 확인용 테스트 추가. 실제 방벽 통과 경로 및 재격발 차단 렌더는 별도 검증 필요. [출시 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48454966706) · [시각 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48454966669) 조회 시 대기. 신규 품질 승인 없음.
+- 다음: 리벳 육안 검수, 패럴랙스 양방향·고저차·엄폐·렌즈 전환·실제 방벽 피해/후속 폭발 및 FX 차별화, 모로우 구난 기믹, 정규 43–45 병행. main B306 `9c10ba0` 유지.
+
 - 공개 B306 `9c10ba0`, 통합 후보 `breach-b307-quality-integration`. [변질과 연속 전투 후속](./REWORK_HANDOFF.md#변질-조합과-연속-전투-후속)에서 실제 동작과 새 교전 분기를 확인한다.
 - [아군 지정·발판 사선·압착](./REWORK_HANDOFF.md#지정-지원발판-우회방벽-압착)은 에스크로·라이멘·바리온 수정과 네 재현 경로를 기록한다.
 - [캐릭터별 승인 대기열](./B307_APPROVAL_QUEUE.md) · [지속 교전](./tests/browser_b307_combat_followup.py) · [극각 렌더](./tests/browser_b307_finish.py) · [레반트 오프라인 검사](./tests/B307_OFFLINE_AUDIT.md)
