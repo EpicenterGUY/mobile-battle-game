@@ -1,0 +1,13308 @@
+{
+ "50+1": {
+  "hero": 50,
+  "slug": "rivet",
+  "name": "RIVET",
+  "ko": "리벳",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.54,
+     1.54
+    ],
+    "elbowStepAt": [
+     264,
+     264
+    ],
+    "handAtPeak": [
+     1.54,
+     1.54
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     11.61,
+     12
+    ],
+    "lower": [
+     12.64,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     7.43,
+     5.02
+    ],
+    "elbowStepAt": [
+     33,
+     32
+    ],
+    "handAtPeak": [
+     5.33,
+     5.31
+    ],
+    "over6": [
+     3,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     7.65,
+     5.55
+    ],
+    "elbowStepAt": [
+     32,
+     31
+    ],
+    "handAtPeak": [
+     5.68,
+     5.76
+    ],
+    "over6": [
+     3,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     8.55,
+     5.85
+    ],
+    "elbowStepAt": [
+     27,
+     30
+    ],
+    "handAtPeak": [
+     4.94,
+     3.27
+    ],
+    "over6": [
+     3,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.11,
+     5.46
+    ],
+    "elbowStepAt": [
+     9,
+     10
+    ],
+    "handAtPeak": [
+     4.17,
+     4.52
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b271RivetBasic"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 26.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b88Contact",
+     "b271RivetRush",
+     "phase",
+     "slash",
+     "impact",
+     "dash"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b271RivetHook"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b124kUlt",
+     "b88Contact",
+     "b66ChainSweep",
+     "field:b66ChainIn",
+     "b66ChainInHit"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 33,
+    "arm": 0,
+    "step": 7.43,
+    "hand": 5.33
+   },
+   {
+    "phase": "skill0",
+    "t": 32,
+    "arm": 0,
+    "step": 7.65,
+    "hand": 5.68
+   },
+   {
+    "phase": "skill1",
+    "t": 27,
+    "arm": 0,
+    "step": 8.55,
+    "hand": 4.94
+   }
+  ]
+ },
+ "50-1": {
+  "hero": 50,
+  "slug": "rivet",
+  "name": "RIVET",
+  "ko": "리벳",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.54,
+     1.54
+    ],
+    "elbowStepAt": [
+     264,
+     264
+    ],
+    "handAtPeak": [
+     1.54,
+     1.54
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     11.61,
+     12
+    ],
+    "lower": [
+     12.64,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     7.43,
+     5.02
+    ],
+    "elbowStepAt": [
+     33,
+     32
+    ],
+    "handAtPeak": [
+     5.33,
+     5.31
+    ],
+    "over6": [
+     3,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     7.65,
+     5.55
+    ],
+    "elbowStepAt": [
+     32,
+     31
+    ],
+    "handAtPeak": [
+     5.68,
+     5.76
+    ],
+    "over6": [
+     3,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     8.55,
+     5.85
+    ],
+    "elbowStepAt": [
+     27,
+     30
+    ],
+    "handAtPeak": [
+     4.94,
+     3.27
+    ],
+    "over6": [
+     3,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.11,
+     5.46
+    ],
+    "elbowStepAt": [
+     9,
+     10
+    ],
+    "handAtPeak": [
+     4.17,
+     4.52
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b271RivetBasic"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 26.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b88Contact",
+     "b271RivetRush",
+     "phase",
+     "slash",
+     "impact",
+     "dash"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b271RivetHook"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b124kUlt",
+     "b88Contact",
+     "b66ChainSweep",
+     "field:b66ChainIn",
+     "b66ChainInHit"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 33,
+    "arm": 0,
+    "step": 7.43,
+    "hand": 5.33
+   },
+   {
+    "phase": "skill0",
+    "t": 32,
+    "arm": 0,
+    "step": 7.65,
+    "hand": 5.68
+   },
+   {
+    "phase": "skill1",
+    "t": 27,
+    "arm": 0,
+    "step": 8.55,
+    "hand": 4.94
+   }
+  ]
+ },
+ "51+1": {
+  "hero": 51,
+  "slug": "parallax",
+  "name": "PARALLAX",
+  "ko": "패럴랙스",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.66,
+     3.43
+    ],
+    "elbowStepAt": [
+     259,
+     252
+    ],
+    "handAtPeak": [
+     0.07,
+     7.43
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.26,
+     12.11
+    ],
+    "lower": [
+     8.69,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.14,
+     2.14
+    ],
+    "elbowStepAt": [
+     12,
+     12
+    ],
+    "handAtPeak": [
+     2.12,
+     2.16
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.22,
+     1.32
+    ],
+    "elbowStepAt": [
+     4,
+     4
+    ],
+    "handAtPeak": [
+     1.26,
+     1.42
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.09,
+     1.24
+    ],
+    "elbowStepAt": [
+     12,
+     12
+    ],
+    "handAtPeak": [
+     1.11,
+     1.38
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     0.99,
+     1.11
+    ],
+    "elbowStepAt": [
+     9,
+     134
+    ],
+    "handAtPeak": [
+     1,
+     2.24
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 31.9,
+   "styles": [
+    "b291LensLaunch",
+    "b291LensHit",
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 34.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "rail",
+     "b291LensLaunch",
+     "b291LensHit",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 23.4,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "rail",
+     "b307ParallaxELaunch",
+     "b307ParallaxEHit",
+     "impact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 85.2,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "rail",
+     "b124kUlt",
+     "b291LensLaunch",
+     "impact",
+     "b291LensHit"
+    ]
+   }
+  ]
+ },
+ "51-1": {
+  "hero": 51,
+  "slug": "parallax",
+  "name": "PARALLAX",
+  "ko": "패럴랙스",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.66,
+     3.43
+    ],
+    "elbowStepAt": [
+     259,
+     252
+    ],
+    "handAtPeak": [
+     0.07,
+     7.43
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.26,
+     12.11
+    ],
+    "lower": [
+     8.69,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.09,
+     2.08
+    ],
+    "elbowStepAt": [
+     12,
+     12
+    ],
+    "handAtPeak": [
+     2.06,
+     2.1
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.22,
+     1.32
+    ],
+    "elbowStepAt": [
+     4,
+     4
+    ],
+    "handAtPeak": [
+     1.26,
+     1.42
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.09,
+     1.24
+    ],
+    "elbowStepAt": [
+     12,
+     12
+    ],
+    "handAtPeak": [
+     1.11,
+     1.38
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     0.99,
+     1.11
+    ],
+    "elbowStepAt": [
+     9,
+     134
+    ],
+    "handAtPeak": [
+     1,
+     2.24
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 31.9,
+   "styles": [
+    "b291LensLaunch",
+    "b291LensHit",
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 34.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "rail",
+     "b291LensLaunch",
+     "b291LensHit",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 23.4,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "rail",
+     "b307ParallaxELaunch",
+     "b307ParallaxEHit",
+     "impact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 85.2,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "rail",
+     "b124kUlt",
+     "b291LensLaunch",
+     "impact",
+     "b291LensHit"
+    ]
+   }
+  ]
+ },
+ "52+1": {
+  "hero": 52,
+  "slug": "morrow",
+  "name": "MORROW",
+  "ko": "모로우",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.63,
+     2.29
+    ],
+    "elbowStepAt": [
+     249,
+     130
+    ],
+    "handAtPeak": [
+     1.6,
+     4.09
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.42,
+     12
+    ],
+    "lower": [
+     7.68,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.35,
+     2.25
+    ],
+    "elbowStepAt": [
+     13,
+     13
+    ],
+    "handAtPeak": [
+     1.36,
+     2.62
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.3,
+     12
+    ],
+    "lower": [
+     7.46,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.69,
+     2.8
+    ],
+    "elbowStepAt": [
+     12,
+     50
+    ],
+    "handAtPeak": [
+     1.39,
+     8.44
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.47,
+     12
+    ],
+    "lower": [
+     7.64,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     0.93,
+     2.77
+    ],
+    "elbowStepAt": [
+     3,
+     55
+    ],
+    "handAtPeak": [
+     0.71,
+     8.42
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.41,
+     12
+    ],
+    "lower": [
+     8.72,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.64,
+     2.73
+    ],
+    "elbowStepAt": [
+     17,
+     83
+    ],
+    "handAtPeak": [
+     2.14,
+     8.57
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.25,
+     12
+    ],
+    "lower": [
+     6.39,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 20.6,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 26.6,
+    "self": 0,
+    "styles": [
+     "heal",
+     "b307MorrowLaunch",
+     "support437",
+     "b307MorrowTag"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 10.1,
+    "self": 0,
+    "styles": [
+     "heal",
+     "support437",
+     "b307MorrowGuide"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 21.7,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "heal",
+     "b124kUlt",
+     "b88Contact",
+     "impact",
+     "b307MorrowRally",
+     "field:b66MedRescue"
+    ]
+   }
+  ]
+ },
+ "52-1": {
+  "hero": 52,
+  "slug": "morrow",
+  "name": "MORROW",
+  "ko": "모로우",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.63,
+     2.29
+    ],
+    "elbowStepAt": [
+     249,
+     130
+    ],
+    "handAtPeak": [
+     1.6,
+     4.09
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.42,
+     12
+    ],
+    "lower": [
+     7.68,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.35,
+     2.25
+    ],
+    "elbowStepAt": [
+     13,
+     13
+    ],
+    "handAtPeak": [
+     1.36,
+     2.62
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.3,
+     12
+    ],
+    "lower": [
+     7.46,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.69,
+     2.8
+    ],
+    "elbowStepAt": [
+     12,
+     50
+    ],
+    "handAtPeak": [
+     1.39,
+     8.44
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.47,
+     12
+    ],
+    "lower": [
+     7.64,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     0.93,
+     2.77
+    ],
+    "elbowStepAt": [
+     3,
+     55
+    ],
+    "handAtPeak": [
+     0.71,
+     8.42
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.41,
+     12
+    ],
+    "lower": [
+     8.72,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.64,
+     2.73
+    ],
+    "elbowStepAt": [
+     17,
+     83
+    ],
+    "handAtPeak": [
+     2.14,
+     8.57
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.25,
+     12
+    ],
+    "lower": [
+     6.39,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 20.6,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 26.6,
+    "self": 0,
+    "styles": [
+     "heal",
+     "b307MorrowLaunch",
+     "support437",
+     "b307MorrowTag"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 10.1,
+    "self": 0,
+    "styles": [
+     "heal",
+     "support437",
+     "b307MorrowGuide"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 21.7,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "heal",
+     "b124kUlt",
+     "b88Contact",
+     "impact",
+     "b307MorrowRally",
+     "field:b66MedRescue"
+    ]
+   }
+  ]
+ },
+ "53+1": {
+  "hero": 53,
+  "slug": "cairn",
+  "name": "CAIRN",
+  "ko": "케른",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.86,
+     1.8
+    ],
+    "elbowStepAt": [
+     249,
+     250
+    ],
+    "handAtPeak": [
+     1.82,
+     1.73
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     11.88,
+     12
+    ],
+    "lower": [
+     12.89,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     15.65,
+     20.66
+    ],
+    "elbowStepAt": [
+     22,
+     23
+    ],
+    "handAtPeak": [
+     9.72,
+     12.96
+    ],
+    "over6": [
+     3,
+     5
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.29,
+     12
+    ],
+    "lower": [
+     6.65,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.53,
+     3.28
+    ],
+    "elbowStepAt": [
+     19,
+     18
+    ],
+    "handAtPeak": [
+     4.54,
+     3.95
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.77,
+     12
+    ],
+    "lower": [
+     8.14,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     10.68,
+     11.19
+    ],
+    "elbowStepAt": [
+     28,
+     29
+    ],
+    "handAtPeak": [
+     10.66,
+     16.77
+    ],
+    "over6": [
+     3,
+     5
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.85,
+     12
+    ],
+    "lower": [
+     7.19,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     11.71,
+     15.56
+    ],
+    "elbowStepAt": [
+     79,
+     44
+    ],
+    "handAtPeak": [
+     5.99,
+     19.75
+    ],
+    "over6": [
+     7,
+     2
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     1,
+     0
+    ],
+    "flipAt": [
+     52,
+     null
+    ],
+    "upper": [
+     4.5,
+     12
+    ],
+    "lower": [
+     5.51,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "slash"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 23.9,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b88Contact",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "quake"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b124kUlt",
+     "field:b66h2Seismic",
+     "b66h2Seismic",
+     "b291StakeQuake"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 23,
+    "arm": 1,
+    "step": 20.66,
+    "hand": 12.96
+   },
+   {
+    "phase": "skill1",
+    "t": 29,
+    "arm": 1,
+    "step": 11.19,
+    "hand": 16.77
+   },
+   {
+    "phase": "skill2",
+    "t": 79,
+    "arm": 0,
+    "step": 11.71,
+    "hand": 5.99
+   }
+  ]
+ },
+ "53-1": {
+  "hero": 53,
+  "slug": "cairn",
+  "name": "CAIRN",
+  "ko": "케른",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.86,
+     1.8
+    ],
+    "elbowStepAt": [
+     249,
+     250
+    ],
+    "handAtPeak": [
+     1.82,
+     1.73
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     11.88,
+     12
+    ],
+    "lower": [
+     12.89,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     15.65,
+     20.66
+    ],
+    "elbowStepAt": [
+     22,
+     23
+    ],
+    "handAtPeak": [
+     9.72,
+     12.96
+    ],
+    "over6": [
+     3,
+     5
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.29,
+     12
+    ],
+    "lower": [
+     6.65,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.53,
+     3.28
+    ],
+    "elbowStepAt": [
+     19,
+     18
+    ],
+    "handAtPeak": [
+     4.54,
+     3.95
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.77,
+     12
+    ],
+    "lower": [
+     8.14,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     10.68,
+     11.19
+    ],
+    "elbowStepAt": [
+     28,
+     29
+    ],
+    "handAtPeak": [
+     10.66,
+     16.77
+    ],
+    "over6": [
+     3,
+     5
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.85,
+     12
+    ],
+    "lower": [
+     7.19,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     11.71,
+     15.56
+    ],
+    "elbowStepAt": [
+     79,
+     44
+    ],
+    "handAtPeak": [
+     5.99,
+     19.75
+    ],
+    "over6": [
+     7,
+     2
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     1,
+     0
+    ],
+    "flipAt": [
+     52,
+     null
+    ],
+    "upper": [
+     4.5,
+     12
+    ],
+    "lower": [
+     5.51,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "slash"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 23.9,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b88Contact",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "quake"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "blade",
+     "b124kUlt",
+     "field:b66h2Seismic",
+     "b66h2Seismic",
+     "b291StakeQuake"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 23,
+    "arm": 1,
+    "step": 20.66,
+    "hand": 12.96
+   },
+   {
+    "phase": "skill1",
+    "t": 29,
+    "arm": 1,
+    "step": 11.19,
+    "hand": 16.77
+   },
+   {
+    "phase": "skill2",
+    "t": 79,
+    "arm": 0,
+    "step": 11.71,
+    "hand": 5.99
+   }
+  ]
+ },
+ "54+1": {
+  "hero": 54,
+  "slug": "banneret",
+  "name": "BANNERET",
+  "ko": "배너렛",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.97,
+     1.77
+    ],
+    "elbowStepAt": [
+     249,
+     250
+    ],
+    "handAtPeak": [
+     1.87,
+     1.73
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     10.11,
+     12
+    ],
+    "lower": [
+     11.72,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     6.25,
+     12.53
+    ],
+    "elbowStepAt": [
+     20,
+     21
+    ],
+    "handAtPeak": [
+     1.46,
+     15.85
+    ],
+    "over6": [
+     1,
+     4
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.23,
+     12
+    ],
+    "lower": [
+     7.58,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.52,
+     2
+    ],
+    "elbowStepAt": [
+     15,
+     16
+    ],
+    "handAtPeak": [
+     0.93,
+     0.71
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     11.84,
+     12
+    ],
+    "lower": [
+     12.87,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     5.52,
+     5.53
+    ],
+    "elbowStepAt": [
+     31,
+     31
+    ],
+    "handAtPeak": [
+     2.64,
+     2.98
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.26,
+     12
+    ],
+    "lower": [
+     9.3,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.34,
+     3.45
+    ],
+    "elbowStepAt": [
+     65,
+     31
+    ],
+    "handAtPeak": [
+     0.91,
+     1.6
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.82,
+     12
+    ],
+    "lower": [
+     10.89,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b88Contact",
+    "b292BannerHammer"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nGuardOpen",
+     "b292BannerPlant"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 30.5,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nRam",
+     "b88Contact",
+     "slash",
+     "step",
+     "impact",
+     "dash"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 31.5,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nSlamPrep",
+     "b124kUlt",
+     "field:nBannerFault",
+     "nBannerFault",
+     "b88Contact",
+     "b292BannerFault",
+     "impact"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 21,
+    "arm": 1,
+    "step": 12.53,
+    "hand": 15.85
+   }
+  ]
+ },
+ "54-1": {
+  "hero": 54,
+  "slug": "banneret",
+  "name": "BANNERET",
+  "ko": "배너렛",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.97,
+     1.77
+    ],
+    "elbowStepAt": [
+     249,
+     250
+    ],
+    "handAtPeak": [
+     1.87,
+     1.73
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     10.11,
+     12
+    ],
+    "lower": [
+     11.72,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     6.25,
+     12.53
+    ],
+    "elbowStepAt": [
+     20,
+     21
+    ],
+    "handAtPeak": [
+     1.46,
+     15.85
+    ],
+    "over6": [
+     1,
+     4
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.23,
+     12
+    ],
+    "lower": [
+     7.58,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.52,
+     2
+    ],
+    "elbowStepAt": [
+     15,
+     16
+    ],
+    "handAtPeak": [
+     0.93,
+     0.71
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     11.84,
+     12
+    ],
+    "lower": [
+     12.87,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     5.52,
+     5.53
+    ],
+    "elbowStepAt": [
+     31,
+     31
+    ],
+    "handAtPeak": [
+     2.64,
+     2.98
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.26,
+     12
+    ],
+    "lower": [
+     9.3,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.34,
+     3.45
+    ],
+    "elbowStepAt": [
+     65,
+     31
+    ],
+    "handAtPeak": [
+     0.91,
+     1.6
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.82,
+     12
+    ],
+    "lower": [
+     10.89,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b88Contact",
+    "b292BannerHammer"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nGuardOpen",
+     "b292BannerPlant"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 30.5,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nRam",
+     "b88Contact",
+     "slash",
+     "step",
+     "impact",
+     "dash"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 31.5,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nSlamPrep",
+     "b124kUlt",
+     "field:nBannerFault",
+     "nBannerFault",
+     "b88Contact",
+     "b292BannerFault",
+     "impact"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 21,
+    "arm": 1,
+    "step": 12.53,
+    "hand": 15.85
+   }
+  ]
+ },
+ "55+1": {
+  "hero": 55,
+  "slug": "intercept",
+  "name": "INTERCEPT",
+  "ko": "인터셉트",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.65,
+     3.58
+    ],
+    "elbowStepAt": [
+     130,
+     252
+    ],
+    "handAtPeak": [
+     2.12,
+     7.66
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12.04
+    ],
+    "lower": [
+     12.96,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     8.16,
+     8.33
+    ],
+    "elbowStepAt": [
+     10,
+     10
+    ],
+    "handAtPeak": [
+     8.14,
+     8.37
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.15,
+     1.43
+    ],
+    "elbowStepAt": [
+     13,
+     6
+    ],
+    "handAtPeak": [
+     1.1,
+     1.73
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.48,
+     4.47
+    ],
+    "elbowStepAt": [
+     9,
+     9
+    ],
+    "handAtPeak": [
+     4.48,
+     4.45
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.89,
+     2.07
+    ],
+    "elbowStepAt": [
+     23,
+     23
+    ],
+    "handAtPeak": [
+     1.83,
+     2.08
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     11.82,
+     12
+    ],
+    "lower": [
+     12.8,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 2,
+   "enemyDamage": 51.5,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nInterceptOpen"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 30.4,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nCrossBurst",
+     "impact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nCorridorOpen",
+     "b124kUlt"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 10,
+    "arm": 1,
+    "step": 8.33,
+    "hand": 8.37
+   }
+  ]
+ },
+ "55-1": {
+  "hero": 55,
+  "slug": "intercept",
+  "name": "INTERCEPT",
+  "ko": "인터셉트",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.65,
+     3.58
+    ],
+    "elbowStepAt": [
+     130,
+     252
+    ],
+    "handAtPeak": [
+     2.12,
+     7.66
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12.04
+    ],
+    "lower": [
+     12.96,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     8.16,
+     8.33
+    ],
+    "elbowStepAt": [
+     10,
+     10
+    ],
+    "handAtPeak": [
+     8.14,
+     8.37
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.15,
+     1.43
+    ],
+    "elbowStepAt": [
+     13,
+     6
+    ],
+    "handAtPeak": [
+     1.1,
+     1.73
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.48,
+     4.47
+    ],
+    "elbowStepAt": [
+     9,
+     9
+    ],
+    "handAtPeak": [
+     4.48,
+     4.45
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     12,
+     12
+    ],
+    "lower": [
+     13,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.89,
+     2.07
+    ],
+    "elbowStepAt": [
+     23,
+     23
+    ],
+    "handAtPeak": [
+     1.83,
+     2.08
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     11.82,
+     12
+    ],
+    "lower": [
+     12.8,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 2,
+   "enemyDamage": 51.5,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nInterceptOpen"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 30.4,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nCrossBurst",
+     "impact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nCorridorOpen",
+     "b124kUlt"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 10,
+    "arm": 1,
+    "step": 8.33,
+    "hand": 8.37
+   }
+  ]
+ },
+ "56+1": {
+  "hero": 56,
+  "slug": "escrow",
+  "name": "ESCROW",
+  "ko": "에스크로",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.63,
+     1.76
+    ],
+    "elbowStepAt": [
+     249,
+     130
+    ],
+    "handAtPeak": [
+     1.6,
+     3.14
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.32,
+     12
+    ],
+    "lower": [
+     7.62,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.17,
+     1.68
+    ],
+    "elbowStepAt": [
+     10,
+     20
+    ],
+    "handAtPeak": [
+     1.04,
+     2.53
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.32,
+     12
+    ],
+    "lower": [
+     7.49,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.66,
+     3.09
+    ],
+    "elbowStepAt": [
+     15,
+     50
+    ],
+    "handAtPeak": [
+     1.35,
+     8.53
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.62,
+     12
+    ],
+    "lower": [
+     5.73,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.2,
+     3.2
+    ],
+    "elbowStepAt": [
+     4,
+     55
+    ],
+    "handAtPeak": [
+     0.99,
+     8.55
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.29,
+     12
+    ],
+    "lower": [
+     8.59,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.65,
+     2.67
+    ],
+    "elbowStepAt": [
+     18,
+     83
+    ],
+    "handAtPeak": [
+     2.43,
+     8.51
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.45,
+     12
+    ],
+    "lower": [
+     4.54,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 19.7,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nContractCast",
+     "nContractSeal"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nSettleCast"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nLedgerCast",
+     "b124kUlt"
+    ]
+   }
+  ]
+ },
+ "56-1": {
+  "hero": 56,
+  "slug": "escrow",
+  "name": "ESCROW",
+  "ko": "에스크로",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.63,
+     1.76
+    ],
+    "elbowStepAt": [
+     249,
+     130
+    ],
+    "handAtPeak": [
+     1.6,
+     3.14
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.32,
+     12
+    ],
+    "lower": [
+     7.62,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.17,
+     1.68
+    ],
+    "elbowStepAt": [
+     10,
+     20
+    ],
+    "handAtPeak": [
+     1.04,
+     2.53
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.32,
+     12
+    ],
+    "lower": [
+     7.49,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.66,
+     3.09
+    ],
+    "elbowStepAt": [
+     15,
+     50
+    ],
+    "handAtPeak": [
+     1.35,
+     8.53
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.62,
+     12
+    ],
+    "lower": [
+     5.73,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.2,
+     3.2
+    ],
+    "elbowStepAt": [
+     4,
+     55
+    ],
+    "handAtPeak": [
+     0.99,
+     8.55
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.29,
+     12
+    ],
+    "lower": [
+     8.59,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.65,
+     2.67
+    ],
+    "elbowStepAt": [
+     18,
+     83
+    ],
+    "handAtPeak": [
+     2.43,
+     8.51
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.45,
+     12
+    ],
+    "lower": [
+     4.54,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 19.7,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nContractCast",
+     "nContractSeal"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nSettleCast"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nLedgerCast",
+     "b124kUlt"
+    ]
+   }
+  ]
+ },
+ "57+1": {
+  "hero": 57,
+  "slug": "limen",
+  "name": "LIMEN",
+  "ko": "라이멘",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.61,
+     1.61
+    ],
+    "elbowStepAt": [
+     249,
+     249
+    ],
+    "handAtPeak": [
+     1.58,
+     1.62
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.37,
+     12
+    ],
+    "lower": [
+     7.64,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.48,
+     2.71
+    ],
+    "elbowStepAt": [
+     10,
+     39
+    ],
+    "handAtPeak": [
+     1.05,
+     10.82
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.77,
+     12
+    ],
+    "lower": [
+     5.9,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.63,
+     2.25
+    ],
+    "elbowStepAt": [
+     17,
+     51
+    ],
+    "handAtPeak": [
+     1.87,
+     10.63
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.79,
+     12
+    ],
+    "lower": [
+     5.91,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.48,
+     2.47
+    ],
+    "elbowStepAt": [
+     23,
+     56
+    ],
+    "handAtPeak": [
+     1.29,
+     10.51
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.13,
+     12
+    ],
+    "lower": [
+     6.26,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.1,
+     4.76
+    ],
+    "elbowStepAt": [
+     71,
+     11
+    ],
+    "handAtPeak": [
+     2.69,
+     2.79
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     1.94,
+     12
+    ],
+    "lower": [
+     1.98,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 21.3,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nProjectCast",
+     "b293DeckBuild",
+     "b293DeckLock"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 31.9,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nSlopeCast",
+     "b88Contact",
+     "impact",
+     "b293DeckPulse"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 38.3,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nLayerCast",
+     "b124kUlt",
+     "b293DeckBuild",
+     "b293DeckInvalid",
+     "field:nLimenGate",
+     "b293DeckLock",
+     "nLimenGate",
+     "impact",
+     "b293DeckImpact"
+    ]
+   }
+  ]
+ },
+ "57-1": {
+  "hero": 57,
+  "slug": "limen",
+  "name": "LIMEN",
+  "ko": "라이멘",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.61,
+     1.61
+    ],
+    "elbowStepAt": [
+     249,
+     249
+    ],
+    "handAtPeak": [
+     1.58,
+     1.62
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.37,
+     12
+    ],
+    "lower": [
+     7.64,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.48,
+     2.71
+    ],
+    "elbowStepAt": [
+     10,
+     39
+    ],
+    "handAtPeak": [
+     1.05,
+     10.82
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.77,
+     12
+    ],
+    "lower": [
+     5.9,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.63,
+     2.25
+    ],
+    "elbowStepAt": [
+     17,
+     51
+    ],
+    "handAtPeak": [
+     1.87,
+     10.63
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.79,
+     12
+    ],
+    "lower": [
+     5.91,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.48,
+     2.47
+    ],
+    "elbowStepAt": [
+     23,
+     56
+    ],
+    "handAtPeak": [
+     1.29,
+     10.51
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.13,
+     12
+    ],
+    "lower": [
+     6.26,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.1,
+     4.76
+    ],
+    "elbowStepAt": [
+     71,
+     11
+    ],
+    "handAtPeak": [
+     2.69,
+     2.79
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     1.94,
+     12
+    ],
+    "lower": [
+     1.98,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 21.3,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nProjectCast",
+     "b293DeckBuild",
+     "b293DeckLock"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 31.9,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nSlopeCast",
+     "b88Contact",
+     "impact",
+     "b293DeckPulse"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 38.3,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "nLayerCast",
+     "b124kUlt",
+     "b293DeckBuild",
+     "b293DeckInvalid",
+     "field:nLimenGate",
+     "b293DeckLock",
+     "nLimenGate",
+     "impact",
+     "b293DeckImpact"
+    ]
+   }
+  ]
+ },
+ "58+1": {
+  "hero": 58,
+  "slug": "shigure",
+  "name": "SHIGURE",
+  "ko": "시구레",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.73,
+     1.94
+    ],
+    "elbowStepAt": [
+     249,
+     249
+    ],
+    "handAtPeak": [
+     2.08,
+     2.08
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.83,
+     9.82
+    ],
+    "lower": [
+     6.83,
+     9.82
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.04,
+     5.01
+    ],
+    "elbowStepAt": [
+     11,
+     12
+    ],
+    "handAtPeak": [
+     3.23,
+     2.32
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     3.27,
+     12.14
+    ],
+    "lower": [
+     3.27,
+     12.14
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     17.66,
+     6.29
+    ],
+    "elbowStepAt": [
+     37,
+     37
+    ],
+    "handAtPeak": [
+     24.73,
+     16.01
+    ],
+    "over6": [
+     4,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     2.72,
+     12.5
+    ],
+    "lower": [
+     2.72,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.97,
+     3.25
+    ],
+    "elbowStepAt": [
+     12,
+     13
+    ],
+    "handAtPeak": [
+     6.34,
+     1.32
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.48,
+     12.5
+    ],
+    "lower": [
+     6.48,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.92,
+     2.46
+    ],
+    "elbowStepAt": [
+     12,
+     37
+    ],
+    "handAtPeak": [
+     8.01,
+     0.83
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.89,
+     12.5
+    ],
+    "lower": [
+     6.89,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b293DrawSlash"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 28.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "edge",
+     "b293DrawTrail",
+     "impact",
+     "b293DrawSlash"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b293DrawSlash"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b293DrawSlash"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "skill0",
+    "t": 37,
+    "arm": 1,
+    "step": 6.29,
+    "hand": 16.01
+   }
+  ]
+ },
+ "58-1": {
+  "hero": 58,
+  "slug": "shigure",
+  "name": "SHIGURE",
+  "ko": "시구레",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.73,
+     1.94
+    ],
+    "elbowStepAt": [
+     249,
+     249
+    ],
+    "handAtPeak": [
+     2.08,
+     2.08
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.83,
+     9.81
+    ],
+    "lower": [
+     6.83,
+     9.81
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.04,
+     5.01
+    ],
+    "elbowStepAt": [
+     11,
+     12
+    ],
+    "handAtPeak": [
+     3.22,
+     2.32
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     3.27,
+     12.14
+    ],
+    "lower": [
+     3.27,
+     12.14
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     17.66,
+     6.29
+    ],
+    "elbowStepAt": [
+     37,
+     37
+    ],
+    "handAtPeak": [
+     24.73,
+     16.01
+    ],
+    "over6": [
+     4,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     2.72,
+     12.5
+    ],
+    "lower": [
+     2.72,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.97,
+     3.25
+    ],
+    "elbowStepAt": [
+     12,
+     13
+    ],
+    "handAtPeak": [
+     6.34,
+     1.32
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.48,
+     12.5
+    ],
+    "lower": [
+     6.48,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.91,
+     2.46
+    ],
+    "elbowStepAt": [
+     12,
+     37
+    ],
+    "handAtPeak": [
+     8,
+     0.83
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.89,
+     12.5
+    ],
+    "lower": [
+     6.89,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b293DrawSlash"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 28.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "edge",
+     "b293DrawTrail",
+     "impact",
+     "b293DrawSlash"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b293DrawSlash"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b293DrawSlash"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "skill0",
+    "t": 37,
+    "arm": 1,
+    "step": 6.29,
+    "hand": 16.01
+   }
+  ]
+ },
+ "59+1": {
+  "hero": 59,
+  "slug": "monolith",
+  "name": "MONOLITH",
+  "ko": "모노리스",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.93,
+     1.7
+    ],
+    "elbowStepAt": [
+     249,
+     249
+    ],
+    "handAtPeak": [
+     1.9,
+     1.55
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.05,
+     12
+    ],
+    "lower": [
+     5.05,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     9.28,
+     9.07
+    ],
+    "elbowStepAt": [
+     10,
+     10
+    ],
+    "handAtPeak": [
+     8.95,
+     9.14
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.26,
+     12
+    ],
+    "lower": [
+     5.26,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     7.56,
+     6.56
+    ],
+    "elbowStepAt": [
+     38,
+     38
+    ],
+    "handAtPeak": [
+     6.34,
+     6.83
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.1,
+     12
+    ],
+    "lower": [
+     5.1,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.75,
+     0.93
+    ],
+    "elbowStepAt": [
+     3,
+     11
+    ],
+    "handAtPeak": [
+     1.54,
+     1.59
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.1,
+     12
+    ],
+    "lower": [
+     5.1,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     7.95,
+     7.24
+    ],
+    "elbowStepAt": [
+     67,
+     67
+    ],
+    "handAtPeak": [
+     6.43,
+     8.41
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.1,
+     12
+    ],
+    "lower": [
+     5.1,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 36.3,
+   "styles": [
+    "b293SiegeMuzzle",
+    "b293SiegeImpact",
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 51.7,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b293SiegeMuzzle",
+     "b293SiegeImpact",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b293SiegeDeploy"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 98.7,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b293SiegeMuzzle",
+     "b293SiegeImpact",
+     "rail",
+     "impact"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 10,
+    "arm": 1,
+    "step": 9.07,
+    "hand": 9.14
+   },
+   {
+    "phase": "skill0",
+    "t": 38,
+    "arm": 1,
+    "step": 6.56,
+    "hand": 6.83
+   },
+   {
+    "phase": "skill2",
+    "t": 67,
+    "arm": 1,
+    "step": 7.24,
+    "hand": 8.41
+   }
+  ]
+ },
+ "59-1": {
+  "hero": 59,
+  "slug": "monolith",
+  "name": "MONOLITH",
+  "ko": "모노리스",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.93,
+     1.7
+    ],
+    "elbowStepAt": [
+     249,
+     249
+    ],
+    "handAtPeak": [
+     1.9,
+     1.55
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.05,
+     12
+    ],
+    "lower": [
+     5.05,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     9.28,
+     9.07
+    ],
+    "elbowStepAt": [
+     10,
+     10
+    ],
+    "handAtPeak": [
+     8.95,
+     9.14
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.26,
+     12
+    ],
+    "lower": [
+     5.26,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     7.56,
+     6.56
+    ],
+    "elbowStepAt": [
+     38,
+     38
+    ],
+    "handAtPeak": [
+     6.34,
+     6.83
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.1,
+     12
+    ],
+    "lower": [
+     5.1,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.75,
+     0.93
+    ],
+    "elbowStepAt": [
+     3,
+     11
+    ],
+    "handAtPeak": [
+     1.54,
+     1.59
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.1,
+     12
+    ],
+    "lower": [
+     5.1,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     7.95,
+     7.24
+    ],
+    "elbowStepAt": [
+     67,
+     67
+    ],
+    "handAtPeak": [
+     6.43,
+     8.41
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.1,
+     12
+    ],
+    "lower": [
+     5.1,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 36.3,
+   "styles": [
+    "b293SiegeMuzzle",
+    "b293SiegeImpact",
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 51.7,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b293SiegeMuzzle",
+     "b293SiegeImpact",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b293SiegeDeploy"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 98.7,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b293SiegeMuzzle",
+     "b293SiegeImpact",
+     "rail",
+     "impact"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 10,
+    "arm": 1,
+    "step": 9.07,
+    "hand": 9.14
+   },
+   {
+    "phase": "skill0",
+    "t": 38,
+    "arm": 1,
+    "step": 6.56,
+    "hand": 6.83
+   },
+   {
+    "phase": "skill2",
+    "t": 67,
+    "arm": 1,
+    "step": 7.24,
+    "hand": 8.41
+   }
+  ]
+ },
+ "60+1": {
+  "hero": 60,
+  "slug": "arcanum",
+  "name": "ARCANUM",
+  "ko": "아르카눔",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.22,
+     1.22
+    ],
+    "elbowStepAt": [
+     264,
+     264
+    ],
+    "handAtPeak": [
+     1.22,
+     1.22
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     10.16,
+     12
+    ],
+    "lower": [
+     10.72,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.29,
+     1.73
+    ],
+    "elbowStepAt": [
+     16,
+     22
+    ],
+    "handAtPeak": [
+     1.39,
+     4.66
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.46,
+     12
+    ],
+    "lower": [
+     7.75,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.18,
+     10.61
+    ],
+    "elbowStepAt": [
+     33,
+     33
+    ],
+    "handAtPeak": [
+     4.75,
+     18.28
+    ],
+    "over6": [
+     0,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     9.04,
+     12
+    ],
+    "lower": [
+     9.47,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.78,
+     13.61
+    ],
+    "elbowStepAt": [
+     9,
+     33
+    ],
+    "handAtPeak": [
+     4.53,
+     24.42
+    ],
+    "over6": [
+     0,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.81,
+     12
+    ],
+    "lower": [
+     9.21,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     8.6,
+     14.74
+    ],
+    "elbowStepAt": [
+     33,
+     33
+    ],
+    "handAtPeak": [
+     11.4,
+     26.41
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.26,
+     12
+    ],
+    "lower": [
+     7.55,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 20.2,
+   "styles": [
+    "b75cLaunch",
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 31.9,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cLaunch",
+     "b79aFireCast",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 24.5,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b88Contact",
+     "impact",
+     "b79aIceTrace",
+     "b79aIce"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 72.4,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b75bWarn",
+     "b294ArcWarn",
+     "b79aRuneTrace",
+     "b88Contact",
+     "impact",
+     "b79bArcFinal",
+     "beam",
+     "b294ArcStrike"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "skill0",
+    "t": 33,
+    "arm": 1,
+    "step": 10.61,
+    "hand": 18.28
+   },
+   {
+    "phase": "skill1",
+    "t": 33,
+    "arm": 1,
+    "step": 13.61,
+    "hand": 24.42
+   },
+   {
+    "phase": "skill2",
+    "t": 33,
+    "arm": 1,
+    "step": 14.74,
+    "hand": 26.41
+   }
+  ]
+ },
+ "60-1": {
+  "hero": 60,
+  "slug": "arcanum",
+  "name": "ARCANUM",
+  "ko": "아르카눔",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.22,
+     1.22
+    ],
+    "elbowStepAt": [
+     264,
+     264
+    ],
+    "handAtPeak": [
+     1.22,
+     1.22
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     10.16,
+     12
+    ],
+    "lower": [
+     10.72,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.29,
+     1.73
+    ],
+    "elbowStepAt": [
+     16,
+     22
+    ],
+    "handAtPeak": [
+     1.39,
+     4.66
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.46,
+     12
+    ],
+    "lower": [
+     7.75,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.18,
+     10.61
+    ],
+    "elbowStepAt": [
+     33,
+     33
+    ],
+    "handAtPeak": [
+     4.75,
+     18.28
+    ],
+    "over6": [
+     0,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     9.04,
+     12
+    ],
+    "lower": [
+     9.47,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4.78,
+     13.61
+    ],
+    "elbowStepAt": [
+     9,
+     33
+    ],
+    "handAtPeak": [
+     4.53,
+     24.42
+    ],
+    "over6": [
+     0,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.81,
+     12
+    ],
+    "lower": [
+     9.21,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     8.6,
+     14.74
+    ],
+    "elbowStepAt": [
+     33,
+     33
+    ],
+    "handAtPeak": [
+     11.4,
+     26.41
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.26,
+     12
+    ],
+    "lower": [
+     7.55,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 20.2,
+   "styles": [
+    "b75cLaunch",
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 31.9,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cLaunch",
+     "b79aFireCast",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 24.5,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b88Contact",
+     "impact",
+     "b79aIceTrace",
+     "b79aIce"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 72.4,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b75bWarn",
+     "b294ArcWarn",
+     "b79aRuneTrace",
+     "b88Contact",
+     "impact",
+     "b79bArcFinal",
+     "beam",
+     "b294ArcStrike"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "skill0",
+    "t": 33,
+    "arm": 1,
+    "step": 10.61,
+    "hand": 18.28
+   },
+   {
+    "phase": "skill1",
+    "t": 33,
+    "arm": 1,
+    "step": 13.61,
+    "hand": 24.42
+   },
+   {
+    "phase": "skill2",
+    "t": 33,
+    "arm": 1,
+    "step": 14.74,
+    "hand": 26.41
+   }
+  ]
+ },
+ "61+1": {
+  "hero": 61,
+  "slug": "sanguis",
+  "name": "RUBER",
+  "ko": "루베르",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     0.85,
+     1.82
+    ],
+    "elbowStepAt": [
+     245,
+     130
+    ],
+    "handAtPeak": [
+     0.85,
+     3.77
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.98,
+     12
+    ],
+    "lower": [
+     9.41,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     6.02,
+     6.32
+    ],
+    "elbowStepAt": [
+     25,
+     25
+    ],
+    "handAtPeak": [
+     5.52,
+     6.24
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.33,
+     12
+    ],
+    "lower": [
+     8.67,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.56,
+     1.4
+    ],
+    "elbowStepAt": [
+     17,
+     18
+    ],
+    "handAtPeak": [
+     1.55,
+     1.58
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.71,
+     12
+    ],
+    "lower": [
+     5.93,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.44,
+     1.3
+    ],
+    "elbowStepAt": [
+     20,
+     21
+    ],
+    "handAtPeak": [
+     1.39,
+     1.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     9.95,
+     12
+    ],
+    "lower": [
+     10.49,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.33,
+     1.14
+    ],
+    "elbowStepAt": [
+     29,
+     31
+    ],
+    "handAtPeak": [
+     1.3,
+     1.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.08,
+     12
+    ],
+    "lower": [
+     7.36,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b79aBloodTrace",
+    "b88Contact",
+    "b79aBloodImpact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 37,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast0",
+     "b88Contact",
+     "impact",
+     "b75bBlood"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast1",
+     "b75cDrain"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": -31,
+    "styles": [
+     "b75cCast2",
+     "b124kUlt",
+     "b294BloodSeal"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 25,
+    "arm": 1,
+    "step": 6.32,
+    "hand": 6.24
+   }
+  ]
+ },
+ "61-1": {
+  "hero": 61,
+  "slug": "sanguis",
+  "name": "RUBER",
+  "ko": "루베르",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     0.85,
+     1.82
+    ],
+    "elbowStepAt": [
+     245,
+     130
+    ],
+    "handAtPeak": [
+     0.85,
+     3.77
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.98,
+     12
+    ],
+    "lower": [
+     9.41,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     6.02,
+     6.32
+    ],
+    "elbowStepAt": [
+     25,
+     25
+    ],
+    "handAtPeak": [
+     5.52,
+     6.24
+    ],
+    "over6": [
+     1,
+     1
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.33,
+     12
+    ],
+    "lower": [
+     8.67,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.56,
+     1.4
+    ],
+    "elbowStepAt": [
+     17,
+     18
+    ],
+    "handAtPeak": [
+     1.55,
+     1.58
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.71,
+     12
+    ],
+    "lower": [
+     5.93,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.44,
+     1.3
+    ],
+    "elbowStepAt": [
+     20,
+     21
+    ],
+    "handAtPeak": [
+     1.39,
+     1.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     9.95,
+     12
+    ],
+    "lower": [
+     10.49,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.33,
+     1.14
+    ],
+    "elbowStepAt": [
+     29,
+     31
+    ],
+    "handAtPeak": [
+     1.3,
+     1.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.08,
+     12
+    ],
+    "lower": [
+     7.36,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b79aBloodTrace",
+    "b88Contact",
+    "b79aBloodImpact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 37,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast0",
+     "b88Contact",
+     "impact",
+     "b75bBlood"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast1",
+     "b75cDrain"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": -31,
+    "styles": [
+     "b75cCast2",
+     "b124kUlt",
+     "b294BloodSeal"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "basic",
+    "t": 25,
+    "arm": 1,
+    "step": 6.32,
+    "hand": 6.24
+   }
+  ]
+ },
+ "62+1": {
+  "hero": 62,
+  "slug": "astraea",
+  "name": "ASTRAEA",
+  "ko": "아스트레아",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     0.86,
+     1.59
+    ],
+    "elbowStepAt": [
+     264,
+     130
+    ],
+    "handAtPeak": [
+     0.86,
+     3.82
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.83,
+     12
+    ],
+    "lower": [
+     7.08,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.28,
+     2.32
+    ],
+    "elbowStepAt": [
+     13,
+     13
+    ],
+    "handAtPeak": [
+     2.26,
+     2.61
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.86,
+     12
+    ],
+    "lower": [
+     6.96,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.03,
+     1.52
+    ],
+    "elbowStepAt": [
+     20,
+     7
+    ],
+    "handAtPeak": [
+     0.91,
+     1.99
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.81,
+     12
+    ],
+    "lower": [
+     6.44,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.06,
+     0.99
+    ],
+    "elbowStepAt": [
+     22,
+     56
+    ],
+    "handAtPeak": [
+     0.8,
+     0.99
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.69,
+     12
+    ],
+    "lower": [
+     7.98,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.01,
+     4.55
+    ],
+    "elbowStepAt": [
+     86,
+     6
+    ],
+    "handAtPeak": [
+     1.02,
+     1.4
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.2,
+     12.56
+    ],
+    "lower": [
+     5.2,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 22.1,
+   "styles": [
+    "b75cLaunch",
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 24.3,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast0",
+     "b88Contact",
+     "impact",
+     "b75bStar"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast1",
+     "b88Contact",
+     "b75cCollapse"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 86.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast2",
+     "b79bStarWarn",
+     "b294StarWarn",
+     "impact",
+     "beam",
+     "b79bStarImpact",
+     "b88Contact",
+     "b294StarImpact"
+    ]
+   }
+  ]
+ },
+ "62-1": {
+  "hero": 62,
+  "slug": "astraea",
+  "name": "ASTRAEA",
+  "ko": "아스트레아",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     0.86,
+     1.59
+    ],
+    "elbowStepAt": [
+     264,
+     130
+    ],
+    "handAtPeak": [
+     0.86,
+     3.82
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.83,
+     12
+    ],
+    "lower": [
+     7.08,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.28,
+     2.32
+    ],
+    "elbowStepAt": [
+     13,
+     13
+    ],
+    "handAtPeak": [
+     2.26,
+     2.61
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.86,
+     12
+    ],
+    "lower": [
+     6.96,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.03,
+     1.52
+    ],
+    "elbowStepAt": [
+     20,
+     7
+    ],
+    "handAtPeak": [
+     0.91,
+     1.99
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.81,
+     12
+    ],
+    "lower": [
+     6.44,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.06,
+     0.99
+    ],
+    "elbowStepAt": [
+     22,
+     56
+    ],
+    "handAtPeak": [
+     0.8,
+     0.99
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.69,
+     12
+    ],
+    "lower": [
+     7.98,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.01,
+     4.55
+    ],
+    "elbowStepAt": [
+     86,
+     6
+    ],
+    "handAtPeak": [
+     1.02,
+     1.4
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.2,
+     12.56
+    ],
+    "lower": [
+     5.2,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 22.1,
+   "styles": [
+    "b75cLaunch",
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 24.3,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast0",
+     "b88Contact",
+     "impact",
+     "b75bStar"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast1",
+     "b88Contact",
+     "b75cCollapse"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 86.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b75cCast2",
+     "b79bStarWarn",
+     "b294StarWarn",
+     "impact",
+     "beam",
+     "b79bStarImpact",
+     "b88Contact",
+     "b294StarImpact"
+    ]
+   }
+  ]
+ },
+ "63+1": {
+  "hero": 63,
+  "slug": "tessen",
+  "name": "TESSEN",
+  "ko": "텟센",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.47,
+     2.47
+    ],
+    "elbowStepAt": [
+     264,
+     264
+    ],
+    "handAtPeak": [
+     2.47,
+     2.47
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.88,
+     12
+    ],
+    "lower": [
+     8.19,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4,
+     3.69
+    ],
+    "elbowStepAt": [
+     14,
+     15
+    ],
+    "handAtPeak": [
+     3.86,
+     3.6
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.89,
+     12
+    ],
+    "lower": [
+     9.3,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.05,
+     3.01
+    ],
+    "elbowStepAt": [
+     17,
+     50
+    ],
+    "handAtPeak": [
+     2.8,
+     3.13
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.25,
+     12
+    ],
+    "lower": [
+     8.58,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.05,
+     2.98
+    ],
+    "elbowStepAt": [
+     18,
+     55
+    ],
+    "handAtPeak": [
+     3,
+     3.04
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.98,
+     12
+    ],
+    "lower": [
+     9.41,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.77,
+     3.07
+    ],
+    "elbowStepAt": [
+     100,
+     100
+    ],
+    "handAtPeak": [
+     2.86,
+     3.21
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.92,
+     12
+    ],
+    "lower": [
+     8.23,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "slash",
+    "b75bFan"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b88Contact",
+     "b75cFanOpen"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b88Contact",
+     "b75cFanDrive"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b79bFanWarn",
+     "b88Contact",
+     "b75cFanDrive",
+     "b75cFanFinish"
+    ]
+   }
+  ]
+ },
+ "63-1": {
+  "hero": 63,
+  "slug": "tessen",
+  "name": "TESSEN",
+  "ko": "텟센",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.47,
+     2.47
+    ],
+    "elbowStepAt": [
+     264,
+     264
+    ],
+    "handAtPeak": [
+     2.47,
+     2.47
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.88,
+     12
+    ],
+    "lower": [
+     8.19,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     4,
+     3.69
+    ],
+    "elbowStepAt": [
+     14,
+     15
+    ],
+    "handAtPeak": [
+     3.86,
+     3.6
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.89,
+     12
+    ],
+    "lower": [
+     9.3,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.05,
+     3.01
+    ],
+    "elbowStepAt": [
+     17,
+     50
+    ],
+    "handAtPeak": [
+     2.8,
+     3.13
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.25,
+     12
+    ],
+    "lower": [
+     8.58,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.05,
+     2.98
+    ],
+    "elbowStepAt": [
+     18,
+     55
+    ],
+    "handAtPeak": [
+     3,
+     3.04
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     8.98,
+     12
+    ],
+    "lower": [
+     9.41,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.77,
+     3.07
+    ],
+    "elbowStepAt": [
+     100,
+     100
+    ],
+    "handAtPeak": [
+     2.86,
+     3.21
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.92,
+     12
+    ],
+    "lower": [
+     8.23,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "slash",
+    "b75bFan"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b88Contact",
+     "b75cFanOpen"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b88Contact",
+     "b75cFanDrive"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b79bFanWarn",
+     "b88Contact",
+     "b75cFanDrive",
+     "b75cFanFinish"
+    ]
+   }
+  ]
+ },
+ "64+1": {
+  "hero": 64,
+  "slug": "popo",
+  "name": "POPO",
+  "ko": "포포",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.53,
+     1.53
+    ],
+    "elbowStepAt": [
+     245,
+     245
+    ],
+    "handAtPeak": [
+     1.53,
+     1.53
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.72,
+     9.29
+    ],
+    "lower": [
+     6.98,
+     9.74
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.69,
+     2.31
+    ],
+    "elbowStepAt": [
+     13,
+     13
+    ],
+    "handAtPeak": [
+     2.54,
+     2.53
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.19,
+     8.98
+    ],
+    "lower": [
+     4.36,
+     9.41
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.67,
+     1.39
+    ],
+    "elbowStepAt": [
+     17,
+     18
+    ],
+    "handAtPeak": [
+     2.72,
+     1.47
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     3.63,
+     8.98
+    ],
+    "lower": [
+     3.78,
+     9.41
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.91,
+     1.42
+    ],
+    "elbowStepAt": [
+     19,
+     18
+    ],
+    "handAtPeak": [
+     1.61,
+     1.45
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.22,
+     8.98
+    ],
+    "lower": [
+     4.39,
+     9.41
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 151,
+    "elbowStep": [
+     0,
+     0
+    ],
+    "elbowStepAt": [
+     null,
+     null
+    ],
+    "handAtPeak": [
+     0,
+     0
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     1000000000,
+     0
+    ],
+    "lower": [
+     1000000000,
+     0
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 18.6,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 26.3,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact",
+     "slash"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b134",
+     "b88Contact",
+     "slash"
+    ]
+   }
+  ]
+ },
+ "64-1": {
+  "hero": 64,
+  "slug": "popo",
+  "name": "POPO",
+  "ko": "포포",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.53,
+     1.53
+    ],
+    "elbowStepAt": [
+     245,
+     245
+    ],
+    "handAtPeak": [
+     1.53,
+     1.53
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.72,
+     9.29
+    ],
+    "lower": [
+     6.98,
+     9.74
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.69,
+     2.31
+    ],
+    "elbowStepAt": [
+     13,
+     13
+    ],
+    "handAtPeak": [
+     2.54,
+     2.53
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.19,
+     8.98
+    ],
+    "lower": [
+     4.36,
+     9.41
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.67,
+     1.39
+    ],
+    "elbowStepAt": [
+     17,
+     18
+    ],
+    "handAtPeak": [
+     2.72,
+     1.47
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     3.63,
+     8.98
+    ],
+    "lower": [
+     3.78,
+     9.41
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.91,
+     1.42
+    ],
+    "elbowStepAt": [
+     19,
+     18
+    ],
+    "handAtPeak": [
+     1.61,
+     1.45
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.22,
+     8.98
+    ],
+    "lower": [
+     4.39,
+     9.41
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 151,
+    "elbowStep": [
+     0,
+     0
+    ],
+    "elbowStepAt": [
+     null,
+     null
+    ],
+    "handAtPeak": [
+     0,
+     0
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     1000000000,
+     0
+    ],
+    "lower": [
+     1000000000,
+     0
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 18.6,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 26.3,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact",
+     "slash"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b134",
+     "b88Contact",
+     "slash"
+    ]
+   }
+  ]
+ },
+ "65+1": {
+  "hero": 65,
+  "slug": "baryon",
+  "name": "BARYON",
+  "ko": "바리온",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.69,
+     2.04
+    ],
+    "elbowStepAt": [
+     245,
+     130
+    ],
+    "handAtPeak": [
+     1.69,
+     3.03
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.93,
+     10.71
+    ],
+    "lower": [
+     5.13,
+     11.23
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.71,
+     2.37
+    ],
+    "elbowStepAt": [
+     15,
+     15
+    ],
+    "handAtPeak": [
+     2.78,
+     2.43
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.42,
+     10.45
+    ],
+    "lower": [
+     7.71,
+     10.94
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.52,
+     2.32
+    ],
+    "elbowStepAt": [
+     45,
+     19
+    ],
+    "handAtPeak": [
+     2.68,
+     2.39
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.32,
+     10.53
+    ],
+    "lower": [
+     5.53,
+     11.03
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.15,
+     2.13
+    ],
+    "elbowStepAt": [
+     62,
+     62
+    ],
+    "handAtPeak": [
+     2.06,
+     2.29
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.9,
+     11.84
+    ],
+    "lower": [
+     5.09,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.18,
+     2.13
+    ],
+    "elbowStepAt": [
+     96,
+     96
+    ],
+    "handAtPeak": [
+     2.04,
+     2.13
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.13,
+     11.05
+    ],
+    "lower": [
+     5.33,
+     11.61
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b134",
+    "slash"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact",
+     "slash"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b77bWind"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b88Contact",
+     "b134"
+    ]
+   }
+  ]
+ },
+ "65-1": {
+  "hero": 65,
+  "slug": "baryon",
+  "name": "BARYON",
+  "ko": "바리온",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.69,
+     2.04
+    ],
+    "elbowStepAt": [
+     245,
+     130
+    ],
+    "handAtPeak": [
+     1.69,
+     3.03
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.93,
+     10.71
+    ],
+    "lower": [
+     5.13,
+     11.23
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.71,
+     2.37
+    ],
+    "elbowStepAt": [
+     15,
+     15
+    ],
+    "handAtPeak": [
+     2.78,
+     2.43
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.42,
+     10.45
+    ],
+    "lower": [
+     7.71,
+     10.94
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.52,
+     2.32
+    ],
+    "elbowStepAt": [
+     45,
+     19
+    ],
+    "handAtPeak": [
+     2.68,
+     2.39
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.32,
+     10.53
+    ],
+    "lower": [
+     5.53,
+     11.03
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.15,
+     2.13
+    ],
+    "elbowStepAt": [
+     62,
+     62
+    ],
+    "handAtPeak": [
+     2.06,
+     2.29
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.9,
+     11.84
+    ],
+    "lower": [
+     5.09,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.18,
+     2.13
+    ],
+    "elbowStepAt": [
+     96,
+     96
+    ],
+    "handAtPeak": [
+     2.04,
+     2.13
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.13,
+     11.05
+    ],
+    "lower": [
+     5.33,
+     11.61
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b134",
+    "slash"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact",
+     "slash"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b77bWind"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b88Contact",
+     "b134"
+    ]
+   }
+  ]
+ },
+ "66+1": {
+  "hero": 66,
+  "slug": "vark",
+  "name": "LEVANT",
+  "ko": "레반트",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.86,
+     4.61
+    ],
+    "elbowStepAt": [
+     264,
+     130
+    ],
+    "handAtPeak": [
+     2.14,
+     6.71
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.47,
+     11.62
+    ],
+    "lower": [
+     6.66,
+     12.34
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.31,
+     2.41
+    ],
+    "elbowStepAt": [
+     15,
+     41
+    ],
+    "handAtPeak": [
+     3.55,
+     2.75
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.47,
+     11.76
+    ],
+    "lower": [
+     6.41,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.32,
+     2.74
+    ],
+    "elbowStepAt": [
+     12,
+     14
+    ],
+    "handAtPeak": [
+     2.65,
+     1.37
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.49,
+     11.76
+    ],
+    "lower": [
+     6.67,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.99,
+     2.52
+    ],
+    "elbowStepAt": [
+     55,
+     55
+    ],
+    "handAtPeak": [
+     2.98,
+     2.74
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.73,
+     10.88
+    ],
+    "lower": [
+     6.48,
+     11.52
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     14.37,
+     12.94
+    ],
+    "elbowStepAt": [
+     14,
+     38
+    ],
+    "handAtPeak": [
+     10.92,
+     12.01
+    ],
+    "over6": [
+     3,
+     2
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.41,
+     11.71
+    ],
+    "lower": [
+     4.8,
+     12.58
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b134"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b134",
+     "b88Contact"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "skill2",
+    "t": 38,
+    "arm": 1,
+    "step": 12.94,
+    "hand": 12.01
+   }
+  ]
+ },
+ "66-1": {
+  "hero": 66,
+  "slug": "vark",
+  "name": "LEVANT",
+  "ko": "레반트",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.86,
+     4.61
+    ],
+    "elbowStepAt": [
+     264,
+     130
+    ],
+    "handAtPeak": [
+     2.14,
+     6.71
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.47,
+     11.62
+    ],
+    "lower": [
+     6.66,
+     12.34
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.31,
+     2.41
+    ],
+    "elbowStepAt": [
+     15,
+     41
+    ],
+    "handAtPeak": [
+     3.55,
+     2.75
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.47,
+     11.76
+    ],
+    "lower": [
+     6.41,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.32,
+     2.74
+    ],
+    "elbowStepAt": [
+     12,
+     14
+    ],
+    "handAtPeak": [
+     2.65,
+     1.37
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.49,
+     11.76
+    ],
+    "lower": [
+     6.67,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.99,
+     2.52
+    ],
+    "elbowStepAt": [
+     55,
+     55
+    ],
+    "handAtPeak": [
+     2.98,
+     2.74
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.73,
+     10.88
+    ],
+    "lower": [
+     6.48,
+     11.52
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     10.83,
+     13.07
+    ],
+    "elbowStepAt": [
+     38,
+     38
+    ],
+    "handAtPeak": [
+     10.78,
+     12.17
+    ],
+    "over6": [
+     3,
+     2
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.26,
+     11.74
+    ],
+    "lower": [
+     5.74,
+     12.58
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b134"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b134",
+     "b88Contact"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "skill2",
+    "t": 38,
+    "arm": 1,
+    "step": 13.07,
+    "hand": 12.17
+   }
+  ]
+ },
+ "67+1": {
+  "hero": 67,
+  "slug": "nox",
+  "name": "NOX",
+  "ko": "녹스",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.23,
+     2.04
+    ],
+    "elbowStepAt": [
+     244,
+     264
+    ],
+    "handAtPeak": [
+     2.92,
+     2.04
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.95,
+     9.69
+    ],
+    "lower": [
+     5.42,
+     9.98
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     5.3,
+     3.79
+    ],
+    "elbowStepAt": [
+     11,
+     10
+    ],
+    "handAtPeak": [
+     3.84,
+     3.75
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.97,
+     12.14
+    ],
+    "lower": [
+     4.34,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     6.91,
+     4.39
+    ],
+    "elbowStepAt": [
+     9,
+     10
+    ],
+    "handAtPeak": [
+     7.15,
+     4.42
+    ],
+    "over6": [
+     2,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.26,
+     11.84
+    ],
+    "lower": [
+     7.32,
+     12.15
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     5.54,
+     4.31
+    ],
+    "elbowStepAt": [
+     11,
+     11
+    ],
+    "handAtPeak": [
+     4.44,
+     4.24
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4,
+     12.13
+    ],
+    "lower": [
+     5.61,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     19.27,
+     12.2
+    ],
+    "elbowStepAt": [
+     12,
+     12
+    ],
+    "handAtPeak": [
+     20.15,
+     12.32
+    ],
+    "over6": [
+     2,
+     3
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.25,
+     10.53
+    ],
+    "lower": [
+     4.2,
+     10.76
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b134"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 35.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact",
+     "step",
+     "slash",
+     "impact",
+     "dash"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b307NoxWarn",
+     "b134",
+     "b88Contact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b307NoxUltWarn",
+     "step",
+     "b134",
+     "b88Contact"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "skill0",
+    "t": 9,
+    "arm": 0,
+    "step": 6.91,
+    "hand": 7.15
+   },
+   {
+    "phase": "skill2",
+    "t": 12,
+    "arm": 1,
+    "step": 12.2,
+    "hand": 12.32
+   }
+  ]
+ },
+ "67-1": {
+  "hero": 67,
+  "slug": "nox",
+  "name": "NOX",
+  "ko": "녹스",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.23,
+     2.04
+    ],
+    "elbowStepAt": [
+     244,
+     264
+    ],
+    "handAtPeak": [
+     2.92,
+     2.04
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.95,
+     9.69
+    ],
+    "lower": [
+     5.42,
+     9.98
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     5.3,
+     3.79
+    ],
+    "elbowStepAt": [
+     11,
+     10
+    ],
+    "handAtPeak": [
+     3.84,
+     3.75
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.97,
+     12.14
+    ],
+    "lower": [
+     4.34,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     6.91,
+     4.39
+    ],
+    "elbowStepAt": [
+     9,
+     10
+    ],
+    "handAtPeak": [
+     7.15,
+     4.42
+    ],
+    "over6": [
+     2,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.26,
+     11.84
+    ],
+    "lower": [
+     7.32,
+     12.15
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     5.54,
+     4.31
+    ],
+    "elbowStepAt": [
+     11,
+     11
+    ],
+    "handAtPeak": [
+     4.44,
+     4.24
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4,
+     12.13
+    ],
+    "lower": [
+     5.61,
+     12.5
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     19.27,
+     12.2
+    ],
+    "elbowStepAt": [
+     12,
+     12
+    ],
+    "handAtPeak": [
+     20.15,
+     12.32
+    ],
+    "over6": [
+     2,
+     3
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.84,
+     10.53
+    ],
+    "lower": [
+     4.2,
+     10.76
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": null,
+   "shots": 0,
+   "enemyDamage": 0,
+   "styles": [
+    "b134"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 35.1,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact",
+     "step",
+     "slash",
+     "impact",
+     "dash"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b307NoxWarn",
+     "b134",
+     "b88Contact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b307NoxUltWarn",
+     "step",
+     "b134",
+     "b88Contact"
+    ]
+   }
+  ],
+  "peak_list": [
+   {
+    "phase": "skill0",
+    "t": 9,
+    "arm": 0,
+    "step": 6.91,
+    "hand": 7.15
+   },
+   {
+    "phase": "skill2",
+    "t": 12,
+    "arm": 1,
+    "step": 12.2,
+    "hand": 12.32
+   }
+  ]
+ },
+ "68+1": {
+  "hero": 68,
+  "slug": "quiver",
+  "name": "QUIVER",
+  "ko": "퀴버",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.09,
+     5.64
+    ],
+    "elbowStepAt": [
+     70,
+     130
+    ],
+    "handAtPeak": [
+     5.31,
+     7.47
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     0.71,
+     12
+    ],
+    "lower": [
+     0.71,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.61,
+     3.66
+    ],
+    "elbowStepAt": [
+     10,
+     10
+    ],
+    "handAtPeak": [
+     3.5,
+     3.7
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.69,
+     12
+    ],
+    "lower": [
+     7.69,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.25,
+     3.22
+    ],
+    "elbowStepAt": [
+     76,
+     76
+    ],
+    "handAtPeak": [
+     3.3,
+     3.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.63,
+     12
+    ],
+    "lower": [
+     5.63,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.25,
+     2.97
+    ],
+    "elbowStepAt": [
+     79,
+     79
+    ],
+    "handAtPeak": [
+     3.3,
+     3.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.63,
+     12
+    ],
+    "lower": [
+     5.63,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.25,
+     2.97
+    ],
+    "elbowStepAt": [
+     98,
+     98
+    ],
+    "handAtPeak": [
+     3.3,
+     3.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.65,
+     12
+    ],
+    "lower": [
+     5.65,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 2,
+   "enemyDamage": 53,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 48.6,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "impact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 101.5,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b134",
+     "impact"
+    ]
+   }
+  ]
+ },
+ "68-1": {
+  "hero": 68,
+  "slug": "quiver",
+  "name": "QUIVER",
+  "ko": "퀴버",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.09,
+     5.64
+    ],
+    "elbowStepAt": [
+     70,
+     130
+    ],
+    "handAtPeak": [
+     5.31,
+     7.47
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     0.71,
+     12
+    ],
+    "lower": [
+     0.71,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     3.61,
+     3.66
+    ],
+    "elbowStepAt": [
+     10,
+     10
+    ],
+    "handAtPeak": [
+     3.5,
+     3.7
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     7.69,
+     12
+    ],
+    "lower": [
+     7.69,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.25,
+     3.22
+    ],
+    "elbowStepAt": [
+     76,
+     76
+    ],
+    "handAtPeak": [
+     3.3,
+     3.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.63,
+     12
+    ],
+    "lower": [
+     5.63,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.25,
+     2.97
+    ],
+    "elbowStepAt": [
+     79,
+     79
+    ],
+    "handAtPeak": [
+     3.3,
+     3.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.63,
+     12
+    ],
+    "lower": [
+     5.63,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.25,
+     2.97
+    ],
+    "elbowStepAt": [
+     98,
+     98
+    ],
+    "handAtPeak": [
+     3.3,
+     3.3
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     5.65,
+     12
+    ],
+    "lower": [
+     5.65,
+     13
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 2,
+   "enemyDamage": 53,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 0,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 48.6,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "impact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 101.5,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b134",
+     "impact"
+    ]
+   }
+  ]
+ },
+ "69+1": {
+  "hero": 69,
+  "slug": "glyph",
+  "name": "GLYPH",
+  "ko": "글리프",
+  "side": 1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.52,
+     1.52
+    ],
+    "elbowStepAt": [
+     245,
+     245
+    ],
+    "handAtPeak": [
+     1.52,
+     1.52
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.26,
+     9.8
+    ],
+    "lower": [
+     6.5,
+     10.32
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.49,
+     1.38
+    ],
+    "elbowStepAt": [
+     11,
+     11
+    ],
+    "handAtPeak": [
+     1.57,
+     1.85
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.54,
+     9.57
+    ],
+    "lower": [
+     4.72,
+     10.06
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.22,
+     1.66
+    ],
+    "elbowStepAt": [
+     18,
+     18
+    ],
+    "handAtPeak": [
+     1.87,
+     1.97
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     2.81,
+     9.57
+    ],
+    "lower": [
+     2.92,
+     10.06
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.5,
+     1.49
+    ],
+    "elbowStepAt": [
+     56,
+     56
+    ],
+    "handAtPeak": [
+     1.5,
+     1.58
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.82,
+     9.57
+    ],
+    "lower": [
+     5.01,
+     10.06
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.23,
+     1.59
+    ],
+    "elbowStepAt": [
+     17,
+     86
+    ],
+    "handAtPeak": [
+     2.7,
+     1.62
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.54,
+     10.49
+    ],
+    "lower": [
+     4.72,
+     11.09
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 19.2,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 25.6,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 17,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact",
+     "impact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 46.9,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b134",
+     "b88Contact",
+     "impact"
+    ]
+   }
+  ]
+ },
+ "69-1": {
+  "hero": 69,
+  "slug": "glyph",
+  "name": "GLYPH",
+  "ko": "글리프",
+  "side": -1,
+  "phases": {
+   "move": {
+    "ticks": 265,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.52,
+     1.52
+    ],
+    "elbowStepAt": [
+     245,
+     245
+    ],
+    "handAtPeak": [
+     1.52,
+     1.52
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     6.26,
+     9.8
+    ],
+    "lower": [
+     6.5,
+     10.32
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "basic": {
+    "ticks": 60,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.49,
+     1.38
+    ],
+    "elbowStepAt": [
+     11,
+     11
+    ],
+    "handAtPeak": [
+     1.57,
+     1.85
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.54,
+     9.57
+    ],
+    "lower": [
+     4.72,
+     10.06
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill0": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.22,
+     1.66
+    ],
+    "elbowStepAt": [
+     18,
+     18
+    ],
+    "handAtPeak": [
+     1.87,
+     1.97
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     2.81,
+     9.57
+    ],
+    "lower": [
+     2.92,
+     10.06
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill1": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     1.5,
+     1.49
+    ],
+    "elbowStepAt": [
+     56,
+     56
+    ],
+    "handAtPeak": [
+     1.5,
+     1.58
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.82,
+     9.57
+    ],
+    "lower": [
+     5.01,
+     10.06
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   },
+   "skill2": {
+    "ticks": 151,
+    "missing": [
+     0,
+     0
+    ],
+    "painted0": 0,
+    "elbowStep": [
+     2.23,
+     1.59
+    ],
+    "elbowStepAt": [
+     17,
+     86
+    ],
+    "handAtPeak": [
+     2.7,
+     1.62
+    ],
+    "over6": [
+     0,
+     0
+    ],
+    "pop": [
+     0,
+     0
+    ],
+    "popAt": [
+     null,
+     null
+    ],
+    "flip": [
+     0,
+     0
+    ],
+    "flipAt": [
+     null,
+     null
+    ],
+    "upper": [
+     4.54,
+     10.49
+    ],
+    "lower": [
+     4.72,
+     11.09
+    ],
+    "grip": 0,
+    "nonFinite": 0,
+    "noArms": 0,
+    "peak": null
+   }
+  },
+  "errors": [],
+  "jump": {
+   "air": true,
+   "landed": true
+  },
+  "basic": {
+   "first": 0,
+   "launchVsMuzzle": 0,
+   "shots": 1,
+   "enemyDamage": 19.2,
+   "styles": [
+    "impact"
+   ]
+  },
+  "skills": [
+   {
+    "k": 0,
+    "cast": true,
+    "primed": false,
+    "enemy": 25.6,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "impact"
+    ]
+   },
+   {
+    "k": 1,
+    "cast": true,
+    "primed": false,
+    "enemy": 17,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b134",
+     "b88Contact",
+     "impact"
+    ]
+   },
+   {
+    "k": 2,
+    "cast": true,
+    "primed": true,
+    "enemy": 46.9,
+    "ally": 0,
+    "self": 0,
+    "styles": [
+     "b124kUlt",
+     "b134",
+     "b88Contact",
+     "impact"
+    ]
+   }
+  ]
+ }
+}
