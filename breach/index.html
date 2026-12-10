@@ -10729,7 +10729,7 @@ function b307RivetHookPoint(b){return {x:b.x,y:b.y-(b.crouch?20:28)};}
 function b66h1bHookTarget(a,r){
  const x=a.x,y=a.y-28,ux=Math.cos(a.angle),uy=Math.sin(a.angle);
  const depth=b=>{const p=b307RivetHookPoint(b);return (p.x-x)*ux+(p.y-y)*uy;};
- return actors.filter(b=>{if(!b47Live(b)||b.team===a.team||b.protect>0)return false;const p=b307RivetHookPoint(b),dx=p.x-x,dy=p.y-y,t=depth(b);return t>=0&&t<=r+11&&Math.abs(dx*uy-dy*ux)<=25&&bodyContact(x,y,b,r,a.angle);}).sort((u,v)=>depth(u)-depth(v)||u.id-v.id)[0];
+ return actors.filter(b=>{if(!b47Live(b)||b.team===a.team||b.protect>0)return false;const p=b307RivetHookPoint(b),dx=p.x-x,dy=p.y-y,t=depth(b);return t>=0&&t<=r+11&&Math.abs(dx*uy-dy*ux)<=25&&clearLine(x,y,p.x,p.y)&&bodyContact(x,y,b,r,a.angle);}).sort((u,v)=>depth(u)-depth(v)||u.id-v.id)[0];
 }
 function b66h1bHook(a,r,n){
  const b=b66h1bHookTarget(a,r),o={x:a.x,y:a.y-28};
