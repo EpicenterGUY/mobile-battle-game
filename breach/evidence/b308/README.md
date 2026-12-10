@@ -10,10 +10,12 @@
 - `steep-down-summary.json` — 같은 실행의 관절 요약(팔꿈치·손 최대 이동, 3px 초과 프레임, 후방 손 도달, 머리–총 거리). 세 해상도 모두 전후 동일(`joints_identical_before_after`).
 - 재현: `python breach/tests/browser_b308_steep_down.py --width {1280|360|656} --key-frames --out <경로>`, 기준선은 `--root <fc10815 체크아웃>`.
 
-## 패럴랙스 스킬 감사 (B308 2번, 런타임 변경 없음)
-- `parallax-audit-observe-1280+1.png` — 관측 적중 후 0/0.1/0.5/1.25초, 시전자 시점(왼쪽)·적 시점(오른쪽).
-- `parallax-audit-cross-1280+1.png`, `parallax-audit-cross-360+1.png` — 재시전: 같은 자리 0°, 발판 45px(실제 8.5°·총구 36px 이동, 무효), 발판 125px(27.5°·총구 99px, 유효).
-- `parallax-audit-e-variants-1280+1.png` — E 기본(장거리)·중량·이동, 520 거리·측거 3, 발사/적중/적 시점.
-- `parallax-audit-*.json` — 같은 실행의 수치(피해, 측거 변화, 큐 수명, 연계 창 유지 여부, 대상 주변 표식 목록, 시전자 HUD 문구).
-- 재현: `python breach/tests/browser_b308_parallax_audit.py --width {1280|360} --out <경로>`.
-- 피해 수치는 레벨 10 표본이며 밸런스 판정 근거가 아니다(비교용).
+## 패럴랙스 삼각 측거 (B308 2번, 소유자 선택 A안)
+- `parallax-a-*.jpg` — 같은 감사 프로브(`browser_b308_parallax_audit.py`)를 기준선(B307 규칙, 브랜치 `18fbe97`, 왼쪽)과 A안 구현(오른쪽)에 돌린 비교. 1280(데스크톱·일반 품질)과 360(모바일·저품질).
+  - `observe` — 관측 적중 후 0/0.1/0.5/1.25초, 시전자 시점·적 시점. 후: 대상 머리 위 렌즈 표식(시간 막대·첫 관측 방향 화살표), 양 팀에 보임.
+  - `cross` — 재시전 0°, 8.5°(총구 36px), 27.5°, 39.8°. 후: 15° 미만 보상 없음, 27.5° 1단계(쐐기 1개), 39.8° 2단계(쐐기 2개+삼각형, 대상 위 삼각 확정 표식).
+  - `counterplay` — 첫 관측 지점과 대상 사이 엄폐물(관측 해제 표시), 중량/기본 E의 엄폐 상황, 기본 E 교차 확정, 삼각 확정 후 근거리 E.
+  - `e-variants` — E 세 형태의 발사·적중(후: 거리계 괄호 / 사각 파쇄 / 옆 쐐기).
+- `parallax-a-audit.json` — 같은 실행의 수치(전/후). 피해는 레벨 10 표본이며 밸런스 판정 근거가 아니다.
+- 이전 세션의 감사 시트(`parallax-audit-*.png`)는 커밋 `75470b2`에 있다. 이번 비교의 왼쪽이 같은 내용을 포함한다.
+- 재현: `python breach/tests/browser_b308_parallax_audit.py --width {1280|360} --out <경로>` (기준선은 `--root <18fbe97 체크아웃>`).

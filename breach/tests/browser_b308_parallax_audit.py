@@ -69,7 +69,7 @@ PROBE = """({prepare,side,low})=>{
   out.observeLog=log;out.windowLength=B56_RULES[51].window;
  }
  // 2. Recast from the same perch, the minimum valid crossing and a wide crossing.
- for(const [kind,rise,dist] of [['same 0deg',0,300],['min ~8deg',45,300],['wide ~27deg',125,240]]){
+ for(const [kind,rise,dist] of [['same 0deg',0,300],['min ~8deg',45,300],['wide ~27deg',125,240],['tier2 ~40deg',200,240]]){
   const [a,b]=reset([0,0],[]);place(b,a.x+side*dist);
   cast(a,0,aimAt(a,b));
   for(let i=0;i<40;i++)tickAt(a,aimAt(a,b));
@@ -105,6 +105,50 @@ PROBE = """({prepare,side,low})=>{
    pierce:shot.pierce??null,speedBuff:+(a.auxSpeedT||0).toFixed(2),
    windowBefore:winBefore,windowAfter:!!(w?.kind==='parallaxSecond'&&w.until>elapsed),untilChanged:w?.until!==untilBefore,
    cues:[...new Set(fx.filter(f=>f.owner===a.id).map(f=>f.style).filter(Boolean))],frames});
+ }
+
+ // 4. B308 counterplay and E roles (also run on the baseline: it shows what the old rule did).
+ out.extra=[];
+ const obsReady=(a,b)=>{cast(a,0,aimAt(a,b));for(let i=0;i<40;i++)tickAt(a,aimAt(a,b));return a.b56Window?.gunToken?.parallax;};
+ {
+  // Cover between the first observation point and the target breaks the observation.
+  const [a,b]=reset();place(b,a.x+side*300);const p=obsReady(a,b);
+  walls=[{x:a.x+side*150-5,y:620,w:10,h:130,hp:500,team:b.team,id:91}];
+  const frames=[];let broke=null;
+  for(let i=0;i<40;i++){tickAt(a,aimAt(a,b));if(p?.broken&&broke===null)broke=i;if([2,(broke??99)+2,30].includes(i))frames.push(frame(a,b,b,'cover +'+(i*STEP).toFixed(2)+'s (enemy view)'));}
+  const charge=tenthCharge(a);walls=[];
+  if(b56Ready(a,0)){platforms.push({x:a.x-30,y:625,w:60});place(a,a.x,625);cast(a,0,aimAt(a,b));for(let i=0;i<30;i++){simulateShots(STEP);tick(STEP);}}
+  out.extra.push({kind:'cover-break',broken:!!p?.broken,brokeAfter:broke===null?null:+(broke*STEP).toFixed(3),recastCharge:[charge,tenthCharge(a)],frames});
+ }
+ {
+  // Heavy E against an observed target behind one cover piece.
+  for(const v of [1,0]){
+   const [a,b]=reset([0,v]);place(b,a.x+side*300);obsReady(a,b);
+   walls=[{x:a.x+side*150-5,y:620,w:10,h:130,hp:500,team:b.team,id:92}];
+   const before=b.hp;a.cool[1]=0;cast(a,1,aimAt(a,b));const frames=[frame(a,b,a,`E v${v} at cover`)];
+   for(let i=0;i<30;i++){simulateShots(STEP);tick(STEP);if(i===3)frames.push(frame(a,b,a,`E v${v} +${(i*STEP).toFixed(2)}s`));}
+   out.extra.push({kind:'cover-E v'+v,damage:before-b.hp,wallHP:walls[0]?.hp,breachCue:!!fx.find(f=>f.owner===a.id&&f.style==='b308ParallaxBreach'),frames});
+  }
+ }
+ {
+  // Range E claims a crossing on the observed target from a new perch.
+  const [a,b]=reset([0,0]);place(b,a.x+side*240);obsReady(a,b);
+  platforms.push({x:a.x-30,y:625,w:60});place(a,a.x,625);
+  const charge=tenthCharge(a);a.cool[1]=0;cast(a,1,aimAt(a,b));const spent=tenthCharge(a),frames=[];let cue=null;
+  for(let i=0;i<30;i++){simulateShots(STEP);tick(STEP);const c=fx.find(f=>f.owner===a.id&&f.style==='b307ParallaxCross'&&f.life>0);if(c&&!cue){cue=c;frames.push(frame(a,b,a,'range E claims crossing'),frame(a,b,b,'range E claims crossing (enemy)'));}}
+  out.extra.push({kind:'range-E-claim',charge:[charge,spent,tenthCharge(a)],cue:!!cue,tier:cue?.art?.tier??null,frames});
+ }
+ {
+  // Triangulate (tier 2), then a short-range E (under 450) on the same target.
+  for(const tri of [false,true]){
+   const [a,b]=reset([0,0]);place(b,a.x+side*240);obsReady(a,b);
+   if(tri){platforms.push({x:a.x-30,y:550,w:60});place(a,a.x,550);cast(a,0,aimAt(a,b));for(let i=0;i<30;i++){simulateShots(STEP);tick(STEP);}platforms.pop();place(a,a.x,750);for(let i=0;i<40;i++)tickAt(a,aimAt(a,b));}
+   else a.b56Window=null;
+   const triState=!!b.b308Tri,before=b.hp,frames=[frame(a,b,b,(tri?'triangulated':'plain')+' target mark (enemy)')];
+   a.cool[1]=0;cast(a,1,aimAt(a,b));
+   for(let i=0;i<30;i++){simulateShots(STEP);tick(STEP);if(i===4)frames.push(frame(a,b,a,(tri?'triangulated':'plain')+' short E impact'));}
+   out.extra.push({kind:'short-E '+(tri?'triangulated':'plain'),triBefore:triState,damage:before-b.hp,frames});
+  }
  }
  return out;
 }"""
@@ -151,6 +195,9 @@ def main():
     sheet(args.out / f'observe-{tag}.png', result['observe'], f'Parallax observation window, owner vs enemy view ({tag})')
     sheet(args.out / f'cross-{tag}.png', [f for c in result['cross'] for f in c['frames']], f'Parallax recast crossing ({tag})')
     sheet(args.out / f'e-variants-{tag}.png', [f for e in result['e'] for f in e['frames']], f'Parallax E variants ({tag})')
+    sheet(args.out / f'counterplay-{tag}.png', [f for e in result['extra'] for f in e['frames']], f'Parallax cover break, heavy breach, range claim, triangulation ({tag})')
+    for e in result['extra']:
+        e.pop('frames')
     for c in result['cross']:
         c.pop('frames')
     for e in result['e']:
