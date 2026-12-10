@@ -14,6 +14,17 @@
 - **회귀(로컬, 이 브랜치):** syntax, last12 팔 검수(+시구레 연쇄), compare self-test, transitions, finish, b307 전투, combat followup 6조합(PARALLAX_TRACK 발사 2·누락 0·1280 착지 팔꿈치 0.65px로 B307 기록과 동일), rivet, check_hero_standard 통과. 전체 게이트 결과는 AI_RESUME 참조. 원격 CI·소유자 육안·실기기 미확인.
 - 재현: `python breach/tests/browser_b308_steep_down.py --out <경로>` (기준선은 `--root <fc10815 체크아웃>`). `--patch`는 페이지 내 임시 시험용이며 런타임 변경이 아니다.
 
+### B308 후반 20인 12개 기준 감사·케른/배너렛 해머 팔꿈치
+
+- 소유자 육안(2026-12-10): 손 경로 1 승인, 모로우 R1 승인. 이후 B308 마지막 단계로 51–70 12개 기준 감사를 했다. 전체 등급·결함·우선순위·증거는 [B308_LATE20_AUDIT](./B308_LATE20_AUDIT.md)에 있다. 승인 수 변화 없음.
+- **측정:** `tests/browser_b308_late20_audit.py` — 20명 × 1280(일반)/360·656(저품질·모션 감소) × 좌우. 120구성 오류·팔꿈치 누락·비유한 0, 원거리 원점=총구 0px. 관절 pop/flip은 케른·배너렛 1280에만 있었다.
+- **원인:** 양손 해머 스윙에서 손이 어깨 0.5–4.5px 안을 지나며 어깨–손 축이 tick마다 최대 90° 돌아 길이 고정 IK 두 해가 12–18px 튐. `b170Elbow` 연속성이 접힘 뒤에도 들린 가지를 유지해 케른 Q 뒤 t80–95 팔꿈치가 어깨 위에 남았다가 t96에 떨어짐.
+- **수정:** `B308_FOLD_IDS`(53 케른, 54 배너렛 런타임 ID)에서 손이 어깨 근처면 팔꿈치를 `b307ProjectedElbow`와 같은 아래·뒤 깊이 접힘 극으로 섞고(`b308HammerFold`, 6.5px 진입·10px 이탈), `b170Elbow`가 4.5px 안에서 가지를 같은 쪽으로 재착석·10px까지 유지, 그동안 `b306ReviewElbow` 보류. `b307FoldClearance`는 `b307ProjectedElbow`의 기존 계산을 그대로 분리한 것.
+- **전후:** pop 12→0, flip 3→1(케른 Q 준비 완전 신전 t52, 7.9px). 360·656 케른 동일, 배너렛은 최단 분절만 11.7–12→10.1–11.7px. 배너렛 1280 걷기 렌더 차이 프레임당 최대 40픽셀. 저작 굴곡 방향 재착석 안은 pop 재발로 기각.
+- **검증(로컬 Chromium, 런타임 `7f86efa`):** syntax·full 프로필(check_hero_standard·browser_regression·release_notes) 통과, 대상 회귀 11종(followup 6조합, last12+시구레 연쇄, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛 전투, b306 followup `--reference f24467a`) exit 0. 원격 CI는 아래 기록 전까지 미실행.
+- **관절 예외:** 접힘 정점에서 투영 분절이 최소 4.5px(깊이 방향 접힘). 소유자 육안 수용 여부가 첫 육안 테스트(54 케른) 항목이다.
+- **다음:** P2 공용 돌진 접촉 FX(`area()`가 시전 중 호출마다 `b88ContactCue`, 돌진 tick당 누적 → 초승달 관; 전체 로스터 조사·전후 비교), P3 고리 FX 과다, P4 퀴버 착지 뒤 팔.
+
 ### B308 손 경로 후보 1·모로우 R1 구현
 
 - 소유자 결정(2026-12-10): 패럴랙스 2차 육안 승인, 손 경로 후보 1, 모로우 R1. 런타임 `0151fa1`, 증거 `f260333`(`evidence/b308/hand-path-option1*`, `morrow-r1-*`).
