@@ -374,19 +374,29 @@ PROBE = """({prepare,side,low,current,focus})=>{
    a.ammo=1;
    reload(a);assert(a.reload>0,'lens rifle reload starts');
    let rounds=0,air=false,landed=false,ready=false,last=a.ammo,jumped=false;
+   let lastLaunch=null;
    for(let i=0;i<360;i++){
     // Avoid flipping exactly through the vertical singularity in one tick:
     // sweep up and down, then cross to the other side after landing.
     const dir=i<160?angle(-1.32*Math.sin(i*Math.PI/160)):angle(.95*Math.sin((i-160)*Math.PI/200),-side);
     aimAt(a,dir);firing=true;
     if(ready&&!jumped&&a.ground){edges.add('space');jumped=true;}
+    const wasReloading=a.reload>0;
     tick(STEP);
-    if(!a.reload&&a.ammo<last)rounds+=last-a.ammo;
+    // Reload completion and the next basic shot may share the same tick.
+    // Count real launch records, not a net ammo decrease across that tick.
+    const launch=B437QA_FLASH.get(a)?.[0];
+    const fired=launch?.b307LensRecoil==='basic'&&launch.at===elapsed&&launch!==lastLaunch;
+    if(fired){
+     const available=wasReloading&&!a.reload?b111Ammo(a):last;
+     assert(a.ammo===available-1,'lens rifle basic consumes one round '+i);
+     rounds++;lastLaunch=launch;
+    }
     if(!a.reload)ready=true;
     if(!a.ground)air=true;
     if(air&&a.ground)landed=true;
     const row=snap(a,frames,a,i%20===0||(!a.ground&&frames.at(-1)?.ground)|| (a.ground&&frames.at(-1)?.ground===false));
-    row.ground=a.ground;row.y=a.y;row.knock=a.knock;
+    row.ground=a.ground;row.y=a.y;row.knock=a.knock;row.fired=!!fired;
     row.axis=[rig.ux,rig.uy];row.recoil=rig.b307LensRecoil?.kind??null;
     const arms=armPresentation(a,rig),yaw=rig.b437r?.yaw??rig.flip??a.face;
     const shoulders=[{x:rig.body.lean+yaw*1.5,y:rig.body.sh},{x:arms.ax,y:arms.ay}];
