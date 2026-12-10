@@ -47,6 +47,38 @@ PROBE = """({prepare,side,low,current})=>{
     standingDamage:2000-standing.hp,crouchedDamage:2000-crouched.hp,
     chain:chain.target,lock:lock?{x:lock.x,y:lock.y}:null,image:cv.toDataURL().split(',')[1]};
  }
+  // Six actors, including two allies between Rivet and the enemy line.
+  // A narrow wall covers the first enemy's attachment point but not its nearest hitbox edge.
+  for(const scenario of ['team-open','team-edge']){
+   elapsed=38;clearInput();setup({id:'rivet',side,dist:100,charge:2});
+   platforms=[{x:0,y:750,w:W}];walls=[];reduceMotion=low;visualDensity=low?2:0;
+   const [a,near,ally]=actors;
+   const add=(team,dx,y)=>{
+    const b=make(0,team,a.x+side*dx);resetIdentity(b);actors.push(b);
+    return Object.assign(b,{x:a.x+side*dx,px:a.x+side*dx,y,py:y,crouch:false,ground:y===750,vx:0,vy:0,protect:0,hp:2000,dummy:true});
+   };
+   const next=add(near.team,140,730),far=add(near.team,165,750),ally2=add(a.team,75,730);
+   Object.assign(near,{x:a.x+side*100,px:a.x+side*100,y:750,py:750,crouch:false,ground:true,hp:2000,protect:0});
+   Object.assign(ally,{x:a.x+side*45,px:a.x+side*45,y:750,py:750,hp:2000,protect:0});
+   a.angle=side===1?0:Math.PI;a.level=10;a.ultLock=0;aim={x:side,y:0};syncFacing(a);
+   if(scenario==='team-edge'){
+    walls=[{id:13002,x:a.x+side*95-2,y:716,w:4,h:12,hp:1000,max:1000}];
+    ok(bodyContact(a.x,a.y-28,near,195,a.angle),'edge of near enemy remains exposed');
+    ok(!clearLine(a.x,a.y-28,near.x,near.y-28),'near attachment is obstructed');
+    ok(clearLine(a.x,a.y-28,next.x,next.y-28),'second attachment remains open');
+   }
+   const expected=scenario==='team-edge'&&current?next:near;
+   ok(actors.length===6&&actors.filter(b=>b.team===a.team).length===3,'three actors on each team');
+   ok(b66h1bHookTarget(a,195)===expected,'six actor first valid target '+scenario);
+   ok(skill(a,1),'six actor actual E');
+   const chain=B643W_CHAIN.get(a),lock=fx.find(f=>f.owner===a.id&&f.style==='b271RivetLock');
+   ok(chain?.hooked?.actor===expected&&!!lock,'chain and lock identify selected opponent');
+   ok([near,next,far,ally,ally2].every(b=>b===expected?b.hp<2000:b.hp===2000),'exactly one enemy takes hook damage; allies unharmed');
+   if(current)ok(clearLine(a.x,a.y-28,chain.target.x,chain.target.y),'hook attachment is physically visible');
+   elapsed+=.10;camX=a.x-vw/scale*.50;camY=a.y-vh/scale*.71;shake=0;render(1,0);
+   out[scenario]={selected:expected===near?'near':'next',damage:[near,next,far,ally,ally2].map(b=>2000-b.hp),
+    chain:chain.target,lock:{x:lock.x,y:lock.y},image:cv.toDataURL().split(',')[1]};
+  }
   elapsed=40;clearInput();setup({id:'rivet',side,dist:280});
   platforms=[{x:0,y:750,w:W}];walls=[];
   const a=me,origin={x:a.x-side*72,y:a.y-28};
