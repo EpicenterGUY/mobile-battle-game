@@ -378,6 +378,37 @@ PROBE = """({prepare,side,low,current,focus})=>{
      cases['parallax-e-'+variant+(distance===240?'-near':'')]=frames;
     }
    }
+   // A confirmed observation survives stride E only; the original deadline stays fixed.
+   // Movement is driven through the player tick, rather than teleporting the shooter.
+   for(const [v,variant] of [[0,'range'],[1,'heavy'],[2,'stride']]){
+    const [a,b,c]=reset('parallax',[0,v]),frames=[];
+    place(a,W*.5);place(b,a.x+side*300);place(c,a.x-side*82);
+    cast(a,0);
+    for(let i=0;i<12;i++)simulateShots(STEP);
+    const w=a.b56Window;
+    assert(w?.gunToken?.parallax?.target===b,'variant combo confirmed observation '+variant);
+    const deadline=w.until;
+    for(let i=0;i<45;i++)tickAt(a,angle());
+    assert(b56Ready(a,0),'variant combo initial recast ready '+variant);
+    cast(a,1);
+    assert(v===2?a.b56Window===w&&w.until===deadline:a.b56Window===null,'only stride retains original observation '+variant);
+    const start=a.x;
+    for(let i=0;i<25;i++){
+     tickAt(a,angle(),-side);
+     const row=snap(a,frames,a,[0,8,16,24].includes(i));row.window=!!a.b56Window;row.speed=a.auxSpeedT;
+    }
+    assert((a.x-start)*-side>20,'real retreat movement '+variant);
+    if(v===2){
+     assert(a.b56Window===w&&w.until===deadline&&a.auxSpeedT>0,'stride retreat retains observation without refresh');
+     for(let i=0;i<18;i++)tickAt(a,angle());
+     assert(b56Ready(a,0),'stride recast survives retreat');
+     const ammo=a.ammo;
+     cast(a,0,Math.atan2(b.y-a.y,b.x-a.x));
+     assert(a.ammo===ammo-1&&shots.at(-1)?.b307Parallax?.target===b,'stride recast consumes round and retains observed target');
+     assert(!a.b56Window,'recast consumed once');
+    }
+    cases['parallax-e-combo-'+variant]=frames;
+   }
    // Exercise variant-specific bot decisions through the real cast entry point.
    for(const [v,kind,distance,charge,lowHP,expected] of [
     [0,'range-hold',300,1,false,false],
