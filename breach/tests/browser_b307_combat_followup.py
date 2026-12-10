@@ -347,20 +347,36 @@ PROBE = """({prepare,side,low,current,focus})=>{
   // E variants preserve the damage model and expose separate launch/contact art.
   if(current&&focus!=='support'){
    for(const [v,variant] of [[0,'range'],[1,'heavy'],[2,'stride']]){
-    const [a,b]=reset('parallax',[0,v]),frames=[];
-    place(b,a.x+side*600);tenthGain(a);tenthGain(a);
-    cast(a,1);
-    const shot=shots.at(-1),expected=(v===2?24:v===1?28:22)+2*(v===2?5:7);
-    assert(shot?.b307ParallaxE===variant&&shot.n===expected&&tenthCharge(a)===0,'E variant preserves damage and charge '+variant);
-    assert(cue(a,'b307ParallaxELaunch')?.art.variant===variant,'E launch variant '+variant);
-    assert(!!cue(a,'b307ParallaxStride')===(v===2),'only stride grants movement cue');
-    assert(!!shot.b66h1Range===(v!==2),'only long-range variants receive distance bonus');
-    for(let i=0;i<30;i++){
-     simulateShots(STEP);
-     const row=snap(a,frames,a,[0,3,8,14,20].includes(i));row.variant=variant;row.contact=!!cue(a,'b307ParallaxEHit');
+    for(const distance of [240,600]){
+     const [a,b,c]=reset('parallax',[0,v]),frames=[];
+     // PREPARE starts at x=465; a leftward 600px target would be outside the map.
+     // Keep identical in-world firing distances and avoid the map boundary on both sides.
+     place(a,W*.5);place(b,a.x+side*distance);place(c,a.x-side*82);
+     assert([a,b,c].every(p=>p.x>60&&p.x<W-60),'E fixture actors inside arena');
+     tenthGain(a);tenthGain(a);
+     cast(a,1);
+     const shot=shots.at(-1),expected=(v===2?24:v===1?28:22)+2*(v===2?5:7);
+     assert(shot?.b307ParallaxE===variant&&shot.n===expected&&tenthCharge(a)===0,'E variant preserves damage and charge '+variant);
+     assert(cue(a,'b307ParallaxELaunch')?.art.variant===variant,'E launch variant '+variant);
+     assert(!!cue(a,'b307ParallaxStride')===(v===2),'only stride grants movement cue');
+     assert(!!shot.b66h1Range===(v!==2),'only long-range variants receive distance bonus');
+     assert(v===2?a.auxSpeedT>0&&Math.abs(a.auxSpeedValue-.15)<.001:!(a.auxSpeedT>0),'only stride grants actual movement buff');
+     let contact=false,rangeBonus=null;
+     for(let i=0;i<Math.ceil(.55/STEP)+1;i++){
+      simulateShots(STEP);
+      const hit=cue(a,'b307ParallaxEHit'),landed=shot.seen.has(b.id)&&b.hp<2000;
+      if(landed&&!contact){
+       assert(hit?.art.variant===variant,'E target contact art '+variant);
+       rangeBonus=!!hit.art.range;contact=true;
+      }
+      const row=snap(a,frames,a,[0,3,8,14,20].includes(i)||(landed&&!frames.some(r=>r.contact)));
+      row.variant=variant;row.distance=distance;row.contact=contact;row.rangeBonus=rangeBonus;
+      if(contact)break;
+     }
+     assert(contact,'E projectile contact '+variant+'/'+distance+'/'+side+' '+JSON.stringify({x:shot.x,y:shot.y,targetX:b.x,targetY:b.y,hp:b.hp,seen:shot.seen.has(b.id)}));
+     assert(rangeBonus===(v!==2&&distance===600),'E contact distance bonus '+variant+'/'+distance);
+     cases['parallax-e-'+variant+(distance===240?'-near':'')]=frames;
     }
-    assert(b.hp<2000&&frames.some(r=>r.contact),'E projectile contact '+variant);
-    cases['parallax-e-'+variant]=frames;
    }
    // Request a hop through the bot policy, then use normal physics rather than moving the fixture.
    const [a,b]=reset('parallax'),frames=[];
