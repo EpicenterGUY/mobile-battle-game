@@ -1,10 +1,17 @@
-# BREACH AI 재개 카드 · B308 진행 중 (공개본 B307)
+# BREACH AI 재개 카드 · B308 공개 후보 (공개본 B307, main 병합은 소유자 승인 후)
+
+## B308 공개 준비 · 2026-12-10 (공개 후보, 미공개)
+- **상태:** 브랜치 `breach-b308-steep-down`이 B308 공개 후보다. main(`fc10815`, B307)에서 fast-forward 가능(30커밋 앞섬). **main 병합·Pages 공개는 소유자 승인 후.** 롤백 기준점은 B307 `d4300df`/`fc10815`(그 이전 B306 `9c10ba0`).
+- **버전:** `index.html` meta·`BREACH_BUILD` 기본값 B308, `sw.js` `BUILD='B308'`·`CACHE='breach-offline-v308-b308'`(캐시 목록 변경 없음 — B308은 새 런타임 파일 없음), `ui/release-notes.js` 최상단 B308 "삼각 측거·합류 구출·돌진 경계 정리", `manual.html#b308`(패럴랙스 얼굴 레이어·케른/배너렛 팔꿈치·돌진 경계 추가).
+- **검증(로컬):** full 프로필(release_notes 포함) 통과, B307(`fc10815`)→B308 실제 SW 업데이트(타이틀 업데이트, 저장 70슬롯·로비·조작·연구소·설정 유지, 단일 캐시, 오프라인 재실행) 통과, 업데이트 기록 360·매뉴얼 1280 화면 확인.
+- **P2 CI(`5822bab`, 수동 실행):** 후반 12인 시각 48644932058 성공, 출시 준비 48644946412 성공.
+- **공개 전 남은 확인:** 소유자 육안(케른·배너렛·P2 돌진 경계 — [폰 확인 항목](./B308_LATE20_AUDIT.md#폰-육안-확인-케른배너렛)), 공개 후 실제 Pages 파일 대조. 실기기·청취·장기 PvP는 미확인으로 공개 기록에 남는다.
 
 ## B308 P2 공용 돌진 접촉 경계 · 2026-12-10
 - **기준:** `d7739fc`(CI 48622807264·48622810810 `4cfbc02` 성공, 소유자 확인). 케른 육안은 별도 진행 중(미확인).
 - **조사:** 신규 `tests/browser_b308_dash_contact.py --survey` — 70명 기본·S/E/Q 280시전. 돌진 타격(`dashStrikeTick`이 tick마다 `area()`)만 경계가 25–48개 쌓였다: 템페스트 E, 이지스 S, 탈론 S·Q, 오닉스 S, 램파트 S, 이너시아 S, 리벳 S, 배너렛 E, 녹스 S.
 - **수정:** `area(…,{cue})` 선택지 + `b308DashCue` — 돌진 타격당 경계 1개가 시전자와 함께 이동, 새 접촉 때 다시 밝아짐. 판정·피해·넉백 불변(280시전 적 피해·시전 결과 기준선과 동일). 상세 [B308_LATE20_AUDIT P2](./B308_LATE20_AUDIT.md#p2-공용-돌진-접촉-경계-수정), 증거 [evidence/b308/dash-contact](./evidence/b308/README.md#p2-공용-돌진-접촉-경계-b308).
-- **검증(로컬 Chromium):** syntax·full 프로필 통과, 대상 회귀 11종(followup 6조합, last12+시구레, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛, b306 followup `--reference d7739fc`)·`browser_contact_cues.py --reference d7739fc`(경계 그리기 90표본·전투 12타임라인 동일) exit 0. 원격 CI는 아래 기록 전까지 미실행.
+- **검증(로컬 Chromium):** syntax·full 프로필 통과, 대상 회귀 11종(followup 6조합, last12+시구레, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛, b306 followup `--reference d7739fc`)·`browser_contact_cues.py --reference d7739fc`(경계 그리기 90표본·전투 12타임라인 동일) exit 0. 원격 CI(`5822bab`): 후반 12인 시각 48644932058·출시 준비 48644946412 성공.
 - **승인 수 변화 없음**(후반 종합 0/20, 상체 3/12, 정규 2차 42/70). 소유자 육안·실기기 미확인.
 
 ## B308 후반 20인 12개 기준 감사 · 2026-12-10
