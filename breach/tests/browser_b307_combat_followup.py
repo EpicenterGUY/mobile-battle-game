@@ -378,6 +378,32 @@ PROBE = """({prepare,side,low,current,focus})=>{
      cases['parallax-e-'+variant+(distance===240?'-near':'')]=frames;
     }
    }
+   // Exercise variant-specific bot decisions through the real cast entry point.
+   for(const [v,kind,distance,charge,lowHP,expected] of [
+    [0,'range-hold',300,1,false,false],
+    [0,'range-fire',650,1,false,true],
+    [0,'range-cap',300,3,false,true],
+    [1,'heavy-fire',300,1,false,true],
+    [2,'stride-hold',240,0,false,false],
+    [2,'stride-escape',240,0,true,true]
+   ]){
+    const [a,b,c]=reset('parallax',[0,v]),frames=[];
+    place(a,W*.5);place(b,a.x+side*distance);place(c,a.x-side*82);
+    a.ult=0;a.cool[0]=10;a.mobCD=10;a.autoTargetId=b.id;
+    if(lowHP)a.hp=maxHP(a)*.60;
+    for(let j=0;j<charge;j++)tenthGain(a);
+    a.angle=angle();syncFacing(a);
+    assert(b307ParallaxEPolicy(a,b,distance)===expected,'E bot decision '+kind);
+    const used=b63Bot(a,b,distance);
+    assert(used===expected,'E bot actual cast '+kind);
+    if(expected){
+     const shot=shots.at(-1);
+     assert(shot?.b307ParallaxE===(v===0?'range':v===1?'heavy':'stride')&&a.cool[1]>0,'E bot cast variant '+kind);
+     assert(tenthCharge(a)===0,'E bot charge spent '+kind);
+     if(v===2)assert(a.auxSpeedT>0,'E bot escape actually grants speed');
+    }else assert(!shots.length&&tenthCharge(a)===charge,'E bot holds resource '+kind);
+    snap(a,frames,a,true);cases['parallax-e-bot-'+kind]=frames;
+   }
    // Request a hop through the bot policy, then use normal physics rather than moving the fixture.
    const [a,b]=reset('parallax'),frames=[];
    place(b,a.x+side*300);cast(a,0);
