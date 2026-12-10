@@ -383,6 +383,33 @@ PROBE = """({prepare,side,low,current,focus})=>{
    for(let i=0;i<25;i++)simulateShots(STEP);
    assert(b.hp<before&&tenthCharge(a)===charge+1,'bot earns crossing charge through real shot');
    snap(a,frames,a,true);cases['parallax-bot-hop']=frames;
+   // Run the entire decision, ordinary fire, navigation and physics loop with one round left.
+   {
+    const [botActor,target]=reset('parallax'),live=[];
+    place(target,botActor.x+side*300);cast(botActor,0);
+    for(let i=0;i<15;i++)simulateShots(STEP);
+    for(let i=0;i<35;i++)tickAt(botActor,angle());
+    const window=botActor.b56Window;
+    assert(window?.gunToken?.parallax?.target===target&&b56Ready(botActor,0),'live bot has observed target');
+    botActor.isPlayer=false;target.isPlayer=true;target.dummy=false;me=target;
+    target.hp=maxHP(target);botActor.ammo=1;botActor.shot=0;botActor.ult=0;
+    botActor.cool[1]=10;botActor.botTimer=0;clearInput();
+    const groundY=botActor.y,initial=target.hp;
+    let fired=false,cross=false,spent=false;
+    for(let i=0;i<100;i++){
+     tick(STEP);
+     const projectile=shots.find(s=>s.a===botActor&&s.b307Parallax);
+     fired=fired||!!projectile;cross=cross||!!cue(botActor,'b307ParallaxCross');
+     if(window.b307Hop&&botActor.b56Window===window&&botActor.ammo===0)spent=true;
+     const row=snap(botActor,live,target,[0,8,16,24,32,48].includes(i));
+     row.y=botActor.y;row.hop=!!window.b307Hop;row.cross=cross;row.recast=fired;
+     if(cross)break;
+    }
+    assert(!spent,'live bot must not spend the reserved round on a basic shot');
+    assert(window.b307Hop&&live.some(r=>r.y<groundY-30),'live bot executes its hop through navigation');
+    assert(fired&&cross&&target.hp<initial,'live bot recast reaches observed target from a new angle');
+    cases['parallax-full-bot-last-round']=live;
+   }
   }
   return cases;
  }finally{b170BeginArms=begin;}
