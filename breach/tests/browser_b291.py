@@ -245,7 +245,7 @@ def morrow(page,url,out):
     ready(page)
     page.evaluate("actors[2].hp=20")
     page.keyboard.press("KeyQ")
-    cue(page,"b291Rescue")
+    cue(page,"b307MorrowSave")  # B307: Q follow-up rescue uses Morrow's rescue cue.
     save_capture(page,out,"morrow-rescue")
     assert page.evaluate("actors[2].hp>20&&actors[2].wardT>0")
     ready(page)

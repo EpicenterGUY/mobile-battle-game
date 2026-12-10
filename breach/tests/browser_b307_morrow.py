@@ -146,6 +146,38 @@ def pc(page, url, out):
         page.evaluate("me.knock=0;paused=false")
         ready(page)
     print("PC keyboard: E guide, guided rescue walk-in and knockback cut both directions", flush=True)
+    for side, label in ((1, "right"), (-1, "left")):
+        # Q (real key): the patient locked at cast is shown with a tow line, then rescued.
+        scene(page, side, 120, .2, 260)
+        page.evaluate("me.qaCastPoint=null")
+        aim(page, side, 130)
+        page.keyboard.press("KeyQ")
+        page.wait_for_function("heroFields.some(f=>f.type==='b66MedRescue'&&f.lock)")
+        freeze(page)
+        assert page.evaluate("heroFields.find(f=>f.type==='b66MedRescue').lock.target===actors[2]")
+        step(page, .25)
+        shot(page, out, f"pc-{label}-q-lock")
+        shot(page, out, f"pc-{label}-q-lock-low", low=True)
+        step(page, .4)
+        assert page.evaluate("qa.cues.some(f=>f.style==='b307MorrowSave')")
+        page.evaluate("paused=false")
+        ready(page)
+        # Push-out fixture: the locked patient is moved out of the zone before impact -> failure cue.
+        scene(page, side, 120, .2, 260)
+        aim(page, side, 130)
+        page.keyboard.press("KeyQ")
+        page.wait_for_function("heroFields.some(f=>f.type==='b66MedRescue'&&f.lock)")
+        freeze(page)
+        page.evaluate("side=>{const b=actors[2];b.x=b.px=me.x-side*70;}", side)
+        step(page, .3)
+        shot(page, out, f"pc-{label}-q-pushed")
+        step(page, .3)
+        assert page.evaluate("qa.cues.some(f=>f.style==='b307MorrowFail')")
+        page.evaluate("for(let i=0;i<10;i++)tick(STEP);render(1,0)")
+        shot(page, out, f"pc-{label}-q-fail")
+        page.evaluate("paused=false")
+        ready(page)
+    print("PC keyboard: Q lock tow line, rescue and push-out failure both directions", flush=True)
 
 
 def fold(browser, url, out):
