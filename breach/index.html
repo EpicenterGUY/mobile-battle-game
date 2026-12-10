@@ -3672,7 +3672,7 @@ function b108BloomSupport(a,b){const o={x:a.x,y:a.y-28},v=a.mutations[1],r=v===1
 function botKestrelEscape(a,b){return -Math.sign(b.x-a.x||a.face);}
 function botKestrelEReady(a,b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(a.mutations[1]===2)return d<165&&(a.hp/maxHP(a)<.78||botPressure(a).exposed);return d<205&&dy>=-18&&dy<185&&(!a.ground||dy<45)&&clearLine(a.x,a.y-28,b.x,b.y-28);}
 function botSupport(a,b){if(a.hero===56&&!a.isPlayer&&!a.dummy&&b47Live(a)&&a.protect<=0&&b493Wait(a)<=0&&a.dash<=0)return b66nSupportBot(a);if(a.isPlayer||a.dummy||a.actionLock>0||a.dash>0||a.protect>0||!BOT_SUPPORT.includes(a.hero))return false;const o={x:a.x,y:a.y-28},threat=!!b;const need=(r,n)=>botHealNeed(a,o,r,n);const ready=k=>k===2?ultReady(a):a.cool[k]<=0;
-if(a.hero===52){if(b56Ready(a,0))return botSupportCast(a,0);if(ready(2)){const p=botSupportPoint(a,280,165,20+tenthCharge(a)*4);if(p.need>=24||p.need>=12&&actors.some(t=>t!==a&&t.team===a.team&&b47Live(t)&&bodyContact(p.x,p.y,t,165)&&t.hp/maxHP(t)<.55)){if(b100Team(a)&&a.level>=12){const critical=actors.filter(t=>t!==a&&t.team===a.team&&b47Live(t)&&t.hp/maxHP(t)<.50&&elapsed-t.lastDamage<1.5&&Math.hypot(t.x-a.x,t.y-a.y)<=280&&clearLine(a.x,a.y-28,t.x,t.y-28)).sort((u,v)=>u.hp/maxHP(u)-v.hp/maxHP(v))[0];if(critical)return botSupportCast(a,2,{x:critical.x,y:critical.y-28});}return botSupportCast(a,2,p);}}if(ready(0)&&a.mutations[0]!==2){const p=b66h1BestTriage(a,a.mutations[0]===1?37:30);if(p.need>=14)return botSupportCast(a,0,p);}if(ready(1)&&a.mutations[1]!==2){const p=botSupportPoint(a,240,135,12+tenthCharge(a)*5);if(p.need>=18)return botSupportCast(a,1,p);}if(b54CD(a,4)<=0&&botWardNeed(a,o,130)>=2)return skill(a,4);if(a.mobCD<=0&&botWardNeed(a,o,105)>=1)return mobility(a);}
+if(a.hero===52){if(b56Ready(a,0))return botSupportCast(a,0);if(ready(2)){const p=botSupportPoint(a,280,165,20+tenthCharge(a)*4);if(p.need>=24||p.need>=12&&actors.some(t=>t!==a&&t.team===a.team&&b47Live(t)&&bodyContact(p.x,p.y,t,165)&&t.hp/maxHP(t)<.55)){if(b100Team(a)&&a.level>=12){const critical=actors.filter(t=>t!==a&&t.team===a.team&&b47Live(t)&&t.hp/maxHP(t)<.50&&elapsed-t.lastDamage<1.5&&Math.hypot(t.x-a.x,t.y-a.y)<=280&&clearLine(a.x,a.y-28,t.x,t.y-28)).sort((u,v)=>u.hp/maxHP(u)-v.hp/maxHP(v))[0];if(critical)return botSupportCast(a,2,{x:critical.x,y:critical.y-28});}return botSupportCast(a,2,p);}}if(ready(0)&&a.mutations[0]!==2){const p=b307MorrowBotFlare(a)||b66h1BestTriage(a,a.mutations[0]===1?37:30);if(p.need>=14)return botSupportCast(a,0,p);}if(ready(1)&&a.mutations[1]!==2){if(mode!=='survival'){const p=b307MorrowBotGuide(a);if(p)return botSupportCast(a,1,p);}else{const p=botSupportPoint(a,240,135,12+tenthCharge(a)*5);if(p.need>=18)return botSupportCast(a,1,p);}}if(b54CD(a,4)<=0&&botWardNeed(a,o,130)>=2)return skill(a,4);if(a.mobCD<=0&&botWardNeed(a,o,105)>=1)return mobility(a);}
 if(a.hero===44&&b100Team(a))return b108BloomSupport(a,b);
 if(mode==='survival'&&a.hero===44&&threat&&clearLine(o.x,o.y,b.x,b.y-28)){const d=Math.hypot(a.x-b.x,a.y-b.y),n=tenthCharge(a);if(ready(2)&&d<=170&&(a.hp/maxHP(a)<.65||b.hp/maxHP(b)<.35))return skill(a,2);if(ready(1)&&n>0&&a.mutations[1]!==2&&d<=(a.mutations[1]===1?170:145))return skill(a,1);if(ready(0)&&d<=(a.mutations[0]===2?140:115))return skill(a,0);}
 if(a.hero===48){if(ready(2)){const p=botSupportPoint(a,280,175,22+tenthCharge(a)*5);if(p.need>=30)return botSupportCast(a,2,p);}if(ready(0)&&a.mutations[0]!==2){const p=botSupportPoint(a,240,110,18);if(p.need>=14)return botSupportCast(a,0,p);}if(ready(1)){if(a.mutations[1]===2){const p=b269WardPoint(a);if(p.need>=2)return botSupportCast(a,1,p);}else{const p=b66h1BestLane(a,a.mutations[1]===1?85:65,10+tenthCharge(a)*6);if(p.need>=16)return botSupportCast(a,1,p);}}if(a.mobCD<=0&&botWardNeed(a,{x:a.x,y:a.y-28},110)>=2)return mobility(a);}if(a.hero===36){if(ready(2)){const p=botSupportPoint(a,240,155,30+tenthCharge(a)*5);if(p.need>=35)return botSupportCast(a,2,p);}if(ready(0)&&a.mutations[0]!==2){const p=botSupportPoint(a,230,105,20);if(p.need>=16)return botSupportCast(a,0,p);}if(ready(1)&&a.mutations[1]!==2&&need(145,12+tenthCharge(a)*6)>=18)return botSupportCast(a,1);if(a.mobCD<=0&&need(110,14)>=18)return mobility(a);}
@@ -3751,6 +3751,7 @@ function bot(a,dt){
  if(a.hero<27&&!recover&&(!reserve||![1,6,16,22].includes(a.hero)||a.mutations[0]===2||d<125)&&botComboReady(a,b,0)&&a.cool[0]<=0&&(a.hero!==12||a.mutations[0]===2||d<300||a.focus>=.65)&&(a.hero!==14||!a.orb||Math.hypot(a.orb.x-b.x,a.orb.y-(b.y-28))>95||a.orb.t<1.2)&&d<botS1Range(a,a.hero===4?700:a.hero===0?400:a.hero===5?455:a.hero===1?115:a.hero===2?330:a.hero===3?170:a.hero>=6?[285,450,380,400,350,480,1000,135,310,640,280,320,145,420,335,415,230,320,440,330,330][a.hero-6]:110)){if(a.hero===9&&d<120&&a.mutations[0]!==2){const old=a.angle;a.angle+=Math.PI;skill(a,0);a.angle=old;syncFacing(a);}else skill(a,0);}
  if(a.hero<27&&!recover&&botComboReady(a,b,1)&&a.cool[1]<=0){if(a.hero===0&&(breachCharge(a)?bodyContact(breachCharge(a).x,breachCharge(a).y,b,breachCharge(a).r):a.mutations[1]!==2&&bodyContact(a.x,a.y-28,b,88)))skill(a,1);if(a.hero===1&&!reserve&&d<310&&Math.abs(dy)<105&&(d>75||tempo(a)>=2&&bodyContact(a.x,a.y-28,b,88+(a.mutations[1]===1?tempo(a)*5:0),a.angle)))skill(a,1);if(a.hero===2)skill(a,1);if(a.hero===3)skill(a,1);if(a.hero===4&&(d<210||d<680&&voltCells(a)<2&&(a.cool[0]<.8||ultReady(a))))skill(a,1);if(a.hero===5)skill(a,1);if(a.hero>=6&&(!reserve||a.hero!==22||a.mutations[1]!==2||d<110)&&(a.hero===25||d<(a.hero===6?(a.mutations[1]===2?159:139):a.hero===22&&a.mutations[1]===2?280:[130,480,320,400,130,140,750,180,400,620,420,170,155,190,290,110,130,170,190,125,170][a.hero-6]))&&(a.hero!==6||b230ShadeEReady(a,b))&&(a.hero!==14||a.orb&&Math.hypot(a.orb.x-b.x,a.orb.y-(b.y-28))<130||!a.orb&&d<125)&&(a.hero!==17||a.wardT<.2)&&(a.hero!==19||a.ammo<=12||d<105)&&(a.hero!==20||!droneOf(a)||Math.hypot(droneOf(a).x-b.x,droneOf(a).y-(b.y-28))>95||hp<.65))skill(a,1);}
  }else{let target=mode==='ascension'?b71Goal(a):mode==='survival'?(br.memory||b122cHear(a)||brTarget(a,null)):mode==='frontline'?objectiveTarget(a):(br.memory||b122cHear(a)||mapPatrol(a));const escort=mode!=='ascension'&&!recover&&rampartEscort(a);if(escort)target=rampartEscortGoal(a,escort);br.plan=recover?recoveryPlan(a,null):b122cSearchPlan(a,target);if(br.memory&&Math.hypot(a.x-target.x,a.y-target.y)<45)br.memory=null;}
+ b307MorrowBotMove(a);
  }
  let b=br.memory&&actors.find(t=>t.id===br.memory.id&&b47Live(t)&&t.protect<=0&&(!t.dummy||t.b71Neutral)),vis=b&&sight(a,b);
  if(vis){a.autoTargetId=b.id;let dx=b.x-a.x,dy=b.y-29-(a.y+(a.hero===22?-28:a.crouch?-23:-36)),d=Math.hypot(dx,dy);a.angle=a.hero===22?touchTargetAngle(a,b):Math.atan2(dy,dx);syncFacing(a);if(((BOT_MELEE.includes(a.hero)&&bodyContact(a.x,a.y-28,b,b124xBasicReach(a,s),a.angle))||(!BOT_MELEE.includes(a.hero)&&d<s.fire))&&(!recover||d<Math.min(s.fire,250))&&(a.hero!==12||!botVantageWait(a,b,d)&&(d<300||a.focus>=.7||Math.abs(a.vx)>35))&&!b119bMonolithHold(a,d)&&(!b292HandShield(a)||d<85&&!b66n2cIncoming(a,true)))b207BotShot(a,d);}else if(botSiege(a)){const c=coreBodies[1-a.team],x=c.x+c.w/2,y=c.y+c.h/2,d=Math.hypot(x-a.x,y-(a.y-28));if(d<s.fire&&clearLine(a.x,a.y-28,x,y)){a.angle=Math.atan2(y-(a.y+(a.hero===22?-28:bodyPose(a).sh)),x-a.x);syncFacing(a);b207BotShot(a,d);}else if(h.ammo&&a.ammo<b111Ammo(a)*.65)reload(a);}else if(h.ammo&&a.ammo<b111Ammo(a)*.65)reload(a);
@@ -16183,7 +16184,7 @@ function b307MorrowGuide(a,p,n,v){
  const d=b307MorrowDest(a,t,b);b73Cue(a,'b307MorrowGuide',b.x,b.y-28,30,Math.atan2(d.y-(b.y-28),d.x-b.x),.45);
  return t;
 }
-function b307MorrowDest(a,t,b){const g=b307MorrowGap(a,t,b);return t.open?.beacon&&g.beacon<g.morrow?{x:g.bx,y:g.by,beacon:true}:{x:a.x,y:a.y-28,beacon:false};}
+function b307MorrowDest(a,t,b){const g=b307MorrowGap(a,t,b),m={x:a.x,y:a.y-28,beacon:false},k=t.beacon?{x:g.bx,y:g.by,beacon:true}:null;if(!k||!t.open?.beacon)return m;if(!t.open?.morrow)return k;return g.beacon<g.morrow?k:m;}
 function b307MorrowGuideTick(a,t){
  const g=t.guide;if(!g||g.cut||g.until<=elapsed)return;const b=t.target;
  if(a.knock>0||b66s2Left(a,'silence')>0){g.cut=true;b73Cue(a,'b307MorrowGuideCut',a.x,a.y-(a.crouch?104:126),26,Math.sign(b.x-a.x)<0?Math.PI:0,.55);return;}
@@ -16204,6 +16205,37 @@ function b307MorrowRally(a,p,r,n,heal,slow,speed,duration){
  if(n>0){b88ContactCue(a,p.x,p.y,r,0,Math.PI);b654AreaDamage(a,p.x,p.y,r,n);coreArea(a,p.x,p.y,r,n);for(const b of nearbyAt(a,p.x,p.y,r)){hit(a,b,n,0,0,{x:p.x,y:p.y});if(b.hp>0)b.slow=Math.max(b.slow,slow);}}
  for(const b of actors){if(b.team!==a.team||b.hp<=0||b.dead>0||!bodyContact(p.x,p.y,b,r))continue;const q=Math.max(0,allyHealAmount(a,b,heal));b.hp+=q;supportCredit(a,b,q);if(speed>0)giveAuxSpeed(b,speed,duration);}
  b73Cue(a,'b307MorrowRally',p.x,p.y,r,0,.55);
+}
+// BOT: Morrow aims the flare straight at a visible patient; a tagged ally bot retreats to Morrow or the beacon.
+function b307MorrowBotFlare(a){
+ const o={x:a.x,y:a.y-28},heal=a.mutations[0]===1?37:30;let best=null;
+ for(const b of actors){
+  if(b===a||b.team!==a.team||!b47Live(b)||b.hp>=maxHP(b))continue;const p={x:b.x,y:b.y-28},d=Math.hypot(p.x-o.x,p.y-o.y);
+  if(d>225||d<30||!clearLine(o.x,o.y,p.x,p.y))continue;const need=Math.min(heal*B66H5_HEAL_SCALE,maxHP(b)-b.hp),score=need*(1.4-b.hp/maxHP(b));
+  // Lead a moving patient by the flare's travel time; the flare stops at the aim point.
+  const lead=Math.max(-60,Math.min(60,(b.vx||0)*d/B307_MORROW.flareSpeed));
+  if(!best||score>best.score)best={x:p.x+lead+Math.sign(p.x+lead-o.x||1)*10,y:p.y,need,score};
+ }
+ return best;
+}
+function b307MorrowBotGuide(a){
+ const t=b307MorrowTagged(a);
+ if(t){if(t.guide||!t.open?.morrow&&!t.open?.beacon)return null;const b=t.target;return b307MorrowGap(a,t,b).morrow>90?{x:b.x,y:b.y-28}:null;}
+ if(a.cool[0]<1)return null;
+ const b=actors.filter(u=>u!==a&&u.team===a.team&&b47Live(u)&&maxHP(u)-u.hp>=18&&Math.hypot(u.x-a.x,u.y-a.y)<=B307_GUIDE.range&&clearLine(a.x,a.y-28,u.x,u.y-28)).sort((u,w)=>u.hp/maxHP(u)-w.hp/maxHP(w))[0];
+ return b?{x:b.x,y:b.y-28}:null;
+}
+function b307MorrowBotMove(a){
+ const br=a.brain;if(!br||a.isPlayer||a.dummy||!b47Live(a))return;
+ if(a.hero===52){
+  // Morrow closes the gap to its patient (both sides may move), unless Morrow itself is in trouble.
+  const t=b307MorrowTagged(a),b=t?.target;if(!t||!t.open?.morrow||a.hp/maxHP(a)<.45)return;
+  if(Math.hypot(b.x-a.x,b.y-a.y)<=320&&Math.abs(b.y-a.y)<120)br.plan=navPlan(a,b.x,b.y);return;
+ }
+ for(const m of actors){
+  if(m.hero!==52||m.team!==a.team)continue;const t=b307MorrowTagged(m);if(t?.target!==a||!t.open?.morrow&&!t.open?.beacon)continue;
+  const d=b307MorrowDest(m,t,a),ty=d.beacon?(t.beacon.grounded?t.beacon.y:a.y):m.y;br.plan=navPlan(a,clamp(d.x,30,W-30),ty);br.b307Rescue=elapsed;return;
+ }
 }
 function b307MorrowTick(a,dt){
  const z=a.b307Morrow;if(!z)return;if(z.life!==a.lifeStart){a.b307Morrow=null;return;}

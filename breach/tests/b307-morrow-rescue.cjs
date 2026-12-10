@@ -152,6 +152,38 @@ for(const team of [0,1])for(const face of [-1,1]){
  for(const f of fx.filter(f=>f.kind==='followArt'&&f.style?.startsWith('b307Morrow')))for(const life of [f.max,f.max*.5,.01]){f.life=life;ok(b307MorrowArt(f),'art '+f.style);}
  report.q.push(row);
 }
+// Stage 6: BOT. Morrow aims the flare at a visible patient; tagged ally bots retreat to Morrow or the beacon.
+report.bot=[];
+// Placement keeps the ally bot's own lane objective on the far side, so only the retreat closes the gap.
+const botScene=(face,hp,morrowBot=true)=>{const a=setup(face,face<0?3600:2400);a.isPlayer=!morrowBot;const obs=unit(a,-face*900,0,1);if(morrowBot){me=obs;obs.isPlayer=true;}unit(a,face*900,1,1);const u=unit(a,face*170,0,hp);u.dummy=false;return {a,u};};
+const sim=(a,t,stop)=>{for(let i=0;i<Math.round(t*120);i++){tick(1/120);if(stop&&stop())return i;}return -1;};
+const orig=b307MorrowBotMove;
+for(const face of [-1,1]){
+ const row={face};
+ // Morrow bot: direct flare tag on the visible patient, then E guide.
+ let {a,u}=botScene(face,.6);
+ // Aim: through the patient, leading a walking patient by the flare's travel time.
+ let aim=b307MorrowBotFlare(a);ok(aim&&Math.sign(aim.x-u.x)===face&&Math.abs(aim.x-u.x)<=12,'bot flare aims through patient');
+ u.vx=face*200;const led=b307MorrowBotFlare(a);ok((led.x-aim.x)*face>30&&Math.abs(led.x-aim.x)<=70,'bot flare leads walking patient');u.vx=0;
+ sim(a,1.5,()=>b307MorrowTagged(a));let t=b307MorrowTagged(a);ok(t?.target===u,'bot flare tags patient');row.flare=t.direct?'direct':'beacon';
+ sim(a,.5,()=>b307MorrowTagged(a)?.guide);ok(b307MorrowTagged(a)?.guide||a.b307Morrow.last?.result==='save','bot E guide or rescued');
+ // Isolate the ally: a stationary player Morrow tags it. With retreat -> rescue; without -> the ally fights on.
+ for(const retreat of [true,false]){
+  b307MorrowBotMove=x=>{if(retreat)orig(x);};
+  ({a,u}=botScene(face,.6,false));cast(a,0,{x:u.x,y:u.y-28});sim(a,.4,()=>b307MorrowTagged(a));ok(b307MorrowTagged(a)?.target===u,'tagged '+retreat);
+  sim(a,4.2,()=>a.b307Morrow.last);row[retreat?'withRetreat':'control']=a.b307Morrow.last?.result||'none';
+ }
+ b307MorrowBotMove=orig;ok(row.withRetreat==='save'&&row.control!=='save','tagged ally bot retreats to Morrow');
+ // Full bots: Morrow bot also closes the gap.
+ ({a,u}=botScene(face,.6));sim(a,1.5,()=>b307MorrowTagged(a));sim(a,4.2,()=>a.b307Morrow.last);row.bothBots=a.b307Morrow.last?.result;ok(row.bothBots==='save','both bots rescue');
+ // Beacon: the closer open destination is the beacon; the ally bot walks onto it.
+ a=setup(face);const obs=unit(a,-face*900,0,1);unit(a,face*1200,1,1);u=unit(a,face*235,0,.6);u.dummy=false;a.vx=0;
+ cast(a,0,{x:a.x+face*150,y:a.y+20});sim(a,.3);t=b307MorrowTagged(a);ok(t?.beacon&&t.open.beacon,'beacon tag for bot');sim(a,3.5,()=>a.b307Morrow.last);
+ ok(a.b307Morrow.last?.result==='save'&&a.b307Morrow.last.via==='beacon','ally bot retreats to beacon');row.beacon=a.b307Morrow.last.via;
+ // Morrow bot in trouble does not walk out to the patient.
+ ({a,u}=botScene(face,.6));sim(a,1.5,()=>b307MorrowTagged(a));a.hp=maxHP(a)*.3;a.brain.plan=null;b307MorrowBotMove(a);ok(!a.brain.plan,'low-HP Morrow holds');
+ report.bot.push(row);
+}
 return {checks,report};`;
 const r=runEngine(mock,body);
 console.log(JSON.stringify(r,null,1));
