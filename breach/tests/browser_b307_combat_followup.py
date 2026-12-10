@@ -1,6 +1,7 @@
 """Exercise B307 stance, terrain counterplay, and sustained live combat."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -398,9 +399,12 @@ PROBE = """({prepare,side,low,current,focus})=>{
     const row=snap(a,frames,a,i%20===0||(!a.ground&&frames.at(-1)?.ground)|| (a.ground&&frames.at(-1)?.ground===false));
     row.ground=a.ground;row.y=a.y;row.knock=a.knock;row.fired=!!fired;
     row.axis=[rig.ux,rig.uy];row.recoil=rig.b307LensRecoil?.kind??null;
+    row.aim=dir;row.face=a.face;row.flash=a.flash;row.low=low;
     const arms=armPresentation(a,rig),yaw=rig.b437r?.yaw??rig.flip??a.face;
     const shoulders=[{x:rig.body.lean+yaw*1.5,y:rig.body.sh},{x:arms.ax,y:arms.ay}];
     const painted=B169_WRISTS.get(a)||[];
+    row.shoulders=shoulders;row.hands=[arms.rear,arms.front].map(h=>({x:h.x,y:h.y}));
+    row.free=!!arms.free;
     row.elbows=[arms.rear,arms.front].map((hand,j)=>{
      const joint=painted.find(p=>p.support===(j===1)&&Math.hypot(p.x-hand.x,p.y-hand.y)<.01);
      if(!joint)return null;
@@ -610,6 +614,64 @@ PROBE = """({prepare,side,low,current,focus})=>{
 }"""
 
 
+def parallax_track(frames):
+    """Measure painted joints separately from intentionally commanded direction changes."""
+    def phase(row):
+        if row['knock'] > 0:
+            return 'hit'
+        if row['reload'] > 0:
+            return 'reload'
+        if row.get('flash', 0) > 0:
+            return 'shot'
+        return 'ground' if row['ground'] else 'air'
+
+    def angular(a, b):
+        return abs(math.degrees(math.atan2(math.sin(a-b), math.cos(a-b))))
+
+    def point_delta(a, b):
+        return math.hypot(a['x']-b['x'], a['y']-b['y'])
+
+    result = {'frames': len(frames), 'launches': 0, 'missing': [0, 0],
+              'minimum_segment': None, 'maximum_segment': None, 'peaks': {}}
+    def record_peak(key, value, i, arm=None):
+        old = result['peaks'].get(key)
+        if old is None or value > old['value']:
+            result['peaks'][key] = {'value': round(value, 4), 'frame': i, 'arm': arm}
+
+    for i, row in enumerate(frames):
+        result['launches'] += int(row.get('fired', False))
+        for arm, e in enumerate(row['elbows']):
+            if e is None:
+                result['missing'][arm] += 1
+                continue
+            for name in ('upper', 'lower'):
+                value = e[name]
+                sample = {'value': round(value, 4), 'frame': i, 'arm': arm,
+                          'segment': name, 'phase': phase(row)}
+                if result['minimum_segment'] is None or value < result['minimum_segment']['value']:
+                    result['minimum_segment'] = sample
+                if result['maximum_segment'] is None or value > result['maximum_segment']['value']:
+                    result['maximum_segment'] = sample
+        if not i:
+            continue
+        prev = frames[i-1]
+        commanded = angular(row['aim'], prev['aim'])
+        axis = angular(math.atan2(row['axis'][1], row['axis'][0]),
+                       math.atan2(prev['axis'][1], prev['axis'][0]))
+        event = ('command-turn' if commanded > 30 else
+                 'landing' if row['ground'] and not prev['ground'] else
+                 'takeoff' if not row['ground'] and prev['ground'] else
+                 phase(prev)+'-to-'+phase(row))
+        record_peak(event+'/axis_deg', axis, i)
+        for arm, (old, new) in enumerate(zip(prev['elbows'], row['elbows'])):
+            if old is None or new is None:
+                continue
+            record_peak(event+'/elbow_px', point_delta(old, new), i, arm)
+            record_peak(event+'/hand_px', point_delta(prev['hands'][arm], row['hands'][arm]), i, arm)
+            record_peak(event+'/segment_px', max(abs(new[n]-old[n]) for n in ('upper', 'lower')), i, arm)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
@@ -627,6 +689,11 @@ def main():
             for side in (args.side,) if args.side else (1, -1):
                 cases = capture(browser, args.root, viewport, side, not args.baseline, args.focus, probe=PROBE)
                 key = f'{viewport[0]}-{side:+d}'
+                track = cases.get('parallax-sustained-reload-air')
+                if track:
+                    report = parallax_track(track)
+                    (args.out / f'{key}-parallax-track.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+                    print('PARALLAX_TRACK', key, json.dumps(report, separators=(',', ':')), flush=True)
                 for name, frames in cases.items():
                     images = [row.pop('image') for row in frames if 'image' in row]
                     if images:
