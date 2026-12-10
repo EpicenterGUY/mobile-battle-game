@@ -9087,7 +9087,7 @@ function b63Armory(a,p,c){if(a.hero>=54)return b66nArmory(a,p,c);const h=a.hero,
 BASIC_STYLE[13][5]='균열을 앞에 남겨 E로 아군을 보호한 뒤 최대 1.4초 내 Q로 같은 지점을 강타하거나, 깊은 균열을 Q에 바로 사용한다.';// B64.3W — actual displayed rig socket, presentation only.
 const B643W_CHAIN=new WeakMap();
 function b643wStart(a,kind,r,target=null){const life={basic:.28,fixed:.32,cut:.36,hook:.40,rush:.36,storm:.50,return:.32}[kind];B643W_CHAIN.set(a,{kind,r,life,at:elapsed,angle:a.angle,dir:a.swingDir||1,target:target&&{x:target.x,y:target.y},contact:null});}
-function b643wContact(a,seen){const z=B643W_CHAIN.get(a);if(!z||z.contact||!['basic','fixed','cut','rush','hook'].includes(z.kind))return;const b=actors.filter(t=>t.team!==a.team&&seen.has(t.id)).sort((u,v)=>Math.hypot(u.x-a.x,u.y-a.y)-Math.hypot(v.x-a.x,v.y-a.y))[0];if(b){z.contact={x:b.x,y:b.y-28};if(z.kind==='hook')z.hooked={actor:b,life:b.lifeStart};}}
+function b643wContact(a,seen){const z=B643W_CHAIN.get(a);if(!z||z.contact||!['basic','fixed','cut','rush','hook'].includes(z.kind))return;const b=actors.filter(t=>t.team!==a.team&&seen.has(t.id)).sort((u,v)=>Math.hypot(u.x-a.x,u.y-a.y)-Math.hypot(v.x-a.x,v.y-a.y))[0];if(b){z.contact={x:b.x,y:b.y-28};if(z.kind==='hook'){z.contact=b307RivetHookPoint(b);z.hooked={actor:b,life:b.lifeStart};}}}
 function b643wClip(p,q){if(clearLine(p.x,p.y,q.x,q.y))return q;let lo=0,hi=1;for(let i=0;i<10;i++){const t=(lo+hi)*.5;if(clearLine(p.x,p.y,lerp(p.x,q.x,t),lerp(p.y,q.y,t)))lo=t;else hi=t;}return {x:lerp(p.x,q.x,lo),y:lerp(p.y,q.y,lo)};}
 function b650Socket(rig){return rig.point(26,0);}
 function b650Hook(){poly([[0,-2],[4,-5],[13,-7],[18,-3],[16,4],[10,9],[6,7],[10,2],[12,-2],[5,0],[0,2]],'#513b35','#ffdda2',1.25);line(5,-3,13,-5,'#e99450',1.25);circle(2,0,1.7,'#26232c','#e8bd81',.65);}
@@ -9102,7 +9102,7 @@ function b643wGeometry(a,rig,x,y){
   if(z.kind==='hook'&&z.target){
    const hooked=z.hooked?.actor;
    const live=hooked&&hooked.lifeStart===z.hooked.life&&b47Live(hooked)&&Math.hypot(hooked.x-body.x,hooked.y-28-body.y)<=z.r+11;
-   const target=live?{x:hooked.x,y:hooked.y-28}:z.target;
+   const target=live?b307RivetHookPoint(hooked):z.target;
    const dx=target.x-p.x,dy=target.y-p.y,d=Math.max(1,Math.hypot(dx,dy));
    end={x:target.x-dx/d*Math.min(18,d),y:target.y-dy/d*Math.min(18,d)};
   }else if(z.kind==='return'&&z.target){end={...z.target};const d=Math.hypot(end.x-p.x,end.y-p.y);if(d>230){end.x=p.x+(end.x-p.x)*230/d;end.y=p.y+(end.y-p.y)*230/d;}}
@@ -10832,16 +10832,18 @@ function b66h1cShatter(a,p,r,n){
 }
 // B66.H1b — narrow hook, anti-air pendulum, companion gravity, perimeter control.
 TOUCH_REACH[50][2]=225;
+function b307RivetHookPoint(b){return {x:b.x,y:b.y-(b.crouch?20:28)};}
 function b66h1bHookTarget(a,r){
  const x=a.x,y=a.y-28,ux=Math.cos(a.angle),uy=Math.sin(a.angle);
- return actors.filter(b=>{if(!b47Live(b)||b.team===a.team||b.protect>0)return false;const dx=b.x-x,dy=b.y-(b.crouch?20:28)-y,t=dx*ux+dy*uy;return t>=0&&t<=r+11&&Math.abs(dx*uy-dy*ux)<=25&&bodyContact(x,y,b,r,a.angle);}).sort((u,v)=>(u.x-v.x)*ux+(u.y-v.y)*uy)[0];
+ const depth=b=>{const p=b307RivetHookPoint(b);return (p.x-x)*ux+(p.y-y)*uy;};
+ return actors.filter(b=>{if(!b47Live(b)||b.team===a.team||b.protect>0)return false;const p=b307RivetHookPoint(b),dx=p.x-x,dy=p.y-y,t=depth(b);return t>=0&&t<=r+11&&Math.abs(dx*uy-dy*ux)<=25&&bodyContact(x,y,b,r,a.angle);}).sort((u,v)=>depth(u)-depth(v)||u.id-v.id)[0];
 }
 function b66h1bHook(a,r,n){
  const b=b66h1bHookTarget(a,r),o={x:a.x,y:a.y-28};
- const p=b643wClip(o,aimPoint(a,r)),end=b?{x:b.x,y:b.y-28}:p;
+ const p=b643wClip(o,aimPoint(a,r)),end=b?b307RivetHookPoint(b):p;
  b643wStart(a,'hook',r,end);
  b73Cue(a,'b271RivetHook',o.x,o.y,Math.hypot(end.x-o.x,end.y-o.y),Math.atan2(end.y-o.y,end.x-o.x),.32);
- if(b){b643wContact(a,new Set([b.id]));const pull=b66qa1Pull(o,b);hit(a,b,n,pull.x,pull.y,o);b73Cue(a,'b271RivetLock',b.x,b.y-28,24,0,.38);if(b47Live(b))b.slow=Math.max(b.slow,.7);ring(b.x,b.y-28,23,HERO[a.hero].color);}
+ if(b){b643wContact(a,new Set([b.id]));const pull=b66qa1Pull(o,b);hit(a,b,n,pull.x,pull.y,o);b73Cue(a,'b271RivetLock',end.x,end.y,24,0,.38);if(b47Live(b))b.slow=Math.max(b.slow,.7);ring(end.x,end.y,23,HERO[a.hero].color);}
  // Narrow path objective and summon contact: same shared damage rules, no actor splash.
  if(!b){trailCore(a,o,p,20,n);for(const owner of actors){const c=b651Companion(owner);if(c?.id==='beast'&&owner.team!==a.team&&segDistance(o.x,o.y,p.x,p.y,c.x,c.y)<=25&&clearLine(o.x,o.y,c.x,c.y)){b651DamageCompanion(a,c,n*.56);break;}}}
 }
