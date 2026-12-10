@@ -16,8 +16,11 @@
   - `browser_b309_lens_compare.py --damage`(사거리 안 12구성: 피해·당김·둔화·방벽·스택·반중력 시계열)가 기준선 `2e9110f`와 동일했다.
   - `browser_b308_dash_contact.py --survey --reference`(70명 280시전)의 피해·시전 결과 변화는 0이다.
 - **프레임 증거:** [evidence/b309/lens](./evidence/b309/README.md#구현-1단계-바리온-중력-렌즈--글리프-결-룬). 전후 × 1280 일반·1280 저품질·360·656 저품질 × 좌우 × 아군/적 시점이다.
-- **회귀(로컬 Chromium):** syntax·full 프로필 통과, `browser_contact_cues.py --reference 2e9110f` 통과. 나머지 대상 회귀 진행 중(이 줄은 완료 후 갱신).
-- **원격 CI:** push 후 수동 실행 예정.
+- **회귀(로컬 Chromium):** syntax·full 프로필 통과.
+  - 통과한 대상 회귀(exit 0): `browser_contact_cues.py --reference 2e9110f`(경계 그리기 표본·전투 12타임라인 동일), `browser_b307_transitions`, `browser_last12_arm_review --shigure-chain`, `browser_b307_combat_followup` 1280·360, `browser_quiver_review --reference`.
+  - 기존 실패 3건: `browser_b300`(바크/녹스 Q `ult` FX 없음), `browser_glyph_review`(`fixed cue/consumption standard`), `browser_b299`(실입력 단계 30초 대기 초과; 90 전투 타임라인은 통과).
+    - 셋 다 기준선 `2e9110f`(공개 B308 런타임) 자체 실행에서 같은 지점에서 실패한다. 이번 변경과 무관한 낡은 검사다. 정리는 별도 작업이다.
+- **원격 CI:** `c4298df` 수동 실행: 후반 12인 시각 48676813050, 출시 준비 48676816738. 결과는 이 문서의 다음 갱신이나 보고에 남긴다.
 - **미확인:** 소유자 육안, 실기기 Fold, 소리·타격감(기준 8). 기본 공격 당김선은 일부러 약하게 했다(360 저품질 판독 확인 필요).
 - **승인 수 변화 없음**(후반 종합 0/20, 상체 3/12, 정규 2차 42/70).
 - **다음:** 소유자 육안(바리온·글리프) → 루베르·아스트레아 → 케른 → 포포 → 라이멘·아르카눔(각 1안). main 병합·공개는 소유자 승인 후에만 한다.
