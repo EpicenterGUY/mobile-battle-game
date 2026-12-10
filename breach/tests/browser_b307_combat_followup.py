@@ -268,6 +268,49 @@ PROBE = """({prepare,side,low,current,focus})=>{
    assert(count()===before+1,'echo is once per projectile');
    snap(a,frames,a,true);cases['parallax-echo-gate']=frames;
   }
+  // Exercise the real projectile collision loop, not just the contact callback.
+  if(focus!=='support'){
+   for(const covered of [false,true]){
+    const [a,b]=reset('parallax'),frames=[];
+    place(b,a.x+side*230);
+    const shielded=make(65,b.team,a.x+side*105);
+    actors.push(shielded);place(shielded,a.x+side*105);
+    Object.assign(shielded,{dummy:true,hp:2000,protect:0});
+    const shield=b132State(shielded);
+    Object.assign(shield,{shield:500,shieldUntil:elapsed+5});
+    if(covered)walls=[{x:a.x+side*74-4,y:645,w:8,h:105,hp:500,team:b.team,id:81}];
+    cast(a,2);
+    const shot=shots.at(-1);
+    assert(shot?.b66h2RailAsc,'live rail projectile');
+    const echoes=()=>heroFields.filter(f=>f.owner===a&&f.type==='b66h2Cluster');
+    const initial=echoes().length;
+    let absorbed=false,landed=false;
+    for(let i=0;i<24;i++){
+     simulateShots(STEP);
+     if(shot.seen.has(shielded.id)&&!absorbed){
+      absorbed=true;
+      assert(shield.shield<500&&shielded.hp===2000,'rail meets real absorbing shield');
+      if(current)assert(!shot.b66h2Echo&&!shot.b305RailHit&&echoes().length===initial,'no echo at shield contact');
+     }
+     if(shot.seen.has(b.id)&&!landed){
+      landed=true;
+      assert(b.hp<2000,'rail damages second target');
+      if(current)assert(shot.b66h2Echo&&shot.b305RailHit&&echoes().length===initial+1,'one echo at first HP contact');
+     }
+     const row=snap(a,frames,covered?b:a,[0,2,4,7,11].includes(i));
+     row.shield=shield.shield;row.absorbed=absorbed;row.landed=landed;
+     row.echo=echoes().length-initial;
+    }
+    if(covered){
+     assert(walls[0].hp<500&&!absorbed&&!landed&&b.hp===2000,'solid cover stops rail before actors');
+     if(current)assert(echoes().length===initial,'wall does not seed echo');
+    }else{
+     assert(absorbed&&landed,'rail crosses shielded and unshielded actors in order');
+     if(current)assert(echoes().length===initial+1,'echo remains single across projectile lifetime');
+    }
+    cases['parallax-live-'+(covered?'cover':'shield')]=frames;
+   }
+  }
   return cases;
  }finally{b170BeginArms=begin;}
 }"""
