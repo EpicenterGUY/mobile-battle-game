@@ -772,7 +772,7 @@ function impactVisual(a,b,n,source){
  fx.push({kind:'impact',hero:a.hero,b172Kind:family,b172Basic:basic,x:b.x,y,r:(priority?15:12)+Math.min(18,n*.35),tier,angle,life,max:life,color:HERO[a.hero].color,vx:0,vy:0,priority,received:b===me});
 }
 function hit(a,b,n,kx=0,ky=0,source=null){if(!a||a===b||a.team===b.team||b.dead>0||b.hp<=0||b.protect>0)return;const crit=b122cCritical(a,b,n,source);if(crit>0)n+=crit;n*=(1+a.damageBonus)*b71dbOffense(a,b);n*=1-b.armor;if(b.hero===43)n=b291FulcrumGuard(a,b,n,source);if(b.hero===65){const z=b132State(b);if(z.shieldUntil>elapsed&&z.shield>0){const absorb=Math.max(0,Math.min(z.shield,n));z.shield-=absorb;n-=absorb;z.absorbed=Math.min(40,(z.absorbed||0)+absorb);if(absorb>0){b307BaryonShieldHit(b,z,a,source);if(elapsed-z.gainAt>=.5){b132Gain(b);z.gainAt=elapsed;}}if(n<=0)return;}}const dist=Math.hypot(a.x-b.x,a.y-b.y);const attackKeys=b47AttackKeys(a,b),guardKeys=b47GuardKeys(b,a),gearAttack=b44eAttack(a,b,dist,attackKeys),gearGuard=b44eGuard(b,dist,guardKeys);n*=gearAttack*gearGuard;if(a.hero===25&&dist<=150)n*=1.10;if(a.hero===4&&dist>=350)n*=1.08;if(a.hero===4||a.hero===12)n*=lerp(a.hero===12?.68:.78,1,clamp((dist-130)/200,0,1));if(a.hero===12&&vantageMarked(a,b))n*=1.12;if(a.hero===14&&a.orb&&Math.hypot(a.orb.x-b.x,a.orb.y-(b.y-28))<=145)n*=1.08;if(b.hero===13&&actors.some(t=>t!==b&&t.team===b.team&&t.hp>0&&t.dead<=0&&Math.hypot(t.x-b.x,t.y-b.y)<=150))n*=.92;if(a.hero===5&&b.magOwner===a.id&&b.magMark>0)n*=1.06;if(a.hero===6&&b.hp/maxHP(b)<.30)n*=1.08;if(a.hero===7&&b.slow>0)n*=1.07;if(a.hero===10&&b.burns.some(v=>v.a===a))n*=1.06;if(b.frameBuff>0)n*=.8;if(b.hero===3&&b.guard>0&&((source?source.x:a.x)-b.x)*b.face>0){sfx(b,'guard');b.charge=Math.min(90,b.charge+n*.65);if(!a.b71Neutral&&b187GuardReward(b,n,elapsed))b73Cue(b,'b187Guard',b.x,b.y-28,30,b.face>0?0:Math.PI,.32);n*=.35;kx*=.4;ky*=.4;b73Cue(b,'b227GuardHit',b.x,b.y-28,28,b.face>0?0:Math.PI,.22);} if(b.judgment&&b.judgment.until>=elapsed){const owner=b.judgment.owner===a.id?a:liveAllyOwner(b.judgment.owner,a);if(owner&&(owner===a||a.hp>0&&a.dead<=0)){b.judgment=null;n+=22;if(owner.hero===2)b73Cue(owner,'b226JudgmentBreak',b.x,b.y-28,25,0,.24);if(owner!==a){b.assistRecent[owner.id]=elapsed;earn(owner,2,1);}}}if(b.mark>0&&b.markBy===a.id&&elapsed>=b.markProc+.24){b.markProc=elapsed;n+=5;if(a.hero===2)b73Cue(a,'b226ResonanceHit',b.x,b.y-28,16,0,.19);if(a.hp>0&&a.dead<=0)b221DirectHeal(a,3);}if(b.mark>0&&b.markBy!==a.id&&a.hp>0&&a.dead<=0&&elapsed>=(b.teamMarkProc??-10)+.85){const owner=liveAllyOwner(b.markBy,a);if(owner){b.teamMarkProc=elapsed;n+=3;if(owner.hero===2)b73Cue(owner,'b226ResonanceHit',b.x,b.y-28,16,0,.19);const heal=allyHealAmount(owner,a,4);if(heal>0){a.hp+=heal;supportCredit(owner,a,heal);}b.assistRecent[owner.id]=elapsed;earn(owner,1,1);ring(a.x,a.y-28,18,HERO[2].color);}}if(b.hero===3&&b.hp/maxHP(b)<.35)n*=.90;if(b.hero===9&&b.mobBuff>0)n*=.90;if(b.mobGuard>0)n*=.75;if(b.auxArmorT>0)n*=.78;n*=b107Scale(a,b)*b441DamageScale(mode,elapsed)*b82PvPScale(a,b,mode,elapsed)*b83bLevelScale(a,b,mode)*b83cTempo(a,b,mode)*b84SoloDamage(a,b,mode);b.lastDamage=elapsed;b.attackers=b.attackers||{};for(const id in b.attackers)if(b.attackers[id]<elapsed-FOCUS_WINDOW)delete b.attackers[id];b.attackers[a.id]=elapsed;if(!a.b71Neutral&&!b.b71Neutral)n*=b77dFocus(Math.max(1,b124yFocusCount(b)),b71dbTank(b),mode==='ascension'||mode==='practice'&&a.b71Growth&&b.b71Growth);n=onyxParry(b,a,n);n=b52Guard(a,b,n,source);const unwarded=n;n=wardAdjustedDamage(n,b.wardT);const warded=n;n=rampartDamage(a,b,n);n=b66nDefer(a,b,n);n=b67c2Guard(a,b,n);n=b67hCoverGuard(a,b,n,source);const effective=Math.min(b.hp,n);if(b.hero===40)b46Taken(b,effective);if(effective>0){if(gearAttack>1&&a===me)b442Proc(a,'attack',[...b442AttackKeys(a,b,dist),...attackKeys]);if(gearGuard<1&&b===me)b442Proc(b,'guard',[...b442GuardKeys(b,dist),...guardKeys]);}damageCredit(a,b,effective);if(b.wardT>0&&b.wardBy!==null&&b.wardBy!==b.id){const guardian=liveAllyOwner(b.wardBy,b);if(guardian){const prevented=wardPrevented(unwarded,warded,b.hp);if(prevented>0){supportCredit(guardian,b,prevented,'blocked');if(guardian.hero===3)guardian.charge=Math.min(90,guardian.charge+prevented*2);if(guardian.hero===26&&elapsed>=(guardian.vesperRefundAt??-10)+1){guardian.vesperRefundAt=elapsed;gainNinth(guardian);guardian.cool[0]=Math.max(0,guardian.cool[0]-.5);}}}}b.hp-=n;if(effective>0){b94Damage(a,b,effective,source?.b94Ult||b94ActiveUlt);if(source?.b78Bank)b78BankHit(a,b,source);if(source?.b76cBreachPellet)b76cBreachContact(a,b);if(a.hero===4)b229VoltBasicGain(a,b,source,elapsed);if(source?.b289Round&&a.hero===39)b73Cue(a,source.b289Round==='burst'?'b289ScatterHit':'b289PrecisionHit',b.x,b.y-28,source.b289Round==='burst'?16:26,source.b289ImpactAngle,.24);if(!a.b71Neutral)b.b80HeroHit=elapsed;b67c2Event(a,'hit',b,{amount:effective});b67c2Event(b,'taken',a,{amount:effective});b71dEvent(a,'hit',b,{amount:effective});b71dEvent(b,'taken',a,{amount:effective});}b44eRefund(a,effective);b47Hit(a,b,effective);b57MContact(a,b,effective);b58Contact(a,source?.b58Token,effective,b,source);if(a.hero===11&&a.hp>0&&a.dead<=0){const m=timeDebt(a,b);if(m)m.n=Math.min(m.cap,m.n+effective*.5);}if(a.hero===2&&a.hp>0&&a.dead<=0){b221DirectHeal(a,effective*.04);b226LightGain(a,effective);}b.hit=.12;b435RememberHit(a,b,effective,source,kx);if(a.hp>0&&a.dead<=0)earn(a,effective*.18,effective*.12);if(effective>0&&a===me){if(a.hero===68&&source?.bQSound){if(impactGate(elapsed,lastImpactSound,effective)){lastImpactSound=elapsed;bQImpactSound(source.bQSound,effective,false,source.bQSoundStage);}}else if(a.hero===34&&source?.b306Sound){if(impactGate(elapsed,lastImpactSound,effective)){lastImpactSound=elapsed;b306ImpactSound(source.b306Sound,effective);}}else sfx(a,'impact',a.hero,effective);}else if(effective>0&&b===me&&impactGate(elapsed,lastReceivedSound,effective)){lastReceivedSound=elapsed;if(a.hero===68&&source?.bQSound)bQImpactSound(source.bQSound,effective,true,source.bQSoundStage);else if(a.hero===34&&source?.b306Sound)b306ImpactSound(source.b306Sound,effective,true);else impactSound(a.hero,effective,true);}if(b.hp>0)impulse(b,kx,ky);b75d2UltCombat(a,b,effective,'damage');b75d2UltCombat(b,a,effective,'taken');if(effective>0){impactVisual(a,b,effective,source);fx.push(damageLabel(a,b,effective,n,crit>0?'crit':!!source?.b120Head));b492Contact(a,b,effective);if(a===me||b===me)shake=Math.max(shake,Math.min(4,effective*.095));const stop=a===me&&!reduceMotion&&!source?.punch?b492Stop(a.hero,effective):0;if(stop>0&&elapsed>=lastStop+.28){hitStop=Math.max(hitStop,stop);lastStop=elapsed;}}if(b.hp<=0)defeatActor(b,a);}
-function defeatActor(b,a=null){if(b.dead>0||b.eliminated)return;if(b.b71Neutral){b71aDefeat(b,a);return;}if(mode==='ascension')b71Drop(b);resetIdentity(b);recordAssists(b,a);recordLife(b,elapsed);rememberFall(b,a);b.hp=0;if(b===me)clearInput();b.mirageEcho=null;b.orb=null;b.wardT=0;b.wardBy=null;b.onyxLinkUntil=0;b.focus=0;b.vantageMark=null;b.b199VantageMarks={};b.deaths++;b.judgment=null;b.actionLock=0;b.skillQueue=[];b.dashStrike=null;b.talonUlt=false;b.combo=0;b.field=null;b.turret=null;b.burns=[];b.bleeds={};b.wireMarks={};b.arrowMarks={};for(const other of actors)if(other.vectorLink)delete other.vectorLink[b.id];for(const other of actors)if(other.timeDebts)delete other.timeDebts[b.id];for(const other of actors)if(other.arrowMarks)delete other.arrowMarks[b.id];for(const other of actors)if(other.wireMarks)delete other.wireMarks[b.id];b.frameBuff=0;heroFields=heroFields.filter(f=>f.owner!==b);for(const other of actors)other.burns=other.burns.filter(v=>v.a!==b);gadgets=gadgets.filter(g=>g.owner!==b.id);if(mode==='survival'){if(elapsed>=660||(elapsed>=240&&b.energy<=0)){eliminateBR(b);}else{if(elapsed>=240)b.energy--;b.dead=elapsed<240?5:elapsed<480?7:9;}dropBR(b);}else b.dead=mode==='ascension'?(elapsed<300?6:elapsed<900?9:12):mode==='practice'&&b.dummy?2:mode==='frontline'?(elapsed<180?5:elapsed<420?8:12):5;if(a&&a!==b&&!a.b71Neutral){a.kills++;score[a.team]++;earn(a,45,60);}feed.unshift({text:(a?.b71Neutral?B71A_MOBS[a.b71Neutral.kind].name:a?HERO[a.hero].name+(mode==='survival'?' #'+(a.id+1):''):'ZONE')+'  ›  '+HERO[b.hero].name+(mode==='survival'?' #'+(b.id+1):''),color:a===me?'#8ecbff':'#f49291',until:elapsed+4});burst(b.x,b.y-24,b.team?'#e98a83':'#82baf2',16);if(b===me)announce(b.eliminated?'FINAL ELIMINATION':'SIGNAL LOST',1.5);if(a===me)announce('ELIMINATION',.85);}
+function defeatActor(b,a=null){if(b.dead>0||b.eliminated)return;if(b.b71Neutral){b71aDefeat(b,a);return;}if(b.hero===52&&b.b307Morrow?.tag)b307MorrowFail(b,'caster');if(mode==='ascension')b71Drop(b);resetIdentity(b);recordAssists(b,a);recordLife(b,elapsed);rememberFall(b,a);b.hp=0;if(b===me)clearInput();b.mirageEcho=null;b.orb=null;b.wardT=0;b.wardBy=null;b.onyxLinkUntil=0;b.focus=0;b.vantageMark=null;b.b199VantageMarks={};b.deaths++;b.judgment=null;b.actionLock=0;b.skillQueue=[];b.dashStrike=null;b.talonUlt=false;b.combo=0;b.field=null;b.turret=null;b.burns=[];b.bleeds={};b.wireMarks={};b.arrowMarks={};for(const other of actors)if(other.vectorLink)delete other.vectorLink[b.id];for(const other of actors)if(other.timeDebts)delete other.timeDebts[b.id];for(const other of actors)if(other.arrowMarks)delete other.arrowMarks[b.id];for(const other of actors)if(other.wireMarks)delete other.wireMarks[b.id];b.frameBuff=0;heroFields=heroFields.filter(f=>f.owner!==b);for(const other of actors)other.burns=other.burns.filter(v=>v.a!==b);gadgets=gadgets.filter(g=>g.owner!==b.id);if(mode==='survival'){if(elapsed>=660||(elapsed>=240&&b.energy<=0)){eliminateBR(b);}else{if(elapsed>=240)b.energy--;b.dead=elapsed<240?5:elapsed<480?7:9;}dropBR(b);}else b.dead=mode==='ascension'?(elapsed<300?6:elapsed<900?9:12):mode==='practice'&&b.dummy?2:mode==='frontline'?(elapsed<180?5:elapsed<420?8:12):5;if(a&&a!==b&&!a.b71Neutral){a.kills++;score[a.team]++;earn(a,45,60);}feed.unshift({text:(a?.b71Neutral?B71A_MOBS[a.b71Neutral.kind].name:a?HERO[a.hero].name+(mode==='survival'?' #'+(a.id+1):''):'ZONE')+'  ›  '+HERO[b.hero].name+(mode==='survival'?' #'+(b.id+1):''),color:a===me?'#8ecbff':'#f49291',until:elapsed+4});burst(b.x,b.y-24,b.team?'#e98a83':'#82baf2',16);if(b===me)announce(b.eliminated?'FINAL ELIMINATION':'SIGNAL LOST',1.5);if(a===me)announce('ELIMINATION',.85);}
 
 function burst(x,y,color,n=8){for(let i=0;i<n;i++){let angle=rand(0,TAU),v=rand(30,210);fx.push({kind:'spark',x,y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,life:rand(.15,.45),max:.45,color});}}
 const CAST_STYLE=[['burst','thrust','blast'],['blade','thrust','blade'],['wave','sigil','wave'],['guard','guard','guard'],['rail','thrust','rail'],['orb','magnet','magnet'],['thrust','blade','blade'],['wire','wire','wire'],['tech','blast','guard'],['ghost','ghost','ghost'],['flame','flame','flame'],['clock','clock','clock'],["rail","sigil","rail"],["blade","guard","blast"],["orb","orb","magnet"],["rail","thrust","burst"],["thrust","rail","blast"],["wave","guard","sigil"],["blade","blade","blade"],["burst","thrust","burst"],["tech","wave","sigil"],["blast","thrust","blast"],["thrust","guard","blast"],["wave","sigil","wave"],
@@ -16283,18 +16283,51 @@ function b307MorrowTag(a,b,f,beacon){
  if(f.token&&q>0&&!f.token.healed.some(r=>r.actor===b))f.token.healed.push({actor:b,life:b.lifeStart});
  const landed=f.solo&&b307MorrowSoloPulse(a,beacon||p);
  z.tag={target:b,life:b.lifeStart,at:elapsed,until:elapsed+B307_MORROW.tag,beacon:beacon?b307MorrowGround(beacon):null,direct:!beacon,heal:q};
+ {const g=b307MorrowGap(a,z.tag,b);z.tag.open={morrow:g.morrow>B307_RESCUE.meet,beacon:g.beacon>B307_RESCUE.beacon};}
  if(q>0||landed)b46Charge(a);
  if(beacon)b73Cue(a,'b307MorrowBeacon',z.tag.beacon.x,z.tag.beacon.y,26,0,.4,{grounded:z.tag.beacon.grounded});
  b73Cue(a,'b307MorrowTag',b.x,b.y-28,30,0,.46,{direct:!beacon});
  return z.tag;
 }
+// Rescue resolution. The tag heal is the guaranteed minimum; meeting Morrow (either side may close the
+// gap) or the beacon with line of sight adds the rescue payoff. Expiry or either death fails the rescue.
+const B307_RESCUE={meet:64,beacon:56,minAge:.3,bonus:12,bonusExtended:14,ward:1};
+// A destination only counts when the patient started outside it: the rescue must close a real gap.
+function b307MorrowGap(a,t,b){const by=b.y-28,p=t.beacon,py=p?p.y-(p.grounded?28:36):0;return {morrow:Math.hypot(a.x-b.x,a.y-28-by),beacon:p?Math.hypot(p.x-b.x,py-by):Infinity,bx:p?.x,by:py};}
+function b307MorrowReach(a,t,b){
+ const g=b307MorrowGap(a,t,b),bx=b.x,by=b.y-28;
+ if(t.open.morrow&&g.morrow<=B307_RESCUE.meet&&clearLine(a.x,a.y-28,bx,by))return 'morrow';
+ return t.open.beacon&&g.beacon<=B307_RESCUE.beacon&&clearLine(g.bx,g.by,bx,by)?'beacon':null;
+}
+function b307MorrowFail(a,reason){
+ const z=a.b307Morrow,t=z?.tag;if(!t)return;const b=t.target;z.tag=null;
+ z.last={result:'fail',reason,at:elapsed,target:b,heal:t.heal};
+ b73Cue(a,'b307MorrowFail',b.x,b.y-(b.crouch?92:110),24,0,.62,{reason});
+}
+function b307MorrowSave(a,t,b,via){
+ const z=a.b307Morrow,q=allyHealAmount(a,b,a.mutations[0]===1?B307_RESCUE.bonusExtended:B307_RESCUE.bonus);b.hp+=q;supportCredit(a,b,q);
+ const ward=b98MorrowWard(a,b,B307_RESCUE.ward);if(ward>b.wardT){b.wardT=ward;b.wardBy=a.id;}
+ tenthGain(a);
+ // A rescued ally becomes a cleanse target: extend the open recast window or open a fresh one.
+ const w=a.b56Window,entry={actor:b,life:b.lifeStart};
+ if(w?.kind==='morrowClear'&&w.until>=elapsed&&b126aSame(a,0,w.stamp)){w.supportToken=w.supportToken||{healed:[]};if(!w.supportToken.healed.some(r=>r.actor===b))w.supportToken.healed.push(entry);w.until=Math.max(w.until,elapsed+1.2);}
+ else if(a.mutations[0]!==2)a.b56Window={kind:'morrowClear',slot:0,stamp:b126aStamp(a,0),at:elapsed,ready:elapsed+.1,until:elapsed+2.2,contact:false,oldRip:0,face:a.face,gunToken:null,supportToken:{healed:[entry]},device:null,origin:null};
+ z.tag=null;z.last={result:'save',via,at:elapsed,target:b,heal:t.heal+q};
+ b73Cue(a,'b307MorrowSave',b.x,b.y-(b.crouch?50:62),34,0,.62,{via});
+}
+function b307MorrowResolve(a){
+ const z=a.b307Morrow,t=z?.tag;if(!t)return;const b=t.target;
+ if(!b47Live(b)||b.lifeStart!==t.life||b.team!==a.team)return b307MorrowFail(a,'patient');
+ if(elapsed>=t.until)return b307MorrowFail(a,'expire');
+ if(elapsed-t.at>=B307_RESCUE.minAge){const via=b307MorrowReach(a,t,b);if(via)b307MorrowSave(a,t,b,via);}
+}
 function b307MorrowTick(a,dt){
  const z=a.b307Morrow;if(!z)return;if(z.life!==a.lifeStart){a.b307Morrow=null;return;}
- b307MorrowFlareStep(a,dt);
- if(z.tag&&!b307MorrowTagged(a))z.tag=null;
+ b307MorrowFlareStep(a,dt);b307MorrowResolve(a);
 }
 function b307MorrowHUD(a){
- const t=b307MorrowTagged(a);if(a.hero===52)return t?' · 구난 지목 '+HERO[t.target.hero].ko+' '+Math.max(0,t.until-elapsed).toFixed(1)+'s':'';
+ const t=b307MorrowTagged(a),last=a.b307Morrow?.last;
+ if(a.hero===52)return t?' · 구난 지목 '+HERO[t.target.hero].ko+' '+Math.max(0,t.until-elapsed).toFixed(1)+'s':last&&elapsed-last.at<1.2?(last.result==='save'?' · 구출 성공':' · 구출 실패'):'';
  for(const m of actors){if(m.hero!==52||m===a||m.team!==a.team)continue;const u=b307MorrowTagged(m);if(u?.target===a)return ' · 구난 지목: '+(u.beacon?'신호등 또는 ':'')+'모로우 쪽으로 '+Math.max(0,u.until-elapsed).toFixed(1)+'s';}
  return '';
 }
@@ -16359,6 +16392,16 @@ function b307MorrowArt(f){
    if(!low){line(-12,0,-5,-6,light,1.6);line(12,0,5,-6,light,1.6);}
   }else if(f.style==='b307MorrowSelf'){
    b307MorrowLantern(0,-18-q*8,.8,ink,light,dark,true);
+  }else if(f.style==='b307MorrowSave'){
+   // Extraction: the lantern opens and a rescue cross climbs with two up-chevrons.
+   const y=-q*30;for(const d of [-1,1]){ctx.save();ctx.translate(d*(6+q*10),-14);ctx.rotate(d*q*.9);poly([[0,-8],[d*6,-4],[d*6,4],[0,8]],dark,ink,1.8);ctx.restore();}
+   line(0,y-12,0,y+12,dark,7);line(-10,y,10,y,dark,7);line(0,y-12,0,y+12,light,3.4);line(-10,y,10,y,light,3.4);
+   for(const k of low?[0]:[0,1]){const cy=y-22-k*11;line(-9,cy+6,0,cy,ink,3);line(9,cy+6,0,cy,ink,3);}
+   if(f.art?.via==='beacon'&&!low){line(-r*.7,18,-r*.4,12,ink,2);line(r*.7,18,r*.4,12,ink,2);}
+  }else if(f.style==='b307MorrowFail'){
+   // Rescue lost: the lantern cracks and its halves drop, dimmed.
+   const g='#8d9693',drop=q*16;for(const d of [-1,1]){ctx.save();ctx.translate(d*(2+q*7),drop);ctx.rotate(d*q*.7);poly([[0,-9],[d*7,-4],[d*7,4],[0,9],[d*2,3],[-d*1,-1],[d*2,-4]],'#2d3331',g,1.8);ctx.restore();}
+   if(!low){line(-3,-12,2,-4,'#c9d0cd',1.4);line(2,-4,-2,4,'#c9d0cd',1.4);}
   }else if(f.style==='b307MorrowFizzle'){
    // Sputtering flare: two sparks drop and fade without marking anyone.
    for(const d of [-1,1]){const x=d*(4+q*9),y=q*14;line(x,y,x+d*4,y+5,'#9fa9a4',2);}
@@ -16370,10 +16413,12 @@ function b307MorrowArt(f){
 
 // Morrow rework text: replace only the base sentence so later mode/growth notes are preserved.
 function b307MorrowText(k,old,neu){for(const list of [SKILL_INFO[52],HERO[52].desc,IDENTITY_REWORK[52]?.info])if(list&&typeof list[k]==='string'&&list[k].includes(old))list[k]=list[k].replace(old,neu);}
-b307MorrowText(0,'지정 지점 반경 110 내 가장 낮은 체력 비율의 부상 아군 1명 회복 30(자신은 다른 부상 아군 없을 때). 실제 아군 회복 시 충전 1. 공격 없음.','조준 방향 최대 240으로 구난 신호탄 발사. 경로의 첫 부상 아군에 닿으면 그 아군, 지형·최대 거리에 닿으면 그 지점 신호등 반경 110 내 사선이 열린 가장 위급한 부상 아군을 4초 구난 지목하고 회복 30(자신은 다른 부상 아군 없을 때 회복만). 실제 아군 회복 시 충전 1. 공격 없음.');
+b307MorrowText(0,'지정 지점 반경 110 내 가장 낮은 체력 비율의 부상 아군 1명 회복 30(자신은 다른 부상 아군 없을 때). 실제 아군 회복 시 충전 1. 공격 없음.','조준 방향 최대 240으로 구난 신호탄 발사. 경로의 첫 부상 아군에 닿으면 그 아군, 지형·최대 거리에 닿으면 그 지점 신호등 반경 110 내 사선이 열린 가장 위급한 부상 아군을 4초 구난 지목하고 즉시 회복 30(자신은 다른 부상 아군 없을 때 회복만). 실제 아군 회복 시 충전 1. 지목 아군과 모로우(또는 신호등)가 사선 내에서 합류하면 어느 쪽이 다가가도 구출 성공: 추가 회복 12, 수호 1초, 충전 1, 정화 재입력 가능. 만료·사망 시 구출 실패(즉시 회복 유지). 공격 없음.');
+for(const list of [IDENTITY_REWORK[52]?.mut])if(list?.[0]?.[1]==='S1 단일 회복 37.')list[0][1]='S1 즉시 회복 37, 구출 추가 회복 14.';
 B124D_SUMMARY[52][0]='구난 신호탄으로 부상 아군을 직접 지목하거나, 지형에 신호등을 세워 가장 위급한 아군을 지목·치료합니다. 개인전에는 공격 효과도 있습니다.';
-B124E_NUMBERS[52][0]=['회복 30 · 지목 4초','신호탄 240 · 신호등 반경 110'];
-B124L_TACTICS[52][0]='신호탄 직접 조준 또는 신호등 구난';
+B56_RULES[52].desc+=' 구출에 성공한 아군은 시전 창이 지난 뒤에도 2.2초 동안 정화 재입력 가능.';
+B124E_NUMBERS[52][0]=['즉시 회복 30 · 구출 +12','지목 4초 · 신호탄 240 · 신호등 반경 110'];
+B124L_TACTICS[52][0]='신호탄 지목 → 합류로 구출 성공';
 
 // B146: bind title first; unrelated setup failures must not strand the player.
 if(window!==parent&&new URLSearchParams(location.search).get('ultimateStudy')==='1'){
