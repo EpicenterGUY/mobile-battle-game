@@ -1,0 +1,600 @@
+{
+ "b307public-1280": {
+  "select": {
+   "healed": [
+    0,
+    38,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "cover": {
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "heal"
+   ]
+  },
+  "selfhit": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "selfhit-tagged": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% walks back, support hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "lighthit-tagged": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% walks back, light hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "route-walk": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "route-pushed": {
+   "healed": [
+    30.3
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  }
+ },
+ "candidate6edff38-1280": {
+  "select": {
+   "healed": [
+    38,
+    0,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "cover": {
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowFizzle"
+   ]
+  },
+  "selfhit": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "selfhit-tagged": {
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back, support hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "lighthit-tagged": {
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back, light hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "route-walk": {
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "route-pushed": {
+   "healed": [
+    30.3
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowBeacon",
+    "b307MorrowTag"
+   ]
+  }
+ },
+ "b308-1280": {
+  "select": {
+   "healed": [
+    26.6,
+    0,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "cover": {
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowFizzle"
+   ]
+  },
+  "selfhit": {
+   "healed": [
+    26.6
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "selfhit-tagged": {
+   "healed": [
+    26.6
+   ],
+   "labels": [
+    "40% walks back, support hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowShaken",
+    "b307MorrowFail"
+   ]
+  },
+  "lighthit-tagged": {
+   "healed": [
+    39.9
+   ],
+   "labels": [
+    "40% walks back, light hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowShaken",
+    "b307MorrowSave"
+   ]
+  },
+  "route-walk": {
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "route-pushed": {
+   "healed": [
+    18.9
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowBeacon",
+    "b307MorrowTag"
+   ]
+  }
+ },
+ "b307public-360": {
+  "select": {
+   "healed": [
+    0,
+    38,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "cover": {
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "heal"
+   ]
+  },
+  "selfhit": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "selfhit-tagged": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% walks back, support hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "lighthit-tagged": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% walks back, light hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "route-walk": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "route-pushed": {
+   "healed": [
+    30.3
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  }
+ },
+ "candidate6edff38-360": {
+  "select": {
+   "healed": [
+    38,
+    0,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "cover": {
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowFizzle"
+   ]
+  },
+  "selfhit": {
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "selfhit-tagged": {
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back, support hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "lighthit-tagged": {
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back, light hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "route-walk": {
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "route-pushed": {
+   "healed": [
+    30.3
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowBeacon",
+    "b307MorrowTag"
+   ]
+  }
+ },
+ "b308-360": {
+  "select": {
+   "healed": [
+    26.6,
+    0,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "cover": {
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowFizzle"
+   ]
+  },
+  "selfhit": {
+   "healed": [
+    26.6
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "selfhit-tagged": {
+   "healed": [
+    26.6
+   ],
+   "labels": [
+    "40% walks back, support hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowShaken",
+    "b307MorrowFail"
+   ]
+  },
+  "lighthit-tagged": {
+   "healed": [
+    39.9
+   ],
+   "labels": [
+    "40% walks back, light hit at +0.4s"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowShaken",
+    "b307MorrowSave"
+   ]
+  },
+  "route-walk": {
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "route-pushed": {
+   "healed": [
+    18.9
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowBeacon",
+    "b307MorrowTag"
+   ]
+  }
+ }
+}

@@ -29,3 +29,14 @@
 ## 모로우 구출 감사 (B308 3번)
 - `morrow-audit-morrow-current-1280.jpg`, `morrow-audit-morrow-candidate-1280.jpg`(브랜치 `breach-b307-morrow-rescue` `6edff38`), `morrow-audit-suture-current-1280.jpg`, `morrow-audit-escrow-current-1280.jpg` — 행: 복수 부상자 선택 / 엄폐 뒤 / 자기 피격 / 합류 / 밀려남, 열: +0.02·0.3·1·2·3초. `morrow-audit.json` — 회복량·큐 종류.
 - 재현: `python breach/tests/browser_b308_morrow_audit.py --hero {morrow|suture|escrow} [--root <체크아웃> --tag <이름>] --out <경로>`.
+
+## 하향 손 경로 후보 1 적용 (소유자 선택, 패럴랙스 전용)
+- `hand-path-option1-before-after.jpg` — 점프+급하향 1.05rad 연사, 이륙 i42–48·공중 사격 i116(발사 i115)·착지 i148–156. 1280/360 × 좌우, 행마다 전(`a96e0e0`, 공중 바닥 여유)/후(지상 높이 유지).
+- `hand-path-option1.json` — 같은 프레임 번호의 총구(투사체 원점) 전후 차이와 관절 요약(1280·360·656, 좌우, 0.75/1.05rad, 지상·점프). **공중 급하향 발사 위치 변화: 0.75rad 위로 10.9px(최대 이동 11.7px), 1.05rad 위로 19.6px(최대 19.6px), 지상 0px.** 팔꿈치 3px 초과 프레임 점프 0.75 7→1(1280)/8→1(360·656), 1.05 12→1/10→1, 남은 1은 발사 시작 전환(i12). 후방 손 최소 도달 2.3→4.86(지상과 같음).
+- 재현: `python breach/tests/browser_b308_steep_down.py --width {1280|360|656} [--angles 1.05 --every 2 --tiles] --out <경로>`(기준선 `--root <a96e0e0 체크아웃>`), 행 `muzzle`이 총구 위치.
+
+## 모로우 R1 합류 구출 보강 (소유자 선택)
+- `morrow-r1-keys-{360,1280}.jpg` — 위: 후보 `6edff38`, 아래: 이번. 같은 장면·같은 tick(0.3/0.42/0.47/0.55/0.7/0.92초): 엄폐 불발, 지목 뒤 0.4초 강피격(25+넉백, 아군은 계속 걸어옴), 지목 뒤 0.4초 약피격(4). 360은 모바일 저품질.
+- `morrow-r1-audit-{360,1280}.jpg` — 이번 판 전체 감사(선택/엄폐/시전 직후 피격/지목 뒤 강·약 피격/합류/밀려남, 0.02–3초).
+- `morrow-r1-audit.json` — B307 공개판(`a96e0e0`)·후보·이번의 아군 HP 변화(레벨 5, 1280·360 동일, 밀려남은 적 피해 포함): 합류 성공 38→53.2→53.2, 실패(밀려남) 30.3→30.3→18.9, 지목 직후 26.6(이전 38), 지목 뒤 강피격 38→53.2→**26.6(중단)**, 약피격 38→53.2→**39.9(약화)**, 엄폐 뒤 0.
+- 재현: `python breach/tests/browser_b308_morrow_audit.py --width {1280|360} [--keys 36,50,56,66,84,110 --only cover,selfhit-tagged,lighthit-tagged] [--root <체크아웃> --tag <이름>] --out <경로>`.

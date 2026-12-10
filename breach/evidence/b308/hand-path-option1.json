@@ -1,0 +1,1543 @@
+{
+ "note": "base=a96e0e0 (air floor gap), new=option 1 (grounded gun height in air, Parallax only). muzzle shift = new-base muzzle (projectile origin) per identical frame; negative dy = up",
+ "muzzle": {
+  "jump-0.75+1@1280": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 11.73,
+   "max_up": 10.93,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -10.93,
+     115
+    ]
+   ]
+  },
+  "jump-0.75-1@1280": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 11.73,
+   "max_up": 10.93,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -10.93,
+     115
+    ]
+   ]
+  },
+  "jump-1.05+1@1280": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 19.62,
+   "max_up": 19.55,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -19.55,
+     115
+    ]
+   ]
+  },
+  "jump-1.05-1@1280": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 19.62,
+   "max_up": 19.55,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -19.55,
+     115
+    ]
+   ]
+  },
+  "ground-0.75+1@1280": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-0.75-1@1280": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-1.05+1@1280": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-1.05-1@1280": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "jump-0.75+1@360": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 11.73,
+   "max_up": 10.93,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -10.93,
+     115
+    ]
+   ]
+  },
+  "jump-0.75-1@360": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 11.73,
+   "max_up": 10.93,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -10.93,
+     115
+    ]
+   ]
+  },
+  "jump-1.05+1@360": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 19.62,
+   "max_up": 19.55,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -19.55,
+     115
+    ]
+   ]
+  },
+  "jump-1.05-1@360": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 19.62,
+   "max_up": 19.55,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -19.55,
+     115
+    ]
+   ]
+  },
+  "ground-0.75+1@360": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-0.75-1@360": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-1.05+1@360": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-1.05-1@360": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "jump-0.75+1@656": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 11.73,
+   "max_up": 10.93,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -10.93,
+     115
+    ]
+   ]
+  },
+  "jump-0.75-1@656": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 11.73,
+   "max_up": 10.93,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -10.93,
+     115
+    ]
+   ]
+  },
+  "jump-1.05+1@656": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 19.62,
+   "max_up": 19.55,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -19.55,
+     115
+    ]
+   ]
+  },
+  "jump-1.05-1@656": {
+   "air_frames": 114,
+   "max_air_muzzle_shift": 19.62,
+   "max_up": 19.55,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": [
+    [
+     -19.55,
+     115
+    ]
+   ]
+  },
+  "ground-0.75+1@656": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-0.75-1@656": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-1.05+1@656": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  },
+  "ground-1.05-1@656": {
+   "air_frames": 0,
+   "max_air_muzzle_shift": 0,
+   "max_up": 0,
+   "max_ground_shift": 0.0,
+   "air_shots_dy": []
+  }
+ },
+ "joint_summary": {
+  "base-1280": {
+   "ground-0.75+1": {
+    "frames": 150,
+    "elbow_step": [
+     22.47,
+     3.49
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.94,
+     5.61
+    ],
+    "shoulder_step": 2.28,
+    "min_face_clear": 0.26,
+    "max_butt_above_head": 4.66,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75+1": {
+    "frames": 195,
+    "elbow_step": [
+     22.47,
+     3.49
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.94,
+     5.61
+    ],
+    "shoulder_step": 2.48,
+    "min_face_clear": 0.26,
+    "max_butt_above_head": 11.43,
+    "min_rear_reach": 3.15,
+    "over3": [
+     7,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05+1": {
+    "frames": 150,
+    "elbow_step": [
+     24.0,
+     1.96
+    ],
+    "elbow_step_at": [
+     12,
+     22
+    ],
+    "hand_step": [
+     18.55,
+     11.11
+    ],
+    "shoulder_step": 2.13,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.42,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05+1": {
+    "frames": 195,
+    "elbow_step": [
+     24.0,
+     3.7
+    ],
+    "elbow_step_at": [
+     12,
+     139
+    ],
+    "hand_step": [
+     18.55,
+     11.11
+    ],
+    "shoulder_step": 4.43,
+    "min_face_clear": 1.88,
+    "max_butt_above_head": 23.33,
+    "min_rear_reach": 2.3,
+    "over3": [
+     12,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-0.75-1": {
+    "frames": 150,
+    "elbow_step": [
+     22.47,
+     3.49
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.94,
+     5.61
+    ],
+    "shoulder_step": 2.28,
+    "min_face_clear": 0.26,
+    "max_butt_above_head": 4.66,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75-1": {
+    "frames": 195,
+    "elbow_step": [
+     22.47,
+     3.49
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.94,
+     5.61
+    ],
+    "shoulder_step": 2.48,
+    "min_face_clear": 0.26,
+    "max_butt_above_head": 11.43,
+    "min_rear_reach": 3.15,
+    "over3": [
+     7,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05-1": {
+    "frames": 150,
+    "elbow_step": [
+     24.0,
+     1.96
+    ],
+    "elbow_step_at": [
+     12,
+     22
+    ],
+    "hand_step": [
+     18.55,
+     11.11
+    ],
+    "shoulder_step": 2.13,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.42,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05-1": {
+    "frames": 195,
+    "elbow_step": [
+     24.0,
+     3.7
+    ],
+    "elbow_step_at": [
+     12,
+     139
+    ],
+    "hand_step": [
+     18.55,
+     11.11
+    ],
+    "shoulder_step": 4.43,
+    "min_face_clear": 1.88,
+    "max_butt_above_head": 23.33,
+    "min_rear_reach": 2.3,
+    "over3": [
+     12,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   }
+  },
+  "new-1280": {
+   "ground-0.75+1": {
+    "frames": 150,
+    "elbow_step": [
+     22.47,
+     3.49
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.94,
+     5.61
+    ],
+    "shoulder_step": 2.28,
+    "min_face_clear": 0.26,
+    "max_butt_above_head": 4.66,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75+1": {
+    "frames": 195,
+    "elbow_step": [
+     22.47,
+     3.49
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.94,
+     5.61
+    ],
+    "shoulder_step": 2.28,
+    "min_face_clear": 0.25,
+    "max_butt_above_head": 11.43,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05+1": {
+    "frames": 150,
+    "elbow_step": [
+     24.0,
+     1.96
+    ],
+    "elbow_step_at": [
+     12,
+     22
+    ],
+    "hand_step": [
+     18.55,
+     11.11
+    ],
+    "shoulder_step": 2.13,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.42,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05+1": {
+    "frames": 195,
+    "elbow_step": [
+     24.0,
+     1.96
+    ],
+    "elbow_step_at": [
+     12,
+     22
+    ],
+    "hand_step": [
+     18.55,
+     11.11
+    ],
+    "shoulder_step": 2.13,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 23.33,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-0.75-1": {
+    "frames": 150,
+    "elbow_step": [
+     22.47,
+     3.49
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.94,
+     5.61
+    ],
+    "shoulder_step": 2.28,
+    "min_face_clear": 0.26,
+    "max_butt_above_head": 4.66,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75-1": {
+    "frames": 195,
+    "elbow_step": [
+     22.47,
+     3.49
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.94,
+     5.61
+    ],
+    "shoulder_step": 2.28,
+    "min_face_clear": 0.25,
+    "max_butt_above_head": 11.43,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05-1": {
+    "frames": 150,
+    "elbow_step": [
+     24.0,
+     1.96
+    ],
+    "elbow_step_at": [
+     12,
+     22
+    ],
+    "hand_step": [
+     18.55,
+     11.11
+    ],
+    "shoulder_step": 2.13,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.42,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05-1": {
+    "frames": 195,
+    "elbow_step": [
+     24.0,
+     1.96
+    ],
+    "elbow_step_at": [
+     12,
+     22
+    ],
+    "hand_step": [
+     18.55,
+     11.11
+    ],
+    "shoulder_step": 2.13,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 23.33,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   }
+  },
+  "base-360": {
+   "ground-0.75+1": {
+    "frames": 150,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 4.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75+1": {
+    "frames": 195,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 2.72,
+    "min_face_clear": 2.27,
+    "max_butt_above_head": 7.15,
+    "min_rear_reach": 3.19,
+    "over3": [
+     8,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05+1": {
+    "frames": 150,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.06,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05+1": {
+    "frames": 195,
+    "elbow_step": [
+     23.99,
+     3.43
+    ],
+    "elbow_step_at": [
+     12,
+     40
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 1.56,
+    "min_face_clear": 2.29,
+    "max_butt_above_head": 18.84,
+    "min_rear_reach": 2.26,
+    "over3": [
+     10,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-0.75-1": {
+    "frames": 150,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 4.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75-1": {
+    "frames": 195,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 2.72,
+    "min_face_clear": 2.27,
+    "max_butt_above_head": 7.15,
+    "min_rear_reach": 3.19,
+    "over3": [
+     8,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05-1": {
+    "frames": 150,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.06,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05-1": {
+    "frames": 195,
+    "elbow_step": [
+     23.99,
+     3.43
+    ],
+    "elbow_step_at": [
+     12,
+     40
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 1.56,
+    "min_face_clear": 2.29,
+    "max_butt_above_head": 18.84,
+    "min_rear_reach": 2.26,
+    "over3": [
+     10,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   }
+  },
+  "new-360": {
+   "ground-0.75+1": {
+    "frames": 150,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 4.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75+1": {
+    "frames": 195,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 7.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05+1": {
+    "frames": 150,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.06,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05+1": {
+    "frames": 195,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0.68,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 18.84,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-0.75-1": {
+    "frames": 150,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 4.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75-1": {
+    "frames": 195,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 7.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05-1": {
+    "frames": 150,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.06,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05-1": {
+    "frames": 195,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0.68,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 18.84,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   }
+  },
+  "base-656": {
+   "ground-0.75+1": {
+    "frames": 150,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 4.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75+1": {
+    "frames": 195,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 2.72,
+    "min_face_clear": 2.27,
+    "max_butt_above_head": 7.15,
+    "min_rear_reach": 3.19,
+    "over3": [
+     8,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05+1": {
+    "frames": 150,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.06,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05+1": {
+    "frames": 195,
+    "elbow_step": [
+     23.99,
+     3.43
+    ],
+    "elbow_step_at": [
+     12,
+     40
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 1.56,
+    "min_face_clear": 2.29,
+    "max_butt_above_head": 18.84,
+    "min_rear_reach": 2.26,
+    "over3": [
+     10,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-0.75-1": {
+    "frames": 150,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 4.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75-1": {
+    "frames": 195,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 2.72,
+    "min_face_clear": 2.27,
+    "max_butt_above_head": 7.15,
+    "min_rear_reach": 3.19,
+    "over3": [
+     8,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05-1": {
+    "frames": 150,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.06,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05-1": {
+    "frames": 195,
+    "elbow_step": [
+     23.99,
+     3.43
+    ],
+    "elbow_step_at": [
+     12,
+     40
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 1.56,
+    "min_face_clear": 2.29,
+    "max_butt_above_head": 18.84,
+    "min_rear_reach": 2.26,
+    "over3": [
+     10,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   }
+  },
+  "new-656": {
+   "ground-0.75+1": {
+    "frames": 150,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 4.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75+1": {
+    "frames": 195,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 7.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05+1": {
+    "frames": 150,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.06,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05+1": {
+    "frames": 195,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0.68,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 18.84,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-0.75-1": {
+    "frames": 150,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 4.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-0.75-1": {
+    "frames": 195,
+    "elbow_step": [
+     22.49,
+     3.46
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     9.9,
+     5.57
+    ],
+    "shoulder_step": 1.57,
+    "min_face_clear": 3.01,
+    "max_butt_above_head": 7.15,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     1
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "ground-1.05-1": {
+    "frames": 150,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 15.06,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   },
+   "jump-1.05-1": {
+    "frames": 195,
+    "elbow_step": [
+     23.99,
+     1.04
+    ],
+    "elbow_step_at": [
+     12,
+     12
+    ],
+    "hand_step": [
+     18.5,
+     11.07
+    ],
+    "shoulder_step": 0.68,
+    "min_face_clear": 8.84,
+    "max_butt_above_head": 18.84,
+    "min_rear_reach": 4.86,
+    "over3": [
+     1,
+     0
+    ],
+    "missing": [
+     0,
+     0
+    ]
+   }
+  }
+ }
+}
