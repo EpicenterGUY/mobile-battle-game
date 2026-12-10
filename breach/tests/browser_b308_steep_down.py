@@ -59,7 +59,7 @@ PROBE = """({prepare,side,low,angles,hero,slug,every,patch})=>{
    body:{lean:b.lean,sh:b.sh,hip:b.hip,hipX:b.hipX,head:b.head,headX:b.headX},
    faceClear:segDist(head,butt,tip),
    rearReach:Math.hypot(arms.rear.x-shoulders[0].x,arms.rear.y-shoulders[0].y),
-   buttAboveHead:head.y-butt.y,x:a.x,vx:a.vx,headLast:b124oHeadLast(a),loco:b.loco?{crouch:b.loco.crouchDelta,land:b.loco.land,move:b.loco.move,brake:b.loco.v?.brake,turn:b.loco.turn}:null,k:typeof b307LocoReturn==='function'?b307LocoReturn(a):null};
+   buttAboveHead:head.y-butt.y,muzzle:(m=>({x:m.x-a.x,y:m.y-a.y}))(muzzle(a)),x:a.x,vx:a.vx,headLast:b124oHeadLast(a),loco:b.loco?{crouch:b.loco.crouchDelta,land:b.loco.land,move:b.loco.move,brake:b.loco.v?.brake,turn:b.loco.turn}:null,k:typeof b307LocoReturn==='function'?b307LocoReturn(a):null};
   if(save){
    crop.fillStyle='#182638';crop.fillRect(0,0,300,280);
    const k=cv.width/vw*scale;crop.imageSmoothingEnabled=false;
@@ -144,6 +144,7 @@ def main():
     parser.add_argument('--low', action='store_true', help='force reduced motion / low density')
     parser.add_argument('--key-frames', action='store_true', help='also write each fire/recoil frame as its own PNG')
     parser.add_argument('--no-images', action='store_true')
+    parser.add_argument('--tiles', action='store_true', help='also write every captured tile as <case>-iNNN.png (before/after sheets)')
     parser.add_argument('--patch', help='experimental JS evaluated in the page before probing (prototype only)')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -174,6 +175,10 @@ def main():
                         for row in frames:
                             if row.get('key') and 'image' in row:
                                 (args.out / f"{key}-i{row['i']:03d}-{row['key']}.png").write_bytes(b64decode(row['image']))
+                    if args.tiles:
+                        for row in frames:
+                            if 'image' in row:
+                                (args.out / f"{key}-i{row['i']:03d}.png").write_bytes(b64decode(row['image']))
                     images = [row.pop('image') for row in frames if 'image' in row]
                     if images and not args.no_images:
                         sheet(args.out / f'{key}.png', images)

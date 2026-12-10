@@ -184,6 +184,38 @@ for(const face of [-1,1]){
  ({a,u}=botScene(face,.6));sim(a,1.5,()=>b307MorrowTagged(a));a.hp=maxHP(a)*.3;a.brain.plan=null;b307MorrowBotMove(a);ok(!a.brain.plan,'low-HP Morrow holds');
  report.bot.push(row);
 }
+// B308 R1: failure clearly below success; a hero hit on Morrow weakens an open rescue, and 24
+// damage, a knockback right after a hit, or a silence interrupts it (failure keeps the tag heal).
+report.b308=[];
+for(const row of report.rescue)ok(row.failMin<=row.saveTotal*.55,'failure clearly below success '+row.v);
+for(const team of [0,1])for(const face of [-1,1])for(const v of [0,1]){
+ const mk=()=>{const a=setup(face);a.team=team;a.mutations[0]=v;return a;},row={team,face,v};
+ const foe=a=>unit(a,-face*160,1-team,1,7);
+ // Weakened: one light hit, the patient still makes it; payoff is roughly halved.
+ let a=mk(),u=unit(a,face*150,team,.3),e=foe(a),h0=u.hp;cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);const tagHeal=u.hp-h0;
+ hit(e,a,3,0,0,{x:a.x-face*20,y:a.y-28});let t=b307MorrowTagged(a);ok(t&&t.shaken!=null&&fx.some(f=>f.style==='b307MorrowShaken'),'hit weakens rescue');
+ ok(/피격 약화/.test(b307MorrowHUD(a)),'HUD shows weakened');walk(u,a.x+face*40,300,.6);
+ ok(a.b307Morrow.last?.result==='save'&&a.b307Morrow.last.weak,'weakened rescue still saves');row.weakTotal=+(u.hp-h0).toFixed(2);
+ const full=report.rescue.find(r=>r.team===team&&r.face===face&&r.v===v).saveTotal;
+ ok(row.weakTotal<full-5&&row.weakTotal>tagHeal+5,'weakened payoff between failure and full save');
+ // Interrupted by accumulated damage.
+ a=mk();u=unit(a,face*150,team,.3);e=foe(a);h0=u.hp;cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);
+ for(let i=0;i<12&&b307MorrowTagged(a);i++){hit(e,a,6,0,0,{x:a.x-face*20,y:a.y-28});run(.05);}
+ ok(a.b307Morrow.last?.result==='fail'&&a.b307Morrow.last.reason==='hit','damage interrupts rescue');walk(u,a.x+face*40,300,.6);
+ ok(Math.abs((u.hp-h0)-tagHeal)<1e-6,'interrupted keeps only tag heal');row.cutHeal=+(u.hp-h0).toFixed(2);
+ ok(/구출 중단/.test(b307MorrowHUD(a)),'HUD shows interrupted');
+ // Interrupted by a knockback hit.
+ a=mk();u=unit(a,face*150,team,.3);e=foe(a);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);
+ hit(e,a,2,face*380,-120,{x:a.x-face*20,y:a.y-28});run(.05);ok(a.knock>0||a.b307Morrow.last?.reason==='hit','knock applied');ok(a.b307Morrow.last?.reason==='hit','knockback hit interrupts');
+ // Interrupted by silence (no damage).
+ a=mk();u=unit(a,face*150,team,.3);e=foe(a);cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);
+ ok(b66s2Apply(e,a,'silence',.5),'silence applied');run(.05);ok(a.b307Morrow.last?.reason==='hit','silence interrupts');
+ // Damage taken before the tag exists (flare still in flight or not cast) does not count.
+ a=mk();u=unit(a,face*150,team,.3);e=foe(a);hit(e,a,3,0,0,{x:a.x-face*20,y:a.y-28});cast(a,0,{x:a.x+face*240,y:a.y-28});run(.25);
+ ok(b307MorrowTagged(a)&&b307MorrowTagged(a).shaken==null,'pre-tag hit ignored');
+ for(const f of fx.filter(f=>f.kind==='followArt'&&/b307Morrow(Shaken|Fail|Fizzle)/.test(f.style)))for(const life of [f.max,f.max*.5,.01]){f.life=life;ok(b307MorrowArt(f),'art '+f.style);}
+ report.b308.push(row);
+}
 return {checks,report};`;
 const r=runEngine(mock,body);
 console.log(JSON.stringify(r,null,1));

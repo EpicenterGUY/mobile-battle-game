@@ -25,7 +25,7 @@ from browser_b293 import FREEZE_LOOP
 from browser_quality import serve
 from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
 
-PROBE = """({prepare,slug,side,low})=>{
+PROBE = """({prepare,slug,side,low,keys,only})=>{
  const setup=eval(prepare),out={};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
  const ally=(a,x,ratio)=>{const b=make(0,a.team,x);actors.push(b);place(b,x);Object.assign(b,{dummy:true,protect:0,arrivalAt:-100});b.hp=maxHP(b)*ratio;return b;};
@@ -47,6 +47,7 @@ PROBE = """({prepare,slug,side,low})=>{
   return [a,b];
  };
  const run=(name,build,afterCast)=>{
+  if(only&&!only.includes(name))return;
   const [a,b]=reset(),ctx=build(a,b),hp0=ctx.allies.map(x=>x.hp);
   a.qaCastPoint={x:ctx.point.x,y:ctx.point.y};a.angle=Math.atan2(ctx.point.y-(a.y-28),ctx.point.x-a.x);syncFacing(a);
   const ok=skill(a,0);const frames=[],seen=new Set(),log=[];
@@ -55,7 +56,7 @@ PROBE = """({prepare,slug,side,low})=>{
    tick(STEP);
    for(const s of styles(a))seen.add(s);
    const t=+(i*STEP).toFixed(2);
-   if([2,36,120,240,360].includes(i)){frames.push(frame(a,(a.x+ctx.point.x)/2,`${name} +${t}s`));log.push({t,hp:ctx.allies.map((x,j)=>+(x.hp-hp0[j]).toFixed(1)),self:+(a.hp/maxHP(a)).toFixed(2),styles:styles(a)});}
+   if((keys||[2,36,120,240,360]).includes(i)){frames.push(frame(a,(a.x+ctx.point.x)/2,`${name} +${t}s`));log.push({t,hp:ctx.allies.map((x,j)=>+(x.hp-hp0[j]).toFixed(1)),self:+(a.hp/maxHP(a)).toFixed(2),styles:styles(a)});}
   }
   a.qaCastPoint=null;
   out[name]={cast:ok,healed:ctx.allies.map((x,j)=>+(x.hp-hp0[j]).toFixed(1)),labels:ctx.labels,styles:[...seen],log,frames};
@@ -67,6 +68,11 @@ PROBE = """({prepare,slug,side,low})=>{
  // 3. Self hit right after the cast.
  run('selfhit',(a)=>{const P=a.x+side*200;const A=ally(a,P,.4);return {allies:[A],labels:['40% at point'],point:{x:P,y:722}};},
   (a,b,ctx,i)=>{if(i===12){hit(b,a,25,-side*180,0,{x:a.x+side*20,y:a.y-28});a.knock=Math.max(a.knock,.35);}});
+ // 3b. (B308) Self hit after the rescue tag landed (0.4 s), while the patient walks back.
+ run('selfhit-tagged',(a)=>{const P=a.x+side*260;const A=ally(a,P,.4);return {allies:[A],labels:['40% walks back, support hit at +0.4s'],point:{x:P,y:722}};},
+  (a,b,ctx,i)=>{const A=ctx.allies[0];if(i===48){hit(b,a,25,-side*180,0,{x:a.x+side*20,y:a.y-28});a.knock=Math.max(a.knock,.35);}if(i>20&&Math.abs(A.x-a.x)>30){A.x-=side*2.2;A.px=A.x;A.face=-side;}});
+ run('lighthit-tagged',(a)=>{const P=a.x+side*260;const A=ally(a,P,.4);return {allies:[A],labels:['40% walks back, light hit at +0.4s'],point:{x:P,y:722}};},
+  (a,b,ctx,i)=>{const A=ctx.allies[0];if(i===48)hit(b,a,4,0,0,{x:a.x+side*20,y:a.y-28});if(i>20&&Math.abs(A.x-a.x)>30){A.x-=side*2.2;A.px=A.x;A.face=-side;}});
  // 4. Escape route: the helped ally walks toward the support...
  run('route-walk',(a)=>{const P=a.x+side*260;const A=ally(a,P,.4);return {allies:[A],labels:['40% walks back'],point:{x:P,y:722}};},
   (a,b,ctx,i)=>{const A=ctx.allies[0];if(i>20&&Math.abs(A.x-a.x)>30){A.x-=side*2.2;A.px=A.x;A.face=-side;}});
@@ -97,6 +103,8 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--hero', default='morrow', choices=('morrow', 'suture', 'escrow'))
     parser.add_argument('--tag', default='current')
+    parser.add_argument('--keys', help='comma-separated tick indices to capture (120 per second), default 2,36,120,240,360')
+    parser.add_argument('--only', help='comma-separated scenario names')
     parser.add_argument('--width', type=int, default=1280, choices=(1280, 360))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -113,11 +121,13 @@ def main():
             select_hero(page, 52)
             page.evaluate(OBSERVE)
             page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
-            result = page.evaluate(PROBE, dict(prepare=PREPARE, slug=args.hero, side=1, low=mobile))
+            result = page.evaluate(PROBE, dict(prepare=PREPARE, slug=args.hero, side=1, low=mobile,
+                                                        keys=[int(k) for k in args.keys.split(',')] if args.keys else None,
+                                                        only=args.only.split(',') if args.only else None))
             assert not errors, errors
     tag = f'{args.hero}-{args.tag}-{args.width}'
     frames = [f for r in result.values() for f in r.pop('frames')]
-    sheet(args.out / f'{tag}.png', frames, f'{args.hero} ({args.tag}, {args.width}) select / cover / selfhit / route-walk / route-pushed')
+    sheet(args.out / f'{tag}.png', frames, f'{args.hero} ({args.tag}, {args.width}) select / cover / selfhit / selfhit-tagged / lighthit-tagged / route-walk / route-pushed')
     (args.out / f'{tag}.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
     for name, r in result.items():
         print(name, 'cast', r['cast'], 'healed', dict(zip(r['labels'], r['healed'])), 'styles', r['styles'][:8])
