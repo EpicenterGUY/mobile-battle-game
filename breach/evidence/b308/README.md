@@ -19,3 +19,13 @@
 - `parallax-a-audit.json` — 같은 실행의 수치(전/후). 피해는 레벨 10 표본이며 밸런스 판정 근거가 아니다.
 - 이전 세션의 감사 시트(`parallax-audit-*.png`)는 커밋 `75470b2`에 있다. 이번 비교의 왼쪽이 같은 내용을 포함한다.
 - 재현: `python breach/tests/browser_b308_parallax_audit.py --width {1280|360} --out <경로>` (기준선은 `--root <18fbe97 체크아웃>`).
+
+## 패럴랙스 소유자 검토 반영 (2차)
+- `parallax-a2-{e-variants,observe,counterplay}-{1280,360}+1.jpg` — 전 `0319bc2`(첫 A안) / 후(E 적중 연출 확대·대비, 시간 막대 보강, 2단계 수치 C2b). `parallax-a2-damage.json` — B307 기준선과 후보 수치 C1/C2/C2b/C2c/C3, L1/5/10 같은 레벨 및 대 L5 대상. 재현 `python breach/tests/browser_b308_parallax_damage.py --out <경로>`.
+
+## 하향 손 경로 후보 1 측정
+- `hand-path-candidate1.json` — 현재 vs 공중 바닥 여유 유지 시험(페이지 내 임시 덮어쓰기, 런타임 미반영): 팔꿈치 튐 프레임, 후방 손 최소 도달, 공중 총구 이동량.
+
+## 모로우 구출 감사 (B308 3번)
+- `morrow-audit-morrow-current-1280.jpg`, `morrow-audit-morrow-candidate-1280.jpg`(브랜치 `breach-b307-morrow-rescue` `6edff38`), `morrow-audit-suture-current-1280.jpg`, `morrow-audit-escrow-current-1280.jpg` — 행: 복수 부상자 선택 / 엄폐 뒤 / 자기 피격 / 합류 / 밀려남, 열: +0.02·0.3·1·2·3초. `morrow-audit.json` — 회복량·큐 종류.
+- 재현: `python breach/tests/browser_b308_morrow_audit.py --hero {morrow|suture|escrow} [--root <체크아웃> --tag <이름>] --out <경로>`.

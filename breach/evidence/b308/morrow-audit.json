@@ -1,0 +1,308 @@
+{
+ "morrow-current-1280": {
+  "select": {
+   "cast": true,
+   "healed": [
+    0,
+    38,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "cover": {
+   "cast": true,
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "heal"
+   ]
+  },
+  "selfhit": {
+   "cast": true,
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "route-walk": {
+   "cast": true,
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  },
+  "route-pushed": {
+   "cast": true,
+   "healed": [
+    30.3
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "heal",
+    "beam",
+    "b66MedLock"
+   ]
+  }
+ },
+ "morrow-candidate-1280": {
+  "select": {
+   "cast": true,
+   "healed": [
+    38,
+    0,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "cover": {
+   "cast": true,
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowFizzle"
+   ]
+  },
+  "selfhit": {
+   "cast": true,
+   "healed": [
+    38
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag"
+   ]
+  },
+  "route-walk": {
+   "cast": true,
+   "healed": [
+    53.2
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowTag",
+    "b307MorrowSave"
+   ]
+  },
+  "route-pushed": {
+   "cast": true,
+   "healed": [
+    30.3
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "heal",
+    "b307MorrowLaunch",
+    "b307MorrowBeacon",
+    "b307MorrowTag"
+   ]
+  }
+ },
+ "suture-current-1280": {
+  "select": {
+   "cast": true,
+   "healed": [
+    26,
+    26,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "wave",
+    "b88Contact",
+    "b257Heal",
+    "b257Mixed",
+    "b257Mark"
+   ]
+  },
+  "cover": {
+   "cast": true,
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "wave",
+    "b88Contact",
+    "b257Mixed"
+   ]
+  },
+  "selfhit": {
+   "cast": true,
+   "healed": [
+    26
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "wave",
+    "b88Contact",
+    "b257Heal",
+    "b257Mixed",
+    "b257Mark"
+   ]
+  },
+  "route-walk": {
+   "cast": true,
+   "healed": [
+    26
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "wave",
+    "b88Contact",
+    "b257Heal",
+    "b257Mixed",
+    "b257Mark"
+   ]
+  },
+  "route-pushed": {
+   "cast": true,
+   "healed": [
+    18.3
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "wave",
+    "b88Contact",
+    "b257Heal",
+    "b257Mixed",
+    "b257Mark"
+   ]
+  }
+ },
+ "escrow-current-1280": {
+  "select": {
+   "cast": true,
+   "healed": [
+    0,
+    0,
+    0
+   ],
+   "labels": [
+    "60% at point",
+    "35% +80",
+    "20% +170 (outside)"
+   ],
+   "styles": [
+    "nContractCast",
+    "nContractSeal"
+   ]
+  },
+  "cover": {
+   "cast": true,
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% behind wall"
+   ],
+   "styles": [
+    "nContractCast"
+   ]
+  },
+  "selfhit": {
+   "cast": true,
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% at point"
+   ],
+   "styles": [
+    "nContractCast",
+    "nContractSeal"
+   ]
+  },
+  "route-walk": {
+   "cast": true,
+   "healed": [
+    0
+   ],
+   "labels": [
+    "40% walks back"
+   ],
+   "styles": [
+    "nContractCast",
+    "nContractSeal"
+   ]
+  },
+  "route-pushed": {
+   "cast": true,
+   "healed": [
+    -5.4
+   ],
+   "labels": [
+    "40% knocked away"
+   ],
+   "styles": [
+    "nContractCast",
+    "nContractSeal"
+   ]
+  }
+ }
+}

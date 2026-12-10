@@ -37,10 +37,12 @@ PROBE = """({prepare,side,low})=>{
  const tile=document.createElement('canvas'),tc=tile.getContext('2d');
  // Frame the shooter and the target together in world units, same framing at every viewport.
  const frame=(a,b,view,label)=>{
-  const mx=(a.x+b.x)/2,my=Math.max(a.y,b.y);
+  // Never wider than the viewport; impact frames keep the target fully in view.
+  const ww=Math.min(Math.abs(a.x-b.x)+180,vw/scale*.98),hit=/impact|claims/.test(label);
+  const mx=hit?b.x-Math.sign(b.x-a.x)*(ww/2-90):(a.x+b.x)/2,my=Math.max(a.y,b.y);
   camX=mx-vw*.5/scale;camY=my-vh*.62/scale;shake=0;
   const keep=me;me=view;try{render(1,STEP);}finally{me=keep;}
-  const k=cv.width/vw*scale,ww=Math.abs(a.x-b.x)+180,wh=190+Math.abs(a.y-b.y);
+  const k=cv.width/vw*scale,wh=190+Math.abs(a.y-b.y);
   tile.width=Math.round(ww*2);tile.height=Math.round(wh*2);
   tc.imageSmoothingEnabled=false;tc.fillStyle='#182638';tc.fillRect(0,0,tile.width,tile.height);
   tc.drawImage(cv,cv.width*.5-ww/2*k,cv.height*.62-(wh-40)*k,ww*k,wh*k,0,0,tile.width,tile.height);
