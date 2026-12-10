@@ -55,3 +55,13 @@
 - `late20/shared-dash-contact-360.jpg` — 리벳 S·배너렛 E·녹스 S(360 저품질, 수정 전 코드, FX는 이번 수정과 무관)의 같은 청록 초승달 관(`area()`가 돌진 tick마다 `b88ContactCue`를 남김). 우선순위 P2.
 - `late20/short-segments-check-1280.jpg` — 최단 팔 분절 프레임. 퀴버 착지 t252–258(0.7px, P4), 라이멘 Q, 시구레 S, 글리프 S(의도된 깊이 투영).
 - 재현: `python breach/tests/browser_b308_late20_audit.py --width {1280|360|656} [--ids 53,54] [--strip 53:skill2:74-98] --out <경로>`. 기준선은 `--root <f24467a 체크아웃>`.
+
+## P2 공용 돌진 접촉 경계 (B308)
+- 원인과 수정: [B308_LATE20_AUDIT P2](../../B308_LATE20_AUDIT.md#p2-공용-돌진-접촉-경계-수정). 기준선 `d7739fc`(왼쪽 3칸) / 후보(오른쪽 3칸).
+- `dash-contact/dash-<런타임ID>-<영웅>-<S|E|Q>-{1280,360,656}.jpg` — 영향받은 10개 시전(템페스트 E, 이지스 S, 탈론 S·Q, 오닉스 S, 램파트 S, 이너시아 S, 리벳 S, 배너렛 E, 녹스 S).
+  - 행: +1 아군 시점, +1 적 시점, −1 아군 시점, −1 적 시점(시점 = 렌더할 때의 `me`; 아군 하늘색 실선 / 적 주황 점선).
+  - 칸: 시전 뒤 t3·t12·t24(1/120초 tick). 제목의 `live N`은 그 순간 살아 있는 시전자 경계 수(전 5/14/26 → 후 1).
+  - 1280은 데스크톱 일반 품질, 360·656은 모바일 터치·저품질+모션 감소. 이미지는 품질 70으로 다시 저장했다.
+- `dash-contact/dash-contact-survey.json` — 70명 기본(0.5초)·S/E/Q의 경계 생성 수·최대 동시 수·적 피해, 기준선과 후보.
+- `dash-contact/dash-contact-frames-{1280,360,656}.json` — 위 시트의 시전 성공과 시점별 경계 수.
+- 재현: `python breach/tests/browser_b308_dash_contact.py --survey --reference <d7739fc 체크아웃> --out <경로>`, `--width {1280|360|656} --reference <…> --out <경로>`.

@@ -1,0 +1,4066 @@
+{
+ "reference": [
+  {
+   "id": 0,
+   "slug": "rupture",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.1
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 79.5
+    }
+   }
+  },
+  {
+   "id": 1,
+   "slug": "tempest",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 27,
+     "alive": 27,
+     "enemy": 25.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 2,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "slug": "seraph",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.7
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 19.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 13.2
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 46.3
+    }
+   }
+  },
+  {
+   "id": 3,
+   "slug": "aegis",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 26,
+     "alive": 26,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 4,
+   "slug": "volt",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 38.4
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 45.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 21.5
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 74.7
+    }
+   }
+  },
+  {
+   "id": 5,
+   "slug": "polaris",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 44.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 6,
+   "slug": "shade",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 25.7
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 7,
+   "slug": "weaver",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 43.5
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 30.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 24.8
+    }
+   }
+  },
+  {
+   "id": 8,
+   "slug": "forge",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 35.1
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 34.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 29.8
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 57.5
+    }
+   }
+  },
+  {
+   "id": 9,
+   "slug": "mirage",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 37
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 16.8
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.1
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 16.8
+    }
+   }
+  },
+  {
+   "id": 10,
+   "slug": "ignis",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 42.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 51.2
+    }
+   }
+  },
+  {
+   "id": 11,
+   "slug": "chronos",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 50
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 53.3
+    }
+   }
+  },
+  {
+   "id": 12,
+   "slug": "vantage",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 34.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 43.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 16.2
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 71.9
+    }
+   }
+  },
+  {
+   "id": 13,
+   "slug": "graven",
+   "casts": {
+    "basic": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 14,
+   "slug": "orbit",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 49
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.8
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 58.7
+    }
+   }
+  },
+  {
+   "id": 15,
+   "slug": "arclight",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.7
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 76.1
+    }
+   }
+  },
+  {
+   "id": 16,
+   "slug": "talon",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 39,
+     "alive": 29,
+     "enemy": 29.2
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 48,
+     "alive": 29,
+     "enemy": 86.6
+    }
+   }
+  },
+  {
+   "id": 17,
+   "slug": "aurora",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 15.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 41.6
+    }
+   }
+  },
+  {
+   "id": 18,
+   "slug": "reaper",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 19,
+   "slug": "vector",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 39.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 20,
+   "slug": "nexus",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 45.5
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 77
+    }
+   }
+  },
+  {
+   "id": 21,
+   "slug": "barrage",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 29.3
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 34.8
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.1
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 75
+    }
+   }
+  },
+  {
+   "id": 22,
+   "slug": "onyx",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 25,
+     "alive": 25,
+     "enemy": 30.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 2,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 23,
+   "slug": "cantor",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 27.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 39
+    }
+   }
+  },
+  {
+   "id": 24,
+   "slug": "kestrel",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 39.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32.8
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 30.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 25,
+   "slug": "mantis",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 25.4
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 57.4
+    }
+   }
+  },
+  {
+   "id": 26,
+   "slug": "vesper",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 22.1
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 27,
+   "slug": "anchor",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 28,
+   "slug": "ricochet",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 36.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 31.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 62.9
+    }
+   }
+  },
+  {
+   "id": 29,
+   "slug": "relaya",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 20.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 30,
+   "slug": "meridian",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.5
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 38.6
+    }
+   }
+  },
+  {
+   "id": 31,
+   "slug": "updraft",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 24.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.9
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 77.2
+    }
+   }
+  },
+  {
+   "id": 32,
+   "slug": "lattice",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 17.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 33,
+   "slug": "rampart",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 32,
+     "alive": 29,
+     "enemy": 20.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 34,
+   "slug": "caliber",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.5
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 35.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.7
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 96
+    }
+   }
+  },
+  {
+   "id": 35,
+   "slug": "tecton",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 36,
+   "slug": "suture",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 13.2
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 16.6
+    }
+   }
+  },
+  {
+   "id": 37,
+   "slug": "glacier",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 30.4
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 20.7
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 89.1
+    }
+   }
+  },
+  {
+   "id": 38,
+   "slug": "inertia",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 36,
+     "alive": 29,
+     "enemy": 23.4
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 39,
+   "slug": "switchback",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 33.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 39.8
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 40,
+   "slug": "colossus",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 41,
+   "slug": "trigon",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 22.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 19.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 42,
+   "slug": "halberd",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 43,
+   "slug": "fulcrum",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 31.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 44,
+   "slug": "bloom",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 21.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 45,
+   "slug": "ballast",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 46,
+   "slug": "breaknot",
+   "casts": {
+    "basic": {
+     "pushed": 2,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 33.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.7
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 72.2
+    }
+   }
+  },
+  {
+   "id": 47,
+   "slug": "splinter",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 29.3
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 39.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 38
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 64.1
+    }
+   }
+  },
+  {
+   "id": 48,
+   "slug": "vitalis",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 41.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 11
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 21.9
+    }
+   }
+  },
+  {
+   "id": 49,
+   "slug": "pendulum",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 50,
+   "slug": "rivet",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 28,
+     "alive": 28,
+     "enemy": 26.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 51,
+   "slug": "parallax",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 31.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 34.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 85.2
+    }
+   }
+  },
+  {
+   "id": 52,
+   "slug": "morrow",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 20.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 21.7
+    }
+   }
+  },
+  {
+   "id": 53,
+   "slug": "cairn",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 23.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 54,
+   "slug": "banneret",
+   "casts": {
+    "basic": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 27,
+     "alive": 27,
+     "enemy": 30.5
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 2,
+     "enemy": 31.5
+    }
+   }
+  },
+  {
+   "id": 55,
+   "slug": "intercept",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 51.5
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 30.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 56,
+   "slug": "escrow",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.7
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 57,
+   "slug": "limen",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 21.3
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 31.9
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 38.3
+    }
+   }
+  },
+  {
+   "id": 58,
+   "slug": "shigure",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 59,
+   "slug": "monolith",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 36.3
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 51.7
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 98.7
+    }
+   }
+  },
+  {
+   "id": 60,
+   "slug": "arcanum",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 20.2
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 31.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 24.5
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 72.4
+    }
+   }
+  },
+  {
+   "id": 61,
+   "slug": "sanguis",
+   "casts": {
+    "basic": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 37
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 62,
+   "slug": "astraea",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 22.1
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 24.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 86.1
+    }
+   }
+  },
+  {
+   "id": 63,
+   "slug": "tessen",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 2,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 64,
+   "slug": "popo",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 18.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 65,
+   "slug": "baryon",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 66,
+   "slug": "vark",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 2,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 67,
+   "slug": "nox",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 27,
+     "alive": 27,
+     "enemy": 35.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 2,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 68,
+   "slug": "quiver",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 53
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 48.6
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 101.5
+    }
+   }
+  },
+  {
+   "id": 69,
+   "slug": "glyph",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.2
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 25.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 17
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 46.9
+    }
+   }
+  }
+ ],
+ "candidate": [
+  {
+   "id": 0,
+   "slug": "rupture",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.1
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 79.5
+    }
+   }
+  },
+  {
+   "id": 1,
+   "slug": "tempest",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 25.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 2,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "slug": "seraph",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.7
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 19.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 13.2
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 46.3
+    }
+   }
+  },
+  {
+   "id": 3,
+   "slug": "aegis",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 4,
+   "slug": "volt",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 38.4
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 45.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 21.5
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 74.7
+    }
+   }
+  },
+  {
+   "id": 5,
+   "slug": "polaris",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 44.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 6,
+   "slug": "shade",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 25.7
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 7,
+   "slug": "weaver",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 43.5
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 30.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 24.8
+    }
+   }
+  },
+  {
+   "id": 8,
+   "slug": "forge",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 35.1
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 34.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 29.8
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 57.5
+    }
+   }
+  },
+  {
+   "id": 9,
+   "slug": "mirage",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 37
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 16.8
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.1
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 16.8
+    }
+   }
+  },
+  {
+   "id": 10,
+   "slug": "ignis",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 42.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 51.2
+    }
+   }
+  },
+  {
+   "id": 11,
+   "slug": "chronos",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 50
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 53.3
+    }
+   }
+  },
+  {
+   "id": 12,
+   "slug": "vantage",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 34.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 43.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 16.2
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 71.9
+    }
+   }
+  },
+  {
+   "id": 13,
+   "slug": "graven",
+   "casts": {
+    "basic": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 14,
+   "slug": "orbit",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 49
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.8
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 58.7
+    }
+   }
+  },
+  {
+   "id": 15,
+   "slug": "arclight",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.7
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 76.1
+    }
+   }
+  },
+  {
+   "id": 16,
+   "slug": "talon",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 29.2
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 2,
+     "alive": 1,
+     "enemy": 86.6
+    }
+   }
+  },
+  {
+   "id": 17,
+   "slug": "aurora",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 15.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 41.6
+    }
+   }
+  },
+  {
+   "id": 18,
+   "slug": "reaper",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 19,
+   "slug": "vector",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 39.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 20,
+   "slug": "nexus",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 45.5
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 77
+    }
+   }
+  },
+  {
+   "id": 21,
+   "slug": "barrage",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 29.3
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 34.8
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.1
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 75
+    }
+   }
+  },
+  {
+   "id": 22,
+   "slug": "onyx",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 30.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 2,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 23,
+   "slug": "cantor",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 27.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 39
+    }
+   }
+  },
+  {
+   "id": 24,
+   "slug": "kestrel",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 39.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32.8
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 30.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 25,
+   "slug": "mantis",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 25.4
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 57.4
+    }
+   }
+  },
+  {
+   "id": 26,
+   "slug": "vesper",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 22.1
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 27,
+   "slug": "anchor",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 28,
+   "slug": "ricochet",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 36.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 31.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 62.9
+    }
+   }
+  },
+  {
+   "id": 29,
+   "slug": "relaya",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 20.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 30,
+   "slug": "meridian",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 32
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.5
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 38.6
+    }
+   }
+  },
+  {
+   "id": 31,
+   "slug": "updraft",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 24.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.9
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 77.2
+    }
+   }
+  },
+  {
+   "id": 32,
+   "slug": "lattice",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 17.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 33,
+   "slug": "rampart",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 20.5
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 34,
+   "slug": "caliber",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.5
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 35.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.7
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 96
+    }
+   }
+  },
+  {
+   "id": 35,
+   "slug": "tecton",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 36,
+   "slug": "suture",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 13.2
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 16.6
+    }
+   }
+  },
+  {
+   "id": 37,
+   "slug": "glacier",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 30.4
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 20.7
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 89.1
+    }
+   }
+  },
+  {
+   "id": 38,
+   "slug": "inertia",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 23.4
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 39,
+   "slug": "switchback",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 33.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 39.8
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 40,
+   "slug": "colossus",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 41,
+   "slug": "trigon",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 22.8
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 19.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 42,
+   "slug": "halberd",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 43,
+   "slug": "fulcrum",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 31.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 44,
+   "slug": "bloom",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 21.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 45,
+   "slug": "ballast",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 46,
+   "slug": "breaknot",
+   "casts": {
+    "basic": {
+     "pushed": 2,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 33.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.7
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 72.2
+    }
+   }
+  },
+  {
+   "id": 47,
+   "slug": "splinter",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 29.3
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 39.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 38
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 64.1
+    }
+   }
+  },
+  {
+   "id": 48,
+   "slug": "vitalis",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 41.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 11
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 21.9
+    }
+   }
+  },
+  {
+   "id": 49,
+   "slug": "pendulum",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 50,
+   "slug": "rivet",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 26.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 51,
+   "slug": "parallax",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 31.9
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 34.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 23.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 85.2
+    }
+   }
+  },
+  {
+   "id": 52,
+   "slug": "morrow",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 20.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 21.7
+    }
+   }
+  },
+  {
+   "id": 53,
+   "slug": "cairn",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 23.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 54,
+   "slug": "banneret",
+   "casts": {
+    "basic": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 30.5
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 2,
+     "enemy": 31.5
+    }
+   }
+  },
+  {
+   "id": 55,
+   "slug": "intercept",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 51.5
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 30.4
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 56,
+   "slug": "escrow",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.7
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 57,
+   "slug": "limen",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 21.3
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 31.9
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 38.3
+    }
+   }
+  },
+  {
+   "id": 58,
+   "slug": "shigure",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 28.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 59,
+   "slug": "monolith",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 36.3
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 51.7
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 98.7
+    }
+   }
+  },
+  {
+   "id": 60,
+   "slug": "arcanum",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 20.2
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 31.9
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 24.5
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 72.4
+    }
+   }
+  },
+  {
+   "id": 61,
+   "slug": "sanguis",
+   "casts": {
+    "basic": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 37
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 62,
+   "slug": "astraea",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 22.1
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 24.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 86.1
+    }
+   }
+  },
+  {
+   "id": 63,
+   "slug": "tessen",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 2,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 64,
+   "slug": "popo",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 18.6
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 26.3
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 65,
+   "slug": "baryon",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 66,
+   "slug": "vark",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 2,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 67,
+   "slug": "nox",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 35.1
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 0
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 3,
+     "alive": 2,
+     "enemy": 0
+    }
+   }
+  },
+  {
+   "id": 68,
+   "slug": "quiver",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 53
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 0
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 48.6
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 101.5
+    }
+   }
+  },
+  {
+   "id": 69,
+   "slug": "glyph",
+   "casts": {
+    "basic": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 19.2
+    },
+    "Scast": true,
+    "S": {
+     "pushed": 0,
+     "alive": 0,
+     "enemy": 25.6
+    },
+    "Ecast": true,
+    "E": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 17
+    },
+    "Qcast": true,
+    "Q": {
+     "pushed": 1,
+     "alive": 1,
+     "enemy": 46.9
+    }
+   }
+  }
+ ]
+}
