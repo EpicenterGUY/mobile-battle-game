@@ -236,8 +236,8 @@ def morrow(page,url,out):
       me.qaCastPoint={x:b.x,y:b.y-28};
     }""")
     page.keyboard.press("ShiftLeft")
-    cue(page,"b66MedLock")
-    assert page.evaluate("actors[2].hp>25")
+    cue(page,"b307MorrowTag")  # B307: S1 is a travelling rescue flare that tags the patient.
+    assert page.evaluate("actors[2].hp>25&&b307MorrowTagged(me)?.target===actors[2]")
     page.wait_for_function("b56Ready(me,0)")
     page.keyboard.press("ShiftLeft")
     cue(page,"b73Morrow")
