@@ -367,6 +367,44 @@ PROBE = """({prepare,side,low,current,focus})=>{
     cases['parallax-cross-'+kind]=frames;
    }
   }
+  // Continuous lens rifle motion: real reload, ordinary fire, jump and landing.
+  if(current&&focus!=='support'){
+   const [a,b,c]=reset('parallax'),frames=[];
+   place(a,W*.5);place(b,a.x+side*480);place(c,a.x-side*200);
+   a.ammo=1;
+   reload(a);assert(a.reload>0,'lens rifle reload starts');
+   let rounds=0,air=false,landed=false,ready=false,last=a.ammo,jumped=false;
+   for(let i=0;i<360;i++){
+    // Avoid flipping exactly through the vertical singularity in one tick:
+    // sweep up and down, then cross to the other side after landing.
+    const dir=i<160?angle(-1.32*Math.sin(i*Math.PI/160)):angle(.95*Math.sin((i-160)*Math.PI/200),-side);
+    aimAt(a,dir);firing=true;
+    if(ready&&!jumped&&a.ground){edges.add('space');jumped=true;}
+    tick(STEP);
+    if(!a.reload&&a.ammo<last)rounds+=last-a.ammo;
+    if(!a.reload)ready=true;
+    if(!a.ground)air=true;
+    if(air&&a.ground)landed=true;
+    const row=snap(a,frames,a,i%20===0||(!a.ground&&frames.at(-1)?.ground)|| (a.ground&&frames.at(-1)?.ground===false));
+    row.ground=a.ground;row.y=a.y;row.knock=a.knock;
+    row.axis=[rig.ux,rig.uy];row.recoil=rig.b307LensRecoil?.kind??null;
+    const arms=armPresentation(a,rig),yaw=rig.b437r?.yaw??rig.flip??a.face;
+    const shoulders=[{x:rig.body.lean+yaw*1.5,y:rig.body.sh},{x:arms.ax,y:arms.ay}];
+    const painted=B169_WRISTS.get(a)||[];
+    row.elbows=[arms.rear,arms.front].map((hand,j)=>{
+     const joint=painted.find(p=>p.support===(j===1)&&Math.hypot(p.x-hand.x,p.y-hand.y)<.01);
+     if(!joint)return null;
+     const sh=shoulders[j];
+     return {x:joint.ex,y:joint.ey,upper:Math.hypot(joint.ex-sh.x,joint.ey-sh.y),lower:Math.hypot(joint.ex-hand.x,joint.ey-hand.y)};
+    });
+    assert([...row.wrist,...row.support,...row.axis].every(Number.isFinite),'finite lens rifle rig '+i);
+    assert(row.elbows.every(e=>!e||[e.x,e.y,e.upper,e.lower].every(Number.isFinite)),'finite painted lens rifle elbows '+i);
+    if(!a.reload&&!arms.free&&a.knock<=0)assert(row.grip.every(g=>g===null||g<.26),'lens rifle seated grip '+i);
+    last=a.ammo;
+   }
+   assert(ready&&rounds>=2&&jumped&&air&&landed,'lens rifle completes reload, repeat fire, jump and landing '+JSON.stringify({rounds,ready,jumped,air,landed}));
+   cases['parallax-sustained-reload-air']=frames;
+  }
   // E variants preserve the damage model and expose separate launch/contact art.
   if(current&&focus!=='support'){
    for(const [v,variant] of [[0,'range'],[1,'heavy'],[2,'stride']]){
