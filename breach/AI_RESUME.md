@@ -1,6 +1,6 @@
 # BREACH AI 재개 카드 · B307 통합 품질 후보
 
-- **독립 후보(일반 GPT)**: `breach-b307-rivet-followup`, 기준 `79a9a56`. 리벳 고각 갈고리 첫 표적 및 웅크린 몸통 연결 수정 `b56c9b5`, [전후 브라우저/full 회귀 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48433654177) 실행 중(최초 조회). [인수인계](./REWORK_HANDOFF.md#일반-gpt-독립-후보--리벳-고각-갈고리) 확인 후 실제 CI/렌더 결과 검토. 승인 수치와 main 변경 없음. Codex 미커밋 총기 모션과 병합하지 말 것. 다음은 회수/빗나감 시각 구분과 패럴랙스·모로우.
+- **독립 후보(일반 GPT)**: `breach-b307-rivet-followup`, 기준 `79a9a56`. 고각 갈고리 `b56c9b5` 후 [CI 48433654177](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/48433654177) full 회귀 성공·집중 비교 경로 오류 실패. 현재 후보에서 비교 경로 및 리벳 회수/빗나감 FX 수정, 검수 추가. [인수인계](./REWORK_HANDOFF.md#일반-gpt-독립-후보--리벳-고각-갈고리) 및 [새 CI](https://github.com/EpicenterGUY/mobile-battle-game/actions?query=branch%3Abreach-b307-rivet-followup) 실제 결과 확인. 승인/main 변경 없음. Codex 총기 미커밋과 병합 금지. 다음 3대3/시각 검수, 패럴랙스·모로우.
 
 - 공개 B306 `9c10ba0`, 통합 후보 `breach-b307-quality-integration`. [변질과 연속 전투 후속](./REWORK_HANDOFF.md#변질-조합과-연속-전투-후속)에서 실제 동작과 새 교전 분기를 확인한다.
 - [아군 지정·발판 사선·압착](./REWORK_HANDOFF.md#지정-지원발판-우회방벽-압착)은 에스크로·라이멘·바리온 수정과 네 재현 경로를 기록한다.

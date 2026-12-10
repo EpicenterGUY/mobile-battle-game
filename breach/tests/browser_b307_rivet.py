@@ -30,6 +30,9 @@ PROBE = """({prepare,side,low,current})=>{
   ok(skill(a,1),'Rivet E accepted');
   const chain=B643W_CHAIN.get(a),lock=fx.find(f=>f.style==='b271RivetLock'&&f.owner===a.id);
   ok(chain?.kind==='hook','actual E creates hook');
+  const cue=fx.find(f=>f.style==='b271RivetHook'&&f.owner===a.id);
+  ok(!!cue,'hook outcome cue exists');
+  if(current)ok(cue.art?.latched===!!expected,'hook cue distinguishes actual actor latch from miss');
   if(expected){
    ok(expected.hp<2000&&(expected===standing?crouched:standing).hp===2000,'only selected enemy damaged');
    ok(chain.hooked?.actor===expected&&!!lock,'actual target has chain and lock');
@@ -44,6 +47,16 @@ PROBE = """({prepare,side,low,current})=>{
     standingDamage:2000-standing.hp,crouchedDamage:2000-crouched.hp,
     chain:chain.target,lock:lock?{x:lock.x,y:lock.y}:null,image:cv.toDataURL().split(',')[1]};
  }
+  elapsed=40;clearInput();setup({id:'rivet',side,dist:280});
+  platforms=[{x:0,y:750,w:W}];walls=[];
+  const a=me,origin={x:a.x-side*72,y:a.y-28};
+  a.angle=side===1?0:Math.PI;a.dash=0;a.actionLock=0;
+  ok(b63Recast(a,{kind:'rivetRecall',slot:0,origin}),'recall accepted');
+  const recall=fx.find(f=>f.style==='b73Rivet'&&f.owner===a.id);
+  ok(!!recall&&a.vx*side<0&&Math.cos(recall.angle)*side<0,'return cue and velocity point to origin');
+  if(current)ok(Math.abs(recall.r-72)<1e-8,'return cue does not overshoot nearby origin');
+  elapsed+=.10;camX=a.x-vw/scale*.50;camY=a.y-vh/scale*.71;shake=0;render(1,0);
+  out.recall={selected:'origin',range:recall.r,angle:recall.angle,image:cv.toDataURL().split(',')[1]};
  return out;
 }"""
 

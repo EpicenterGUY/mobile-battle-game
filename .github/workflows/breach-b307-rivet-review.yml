@@ -29,7 +29,7 @@ jobs:
       - name: Same-input reference and candidate
         run: |
           git worktree add --detach /tmp/b307-rivet-reference 79a9a56e8ae7eeb149a77238d71d93480aa799c4
-          python breach/tests/browser_b307_rivet.py --baseline --root /tmp/b307-rivet-reference/breach --out /tmp/b307-rivet/before
+          python breach/tests/browser_b307_rivet.py --baseline --root /tmp/b307-rivet-reference --out /tmp/b307-rivet/before
           python breach/tests/browser_b307_rivet.py --out /tmp/b307-rivet/after
       - uses: actions/upload-artifact@v4
         if: always()
