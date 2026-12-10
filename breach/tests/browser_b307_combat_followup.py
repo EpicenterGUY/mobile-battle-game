@@ -251,6 +251,23 @@ PROBE = """({prepare,side,low,current,focus})=>{
     cases['baryon-pressure']=frames;
    }
   }
+  // A fully absorbed rail contact must not consume the ascended echo.
+  if(focus!=='support'){
+   const [a,b]=reset('parallax'),frames=[];
+   a.transcend=true;place(b,a.x+side*180);
+   cast(a,2);
+   const shot=shots.at(-1);
+   assert(shot?.b66h2RailAsc,'ascended rail projectile');
+   const count=()=>heroFields.filter(f=>f.type==='b66h2Cluster'&&f.owner===a).length;
+   const before=count();
+   b66h2RailContact(shot,b,false);
+   if(current)assert(!shot.b66h2Echo&&count()===before&&!shot.b305RailHit,'absorbed contact preserves echo');
+   b66h2RailContact(shot,b,true);
+   assert(shot.b66h2Echo&&shot.b305RailHit&&count()===before+1,'valid damage releases echo');
+   b66h2RailContact(shot,b,true);
+   assert(count()===before+1,'echo is once per projectile');
+   snap(a,frames,a,true);cases['parallax-echo-gate']=frames;
+  }
   return cases;
  }finally{b170BeginArms=begin;}
 }"""
