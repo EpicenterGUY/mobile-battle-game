@@ -10,6 +10,7 @@ identical ticks:
   python breach/tests/browser_b308_steep_down.py --root /tmp/b308-base --out /tmp/b308-base-out
 """
 import argparse
+from base64 import b64decode
 import json
 import math
 from pathlib import Path
@@ -61,8 +62,8 @@ PROBE = """({prepare,side,low,angles,hero,slug,every,patch})=>{
    buttAboveHead:head.y-butt.y,x:a.x,vx:a.vx,headLast:b124oHeadLast(a),loco:b.loco?{crouch:b.loco.crouchDelta,land:b.loco.land,move:b.loco.move,brake:b.loco.v?.brake,turn:b.loco.turn}:null,k:typeof b307LocoReturn==='function'?b307LocoReturn(a):null};
   if(save){
    crop.fillStyle='#182638';crop.fillRect(0,0,300,280);
-   const k=cv.width/vw;crop.imageSmoothingEnabled=false;
-   crop.drawImage(cv,cv.width*.50-75*k,cv.height*.59-100*k,150*k,140*k,0,0,300,280);
+   const k=cv.width/vw*scale;crop.imageSmoothingEnabled=false;
+   crop.drawImage(cv,cv.width*.50-75*k,cv.height*.59-112*k,150*k,140*k,0,0,300,280);
    crop.fillStyle='#fff';crop.font='14px monospace';
    crop.fillText(`${a.ground?'G':'A'} f${a.face>0?'+':'-'} ${a.flash>0?'F':''}`,6,272);
    row.image=tile.toDataURL().split(',')[1];
@@ -78,13 +79,16 @@ PROBE = """({prepare,side,low,angles,hero,slug,every,patch})=>{
     const [a,b,c]=actors;a.level=10;a.ultLock=0;a.arrivalAt=-100;
     place(a,W*.5);place(b,a.x+side*480);place(c,a.x-side*260);
     b.hp=c.hp=99999;
-    const frames=[];let air=false,landed=0,jumped=false;
+    const frames=[],keys18=new Set();let air=false,landed=0,jumped=false;
     for(let i=0;i<(kind==="jump"?320:150);i++){
      aimAt(a,dir);firing=i>=12;a.ammo=Math.max(a.ammo,2);
      if(kind==='jump'&&i>=40&&!air&&a.ground){edges.add('space');keys.add('space');jumped=true;}
      tick(STEP);
      if(!a.ground)air=true;if(air&&a.ground)landed++;
-     const row=snap(a,i%every===0);row.i=i;row.fired=!!(B437QA_FLASH.get(a)?.[0]?.at===elapsed);
+     // Key frames: every basic launch and the recoil 18 ticks later (0.15 s).
+     const fired=!!(B437QA_FLASH.get(a)?.[0]?.at===elapsed);if(fired)keys18.add(i+18);
+     const key=fired?'fire':keys18.has(i)?'recoil':null;
+     const row=snap(a,i%every===0||!!key);row.i=i;row.fired=fired;row.key=key;
      frames.push(row);
      if(kind==='jump'&&landed>40)break;
     }
@@ -135,7 +139,10 @@ def main():
     parser.add_argument('--hero', default='parallax')
     parser.add_argument('--angles', default='0.75,1.05')
     parser.add_argument('--every', type=int, default=6)
-    parser.add_argument('--low', action='store_true', help='reduced motion / low density (360 px profile)')
+    parser.add_argument('--width', type=int, default=1280, choices=(1280, 360, 656),
+                        help='viewport as in browser_b299 (360/656 use mobile touch and low quality like the B307 tests)')
+    parser.add_argument('--low', action='store_true', help='force reduced motion / low density')
+    parser.add_argument('--key-frames', action='store_true', help='also write each fire/recoil frame as its own PNG')
     parser.add_argument('--no-images', action='store_true')
     parser.add_argument('--patch', help='experimental JS evaluated in the page before probing (prototype only)')
     args = parser.parse_args()
@@ -143,7 +150,11 @@ def main():
     angles = [float(x) for x in args.angles.split(',')]
     summary = {}
     with sync_playwright() as playwright, playwright.chromium.launch(executable_path='/usr/bin/chromium') as browser:
-        with serve(args.root) as url, browser.new_context(viewport={'width': 1280, 'height': 800}) as context:
+        size = {1280: 800, 360: 840, 656: 728}[args.width]
+        mobile = args.width != 1280
+        low = args.low or mobile
+        with serve(args.root) as url, browser.new_context(viewport={'width': args.width, 'height': size},
+                                                      is_mobile=mobile, has_touch=mobile) as context:
             page = context.new_page()
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
@@ -153,12 +164,16 @@ def main():
             page.evaluate(OBSERVE)
             page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
             for side in (1, -1):
-                cases = page.evaluate(PROBE, dict(prepare=PREPARE, side=side, low=args.low, angles=angles,
+                cases = page.evaluate(PROBE, dict(prepare=PREPARE, side=side, low=low, angles=angles,
                                                   hero=51, slug=args.hero, every=args.every,
                                                   patch=Path(args.patch).read_text() if args.patch else None))
                 assert not errors, errors
                 for name, frames in cases.items():
                     key = f'{name}{side:+d}'
+                    if args.key_frames:
+                        for row in frames:
+                            if row.get('key') and 'image' in row:
+                                (args.out / f"{key}-i{row['i']:03d}-{row['key']}.png").write_bytes(b64decode(row['image']))
                     images = [row.pop('image') for row in frames if 'image' in row]
                     if images and not args.no_images:
                         sheet(args.out / f'{key}.png', images)
