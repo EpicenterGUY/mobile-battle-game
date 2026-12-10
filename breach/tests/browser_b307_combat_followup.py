@@ -334,9 +334,18 @@ PROBE = """({prepare,side,low,current,focus})=>{
     cast(a,0,Math.atan2(target.y-a.y,target.x-a.x));
     const shot=shots.at(-1);
     assert(shot?.b307Parallax&&a.ammo===ammo-1,'recast carries observation and spends one round');
+    const rail=cue(a,'b73Rail'),actualAngle=Math.atan2(shot.vy,shot.vx);
+    const wrap=d=>Math.atan2(Math.sin(d),Math.cos(d));
+    assert(rail&&!cue(a,'b291LensLaunch')&&Math.hypot(rail.x-shot.launchX,rail.y-shot.launchY)<.001&&Math.abs(wrap(rail.angle-actualAngle))<.001,'recast single launch art at actual muzzle and shot axis');
     for(let i=0;i<20;i++){
      simulateShots(STEP);
-     const row=snap(a,frames,a,[0,3,6,10].includes(i));row.charge=tenthCharge(a);row.cross=!!cue(a,'b307ParallaxCross');
+     const crossCue=cue(a,'b307ParallaxCross');
+     const row=snap(a,frames,a,[0,3,6,10].includes(i));row.charge=tenthCharge(a);row.cross=!!crossCue;
+     if(crossCue){
+      const signed=wrap(actualAngle-shot.b307Parallax.angle);
+      assert(Number.isFinite(crossCue.art?.signedTurn)&&Math.abs(wrap(crossCue.art.signedTurn-signed))<.001&&Math.abs(crossCue.art.delta-Math.abs(signed))<.001&&Math.abs(wrap(crossCue.angle-actualAngle))<.001,'cross cue carries signed actual observation axis');
+      row.crossTurn=crossCue.art.signedTurn;
+     }
     }
     assert(target.hp<before,'second shot deals real HP damage '+kind);
     assert(tenthCharge(a)===charge+(kind==='cross'?1:0),'only new angle on same target grants charge '+kind);
