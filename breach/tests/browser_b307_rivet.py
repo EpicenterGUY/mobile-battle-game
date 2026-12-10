@@ -102,10 +102,21 @@ PROBE = """({prepare,side,low,current})=>{
    ok(z.target.x===last.x&&z.target.y===last.y,'release keeps last valid endpoint');
    const releasedAt=z.releaseAt;
    walls=[];place(80);tick(STEP);tick(STEP);
-   ok(!z.hooked&&z.releaseAt===releasedAt&&z.target.x===last.x&&z.target.y===last.y,'return to range cannot relatch');
-   camX=a.x-vw/scale*.50;camY=a.y-vh/scale*.71;shake=0;render(1,0);
-   out['release-'+scenario]={selected:'released',chain:z.target,releaseAt:releasedAt,
-      releaseScale:z.releaseScale,image:cv.toDataURL().split(',')[1]};
+   b643wContact(a,new Set([b.id]));
+   ok(!z.hooked&&!z.contact&&z.releaseAt===releasedAt&&z.target.x===last.x&&z.target.y===last.y,'return or delayed contact cannot relatch');
+   const captureRelease=(phase)=>{
+    camX=a.x-vw/scale*.50;camY=a.y-vh/scale*.71;shake=0;render(1,0);
+    out['release-'+scenario+phase]={selected:'released',chain:{...z.target},releaseAt:releasedAt,
+       releaseScale:z.releaseScale,time:elapsed-z.at,image:cv.toDataURL().split(',')[1]};
+   };
+   captureRelease('');
+   for(let i=0;i<4;i++)tick(STEP);
+   ok(!z.hooked&&!z.contact&&z.target.x===last.x&&z.target.y===last.y,'mid-retraction endpoint remains fixed');
+   captureRelease('-retract');
+   while(elapsed-z.at<z.life)tick(STEP);
+   b643wContact(a,new Set([b.id]));
+   ok(!z.hooked&&!z.contact&&z.releaseAt===releasedAt,'expired hook ignores delayed contact');
+   captureRelease('-expired');
   }
   elapsed=40;clearInput();setup({id:'rivet',side,dist:280});
   platforms=[{x:0,y:750,w:W}];walls=[];
