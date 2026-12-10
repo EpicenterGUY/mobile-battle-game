@@ -6727,7 +6727,7 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
  const dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy),key=w>=4?'main':'support';
  const cached=B170_ELBOW.get(a),valid=!frame?.preview&&cached&&cached.life===a.lifeStart&&cached.hero===a.hero&&cached.form===frame?.form&&cached.kind===frame?.kind&&cached.neutral===frame?.neutral&&elapsed>=cached.at&&elapsed-cached.at<=.35;
  const state=valid?cached:{life:a.lifeStart,hero:a.hero,form:frame?.form,kind:frame?.kind,neutral:frame?.neutral,at:elapsed,arms:{}},old=state.arms[key];
- const save=j=>{if(!frame?.preview){state.at=elapsed;state.arms[key]={x:j.x-ax,y:j.y-ay,dx,dy,face,sign:Math.sign(dx*(j.y-ay)-dy*(j.x-ax))||old?.sign||face};B170_ELBOW.set(a,state);}return j;};
+ const save=(j,fold=false)=>{if(!frame?.preview){state.at=elapsed;state.arms[key]={x:j.x-ax,y:j.y-ay,dx,dy,face,sign:Math.sign(dx*(j.y-ay)-dy*(j.x-ax))||old?.sign||face,fold};B170_ELBOW.set(a,state);}return j;};
  if(frame?.neutral)return save(b180NeutralJoint(ax,ay,hand,yaw));
  if(d<1e-7)return save(b162Joint(ax,ay,hand,old&&old.face===face?{x:ax+old.x,y:ay+old.y}:preferred));
  const nx=-dy/d,ny=dx/d;
@@ -6740,6 +6740,11 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
  const wanted=(gunReady?natural:Math.abs(authored)<.8?natural:authored)<0?-1:1;
  const solve=sign=>b162Joint(ax,ay,hand,{x:ax+nx*sign*12,y:ay+ny*sign*12});
  const plus=solve(1),minus=solve(-1),gap=Math.hypot(plus.x-minus.x,plus.y-minus.y);
+ // B308 late-20 audit: a hammer hand that crosses the shoulder re-seats the hinge on the
+ // down/back fold side, so a raised overhead elbow is not carried into the follow-through.
+ // The seat holds until the limb leaves the projected fold again (b308HammerFold).
+ // (Re-seating on the authored flexion side instead re-opened 1-2 pops per swing.)
+ const refold=b308HammerFolded(a,d)||!!old?.fold&&B308_FOLD_IDS.has(a.hero)&&d<B308_FOLD_OUT;
  let sign=wanted;
  if(old){
   const prior=old.sign,keep=prior===1?plus:minus,other=prior===1?minus:plus;
@@ -6753,7 +6758,8 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
   const clearTurn=old.face!==face&&Math.abs(yaw)>.65&&turn<0;
   sign=gunReady?wanted:gap<=6.5||clearTurn?wanted:turn<.5&&cost(other)+2<cost(keep)?-prior:prior;
  }
- return save(sign===1?plus:minus);
+ if(refold)sign=b308FoldPole(yaw).x*nx+b308FoldPole(yaw).y*ny<0?-1:1;
+ return save(sign===1?plus:minus,refold);
 }
 // B183.3: one projected, continuous elbow pole for Seraph, independent of flash state.
 function b1833Joint(ax,ay,h,yaw,support=false){
@@ -6762,6 +6768,26 @@ function b1833Joint(ax,ay,h,yaw,support=false){
  // Foreshorten a folded limb in projection; never force the two full-length branches to cross.
  const along=d*.49,maxBend=Math.sqrt(Math.max(0,12.5*12.5-Math.max(along,d-along)**2)),height=Math.min(maxBend,d*(support?.31:.38)+1.4,7.2),bend=height*t*(1.5-.5*t*t);
  return {x:ax+ux*along+nx*bend,y:ay+uy*along+ny*bend};
+}
+// B308 late-20 audit (Cairn 53, Banneret 54): their two-hand hammer hands pass within
+// 0.5-4.5 px of a shoulder in the basic swing and in S/E/Q. There the wrist vector no longer
+// defines a hinge: the full-length branch swung 12-18 px around the shoulder in one tick, and
+// the continuity rule carried a raised overhead elbow into the Q follow-through until the arm
+// path changed. Fold the olecranon down and back in depth (the b307ProjectedElbow fold) while
+// the hand is near the shoulder, and re-seat the full-length branch on that side.
+const B308_FOLD_IDS=new Set([53,54]),B308_FOLD_IN=6.5,B308_FOLD_OUT=10;
+function b308HammerFolded(a,d){return !!a&&B308_FOLD_IDS.has(a.hero)&&d<=4.5;}
+function b308FoldSeated(a,key){return !!a&&B308_FOLD_IDS.has(a.hero)&&!!B170_ELBOW.get(a)?.arms?.[key]?.fold;}
+function b308FoldPole(yaw){return {x:-clamp(yaw,-1,1)*3.8,y:6.6};}
+function b308HammerFold(a,ax,ay,hand,j,key){
+ if(!a||!B308_FOLD_IDS.has(a.hero))return j;
+ // Hysteresis: a hand that only nears the shoulder (idle, guard) keeps the full-length arm
+ // beyond 6.5 px; after it has crossed (seated) the fold releases gradually out to 10 px.
+ const dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy),out=b308FoldSeated(a,key)?B308_FOLD_OUT:B308_FOLD_IN;
+ const fold=1-bladeEase((d-3)/(out-3));
+ if(fold<=0)return j;
+ const pole=b308FoldPole(B170_FRAME.get(a)?.yaw??a.face??1),x=ax+dx*.49+pole.x,y=ay+dy*.49+pole.y;
+ return b307FoldClearance(ax,ay,hand,{x:lerp(j.x,x,fold),y:lerp(j.y,y,fold)},4.5);
 }
 // B306 motion candidate 2: choose the continuous planar IK branch without shortening segments.
 // Isolated B307 candidate: apply the existing length-preserving branch selection to three measured outliers.
@@ -6776,7 +6802,7 @@ function b306ReviewElbow(a,ax,ay,h,j,w){
  }
  const old=s.arms[key],dx=h.x-ax,dy=h.y-ay,d=Math.hypot(dx,dy);
  let result=j;
- if(old&&d>.001&&!b652Mounted(a)&&!b653Frame(a)){
+ if(old&&d>.001&&!b308FoldSeated(a,key)&&!b652Mounted(a)&&!b653Frame(a)){
   const nx=-dy/d,ny=dx/d;
   const target=(j.x-ax)*nx+(j.y-ay)*ny;
   const reflected={x:j.x-2*nx*target,y:j.y-2*ny*target};
@@ -6794,7 +6820,7 @@ function b306ReviewElbow(a,ax,ay,h,j,w){
 }
 function b162PaintArm(a,ax,ay,hand,preferred,c,w,b212Authored=false){
  const seraph=(a?.hero===0||a?.hero===39)&&a.reload<=0&&a.knock<=0&&a.dash<=0&&a.castTime<=0||a?.hero===2||a?.hero===3||a?.hero===4||a?.hero===5||a?.hero===10||a?.hero===14||b197MirageQuiet(a)&&w>=4||b217SingleGun(a)&&w>=4&&a.knock<=0&&a.dash<=0,mirage=(a?.hero===9||a?.hero===11)&&w<4&&a.reload<=0&&a.knock<=0,frame=seraph||mirage?B170_FRAME.get(a):null,j=b212Authored==='b231'?preferred:b212Authored?b162Joint(ax,ay,hand,preferred):seraph?b1833Joint(ax,ay,hand,frame?.yaw??a.face,w<4):mirage?b193MirageElbow(ax,ay,hand,frame?.yaw??a.face):b170Elbow(a,ax,ay,hand,preferred,w);
- const finalJoint=b212Authored?j:b306ReviewElbow(a,ax,ay,hand,j,w);
+ const finalJoint=b212Authored?j:b308HammerFold(a,ax,ay,hand,b306ReviewElbow(a,ax,ay,hand,j,w),w>=4?'main':'support');
  if(a){const frames=B169_WRISTS.get(a);if(frames)frames.push({x:hand.x,y:hand.y,ex:finalJoint.x,ey:finalJoint.y,support:w<4});}
  ctx.save();try{ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(finalJoint.x,finalJoint.y);ctx.lineTo(hand.x,hand.y);ctx.strokeStyle='#0b141e';ctx.lineWidth=b66FxWidth(w+2.6);ctx.stroke();ctx.strokeStyle=b124iWeaponEdge(c,false,w);ctx.lineWidth=b66FxWidth(w);ctx.stroke();}finally{ctx.restore();}drawWardrobeArm(a,ax,ay,finalJoint,hand.x,hand.y,w);
 }
@@ -7048,8 +7074,13 @@ function b307ProjectedElbow(ax,ay,hand,yaw,support){
  const fold=1-bladeEase((d-3)/8);
  const x=ax+dx*.49,y=ay+dy*.49;
  const j={x:lerp(normal.x,x-yaw*3.8,fold),y:lerp(normal.y,y+6.6,fold)};
- const clearance=support?5.2:4;
+ return b307FoldClearance(ax,ay,hand,j,support?5.2:4);
+}
+// Push a projected elbow out from the shoulder-hand midpoint until both drawn segments keep
+// the clearance (shared by b307ProjectedElbow and the B308 hammer fold).
+function b307FoldClearance(ax,ay,hand,j,clearance){
  if(Math.min(Math.hypot(j.x-ax,j.y-ay),Math.hypot(j.x-hand.x,j.y-hand.y))>=clearance)return j;
+ const dx=hand.x-ax,dy=hand.y-ay,x=ax+dx*.49,y=ay+dy*.49;
  const radius=Math.hypot(j.x-x,j.y-y),ux=radius>.001?(j.x-x)/radius:0,uy=radius>.001?(j.y-y)/radius:1;
  const dot=dx*ux+dy*uy,cross=dx*uy-dy*ux;
  const exit=(along,across)=>Math.hypot(radius-along,across)<clearance?
