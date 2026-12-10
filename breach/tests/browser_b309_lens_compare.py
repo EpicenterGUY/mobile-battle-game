@@ -1,0 +1,178 @@
+"""B309 before/after frames for the implemented ring-FX replacements (diagnostic, not an approval).
+
+Runs the same real-engine scene as browser_b309_ring_audit.py (its PROBE) on a baseline checkout and
+on the candidate, for Baryon B/S/E/Q (gravity lens) and Glyph E (결 rune stamp) and the Glyph Q warning (rune order echo), both facing sides,
+ally view (me = caster) and enemy view (me = target). Quality: 1280 normal and low, 360/656 low +
+reduced motion (mobile touch). Also records the enemy HP loss of every run so the damage can be
+compared between baseline and candidate (FX-only change => equal).
+
+  python breach/tests/browser_b309_lens_compare.py --reference <baseline checkout> --width 360 --out <dir>
+"""
+import argparse
+import json
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+from playwright.sync_api import sync_playwright
+
+from browser_b293 import FREEZE_LOOP
+from browser_b309_ring_audit import PROBE as AUDIT_PROBE, load
+from browser_quality import serve
+from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
+
+# Glyph Q: seed a mixed rune record (열 결 결 = seal) so the warning shows the echoed rune order.
+SEED = "if(id===64)b132State(a).n=3;"
+assert SEED in AUDIT_PROBE
+PROBE = AUDIT_PROBE.replace(SEED, SEED + "if(id===69){const z=b132State(a);z.runes=['열','결','결'];z.n=3;}")
+
+# (runtime id, cast, ticks at 1/120 s)
+CASES = [
+    (65, 'B', (4, 12, 22, 32)),
+    (65, 'S', (3, 9, 17, 28)),
+    (65, 'E', (4, 16, 60, 240)),
+    (65, 'Q', (8, 30, 56, 88)),
+    (69, 'E', (3, 12, 24, 40)),
+    (69, 'Q', (6, 30, 60, 90)),
+]
+
+
+# Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
+DAMAGE = """({prepare})=>{
+ const setup=eval(prepare),out={};
+ const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
+ for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200]])for(const side of [1,-1]){
+  elapsed=35;clearInput();setup({id:HERO[id].id,side,dist,transcend:false});platforms=[{x:0,y:750,w:W}];walls=[];
+  const [a,b]=actors;a.level=5;a.ultLock=0;a.arrivalAt=-100;a.mutations=[0,0];a.cool=[0,0,0,0,0];a.ult=100;
+  place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
+  const p={x:b.x,y:b.y-28},k='SEQ'.indexOf(cast),z=b132State(a),log=[];
+  if(id===65)z.n=3;if(id===69&&cast==='Q'){z.runes=['열','결','결'];z.n=3;}
+  a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);
+  const ok=cast==='B'?true:(a.qaCastPoint=p,!!skill(a,k));
+  for(let i=0;i<90;i++){if(cast==='B'){firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
+   if(i%15===14)log.push([+(2000-b.hp).toFixed(2),+b.x.toFixed(1),+(b.slow||0).toFixed(2),+(z.shield||0).toFixed(1),z.n||0,a.b163Winds?.gravity?a.b163Winds.gravity.boost:0]);}
+  out[id+cast+side]={ok,log};}
+ return out;}"""
+
+
+def damage(root):
+    with sync_playwright() as pw, pw.chromium.launch(executable_path='/usr/bin/chromium') as browser:
+        with serve(root) as url, browser.new_context(viewport={'width': 1280, 'height': 800}) as context:
+            page = context.new_page()
+            page.add_init_script(FREEZE_LOOP)
+            page.goto(url)
+            select_hero(page, 0)
+            page.evaluate(OBSERVE)
+            page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
+            return page.evaluate(DAMAGE, dict(prepare=PREPARE))
+
+
+def run(root, width, low, ids):
+    size = {1280: 800, 360: 840, 656: 728}[width]
+    mobile = width != 1280
+    out = {}
+    with sync_playwright() as pw, pw.chromium.launch(executable_path='/usr/bin/chromium') as browser:
+        with serve(root) as url, browser.new_context(viewport={'width': width, 'height': size},
+                                                   is_mobile=mobile, has_touch=mobile) as context:
+            page = context.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.add_init_script(FREEZE_LOOP)
+            page.goto(url)
+            select_hero(page, 0)
+            page.evaluate(OBSERVE)
+            page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
+            for hid, cast, ticks in CASES:
+                if ids and hid not in ids:
+                    continue
+                for side in (1, -1):
+                    r = page.evaluate(PROBE, dict(prepare=PREPARE, id=hid, cast=cast, side=side, low=low,
+                                                  ticks=list(ticks), attribute=False))
+                    out[(hid, cast, side)] = r
+            assert not errors, errors
+    return out
+
+
+def sheet(path, title, rows, shrink):
+    tw, th = rows[0][1][0][1].size
+    cols = max(len(r[1]) for r in rows)
+    img = Image.new('RGB', (cols * (tw + 4) + 4, 22 + len(rows) * (th + 32)), '#10161f')
+    d = ImageDraw.Draw(img)
+    d.text((4, 4), title, fill='#ffd27a')
+    y = 22
+    for label, row in rows:
+        d.text((4, y), label, fill='#ffb27a' if label.startswith('BEFORE') else '#9fe3ff')
+        for i, (cap, t) in enumerate(row):
+            x = 4 + i * (tw + 4)
+            d.text((x + 2, y + 14), cap, fill='white')
+            img.paste(t, (x, y + 28))
+        y += th + 32
+    if shrink != 1:
+        img = img.resize((int(img.width * shrink), int(img.height * shrink)), Image.LANCZOS)
+    img.save(path, quality=72)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--reference', type=Path, required=True, help='baseline checkout (before)')
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--width', type=int, default=1280, choices=(1280, 360, 656))
+    parser.add_argument('--low', action='store_true', help='1280 only: low quality + reduced motion')
+    parser.add_argument('--only', help='comma-separated runtime IDs')
+    parser.add_argument('--shrink', type=float, default=.75)
+    parser.add_argument('--damage', action='store_true', help='only the in-reach damage/state comparison')
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    ids = {int(x) for x in args.only.split(',')} if args.only else set()
+    if args.damage:
+        ref, cand = damage(args.reference), damage(args.root)
+        for key in cand:
+            print('DAMAGE', key, 'ok', cand[key]['ok'], 'final [hpLoss,x,slow,shield,n,boost]', cand[key]['log'][-1],
+                  'same' if ref[key] == cand[key] else 'CHANGED', flush=True)
+        (args.out / 'lens-damage.json').write_text(json.dumps({'reference': ref, 'candidate': cand}, indent=1), encoding='utf-8')
+        assert ref == cand, 'damage/state changed'
+        return
+    low = args.width != 1280 or args.low
+    tag = f"{args.width}{'-low' if low else ''}"
+    before = run(args.reference, args.width, low, ids)
+    after = run(args.root, args.width, low, ids)
+    summary, keys = {}, []
+    for hid, cast, ticks in CASES:
+        if ids and hid not in ids:
+            continue
+        rows, n = [], len(ticks)
+        slug = after[(hid, cast, 1)]['slug']
+        for side in (1, -1):
+            b, a = before[(hid, cast, side)], after[(hid, cast, side)]
+            for v, view in enumerate(('ally', 'enemy')):
+                for name, r in (('BEFORE', b), ('AFTER', a)):
+                    frames = r['frames'][v * n:(v + 1) * n]
+                    rows.append((f'{name} side {side:+d} {view} view',
+                                 [(f"{f['label']} turns {f['rings']} full {f['full']}", load(f['image'])) for f in frames]))
+            dmg = {k: [b[k], a[k]] for k in ('enemy_ally', 'enemy_enemy')}
+            peak = [max(f['rings'] for f in b['frames']), max(f['rings'] for f in a['frames'])]
+            summary[f'{hid + 1}-{slug}-{cast}{side:+d}'] = {'ok': [b['ok'], a['ok']], 'enemy_hp_loss': dmg,
+                                                         'peak_turns_incl_characters': peak}
+            print('LENS', tag, hid + 1, slug, cast, side, 'ok', b['ok'], a['ok'], 'dmg', json.dumps(dmg),
+                  'peak turns', peak, flush=True)
+            if side == 1:
+                keys.append((hid, slug, cast, b['frames'][:n], a['frames'][:n]))
+        sheet(args.out / f'lens-{hid + 1:02d}-{slug}-{cast}-{tag}.jpg',
+              f'{hid + 1} {slug} {cast} @{tag} - BEFORE (2e9110f, public B308 runtime) vs AFTER (B309 candidate); '
+              f'turns = circle arcs swept r>=10 incl. characters', rows, args.shrink)
+    # Key sheet: per cast one BEFORE frame and the AFTER sequence, side +1, ally view.
+    krows = []
+    for hid, slug, cast, bf, af in keys:
+        krows.append((f'{hid + 1} {slug} {cast}', [(f"BEFORE {bf[1]['label']} turns {bf[1]['rings']}", load(bf[1]['image']))] +
+                      [(f"AFTER {f['label']} turns {f['rings']}", load(f['image'])) for f in af]))
+    if krows:
+        sheet(args.out / f'lens-key-{tag}.jpg', f'B309 gravity lens + 결 rune @{tag}: side +1 ally view, 1 BEFORE frame then AFTER sequence',
+              krows, 1 if args.width == 360 else args.shrink)
+    (args.out / f'lens-compare-{tag}.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
+    bad = [k for k, v in summary.items() if v['enemy_hp_loss']['enemy_ally'][0] != v['enemy_hp_loss']['enemy_ally'][1]
+           or v['enemy_hp_loss']['enemy_enemy'][0] != v['enemy_hp_loss']['enemy_enemy'][1] or v['ok'][0] != v['ok'][1]]
+    assert not bad, ('damage/cast result changed', bad)
+
+
+if __name__ == '__main__':
+    main()
