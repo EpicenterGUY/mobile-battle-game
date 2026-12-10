@@ -5,7 +5,7 @@
 - **감사:** [B308_LATE20_AUDIT](./B308_LATE20_AUDIT.md) — 51–70 영웅별 12개 기준 잠정 등급(S/A/B/C/D/?)·결함·우선순위. 신규 도구 `tests/browser_b308_late20_audit.py`(20명 × 1280/360/656 × 좌우, 이동·점프·기본·S/E/Q, 실제 `drawActor` 관절 기록, pop/flip/분절/총구 원점/시전 결과). 증거 [evidence/b308/late20](./evidence/b308/README.md#후반-20인-12개-기준-감사-b308-마지막-단계).
 - **결과:** 120구성 오류·누락·비유한 0, 원거리 투사체 원점=총구 0px, 시전 전부 성공. 측정 관절 결함은 케른·배너렛에만(1280 pop 12, flip 3).
 - **수정(P1, 런타임):** 케른·배너렛 해머 팔꿈치 깊이 접힘 — `b308HammerFold`(6.5px 진입/10px 이탈 히스테리시스), `b170Elbow` 접힘 가지 재착석, 접힘 중 `b306ReviewElbow` 보류, `b307FoldClearance` 분리(같은 계산). pop 12→0, flip 3→1(케른 Q 준비 t52 7.9px, P5). 360·656 케른 동일, 배너렛 최단 분절만 짧아짐. 무기·손·판정·피해 불변. 관절 예외 기록은 감사 문서.
-- **검증(로컬 Chromium, 런타임 `7f86efa`):** syntax·full 프로필(check_hero_standard·browser_regression·release_notes) 통과, 대상 회귀 11종(followup 6조합, last12+시구레 연쇄, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛 전투, b306 followup `--reference f24467a`) exit 0. 원격 CI는 아래 기록 전까지 미실행.
+- **검증(로컬 Chromium, 런타임 `7f86efa`):** syntax·full 프로필(check_hero_standard·browser_regression·release_notes) 통과, 대상 회귀 11종(followup 6조합, last12+시구레 연쇄, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛 전투, b306 followup `--reference f24467a`) exit 0. 원격 CI(`4cfbc02`, 수동 실행, 기록 시점 진행 중 — 성공 아님): 후반 12인 시각 48622807264, 출시 준비 48622810810.
 - **남은 우선순위:** P2 공용 돌진 접촉 FX(`area()`→`b88ContactCue` 매 tick 누적, 리벳 S·배너렛 E·녹스 S 초승달 관), P3 고리 FX 과다(바리온 C 외), P4 퀴버 착지 뒤 팔 0.7px, P5 케른 Q 준비, P6 에스크로·루베르 실루엣.
 - **미확인:** 8 감각·입력, 9 밸런스, 11 재미(전원), 실기기·청취·PvP. 승인 수 변화 없음(후반 종합 0/20, 상체 3/12, 정규 2차 42/70).
 - **다음:** 소유자 육안 1명씩 시작 — 첫 대상 54 케른(감사 문서 "소유자 육안 테스트 순서 제안"). 병행 작업 P2.

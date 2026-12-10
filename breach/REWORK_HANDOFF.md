@@ -21,7 +21,7 @@
 - **원인:** 양손 해머 스윙에서 손이 어깨 0.5–4.5px 안을 지나며 어깨–손 축이 tick마다 최대 90° 돌아 길이 고정 IK 두 해가 12–18px 튐. `b170Elbow` 연속성이 접힘 뒤에도 들린 가지를 유지해 케른 Q 뒤 t80–95 팔꿈치가 어깨 위에 남았다가 t96에 떨어짐.
 - **수정:** `B308_FOLD_IDS`(53 케른, 54 배너렛 런타임 ID)에서 손이 어깨 근처면 팔꿈치를 `b307ProjectedElbow`와 같은 아래·뒤 깊이 접힘 극으로 섞고(`b308HammerFold`, 6.5px 진입·10px 이탈), `b170Elbow`가 4.5px 안에서 가지를 같은 쪽으로 재착석·10px까지 유지, 그동안 `b306ReviewElbow` 보류. `b307FoldClearance`는 `b307ProjectedElbow`의 기존 계산을 그대로 분리한 것.
 - **전후:** pop 12→0, flip 3→1(케른 Q 준비 완전 신전 t52, 7.9px). 360·656 케른 동일, 배너렛은 최단 분절만 11.7–12→10.1–11.7px. 배너렛 1280 걷기 렌더 차이 프레임당 최대 40픽셀. 저작 굴곡 방향 재착석 안은 pop 재발로 기각.
-- **검증(로컬 Chromium, 런타임 `7f86efa`):** syntax·full 프로필(check_hero_standard·browser_regression·release_notes) 통과, 대상 회귀 11종(followup 6조합, last12+시구레 연쇄, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛 전투, b306 followup `--reference f24467a`) exit 0. 원격 CI는 아래 기록 전까지 미실행.
+- **검증(로컬 Chromium, 런타임 `7f86efa`):** syntax·full 프로필(check_hero_standard·browser_regression·release_notes) 통과, 대상 회귀 11종(followup 6조합, last12+시구레 연쇄, compare self-test, transitions, finish, b307 3해상도 실입력, rivet, hero standard, b292 배너렛 전투, b306 followup `--reference f24467a`) exit 0. 원격 CI(`4cfbc02`, 수동 실행, 기록 시점 진행 중 — 성공 아님): 후반 12인 시각 48622807264, 출시 준비 48622810810.
 - **관절 예외:** 접힘 정점에서 투영 분절이 최소 4.5px(깊이 방향 접힘). 소유자 육안 수용 여부가 첫 육안 테스트(54 케른) 항목이다.
 - **다음:** P2 공용 돌진 접촉 FX(`area()`가 시전 중 호출마다 `b88ContactCue`, 돌진 tick당 누적 → 초승달 관; 전체 로스터 조사·전후 비교), P3 고리 FX 과다, P4 퀴버 착지 뒤 팔.
 
