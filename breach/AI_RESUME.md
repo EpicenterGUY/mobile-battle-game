@@ -1,4 +1,4 @@
-# BREACH AI 재개 카드 · B311 구현 2차 후보 (공개본 B310)
+# BREACH AI 재개 카드 · B311 공개 후보 (공개본 B310)
 
 ## B312 개념 스케치 · 칸토르·앵커·트라이곤 · 2026-12-11
 - **브랜치:** `breach-b312-fx-flat`(B311 공개 후보 `223951e`에서 분기). 테스트 도구·문서·증거만 있고 **런타임 변경은 없다.**
@@ -24,7 +24,13 @@
   - exit 0: `browser_b293_regular`, `browser_contact_cues --reference a84a2fd`, `browser_b308_dash_contact --survey --reference a84a2fd`, `browser_b307_combat_followup` 1280, `browser_b300 --only quiver-current`.
   - `browser_b299 --reference a84a2fd`: 전투 타임라인 90개 통과. 뒤쪽 B298→B299 서비스워커 게이트는 1차와 같이 historical 시간 초과다.
   - full 프로필 통과.
-- **원격 CI:** 아래 커밋에서 workflow_dispatch로 실행(결과는 다음 문서 커밋에 기록).
+- **원격 CI(workflow_dispatch):**
+  - 넥서스 2차 `e181e02`: 출시 준비 48764008477, 후반 12인 시각 48764012503 **성공**.
+  - 공개 후보 `223951e`: 출시 준비 48764319836, 후반 12인 시각 48764324046 **성공**.
+- **B311 공개 후보 `223951e`:** 빌드 표기 B311, 서비스워커 `breach-offline-v311-b311`, 업데이트 기록 B311, 매뉴얼 `#b311`. 런타임은 빌드 표기 외에 그대로다.
+  - full 프로필 통과(`browser_release_notes` 포함).
+  - main 병합·공개는 소유자 승인 후에만 한다. 롤백 기준은 공개 B310 `a84a2fd`이다.
+- **다음:** 소유자의 넥서스 2차 육안 → 승인 시 main 병합과 Pages 공개, 실제 배포 파일 확인. 그다음 B312 개념 스케치(`breach-b312-fx-flat`) 선택.
 - **미확인:** 넥서스 2차 소유자 육안, 실제 Fold, 성능, 소리, 장시간 난전, 공개 배포.
 
 
