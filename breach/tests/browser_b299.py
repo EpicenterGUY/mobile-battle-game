@@ -311,10 +311,10 @@ def main():
                 # B311 documented FX delta (Relaya relay ribbon): the quiet pulse drops the hero-colour 'ring:' and adds
                 # the delayed after-cue 'b311RelayAfter'; timelines and fields must still match exactly.
                 fx_old,fx_new=set(row['effects']),set(new[key]['effects'])
-                if key.startswith('relaya/'):fx_old-={'ring:'};fx_new-={'ring:','b311RelayAfter'}
+                if key.startswith('relaya/'):fx_old-={'ring:','b311RelayAfter'};fx_new-={'ring:','b311RelayAfter'}
                 # B312 documented FX delta (Anchor chain tether): the quiet stake pulse / pull drop 'ring:' and the delayed
-                # after-cue 'b312After' is added.
-                if key.startswith('anchor/'):fx_old-={'ring:'};fx_new-={'ring:','b312After'}
+                # after-cue 'b312After' is added. Both sides drop the after-cues so the public B311 reference also compares.
+                if key.startswith('anchor/'):fx_old-={'ring:','b312After'};fx_new-={'ring:','b312After'}
                 assert fx_old==fx_new and row['fields']==new[key]['fields'],key
             before,after=row.pop('images'),new[key].pop('images')
             if before and args.out:
