@@ -13561,20 +13561,21 @@ function b312LatticeSE(f,src,t,after,R,brk,low,w,team){
 // B312c (owner, phone: "almost all of them shake too much"): every move happens ONCE in one direction and decelerates to
 // a stop (ease-out cubic, no overshoot, no bump back, no random or periodic term). The only shake is a single small scale
 // pulse lasting B312M_HIT_SEC (about two frames) right after the activation phase. The after-beat only spreads or sinks
-// (pieces drift outward and settle, no tumbling). At most two ghost layers, only while the art is still moving. Caps are
-// shared constants; low quality / reduced motion uses the smaller set (no ghosts, three pieces, no spin). The art itself,
+// (the art settles: it sinks and flattens in one piece; B312c survey: clipped wedge pieces tore when the art moved
+// across their edges and repeated spins read as shake, so neither is used; Morrow's repeating rally has no spin). At most two ghost layers, only while the art is still moving. Caps are
+// shared constants; low quality / reduced motion uses the smaller set (no ghosts, no spin, smaller moves). The art itself,
 // cue position, timing, hit and damage are unchanged; the team contact edge (b270TeamCue) is drawn once, untransformed.
 // Plans come from browser_b312_motion_survey.py (top 10 static, B309-B312 reworked heroes excluded); keys are follow-art
 // styles, 'b134:<type>' or 'cast' (cast flash of that hero).
-const B312M_CAP={move:.34,grow:.7,rot:.24,spin:.26,fly:12,hit:.03,ghost:2,ghostA:.26,split:.62,spread:.18,sink:5,K:5},
- B312M_LOW={move:.34,grow:.82,rot:.14,spin:0,fly:7,hit:.018,ghost:0,ghostA:0,split:.62,spread:.11,sink:3,K:3},B312M_HIT_SEC=.034;
+const B312M_CAP={move:.34,moveSec:.1,grow:.8,rot:.22,spin:.14,fly:12,hit:.015,ghost:2,ghostA:.26,split:.62,spread:.06,flat:.25,sink:5},
+ B312M_LOW={move:.34,moveSec:.1,grow:.9,rot:.12,spin:0,fly:7,hit:.008,ghost:0,ghostA:0,split:.62,spread:.04,flat:.18,sink:3},B312M_HIT_SEC=.034;
 const B312M_PLAN={
  18:{b213ReapSweep:'sweep ghost shatter',b213ReapTip:'spin shatter'},
  58:{b293DrawSlash:'sweep ghost shatter'},
  39:{b289Morph:'unfold spin',b289Intercept:'fly ghost shatter',b289PrecisionHit:'unfold shatter',b289ScatterHit:'unfold shatter',b289Protocol:'unfold spin shatter'},
  19:{b292VectorReady:'unfold spin',b215VectorUlt:'unfold spin shatter',cast:'unfold spin'},
  35:{b256Basic:'sweep ghost shatter',b256Drive:'fly ghost shatter',b256Armor:'unfold shatter',b256Crush:'unfold shatter',b256Ult:'unfold shatter',cast:'unfold spin'},
- 52:{b307MorrowLaunch:'fly ghost',b307MorrowFizzle:'unfold shatter',b307MorrowGuide:'fly ghost',b307MorrowRally:'unfold spin shatter'},
+ 52:{b307MorrowLaunch:'fly ghost',b307MorrowFizzle:'unfold shatter',b307MorrowGuide:'fly ghost',b307MorrowRally:'unfold shatter'},
  43:{b291Cylinder:'spin unfold',b291CounterReady:'unfold spin'},
  40:{b261Punch:'fly ghost shatter',b261Armor:'unfold shatter',b261Ult:'unfold shatter',b288FistHit:'unfold shatter',cast:'unfold'},
  66:{'b134:contact':'sweep ghost shatter'},
@@ -13582,30 +13583,32 @@ const B312M_PLAN={
 };
 function b312MPlan(f){const p=B312M_PLAN[f.hero];if(!p)return null;return (f.kind==='b134'?p['b134:'+f.type]:f.kind==='followArt'?p[f.style]:p.cast)||null;}
 function b312MCap(){return b311Low()?B312M_LOW:B312M_CAP;}
+// Activation length in life fraction: C.move of the life, but never shorter than C.moveSec (short effects would otherwise
+// cover the move in two or three frames, which reads as a jolt) and never past half the life.
+function b312MMove(f,C){return clamp(C.moveSec/Math.max(.05,f.max),C.move,.5);}
 function b312MOut(t){t=clamp(t,0,1);return 1-(1-t)*(1-t)*(1-t);}
 function b312MXform(f,plan,q,C){
  // Monotonic: every term below moves one way and stops at the end of the activation phase (or slowly over the life for spin).
- const dir=Math.cos(f.angle||0)<0?-1:1,e=b312MOut(q/C.move);let rot=0,sx=1,sy=1,dx=0,dy=0;
+ const dir=Math.cos(f.angle||0)<0?-1:1,e=b312MOut(q/b312MMove(f,C));let rot=0,sx=1,sy=1,dx=0,dy=0;
  if(plan.includes('unfold')){const s=lerp(C.grow,1,e);sx*=s;sy*=s;}
  if(plan.includes('sweep')){rot-=dir*C.rot*(1-e);sx*=lerp(.78,1,e);}
  if(plan.includes('spin'))rot+=dir*C.spin*(b312MOut(q)-.5);
  if(plan.includes('fly')){const an=f.angle||0,d=-C.fly*(1-e);dx+=Math.cos(an)*d;dy+=Math.sin(an)*d;}
- const hs=(q-C.move)*Math.max(.05,f.max)/B312M_HIT_SEC;if(hs>0&&hs<1){const b=1+C.hit*Math.sin(hs*Math.PI);sx*=b;sy*=b;}
+ const hs=(q-b312MMove(f,C))*Math.max(.05,f.max)/B312M_HIT_SEC;if(hs>0&&hs<1){const b=1+C.hit*Math.sin(hs*Math.PI);sx*=b;sy*=b;}
  return {rot,sx,sy,dx,dy};
 }
 function b312MApply(f,X){ctx.translate(f.x+X.dx,f.y+X.dy);ctx.rotate(X.rot);ctx.scale(X.sx,X.sy);ctx.translate(-f.x,-f.y);}
 function b312MDraw(f,plan,inner){
  const q=clamp(1-f.life/Math.max(.001,f.max),0,1),C=b312MCap(),R=Math.min(110,Math.max(24,f.r||40));
- if(plan.includes('ghost')&&C.ghost&&q<C.move)for(let g=C.ghost;g>=1;g--){const dq=g*.06,q2=q-dq;if(q2<0)continue;const L=f.life;f.life=Math.min(f.max,L+dq*f.max);
-  ctx.save();try{ctx.globalAlpha*=C.ghostA*(1-q/C.move)*(1-.35*(g-1));b312MApply(f,b312MXform(f,plan,q2,C));inner();}finally{ctx.restore();f.life=L;}}
+ const mv=b312MMove(f,C);
+ if(plan.includes('ghost')&&C.ghost&&q<mv)for(let g=C.ghost;g>=1;g--){const dq=g*.06,q2=q-dq;if(q2<0)continue;const L=f.life;f.life=Math.min(f.max,L+dq*f.max);
+  ctx.save();try{ctx.globalAlpha*=C.ghostA*(1-q/mv)*(1-.35*(g-1));b312MApply(f,b312MXform(f,plan,q2,C));inner();}finally{ctx.restore();f.life=L;}}
  const X=b312MXform(f,plan,q,C);
  if(plan.includes('shatter')&&q>C.split){
-  // After-beat: wedge pieces drift straight out from the cue centre and settle a few pixels lower; decelerating, no turn.
-  const u=b312MOut((q-C.split)/(1-C.split)),K=C.K,a00=f.angle||0;
-  for(let i=0;i<K;i++){const a0=a00+i*TAU/K,a1=a0+TAU/K,am=(a0+a1)/2,off=u*R*C.spread;
-   ctx.save();try{ctx.translate(Math.cos(am)*off,Math.sin(am)*off+u*C.sink);
-    ctx.beginPath();ctx.moveTo(f.x,f.y);for(let j=0;j<=4;j++){const a=a0+(a1-a0)*j/4;ctx.lineTo(f.x+Math.cos(a)*R*5,f.y+Math.sin(a)*R*5);}ctx.closePath();ctx.clip();
-    b312MApply(f,X);inner();}finally{ctx.restore();}}
+  // After-beat (B312c): the whole art settles - it sinks a few pixels and flattens toward its own bottom while it widens a
+  // little. One piece, one direction, decelerating; no clip wedges (content animating across wedge edges tore and jumped).
+  const u=b312MOut((q-C.split)/(1-C.split)),py=f.y+R*.45;
+  ctx.save();try{ctx.translate(f.x,py+u*C.sink);ctx.scale(1+u*C.spread,1-u*C.flat);ctx.translate(-f.x,-py);b312MApply(f,X);inner();}finally{ctx.restore();}
   return;}
  ctx.save();try{b312MApply(f,X);inner();}finally{ctx.restore();}
 }

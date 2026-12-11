@@ -21,6 +21,17 @@ every 2 ticks (1/60 s, one display frame); shape/iou/shift above still use the 1
            frames, 1/60 s each). Smooth one-way motion, even when it decelerates, follows its own average and scores
            low; 1-2 frame back-and-forth shake does not and scores high.
   accel  - mean |second difference| of the centroid between frames (px): counts any change of speed, smooth or not.
+  shake  - back-and-forth only: for consecutive frame velocities pointing against each other, the smaller of the two
+           speeds (px/frame), averaged over frames. One-way motion of any speed scores 0. This is the shake gate
+           (layer level; repeats of the same effect overlap here).
+  ishake - the same back-and-forth measure per EFFECT INSTANCE: each effect the cast created (up to 8) is painted alone
+           every frame and its own centroid tracked, so overlapping repeats (a new swing starting while the last one
+           settles) do not count as shake.
+  vshake - ishake counting only VISIBLE reversals (both frame speeds >= 2 px; below that the 8 px grid's sub-cell
+           sampling noise dominates). Gate: candidate vshake <= public B311 vshake + 0.15 px/frame per cast.
+  imove  - mean one-way speed of those instances (px/frame): motion that is alive but not shaking scores imove > 0 with
+           ishake ~ 0.
+  --cap '{"hit":0}' overrides fields of the runtime motion caps (B312M_CAP and B312M_LOW) for diagnosis only.
   rev    - centroid direction reversals (consecutive frame velocities pointing against each other, both > 2 px/frame).
   turn   - mean |second difference| of the layer's principal-axis angle in degrees (only when the layer is elongated),
            i.e. rotation wobble.
@@ -49,7 +60,7 @@ SURVEY = """({prepare,id,every})=>{
  const GW=160,GH=100,small=document.createElement('canvas');small.width=GW;small.height=GH;const sc=small.getContext('2d',{willReadFrequently:true});
  const grab=()=>{sc.clearRect(0,0,GW,GH);sc.drawImage(cv,0,0,GW,GH);return sc.getImageData(0,0,GW,GH).data;};
  const keep=f=>!(f.damageTarget!==undefined||['text','float','hitText','dmg','b88Contact'].includes(f.kind));
- const paint=(a,withFx)=>{const saved=me,run=running,F=fx,S=shots;me=a;running=false;fx=withFx?F.filter(keep):[];shots=withFx?S:[];
+ const paint=(a,withFx,only)=>{const saved=me,run=running,F=fx,S=shots;me=a;running=false;fx=only?F.filter(f=>f===only):withFx?F.filter(keep):[];shots=withFx&&!only?S:[];
   try{camX=a.x+60-vw*.5/scale;camY=a.y-50-vh*.6/scale;shake=0;render(1,STEP);}finally{fx=F;shots=S;me=saved;running=run;}return grab();};
  const layer=a=>{const b=paint(a,false),f=paint(a,true),v=new Float32Array(GW*GH);for(let i=0;i<GW*GH;i++){const j=i*4;v[i]=Math.abs(f[j]-b[j])+Math.abs(f[j+1]-b[j+1])+Math.abs(f[j+2]-b[j+2]);}return v;};
  const kinds=new Set();
@@ -59,10 +70,13 @@ SURVEY = """({prepare,id,every})=>{
   const before=new Set(fx),k='SEQ'.indexOf(cast);let ok=true;kinds.clear();
   a.qaCastPoint=p;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);
   if(k>=0){a.cool[k]=0;if(k===2){a.ult=100;a.tenthCharge=3;a.tenthUntil=elapsed+8;}ok=!!skill(a,k);}
-  const grids=[],energy=[],fine=[],fineE=[];
+  const grids=[],energy=[],fine=[],fineE=[],inst=new Map();
   for(let i=0;i<=66;i++){clearInput();aimAt(a,p);if(cast==='B'){firing=i<24;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;if(i>=1)a.qaCastPoint=null;
    for(const f of fx)if(!before.has(f)&&keep(f))kinds.add(f.style||(f.kind==='b134'?'b134:'+f.type:f.kind));
-   if(i>=2&&(i-2)%every===0){const v=layer(a);let e=0;for(const x of v)e+=x;fine.push(v);fineE.push(e);if((i-2)%4===0){grids.push(v);energy.push(e);}}}
+   if(i>=2&&(i-2)%every===0){const base=paint(a,false);
+    for(const f of fx)if(!before.has(f)&&keep(f)&&!inst.has(f)&&inst.size<8&&f.kind!=='spark')inst.set(f,[]);
+    for(const [f,tr] of inst){if(!fx.includes(f)){tr.push(null);continue;}const g=paint(a,true,f);let s=0,sx=0,sy=0;for(let j=0;j<GW*GH;j++){const q=j*4,d=Math.abs(g[q]-base[q])+Math.abs(g[q+1]-base[q+1])+Math.abs(g[q+2]-base[q+2]);s+=d;sx+=d*(j%GW);sy+=d*Math.floor(j/GW);}tr.push(s>400?[sx/s*8,sy/s*8]:null);}
+    const v=layer(a);let e=0;for(const x of v)e+=x;fine.push(v);fineE.push(e);if((i-2)%4===0){grids.push(v);energy.push(e);}}}
   a.qaCastPoint=null;
   const peak=Math.max(...energy),on=energy.map(e=>peak>1500&&e>=peak*.08);
   let shape=0,iou=0,shift=0,n=0;const cen=v=>{let sx=0,sy=0,s=0;for(let i=0;i<v.length;i++){sx+=v[i]*(i%GW);sy+=v[i]*Math.floor(i/GW);s+=v[i];}return [sx/s,sy/s];};
@@ -71,6 +85,8 @@ SURVEY = """({prepare,id,every})=>{
    shape+=1-d/Math.sqrt(na*nb);const ma=mask(A),mb=mask(B);let I=0,U=0;for(let i=0;i<ma.length;i++){I+=ma[i]&mb[i];U+=ma[i]|mb[i];}iou+=1-I/Math.max(1,U);
    const [x0,y0]=cen(A),[x1,y1]=cen(B);shift+=Math.hypot(x1-x0,y1-y0);n++;}
   const vis=on.filter(Boolean).length;
+  let ish=0,vsh=0,imv=0,ni=0;for(const tr of inst.values())for(let t=1;t+1<tr.length;t++){const p0=tr[t-1],p1=tr[t],p2=tr[t+1];if(!p0||!p1||!p2)continue;
+   const ux=p1[0]-p0[0],uy=p1[1]-p0[1],wx=p2[0]-p1[0],wy=p2[1]-p1[1];ni++;imv+=Math.hypot(ux,uy);if(ux*wx+uy*wy<0){const m=Math.min(Math.hypot(ux,uy),Math.hypot(wx,wy));ish+=m;if(m>=2)vsh+=m;}}
   const mom=v=>{let s=0,sx=0,sy=0;for(let i=0;i<v.length;i++){s+=v[i];sx+=v[i]*(i%GW);sy+=v[i]*Math.floor(i/GW);}const x=sx/s,y=sy/s;let a=0,b=0,c=0;
    for(let i=0;i<v.length;i++){const dx=i%GW-x,dy=Math.floor(i/GW)-y;a+=v[i]*dx*dx;b+=v[i]*dx*dy;c+=v[i]*dy*dy;}a/=s;b/=s;c/=s;
    const tr=a+c,det=a*c-b*b,l1=tr/2+Math.sqrt(Math.max(0,tr*tr/4-det)),l2=tr/2-Math.sqrt(Math.max(0,tr*tr/4-det));return {x,y,th:.5*Math.atan2(2*b,a-c),el:l2>0?l1/l2:99};};
@@ -80,12 +96,13 @@ SURVEY = """({prepare,id,every})=>{
   for(let t=2;t+2<M.length;t++){const W5=M.slice(t-2,t+3);if(W5.some(m=>!m))continue;const mx=W5.reduce((s,m)=>s+m.x,0)/5,my=W5.reduce((s,m)=>s+m.y,0)/5;jit+=Math.hypot(M[t].x-mx,M[t].y-my)*8;nh++;}
   for(let t=0;t+1<grids.length;t++){if(!on[t]||!on[t+1])continue;const A=grids[t],B0=grids[t+1],ma=mom(A),mb=mom(B0),B=shiftBy(B0,Math.round(ma.x-mb.x),Math.round(ma.y-mb.y));
    let d=0,na=0,nb=0;for(let i=0;i<A.length;i++){d+=A[i]*B[i];na+=A[i]*A[i];nb+=B[i]*B[i];}if(na>0&&nb>0){form+=1-d/Math.sqrt(na*nb);nf++;}}
-  for(let t=1;t+1<M.length;t++){const p0=M[t-1],p1=M[t],p2=M[t+1];if(!p0||!p1||!p2)continue;
+  let shake=0;for(let t=1;t+1<M.length;t++){const p0=M[t-1],p1=M[t],p2=M[t+1];if(!p0||!p1||!p2)continue;
+   {const ux=p1.x-p0.x,uy=p1.y-p0.y,wx=p2.x-p1.x,wy=p2.y-p1.y;if(ux*wx+uy*wy<0)shake+=Math.min(Math.hypot(ux,uy),Math.hypot(wx,wy))*8;}
    const vx0=p1.x-p0.x,vy0=p1.y-p0.y,vx1=p2.x-p1.x,vy1=p2.y-p1.y;acc+=Math.hypot(vx1-vx0,vy1-vy0)*8;nj++;
    if(vx0*vx1+vy0*vy1<0&&Math.hypot(vx0,vy0)>.25&&Math.hypot(vx1,vy1)>.25)rev++;
    if(p0.el>1.6&&p1.el>1.6&&p2.el>1.6){const w=x=>{while(x>Math.PI/2)x-=Math.PI;while(x<-Math.PI/2)x+=Math.PI;return x;};turn+=Math.abs(w(w(p2.th-p1.th)-w(p1.th-p0.th)))*180/Math.PI;nt++;}}
   out.casts[cast]={ok,visible:vis,shape:n?+(shape/n).toFixed(3):null,iou:n?+(iou/n).toFixed(3):null,shift:n?+(shift/n).toFixed(2):null,
-   form:nf?+(form/nf).toFixed(3):null,jitter:nh?+(jit/nh).toFixed(2):null,accel:nj?+(acc/nj).toFixed(2):null,track:M.map(m=>m&&[+(m.x*8).toFixed(1),+(m.y*8).toFixed(1)]),rev,turn:nt?+(turn/nt).toFixed(2):null,frames:fon.filter(Boolean).length,
+   form:nf?+(form/nf).toFixed(3):null,jitter:nh?+(jit/nh).toFixed(2):null,accel:nj?+(acc/nj).toFixed(2):null,shake:nj?+(shake/nj).toFixed(2):null,ishake:ni?+(ish/ni).toFixed(2):null,vshake:ni?+(vsh/ni).toFixed(2):null,imove:ni?+(imv/ni).toFixed(2):null,instances:inst.size,itracks:[...inst].slice(0,4).map(([f,tr])=>({style:f.style||(f.kind==='b134'?'b134:'+f.type:f.kind),track:tr.map(p=>p&&[+p[0].toFixed(1),+p[1].toFixed(1)])})),track:M.map(m=>m&&[+(m.x*8).toFixed(1),+(m.y*8).toFixed(1)]),rev,turn:nt?+(turn/nt).toFixed(2):null,frames:fon.filter(Boolean).length,
    energy:energy.map(e=>Math.round(e/1000)),styles:[...kinds].sort()};}
  return out;}"""
 
@@ -95,6 +112,7 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--only', help='comma-separated display numbers (1-70)')
+    parser.add_argument('--cap', help='JSON merged into B312M_CAP / B312M_LOW (diagnosis only)')
     parser.add_argument('--every', type=int, default=4, choices=(1, 2, 4), help='fine sampling step in ticks for jitter (2 = one 60 Hz frame)')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -110,15 +128,17 @@ def main():
             select_hero(page, 0)
             page.evaluate(OBSERVE)
             page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
+            if args.cap:
+                page.evaluate("c=>{if(typeof B312M_CAP!=='undefined'){Object.assign(B312M_CAP,c);Object.assign(B312M_LOW,c);}}", json.loads(args.cap))
             for i in ids:
                 r = page.evaluate(SURVEY, dict(prepare=PREPARE, id=i, every=args.every))
                 for v in r['casts'].values():
                     v['fade'] = bool(v['visible'] >= 3 and v['shape'] is not None and v['shape'] < .06 and v['iou'] < .25)
                 rows.append(r)
-                print('MOTION', i + 1, r['slug'], *(f"{c}:vis={v['visible']},shape={v['shape']},form={v['form']},jit={v['jitter']},rev={v['rev']},turn={v['turn']},fade={v['fade']}"
+                print('MOTION', i + 1, r['slug'], *(f"{c}:vis={v['visible']},shape={v['shape']},form={v['form']},shake={v['shake']},ishake={v['ishake']},vshake={v['vshake']},imove={v['imove']},jit={v['jitter']},turn={v['turn']},fade={v['fade']}"
                                                    for c, v in r['casts'].items()), flush=True)
             assert not errors, errors
-    name = ('motion-survey-1280' + (f'-e{args.every}' if args.every != 4 else '') + ('' if not args.only else '-' + args.only.replace(',', '-')) + '.json')
+    name = ('motion-survey-1280' + ('-cap' if args.cap else '') + (f'-e{args.every}' if args.every != 4 else '') + ('' if not args.only else '-' + args.only.replace(',', '-')) + '.json')
     (args.out / name).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
