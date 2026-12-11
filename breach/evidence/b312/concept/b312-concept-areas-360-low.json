@@ -1,0 +1,661 @@
+{
+ "24-S": {
+  "ok": true,
+  "areas": [
+   {
+    "t": 0,
+    "x": 2630,
+    "y": 722,
+    "r": 120,
+    "sec": 0.0
+   }
+  ],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b245CantorNotes",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 28
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b280CantorHeal",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 19
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b66CantorAttack",
+    "x": 2630,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 120
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [],
+    "beats": 0
+   },
+   "stake": null,
+   "prisms": []
+  }
+ },
+ "24-E": {
+  "ok": true,
+  "areas": [],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b245CantorNotes",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 28
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b280CantorWard",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 22
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b280CantorSpeed",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 22
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b280CantorHeal",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 19
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b280CantorWard",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 22
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b280CantorSpeed",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 22
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b66CantorAid",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 165
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [],
+    "beats": 0
+   },
+   "stake": null,
+   "prisms": []
+  }
+ },
+ "24-Q": {
+  "ok": true,
+  "areas": [
+   {
+    "t": 19,
+    "x": 2630,
+    "y": 722,
+    "r": 155,
+    "sec": 0.158
+   },
+   {
+    "t": 69,
+    "x": 2630,
+    "y": 722,
+    "r": 155,
+    "sec": 0.575
+   },
+   {
+    "t": 119,
+    "x": 2630,
+    "y": 722,
+    "r": 155,
+    "sec": 0.992
+   }
+  ],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b124kUlt",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 30
+   },
+   {
+    "t": 19,
+    "kind": "followArt",
+    "style": "b280CantorHeal",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 19
+   },
+   {
+    "t": 19,
+    "kind": "followArt",
+    "style": "b66CantorAttackQ",
+    "x": 2630,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 155
+   },
+   {
+    "t": 69,
+    "kind": "followArt",
+    "style": "b280CantorHeal",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 19
+   },
+   {
+    "t": 69,
+    "kind": "followArt",
+    "style": "b280CantorWard",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 22
+   },
+   {
+    "t": 69,
+    "kind": "followArt",
+    "style": "b280CantorSpeed",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 22
+   },
+   {
+    "t": 69,
+    "kind": "followArt",
+    "style": "b66CantorAidQ",
+    "x": 2630,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 155
+   },
+   {
+    "t": 119,
+    "kind": "followArt",
+    "style": "b280CantorHeal",
+    "x": 2550,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 19
+   },
+   {
+    "t": 119,
+    "kind": "followArt",
+    "style": "b66CantorMixQ",
+    "x": 2630,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 155
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [
+     "A",
+     "S"
+    ],
+    "beats": 0
+   },
+   "stake": null,
+   "prisms": []
+  }
+ },
+ "28-S": {
+  "ok": true,
+  "areas": [
+   {
+    "t": 0,
+    "x": 2630,
+    "y": 736,
+    "r": 95,
+    "sec": 0.0
+   }
+  ],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b249Plant",
+    "x": 2630,
+    "y": 736,
+    "x2": null,
+    "y2": null,
+    "r": 95
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [],
+    "beats": 0
+   },
+   "stake": null,
+   "prisms": []
+  }
+ },
+ "28-E": {
+  "ok": true,
+  "areas": [],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b249Pull",
+    "x": 2630,
+    "y": 736,
+    "x2": null,
+    "y2": null,
+    "r": 120
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [],
+    "beats": 0
+   },
+   "stake": {
+    "x": 2630,
+    "y": 736,
+    "r": 95
+   },
+   "prisms": []
+  }
+ },
+ "28-Q": {
+  "ok": true,
+  "areas": [],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b124kUlt",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 30
+   },
+   {
+    "t": 29,
+    "kind": "followArt",
+    "style": "b249Quake",
+    "x": 2630,
+    "y": 736,
+    "x2": null,
+    "y2": null,
+    "r": 145
+   },
+   {
+    "t": 74,
+    "kind": "followArt",
+    "style": "b249Quake",
+    "x": 2630,
+    "y": 736,
+    "x2": null,
+    "y2": null,
+    "r": 125
+   },
+   {
+    "t": 118,
+    "kind": "followArt",
+    "style": "b249Quake",
+    "x": 2630,
+    "y": 736,
+    "x2": null,
+    "y2": null,
+    "r": 95
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [],
+    "beats": 0
+   },
+   "stake": {
+    "x": 2630,
+    "y": 736,
+    "r": 95
+   },
+   "prisms": []
+  }
+ },
+ "42-S": {
+  "ok": true,
+  "areas": [
+   {
+    "t": 14,
+    "x": 2630,
+    "y": 722,
+    "r": 85,
+    "sec": 0.117
+   }
+  ],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b75aRune",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 26
+   },
+   {
+    "t": 14,
+    "kind": "followArt",
+    "style": "b286PrismDeploy",
+    "x": 2630,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 85
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [],
+    "beats": 0
+   },
+   "stake": null,
+   "prisms": []
+  }
+ },
+ "42-E": {
+  "ok": true,
+  "areas": [],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b75aRune",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 26
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b288PrismHit",
+    "x": 2630,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 24
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [],
+    "beats": 0
+   },
+   "stake": null,
+   "prisms": [
+    {
+     "x": 2630,
+     "y": 722
+    },
+    {
+     "x": 2540,
+     "y": 602
+    }
+   ]
+  }
+ },
+ "42-Q": {
+  "ok": true,
+  "areas": [],
+  "cues": [
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b75aRune",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 42
+   },
+   {
+    "t": 0,
+    "kind": "followArt",
+    "style": "b124kUlt",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 30
+   },
+   {
+    "t": 39,
+    "kind": "followArt",
+    "style": "b288PrismHit",
+    "x": 2630,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 33
+   },
+   {
+    "t": 39,
+    "kind": "followArt",
+    "style": "b286PrismNode",
+    "x": 2430,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 27
+   },
+   {
+    "t": 39,
+    "kind": "followArt",
+    "style": "b286PrismNode",
+    "x": 2630,
+    "y": 722,
+    "x2": null,
+    "y2": null,
+    "r": 27
+   },
+   {
+    "t": 39,
+    "kind": "followArt",
+    "style": "b286PrismNode",
+    "x": 2540,
+    "y": 602,
+    "x2": null,
+    "y2": null,
+    "r": 27
+   }
+  ],
+  "state": {
+   "ally": {
+    "x": 2550,
+    "y": 722
+   },
+   "enemy": {
+    "x": 2630,
+    "y": 722
+   },
+   "caster": {
+    "x": 2430,
+    "y": 722
+   },
+   "pre": {
+    "notes": [],
+    "beats": 0
+   },
+   "stake": null,
+   "prisms": [
+    {
+     "x": 2630,
+     "y": 722
+    },
+    {
+     "x": 2540,
+     "y": 602
+    }
+   ]
+  }
+ }
+}
