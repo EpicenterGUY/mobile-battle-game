@@ -99,6 +99,10 @@ SETS['b310'] = [
     (2, 'S', (2, 10, 30, 55), 150),
     (2, 'E', (2, 10, 30, 48), 150),
     (2, 'Q', (14, 30, 90, 160), 200),
+    # Updraft: S forward lift cone + 3 s lift zone at the caster, E crush 120 + 5 s lift zone, Q pulses 0.20/0.55/0.90 s + 5 s zone 145.
+    (31, 'S', (2, 12, 40, 200), 90),
+    (31, 'E', (2, 12, 40, 300), 150),
+    (31, 'Q', (12, 30, 70, 160, 300), 200),
 ]
 
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
