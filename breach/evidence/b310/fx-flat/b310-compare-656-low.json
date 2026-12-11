@@ -1,0 +1,362 @@
+{
+ "22-barrage-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    34.8,
+    34.8
+   ],
+   "enemy_enemy": [
+    34.8,
+    34.8
+   ]
+  },
+  "peak_turns_incl_characters": [
+   23.93,
+   17.3
+  ]
+ },
+ "22-barrage-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    34.8,
+    34.8
+   ],
+   "enemy_enemy": [
+    34.8,
+    34.8
+   ]
+  },
+  "peak_turns_incl_characters": [
+   23.93,
+   17.3
+  ]
+ },
+ "22-barrage-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    26.1,
+    26.1
+   ],
+   "enemy_enemy": [
+    26.1,
+    26.1
+   ]
+  },
+  "peak_turns_incl_characters": [
+   20.5,
+   12.39
+  ]
+ },
+ "22-barrage-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    26.1,
+    26.1
+   ],
+   "enemy_enemy": [
+    26.1,
+    26.1
+   ]
+  },
+  "peak_turns_incl_characters": [
+   20.5,
+   12.39
+  ]
+ },
+ "22-barrage-Q+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    75,
+    75
+   ],
+   "enemy_enemy": [
+    75,
+    75
+   ]
+  },
+  "peak_turns_incl_characters": [
+   41.82,
+   22.87
+  ]
+ },
+ "22-barrage-Q-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    75,
+    75
+   ],
+   "enemy_enemy": [
+    75,
+    75
+   ]
+  },
+  "peak_turns_incl_characters": [
+   41.82,
+   22.87
+  ]
+ },
+ "3-seraph-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.5,
+   10.5
+  ]
+ },
+ "3-seraph-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.5,
+   10.5
+  ]
+ },
+ "3-seraph-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.5,
+   13.5
+  ]
+ },
+ "3-seraph-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.5,
+   13.5
+  ]
+ },
+ "3-seraph-Q+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    46.3,
+    46.3
+   ],
+   "enemy_enemy": [
+    46.3,
+    46.3
+   ]
+  },
+  "peak_turns_incl_characters": [
+   20.19,
+   16.06
+  ]
+ },
+ "3-seraph-Q-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    46.3,
+    46.3
+   ],
+   "enemy_enemy": [
+    46.3,
+    46.3
+   ]
+  },
+  "peak_turns_incl_characters": [
+   20.19,
+   16.06
+  ]
+ },
+ "32-updraft-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   20.96,
+   12.62
+  ]
+ },
+ "32-updraft-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   20.96,
+   12.62
+  ]
+ },
+ "32-updraft-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   27.81,
+   13.88
+  ]
+ },
+ "32-updraft-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   27.81,
+   13.88
+  ]
+ },
+ "32-updraft-Q+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    77.2,
+    77.2
+   ],
+   "enemy_enemy": [
+    77.2,
+    77.2
+   ]
+  },
+  "peak_turns_incl_characters": [
+   35.37,
+   20.3
+  ]
+ },
+ "32-updraft-Q-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    77.2,
+    77.2
+   ],
+   "enemy_enemy": [
+    77.2,
+    77.2
+   ]
+  },
+  "peak_turns_incl_characters": [
+   35.37,
+   20.3
+  ]
+ }
+}
