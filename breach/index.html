@@ -10715,10 +10715,10 @@ function b309PrxTriArt(f,q){
  const {obs,shooter,tier}=f.art,hx=f.x,hy=f.y,ally=f.team===me?.team,c=ally?'#9eeaff':'#ffae9a',low=reduceMotion||visualDensity>=2,ink='#151a26',gold='#ffd66e',W=low?1.35:1;
  const flash=q<.35?1:1-(q-.35)/.65,col=tier===0?gold:c;
  ctx.save();try{ctx.lineCap='round';
-  if(tier>1||tier===0){const fill=tier===0?.18:.3;ctx.save();ctx.globalAlpha*=fill*(1-q);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(obs[0],obs[1]);ctx.lineTo(shooter[0],shooter[1]);ctx.lineTo(hx,hy);ctx.closePath();ctx.fill();ctx.restore();}
+  if((tier>1||tier===0)&&q<.2){const fill=low?.035:tier===0?.05:.07;ctx.save();ctx.globalAlpha*=fill*(1-q/.2);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(obs[0],obs[1]);ctx.lineTo(shooter[0],shooter[1]);ctx.lineTo(hx,hy);ctx.closePath();ctx.fill();ctx.restore();}
   ctx.save();ctx.globalAlpha*=.5*flash;ctx.setLineDash([6,7]);line(obs[0],obs[1],shooter[0],shooter[1],col,1.6*W);ctx.restore();
   for(const [x,y] of [obs,shooter]){ctx.save();ctx.globalAlpha*=flash;line(x,y,hx,hy,ink,5.4*W);line(x,y,hx,hy,col,2.6*W);ctx.restore();}
-  for(const [x,y] of [obs,shooter,[hx,hy]]){ctx.save();ctx.globalAlpha*=flash;poly([[x,y-6*W],[x+6*W,y],[x,y+6*W],[x-6*W,y]],ink,'#fff6d9',1.8);ctx.restore();}
+  for(const [x,y] of [obs,shooter,[hx,hy]]){ctx.save();ctx.globalAlpha*=flash;const g=(7+(q<.3?5*(1-q/.3):0))*W;poly([[x,y-g],[x+g,y],[x,y+g],[x-g,y]],ink,'#fff6d9',1.8);if(q<.3){const k=1-q/.3;line(x-14*k*W,y,x+14*k*W,y,'#ffffff',2*W);line(x,y-14*k*W,x,y+14*k*W,'#ffffff',2*W);}ctx.restore();}
   // Tier 2: the lens over the target closes (two lids meeting) = triangulated.
   if(tier>1){const z=16*W,open=Math.max(0,1-q/.45),y=hy-44;ctx.save();ctx.globalAlpha*=1-Math.max(0,q-.6)/.4;
    poly([[hx-z,y],[hx,y-z*.75*open-1],[hx+z,y],[hx,y+z*.75*open+1]],ink,c,2.4*W);line(hx-z*.85,y,hx+z*.85,y,'#fff6d9',2*W);ctx.restore();}
