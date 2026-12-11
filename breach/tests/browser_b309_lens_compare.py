@@ -89,11 +89,19 @@ SETS['stage5'] = [
     (53, 'Q', (6, 12, 26, 84)),
 ]
 
+# B310 flat-FX pass (reference = public B309 main): Barrage impact stakes and falling shells (S shift shell 0.42 s, E 0.30 s,
+# Q three shells 0.36/0.76/1.16 s). Target 200 px away so all three Q impacts stay inside the crop.
+SETS['b310'] = [
+    (21, 'S', (30, 40, 56, 110), 200),
+    (21, 'E', (14, 28, 42, 100), 200),
+    (21, 'Q', (30, 38, 47, 95, 200), 200),
+]
+
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
 DAMAGE = """({prepare})=>{
  const setup=eval(prepare),out={};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
- for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200],[60,'E',220],[60,'En',90],[60,'Q',240],[60,'Qc',200]])for(const side of [1,-1]){
+ for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200],[60,'E',220],[60,'En',90],[60,'Q',240],[60,'Qc',200],[21,'S',200],[21,'E',200],[21,'Q',200],[21,'Qn',120],[2,'S',150],[2,'E',150],[2,'Q',200],[31,'S',90],[31,'E',150],[31,'Q',200]])for(const side of [1,-1]){
   elapsed=35;clearInput();setup({id:HERO[id].id,side,dist,transcend:false});platforms=[{x:0,y:750,w:W}];walls=[];
   const [a,b]=actors;a.level=5;a.ultLock=0;a.arrivalAt=-100;a.mutations=[0,0];a.cool=[0,0,0,0,0];a.ult=100;
   if(cast==='EA')a.mutations=[0,2];if(id===60&&cast==='Q')Object.assign(b75bState(a),{runes:3,lastRune:1});if(id===60&&cast==='Qc')Object.assign(b75bState(a),{runes:3,lastRune:2});place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
@@ -105,7 +113,7 @@ DAMAGE = """({prepare})=>{
   if(cast==='Ef')a.hp=maxHP(a);if(id===64&&(cast==='Eb'||cast==='Qf'))Object.assign(z,{until:elapsed+8,n:3});if(id===64&&cast[0]==='Q'&&cast!=='Qf')z.n=3;
   a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);
   const ok=cast==='B'?true:(a.qaCastPoint=p,!!skill(a,k));
-  for(let i=0;i<90;i++){if(cast==='B'){firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
+  const T=[21,2,31].includes(id)?240:90;for(let i=0;i<T;i++){if(cast==='B'){firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
    if(i%15===14)log.push([+(2000-b.hp).toFixed(2),+b.x.toFixed(1),+(b.slow||0).toFixed(2),+(z.shield||0).toFixed(1),orb?[z.blood,z.stars.length]:z.n||0,a.b163Winds?.gravity?a.b163Winds.gravity.boost:0,+a.hp.toFixed(2)]);}
   out[id+cast+side]={ok,log};}
  return out;}"""
@@ -168,7 +176,7 @@ def sheet(path, title, rows, shrink):
     img.save(path, quality=72)
 
 
-PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5'}
+PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5', 'b310': 'b310'}
 
 
 def main():
@@ -182,6 +190,7 @@ def main():
     parser.add_argument('--shrink', type=float, default=.75)
     parser.add_argument('--damage', action='store_true', help='only the in-reach damage/state comparison')
     parser.add_argument('--before-label', default='2e9110f, public B308 runtime', help='what --reference is, for sheet titles')
+    parser.add_argument('--after-label', default='B309 candidate', help='what --root is, for sheet titles')
     parser.add_argument('--set', default='lens', choices=tuple(SETS), help='lens = stage 1 (Baryon/Glyph), stage2 = Baryon B/S near + Ruber/Astraea S/E')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -221,7 +230,7 @@ def main():
             if side == 1:
                 keys.append((hid, slug, cast, b['frames'][:n], a['frames'][:n]))
         sheet(args.out / f'{prefix}-{hid + 1:02d}-{slug}-{cast}-{tag}.jpg',
-              f'{hid + 1} {slug} {cast} @{tag} - BEFORE ({args.before_label}) vs AFTER (B309 candidate); '
+              f'{hid + 1} {slug} {cast} @{tag} - BEFORE ({args.before_label}) vs AFTER ({args.after_label}); '
               f'turns = circle arcs swept r>=10 incl. characters', rows, args.shrink)
     # Key sheet: per cast one BEFORE frame and the AFTER sequence, side +1, ally view.
     krows = []
@@ -229,7 +238,7 @@ def main():
         krows.append((f'{hid + 1} {slug} {cast}', [(f"BEFORE {bf[1]['label']} turns {bf[1]['rings']}", load(bf[1]['image']))] +
                       [(f"AFTER {f['label']} turns {f['rings']}", load(f['image'])) for f in af]))
     if krows:
-        sheet(args.out / f'{prefix}-key-{tag}.jpg', f'B309 {args.set} @{tag}: side +1 ally view, 1 BEFORE frame then AFTER sequence',
+        sheet(args.out / f'{prefix}-key-{tag}.jpg', f'{args.after_label} {args.set} @{tag}: side +1 ally view, 1 BEFORE frame then AFTER sequence',
               krows, 1 if args.width == 360 else args.shrink)
     (args.out / f'{prefix}-compare-{tag}.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
     bad = [k for k, v in summary.items() if v['enemy_hp_loss']['enemy_ally'][0] != v['enemy_hp_loss']['enemy_ally'][1]
