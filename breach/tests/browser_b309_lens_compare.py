@@ -37,7 +37,7 @@ for old, new in (("out.ok=!!skill(a,k);}", "if(id===64&&cast==='EP'){a.mutations
     assert PROBE.count(old) == 1, old
     PROBE = PROBE.replace(old, new)
 # B311: cast suffix L = cast the real S first (Lattice point at the target, Relaya link, Nexus drone), then the cast.
-for old, new in (("if(id===64&&cast==='EP'){a.mutations=[0,2];c.dummy=false;}out.ok=", "if(cast[1]==='L'){const b311Pre=(q0)=>{const q=q0;a.qaCastPoint=q;a.angle=Math.atan2(q.y-(a.y-28),q.x-a.x);syncFacing(a);skill(a,0);for(let j=0;j<40;j++){clearInput();tick(STEP);a.qaCastPoint=null;}a.cool=[0,0,0,0,0];a.ult=100;a.ultLock=0;a.actionLock=0;a.castTime=0;a.qaCastPoint=p;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);}; b311Pre(id===20&&cast[0]==='E'?{x:a.x+side*80,y:a.y-70}:p);}if(id===64&&cast==='EP'){a.mutations=[0,2];c.dummy=false;}out.ok="),):
+for old, new in (("if(id===64&&cast==='EP'){a.mutations=[0,2];c.dummy=false;}out.ok=", "if(cast[1]==='L'){const b311Pre=(q0)=>{const q=q0;a.qaCastPoint=q;a.angle=Math.atan2(q.y-(a.y-28),q.x-a.x);syncFacing(a);skill(a,0);for(let j=0;j<40;j++){clearInput();tick(STEP);a.qaCastPoint=null;}a.cool=[0,0,0,0,0];a.ult=100;a.ultLock=0;a.actionLock=0;a.castTime=0;a.qaCastPoint=p;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);}; b311Pre(id===20&&cast[0]==='E'?{x:a.x+side*80,y:a.y-70}:p);if(cast[2]==='L')b311Pre({x:(a.x+p.x)/2,y:p.y-110});}if(id===64&&cast==='EP'){a.mutations=[0,2];c.dummy=false;}out.ok="),):
     assert PROBE.count(old) == 1, old
     PROBE = PROBE.replace(old, new)
 # Cast suffixes (Ef/Eb/Qf) select the skill slot by their first letter.
@@ -125,11 +125,35 @@ SETS['b311'] = [
     (20, 'QL', (2, 10, 30, 60, 110), 200),
 ]
 
+# B312 skill-shape rule (S small/short, E directional, Q big signature), reference = public B311 main.
+# Cantor S r120 at the aim point, E self r165 (ally 90 px behind), Q chord beats 0.16/0.57/0.99 s r155.
+# Anchor S stake r95, EL stake then pull/dash r120, QL stake then 3 beats 0.24/0.61/0.98 s (145/125/95).
+# Trigon S prism lands ~0.12 s r85, ELL two prisms then the prism link, QLL two prisms then the closed loop at 0.32 s.
+# Lattice S (small) / E fallback (directional) / QL (walls + dome); Nexus S deploy / EL command / E deploy pulse / QL.
+SETS['b312'] = [
+    (23, 'S', (2, 10, 30, 50, 80), 200),
+    (23, 'E', (2, 12, 26, 50, 80), 150),
+    (23, 'Q', (22, 34, 72, 122, 150, 200), 200),
+    (27, 'S', (2, 8, 16, 40, 60), 200),
+    (27, 'EL', (2, 10, 24, 40, 70), 200),
+    (27, 'QL', (32, 40, 78, 122, 140, 190), 200),
+    (41, 'S', (14, 18, 26, 40, 60), 200),
+    (41, 'ELL', (2, 8, 16, 30, 40), 200),
+    (41, 'QLL', (39, 44, 52, 70, 90, 120), 200),
+    (32, 'S', (2, 10, 30, 50), 200),
+    (32, 'E', (2, 12, 24, 50, 90), 150),
+    (32, 'QL', (14, 30, 80, 140, 200), 200),
+    (20, 'S', (2, 8, 20, 40), 200),
+    (20, 'EL', (2, 10, 20, 34), 200),
+    (20, 'E', (2, 10, 20, 34), 200),
+    (20, 'QL', (2, 10, 30, 60, 110), 200),
+]
+
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
 DAMAGE = """({prepare})=>{
  const setup=eval(prepare),out={};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
- for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200],[60,'E',220],[60,'En',90],[60,'Q',240],[60,'Qc',200],[21,'S',200],[21,'E',200],[21,'Q',200],[21,'Qn',120],[2,'S',150],[2,'E',150],[2,'Q',200],[31,'S',90],[31,'E',150],[31,'Q',200],[32,'S',200],[32,'E',150],[32,'EL',200],[32,'QL',200],[29,'S',200],[29,'E',150],[29,'EL',200],[29,'Q',200],[20,'S',200],[20,'E',150],[20,'EL',200],[20,'QL',200],[20,'Q',120]])for(const side of [1,-1]){
+ for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200],[60,'E',220],[60,'En',90],[60,'Q',240],[60,'Qc',200],[21,'S',200],[21,'E',200],[21,'Q',200],[21,'Qn',120],[2,'S',150],[2,'E',150],[2,'Q',200],[31,'S',90],[31,'E',150],[31,'Q',200],[32,'S',200],[32,'E',150],[32,'EL',200],[32,'QL',200],[29,'S',200],[29,'E',150],[29,'EL',200],[29,'Q',200],[20,'S',200],[20,'E',150],[20,'EL',200],[20,'QL',200],[20,'Q',120],[23,'S',200],[23,'E',150],[23,'Q',200],[27,'S',200],[27,'E',150],[27,'EL',200],[27,'QL',200],[41,'S',200],[41,'EL',200],[41,'ELL',200],[41,'QLL',200]])for(const side of [1,-1]){
   elapsed=35;clearInput();setup({id:HERO[id].id,side,dist,transcend:false});platforms=[{x:0,y:750,w:W}];walls=[];
   const [a,b]=actors;a.level=5;a.ultLock=0;a.arrivalAt=-100;a.mutations=[0,0];a.cool=[0,0,0,0,0];a.ult=100;
   if(cast==='EA')a.mutations=[0,2];if(id===60&&cast==='Q')Object.assign(b75bState(a),{runes:3,lastRune:1});if(id===60&&cast==='Qc')Object.assign(b75bState(a),{runes:3,lastRune:2});place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
@@ -140,9 +164,9 @@ DAMAGE = """({prepare})=>{
   if(id===57&&cast==='El')b66nPlace(a,{x:p.x-side*90,y:700},125,6,1.35);
   if(cast==='Ef')a.hp=maxHP(a);if(id===64&&(cast==='Eb'||cast==='Qf'))Object.assign(z,{until:elapsed+8,n:3});if(id===64&&cast[0]==='Q'&&cast!=='Qf')z.n=3;
   a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);
-  if(cast[1]==='L'){const b311Pre=(q0)=>{const q=q0;a.qaCastPoint=q;a.angle=Math.atan2(q.y-(a.y-28),q.x-a.x);syncFacing(a);skill(a,0);for(let j=0;j<40;j++){clearInput();tick(STEP);a.qaCastPoint=null;}a.cool=[0,0,0,0,0];a.ult=100;a.ultLock=0;a.actionLock=0;a.castTime=0;a.qaCastPoint=p;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);}; b311Pre(id===20&&cast[0]==='E'?{x:a.x+side*80,y:a.y-70}:p);}
+  if(cast[1]==='L'){const b311Pre=(q0)=>{const q=q0;a.qaCastPoint=q;a.angle=Math.atan2(q.y-(a.y-28),q.x-a.x);syncFacing(a);skill(a,0);for(let j=0;j<40;j++){clearInput();tick(STEP);a.qaCastPoint=null;}a.cool=[0,0,0,0,0];a.ult=100;a.ultLock=0;a.actionLock=0;a.castTime=0;a.qaCastPoint=p;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);}; b311Pre(id===20&&cast[0]==='E'?{x:a.x+side*80,y:a.y-70}:p);if(cast[2]==='L')b311Pre({x:(a.x+p.x)/2,y:p.y-110});}
   const ok=cast==='B'?true:(a.qaCastPoint=p,!!skill(a,k));
-  const T=[21,2,31,32,29,20].includes(id)?240:90;for(let i=0;i<T;i++){if(cast==='B'){firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
+  const T=[21,2,31,32,29,20,23,27,41].includes(id)?240:90;for(let i=0;i<T;i++){if(cast==='B'){firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
    if(i%15===14)log.push([+(2000-b.hp).toFixed(2),+b.x.toFixed(1),+(b.slow||0).toFixed(2),+(z.shield||0).toFixed(1),orb?[z.blood,z.stars.length]:z.n||0,a.b163Winds?.gravity?a.b163Winds.gravity.boost:0,+a.hp.toFixed(2)]);}
   out[id+cast+side]={ok,log};}
  return out;}"""
@@ -205,7 +229,7 @@ def sheet(path, title, rows, shrink):
     img.save(path, quality=72)
 
 
-PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5', 'b310': 'b310', 'b311': 'b311'}
+PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5', 'b310': 'b310', 'b311': 'b311', 'b312': 'b312'}
 
 
 def main():
