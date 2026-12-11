@@ -63,3 +63,4 @@
   - 명중 틱 39, 피해 48.9, `cut_top:false`.
 - 흔들림(`--every 2 --full`): `b312d/shake/motion-survey-full-{b311,b312d}.json`. 표는 [B312_MOTION_AUDIT.md](../../B312_MOTION_AUDIT.md) B312d 절에 있다. 초과 0개.
 - 저품질 렌더 시간: `b312d/b312-motion-perf-360-low.json`. 헤드리스이며 FPS가 아니다.
+- 원격 CI(`e6772e5`): 출시 준비 48834589034, 후반 12인 시각 48834593544 성공.
