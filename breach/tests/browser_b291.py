@@ -271,7 +271,8 @@ def cairn(page,url,out):
     ready(page)
     page.keyboard.press("KeyQ")
     page.wait_for_function("!me.stake && heroFields.filter(f=>f.type==='b66h2Seismic').length===3")
-    page.wait_for_function("qa.cues.some(f=>f.style==='b291StakeQuake'&&f.art.inner===75)")
+    # B309 stage 3: Cairn Q impact art is the strata-fissure crack front (same inner 75 / stage data).
+    page.wait_for_function("qa.cues.some(f=>(f.style==='b291StakeQuake'||f.style==='b309CairnQuake')&&f.art.inner===75)")
     save_capture(page,out,"cairn-outer-quake")
     print("Cairn basic strike, physical stake site, E, Q consumption and outer ring",flush=True)
 

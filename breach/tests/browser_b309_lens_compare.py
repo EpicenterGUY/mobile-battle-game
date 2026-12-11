@@ -27,7 +27,7 @@ PROBE = AUDIT_PROBE.replace(SEED, SEED + "if(id===69){const z=b132State(a);z.run
 # Stage 2: per-case target distance (melee reach / drain range) and two seeded star cores for Astraea E.
 for old, new in (("({prepare,id,cast,side,low,ticks,attribute})", "({prepare,id,cast,side,low,ticks,attribute,dist})"),
                  ("place(b,a.x+side*300)", "place(b,a.x+side*(dist||300))"),
-                 ("out.ok=!!skill(a,k);}", "if(id===62&&k===1)b75bState(a).stars=[{x:p.x-side*150,y:722,until:elapsed+7},{x:p.x,y:722,until:elapsed+7}];out.ok=!!skill(a,k);}")):
+                 ("out.ok=!!skill(a,k);}", "if(id===62&&k===1)b75bState(a).stars=[{x:p.x-side*150,y:722,until:elapsed+7},{x:p.x,y:722,until:elapsed+7}];if(id===53&&k>0)a.stake={x:p.x-side*40,y:p.y,r:115,until:elapsed+5};out.ok=!!skill(a,k);}")):
     assert PROBE.count(old) == 1, old
     PROBE = PROBE.replace(old, new)
 
@@ -49,16 +49,23 @@ SETS['stage2'] = [
     (62, 'S', (3, 10, 24, 44)),
     (62, 'E', (6, 20, 30, 50)),
 ]
+# Stage 3: Ruber S (angular crystal masses) and Cairn S/E/Q (strata fissure); Cairn E/Q use a stake seeded 40 px short of the target.
+SETS['stage3'] = [
+    (61, 'S', (3, 12, 30, 60)),
+    (53, 'S', (3, 12, 30, 55)),
+    (53, 'E', (4, 14, 30, 60)),
+    (53, 'Q', (12, 26, 84, 100)),
+]
 
 
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
 DAMAGE = """({prepare})=>{
  const setup=eval(prepare),out={};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
- for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150]])for(const side of [1,-1]){
+ for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150]])for(const side of [1,-1]){
   elapsed=35;clearInput();setup({id:HERO[id].id,side,dist,transcend:false});platforms=[{x:0,y:750,w:W}];walls=[];
   const [a,b]=actors;a.level=5;a.ultLock=0;a.arrivalAt=-100;a.mutations=[0,0];a.cool=[0,0,0,0,0];a.ult=100;
-  place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
+  if(cast==='EA')a.mutations=[0,2];place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
   const p={x:b.x,y:b.y-28},k='SEQ'.indexOf(cast[0]),orb=id===61||id===62,z=orb?b75bState(a):b132State(a),log=[];
   if(id===65)z.n=3;if(id===69&&cast==='Q'){z.runes=['열','결','결'];z.n=3;}
   if(id===61&&cast==='E3')z.blood=3;if(id===62&&cast==='E')z.stars=[{x:b.x-40,y:b.y-28,until:elapsed+7},{x:b.x+40,y:b.y-28,until:elapsed+7}];
@@ -128,6 +135,9 @@ def sheet(path, title, rows, shrink):
     img.save(path, quality=72)
 
 
+PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
@@ -138,6 +148,7 @@ def main():
     parser.add_argument('--only', help='comma-separated runtime IDs')
     parser.add_argument('--shrink', type=float, default=.75)
     parser.add_argument('--damage', action='store_true', help='only the in-reach damage/state comparison')
+    parser.add_argument('--before-label', default='2e9110f, public B308 runtime', help='what --reference is, for sheet titles')
     parser.add_argument('--set', default='lens', choices=tuple(SETS), help='lens = stage 1 (Baryon/Glyph), stage2 = Baryon B/S near + Ruber/Astraea S/E')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -147,12 +158,12 @@ def main():
         for key in cand:
             print('DAMAGE', key, 'ok', cand[key]['ok'], 'final [hpLoss,x,slow,shield,n|[blood,stars],boost,casterHP]', cand[key]['log'][-1],
                   'same' if ref[key] == cand[key] else 'CHANGED', flush=True)
-        (args.out / f'{"lens" if args.set == "lens" else "s2"}-damage.json').write_text(json.dumps({'reference': ref, 'candidate': cand}, indent=1), encoding='utf-8')
+        (args.out / f'{PREFIX[args.set]}-damage.json').write_text(json.dumps({'reference': ref, 'candidate': cand}, indent=1), encoding='utf-8')
         assert ref == cand, 'damage/state changed'
         return
     low = args.width != 1280 or args.low
     tag = f"{args.width}{'-low' if low else ''}"
-    cases, prefix = SETS[args.set], 'lens' if args.set == 'lens' else 's2'
+    cases, prefix = SETS[args.set], PREFIX[args.set]
     before = run(args.reference, args.width, low, ids, cases)
     after = run(args.root, args.width, low, ids, cases)
     summary, keys = {}, []
@@ -177,7 +188,7 @@ def main():
             if side == 1:
                 keys.append((hid, slug, cast, b['frames'][:n], a['frames'][:n]))
         sheet(args.out / f'{prefix}-{hid + 1:02d}-{slug}-{cast}-{tag}.jpg',
-              f'{hid + 1} {slug} {cast} @{tag} - BEFORE (2e9110f, public B308 runtime) vs AFTER (B309 candidate); '
+              f'{hid + 1} {slug} {cast} @{tag} - BEFORE ({args.before_label}) vs AFTER (B309 candidate); '
               f'turns = circle arcs swept r>=10 incl. characters', rows, args.shrink)
     # Key sheet: per cast one BEFORE frame and the AFTER sequence, side +1, ally view.
     krows = []
