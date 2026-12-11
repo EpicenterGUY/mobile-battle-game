@@ -53,9 +53,9 @@
   - 루베르: S "혈정 가시밭", E "역류 줄기".
   - 아스트레아: S "쌍성", E "유성 낙하".
 - **회귀(로컬 Chromium):** syntax·full 프로필 통과.
-  - 통과한 대상 회귀(exit 0): `browser_b308_dash_contact --survey --reference`, `browser_contact_cues --reference`(568 경계 표본, 12 전투 타임라인 동일). 나머지 대상 회귀(transitions·last12·followup·lens1)는 로컬에서 진행 중이다.
+  - 통과한 대상 회귀(exit 0): `browser_b308_dash_contact --survey --reference`, `browser_contact_cues --reference`(568 경계 표본, 12 전투 타임라인 동일), `browser_b307_transitions`, `browser_last12_arm_review --shigure-chain`, `browser_b307_combat_followup` 1280·360, `browser_b309_lens_compare --damage`(1단계+2단계 전 구성 기준선과 동일).
   - 기존 실패 3건(`b300`·`glyph_review`·`b299`, 1단계 기록 참조)은 이번 묶음에서 다시 돌리지 않았다.
-- **원격 CI:** `9e70464` 수동 실행: 후반 12인 시각 48679532041, 출시 준비 48679537290 진행 중(대기는 통과가 아니다).
+- **원격 CI:** `9e70464` 수동 실행: 후반 12인 시각 48679532041·출시 준비 48679537290 둘 다 **성공**(이후 커밋은 문서만).
 - **미확인:** 소유자 육안, 실기기 Fold, 소리·타격감.
 - **승인 수 변화 없음:** 후반 종합 0/20, 상체 3/12, 정규 2차 42/70. 바리온 Q·E와 글리프 E·Q 육안 승인은 B309 고리 FX 항목에만 기록한다.
 - **다음:**
