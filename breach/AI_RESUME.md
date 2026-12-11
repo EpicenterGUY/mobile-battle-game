@@ -41,7 +41,7 @@
   - 통과한 대상 회귀(exit 0): `browser_b308_dash_contact --survey --reference`, `browser_contact_cues --reference`, `browser_b307_transitions`, `browser_last12_arm_review --shigure-chain`, `browser_b307_combat_followup` 1280·360(PARALLAX_TRACK 포함), `browser_b308_parallax_audit`(1280 +1), `browser_b308_parallax_damage`.
   - `browser_b291.py`의 케른 Q 확인은 새 FX 이름(`b309CairnQuake`)도 받도록 고쳤다. 이 스크립트는 B289/B290 참조가 필요해서 이번에 돌리지 않았다.
   - 기존 실패 3건(`b300`·`glyph_review`·`b299`)은 1단계 기록과 같고, 다시 돌리지 않았다.
-- **원격 CI:** `3ee2371` 수동 실행: 후반 12인 시각 48686295404, 출시 준비 48686298368 진행 중(대기는 통과가 아니다).
+- **원격 CI:** `3ee2371`(런타임 최종 `97d2a3e` 포함) 수동 실행: 후반 12인 시각 48686295404·출시 준비 48686298368 둘 다 **성공**(이후 커밋은 문서만).
 - **미확인:** 소유자 육안, 실기기 Fold, 소리·타격감, 삼각 사격 실전 밸런스와 봇 장기전.
 - **승인 수 변화 없음:** 후반 종합 0/20, 상체 3/12, 정규 2차 42/70.
 - **다음:**
