@@ -1,0 +1,162 @@
+{
+ "62-sanguis-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   10,
+   10
+  ]
+ },
+ "62-sanguis-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   10,
+   10
+  ]
+ },
+ "54-cairn-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   11.3,
+   11.3
+  ]
+ },
+ "54-cairn-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   11.3,
+   11.3
+  ]
+ },
+ "54-cairn-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14,
+   11
+  ]
+ },
+ "54-cairn-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14,
+   11
+  ]
+ },
+ "54-cairn-Q+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    41.5,
+    41.5
+   ],
+   "enemy_enemy": [
+    41.5,
+    41.5
+   ]
+  },
+  "peak_turns_incl_characters": [
+   19.84,
+   19.84
+  ]
+ },
+ "54-cairn-Q-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    41.5,
+    41.5
+   ],
+   "enemy_enemy": [
+    41.5,
+    41.5
+   ]
+  },
+  "peak_turns_incl_characters": [
+   19.84,
+   19.84
+  ]
+ }
+}

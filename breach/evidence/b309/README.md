@@ -50,3 +50,30 @@
 - `parallax/prx-<폭>.json` — 시전 결과·피해·tick별 FX 면적·FX 종류.
 - `parallax/b308-audit/` — `browser_b308_parallax_audit.py`(관측 표식, 교차 0°/최소/넓음/2단계, E 3종 발사·명중, 엄폐 해제·삼각 확정)를 3해상도·좌우로 다시 돌린 시트다.
 - 재현: `python breach/tests/browser_b309_parallax_fx.py --width {1280|360|656} --out <경로>`, `python breach/tests/browser_b308_parallax_audit.py --width <폭> --side {1|-1} --out <경로>`.
+
+## 구현 3단계
+- 판정·설명:
+  - [B309_RING_FX_AUDIT 구현 3단계](../../B309_RING_FX_AUDIT.md#구현-3단계-루베르-s-재작업--케른-지층-균열-seq-후보-소유자-육안-대기)
+  - [B309_PARALLAX_FX_AUDIT 구현 3단계](../../B309_PARALLAX_FX_AUDIT.md)
+  - 전 = `08cce01`(B309 2단계), 후 = 3단계 후보.
+- `stage3/s3-<번호>-<영웅>-<시전>-<폭>[-low].jpg`
+  - 대상: 루베르 S(각진 혈정 덩어리), 케른 S/E/Q(지층 균열). 케른 E·Q는 표적 40 앞에 말뚝을 둔다.
+  - 행: BEFORE/AFTER × 좌우 × 아군/적 시점.
+  - 조건: 1280 일반, 1280 저품질, 360·656 저품질.
+- `stage3/s3-key-<폭>.jpg` — 시전마다 전 1칸과 후 연속 4칸.
+- `stage3/s3-compare-<폭>.json` — 최대 원 회전량·시전 결과.
+- `stage3/s3-damage.json` — 사거리 안 36구성(1·2단계 24 + 케른 12)의 피해·위치·둔화·혈정·별핵·시전자 체력 시계열. 기준선 `2e9110f`와 같다.
+- `parallax/stage3/prx3-<시전>-<폭>[-low].jpg` — 패럴랙스 측거 레일 전후.
+  - 대상: 기본, S, E 3종, 관측 없는 Q.
+  - 순서 시나리오:
+    - `cross1`/`cross2`: S 관측 적중 → 높은 발판 → 후속 격발 15–35° / 35°+
+    - `qtri`: 관측 중 Q = 삼각 사격
+    - `qtricover`: 표지 사선에 엄폐 1개
+  - 행: BEFORE/AFTER × 좌우 × 시전자/적 시점.
+- `parallax/stage3/prx3-key-<폭>.jpg` — +1 시전자 시점의 전후 쌍.
+- `parallax/stage3/prx3-<폭>.json` — 시전 결과, 피해, 관측 여부, 탄 수, 삼각 확정 여부.
+  - `qtri*`는 의도된 변경(INTENDED)이고, 나머지는 전후 같다.
+- 재현:
+  - `python breach/tests/browser_b309_lens_compare.py --reference <08cce01 체크아웃> --before-label "08cce01, B309 stage 2" --set stage3 --width {1280|360|656} [--low] --out <경로>`
+  - 피해 비교: `python breach/tests/browser_b309_lens_compare.py --reference <2e9110f 체크아웃> --damage --set stage3 --out <경로>`
+  - `python breach/tests/browser_b309_parallax_compare.py --reference <08cce01 체크아웃> --width <폭> [--low] --out <경로>`
