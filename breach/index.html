@@ -13556,30 +13556,33 @@ function b312LatticeSE(f,src,t,after,R,brk,low,w,team){
  if(!after)for(const b of b311Caught(f,R,false))b311Cage(b.x-f.x,b.y-f.y,1,b309Ease(t/.15),w);
 }
 // B312 motion helpers (owner: "apart from the reworked heroes, effects are static overall"). Common shape motion for
-// existing effect art: unfold (펼침), sweep (쓸기), spin (회전), fly (비행), shatter (파쇄) and ghost (잔상). Each effect
+// existing effect art: unfold (펼침), sweep (쓸기), spin (회전), fly (비행), settle (가라앉기; was shatter 파쇄) and ghost (잔상). Each effect
 // changes SHAPE through its phases (tell/activation -> hit -> after-beat) instead of only fading.
 // B312c (owner, phone: "almost all of them shake too much"): every move happens ONCE in one direction and decelerates to
-// a stop (ease-out cubic, no overshoot, no bump back, no random or periodic term). The only shake is a single small scale
-// pulse lasting B312M_HIT_SEC (about two frames) right after the activation phase. The after-beat only spreads or sinks
-// (the art settles: it sinks and flattens in one piece; B312c survey: clipped wedge pieces tore when the art moved
-// across their edges and repeated spins read as shake, so neither is used; Morrow's repeating rally has no spin). At most two ghost layers, only while the art is still moving. Caps are
-// shared constants; low quality / reduced motion uses the smaller set (no ghosts, no spin, smaller moves). The art itself,
-// cue position, timing, hit and damage are unchanged; the team contact edge (b270TeamCue) is drawn once, untransformed.
+// a stop (ease-out cubic, no overshoot, no bump back, no random or periodic term), over at least B312M_CAP.moveSec. The
+// hit pulse is kept as a cap (hit, ~2 frames) but set to 0: the per-instance shake survey counted it as back-and-forth.
+// The after-beat only sinks, in one piece. Clip-wedge pieces (they tore when the art moved across their edges), flatten /
+// widen and repeated spins all measured as shake and were dropped; Tecton, Colossus, Fulcrum and Morrow's rally do not unfold
+// (unfold over their repeating or moving art also measured as shake); Tecton and Colossus basic attacks keep the public
+// B311 art (their art rides the lunging body, any transform on top measured as shake). At most two ghost layers, only while the art is
+// still moving. Caps are shared constants; low quality / reduced motion uses the smaller set (no ghosts, no spin, smaller
+// moves). The art itself, cue position, timing, hit and damage are unchanged; the team contact edge (b270TeamCue) is drawn
+// once, untransformed. Gate: browser_b312_motion_survey.py --every 2, per-instance vshake <= public B311 + 0.15 px/frame.
 // Plans come from browser_b312_motion_survey.py (top 10 static, B309-B312 reworked heroes excluded); keys are follow-art
 // styles, 'b134:<type>' or 'cast' (cast flash of that hero).
-const B312M_CAP={move:.34,moveSec:.1,grow:.8,rot:.22,spin:.14,fly:12,hit:.015,ghost:2,ghostA:.26,split:.62,spread:.06,flat:.25,sink:5},
- B312M_LOW={move:.34,moveSec:.1,grow:.9,rot:.12,spin:0,fly:7,hit:.008,ghost:0,ghostA:0,split:.62,spread:.04,flat:.18,sink:3},B312M_HIT_SEC=.034;
+const B312M_CAP={move:.34,moveSec:.1,grow:.8,rot:.22,spin:.14,fly:12,hit:0,ghost:2,ghostA:.26,split:.62,sink:6},
+ B312M_LOW={move:.34,moveSec:.1,grow:.9,rot:.12,spin:0,fly:7,hit:0,ghost:0,ghostA:0,split:.62,sink:4},B312M_HIT_SEC=.034;
 const B312M_PLAN={
- 18:{b213ReapSweep:'sweep ghost shatter',b213ReapTip:'spin shatter'},
- 58:{b293DrawSlash:'sweep ghost shatter'},
- 39:{b289Morph:'unfold spin',b289Intercept:'fly ghost shatter',b289PrecisionHit:'unfold shatter',b289ScatterHit:'unfold shatter',b289Protocol:'unfold spin shatter'},
- 19:{b292VectorReady:'unfold spin',b215VectorUlt:'unfold spin shatter',cast:'unfold spin'},
- 35:{b256Basic:'sweep ghost shatter',b256Drive:'fly ghost shatter',b256Armor:'unfold shatter',b256Crush:'unfold shatter',b256Ult:'unfold shatter',cast:'unfold spin'},
- 52:{b307MorrowLaunch:'fly ghost',b307MorrowFizzle:'unfold shatter',b307MorrowGuide:'fly ghost',b307MorrowRally:'unfold shatter'},
- 43:{b291Cylinder:'spin unfold',b291CounterReady:'unfold spin'},
- 40:{b261Punch:'fly ghost shatter',b261Armor:'unfold shatter',b261Ult:'unfold shatter',b288FistHit:'unfold shatter',cast:'unfold'},
- 66:{'b134:contact':'sweep ghost shatter'},
- 67:{'b134:contact':'sweep ghost shatter'},
+ 18:{b213ReapSweep:'sweep ghost settle',b213ReapTip:'spin settle'},
+ 58:{b293DrawSlash:'sweep ghost settle'},
+ 39:{b289Morph:'unfold spin',b289Intercept:'fly ghost settle',b289PrecisionHit:'unfold settle',b289ScatterHit:'unfold settle',b289Protocol:'unfold spin settle'},
+ 19:{b292VectorReady:'unfold spin',b215VectorUlt:'unfold spin settle',cast:'unfold spin'},
+ 35:{b256Drive:'fly ghost settle',b256Armor:'settle',b256Crush:'settle',b256Ult:'settle',cast:'spin'},
+ 52:{b307MorrowLaunch:'fly ghost',b307MorrowFizzle:'unfold settle',b307MorrowGuide:'fly ghost',b307MorrowRally:'settle'},
+ 43:{b291Cylinder:'spin',b291CounterReady:'spin'},
+ 40:{b261Armor:'settle',b261Ult:'settle',b288FistHit:'settle'},
+ 66:{'b134:contact':'sweep ghost settle'},
+ 67:{'b134:contact':'sweep ghost settle'},
 };
 function b312MPlan(f){const p=B312M_PLAN[f.hero];if(!p)return null;return (f.kind==='b134'?p['b134:'+f.type]:f.kind==='followArt'?p[f.style]:p.cast)||null;}
 function b312MCap(){return b311Low()?B312M_LOW:B312M_CAP;}
@@ -13599,16 +13602,17 @@ function b312MXform(f,plan,q,C){
 }
 function b312MApply(f,X){ctx.translate(f.x+X.dx,f.y+X.dy);ctx.rotate(X.rot);ctx.scale(X.sx,X.sy);ctx.translate(-f.x,-f.y);}
 function b312MDraw(f,plan,inner){
- const q=clamp(1-f.life/Math.max(.001,f.max),0,1),C=b312MCap(),R=Math.min(110,Math.max(24,f.r||40));
+ const q=clamp(1-f.life/Math.max(.001,f.max),0,1),C=b312MCap();
  const mv=b312MMove(f,C);
  if(plan.includes('ghost')&&C.ghost&&q<mv)for(let g=C.ghost;g>=1;g--){const dq=g*.06,q2=q-dq;if(q2<0)continue;const L=f.life;f.life=Math.min(f.max,L+dq*f.max);
   ctx.save();try{ctx.globalAlpha*=C.ghostA*(1-q/mv)*(1-.35*(g-1));b312MApply(f,b312MXform(f,plan,q2,C));inner();}finally{ctx.restore();f.life=L;}}
  const X=b312MXform(f,plan,q,C);
- if(plan.includes('shatter')&&q>C.split){
-  // After-beat (B312c): the whole art settles - it sinks a few pixels and flattens toward its own bottom while it widens a
-  // little. One piece, one direction, decelerating; no clip wedges (content animating across wedge edges tore and jumped).
-  const u=b312MOut((q-C.split)/(1-C.split)),py=f.y+R*.45;
-  ctx.save();try{ctx.translate(f.x,py+u*C.sink);ctx.scale(1+u*C.spread,1-u*C.flat);ctx.translate(-f.x,-py);b312MApply(f,X);inner();}finally{ctx.restore();}
+ if(plan.includes('settle')&&q>C.split){
+  // After-beat (B312c): the whole art sinks a few pixels, decelerating, in one piece. No clip wedges (content animating
+  // across wedge edges tore and jumped) and no flatten/widen (the survey measured both as back-and-forth shake).
+  // Sweeping / flying art already travels; sinking it as well measured as wobble, so only standing art sinks.
+  const u=b312MOut((q-C.split)/(1-C.split)),k=plan.includes('sweep')||plan.includes('fly')?0:C.sink;
+  ctx.save();try{ctx.translate(0,u*k);b312MApply(f,X);inner();}finally{ctx.restore();}
   return;}
  ctx.save();try{b312MApply(f,X);inner();}finally{ctx.restore();}
 }
