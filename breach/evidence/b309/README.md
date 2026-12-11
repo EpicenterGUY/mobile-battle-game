@@ -102,3 +102,21 @@
   - `python breach/tests/browser_b309_lens_compare.py --reference <506f399 체크아웃> --before-label "506f399, B309 stage 3" --set stage4 --width {1280|360|656} [--low] --out <경로>`
   - 피해: `python breach/tests/browser_b309_lens_compare.py --reference <2e9110f 체크아웃> --damage --set stage4 --out <경로>`
   - 조사: `python breach/tests/browser_b309_flatness_survey.py --out <경로> [--sheet 22,3,... --tick 10]`
+
+## 구현 5단계
+- 판정·설명: [B309_RING_FX_AUDIT 구현 5단계](../../B309_RING_FX_AUDIT.md#구현-5단계-포포-원호-제거꽃잎-맡김e-변질-2--아르카눔-룬-결정-eq--케른-q-예고-정리-후보-소유자-육안-대기). 전 = `1bf552b`(4단계), 후 = 5단계 후보.
+- `stage5/s5-<번호>-<영웅>-<시전>-<폭>[-low].jpg`
+  - 포포 `Ef`(피해 E, 적 90), `Eb`(환수 E, 적 100): 큰 휘두름 원호 제거.
+  - 포포 `EP`: 변질 2. 50% 아군을 시전 순간만 회복 가능하게 하고, 16·30틱에 적이 그 아군을 때린다. 전(`1bf552b`)은 이전 변질 2(회복 +6), 후는 꽃잎 맡김.
+  - 아르카눔 `E`(적 240), `Q`(룬 3개·마지막 불: 불 사선 + 마무리 폭발).
+  - 케른 `Q`(말뚝 미리 설치, 6·12틱이 예고).
+  - 행: BEFORE/AFTER × 좌우 × 아군/적 시점. 조건: 1280 일반, 1280 저품질, 360·656 저품질.
+- `stage5/s5-key-<폭>.jpg` — 시전마다 전 1칸과 후 연속 4칸.
+- `stage5/ep-zoom-{1280,360-low}.jpg` — 꽃잎 맡김 확대: 전달(t2), 몸 둘레(t8–14), 피격 찢김(t17·t20, t31·t34), 남은 1장(t60). 좌우 × 아군/적 시점.
+- `stage5/s5-compare-<폭>.json`, `stage5/s5-damage.json`(60구성, 기준선 `2e9110f`와 같음).
+- `stage5/s5-petal-levels.json`(후보), `s5-petal-levels-baseline-1bf552b.json`(이전 변질 2) — L1/5/10, 같은 레벨과 적 L10, 원시 12/20/32와 3×4.
+- 재현:
+  - `python breach/tests/browser_b309_lens_compare.py --reference <1bf552b 체크아웃> --before-label "1bf552b, B309 stage 4" --set stage5 --width {1280|360|656} [--low] --out <경로>`
+  - 피해: `python breach/tests/browser_b309_lens_compare.py --reference <2e9110f 체크아웃> --damage --set stage5 --out <경로>`
+  - 꽃잎 수치: `python breach/tests/browser_b309_petal_levels.py [--root <체크아웃>] --out <json>`
+- B310 첫 묶음 개념 스케치(런타임 아님): [B310_CONCEPT_SKETCH](../../B310_CONCEPT_SKETCH.md), 이미지 `../b310/concept/`.

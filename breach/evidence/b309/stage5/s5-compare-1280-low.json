@@ -1,0 +1,242 @@
+{
+ "65-popo-Ef+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   13.2,
+   8.5
+  ]
+ },
+ "65-popo-Ef-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   13.2,
+   8.5
+  ]
+ },
+ "65-popo-Eb+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   20.2,
+   15.5
+  ]
+ },
+ "65-popo-Eb-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   20.2,
+   15.5
+  ]
+ },
+ "65-popo-EP+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   9.3,
+   8.92
+  ]
+ },
+ "65-popo-EP-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   9.3,
+   8.92
+  ]
+ },
+ "61-arcanum-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   15.88,
+   12.88
+  ]
+ },
+ "61-arcanum-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   15.88,
+   12.88
+  ]
+ },
+ "61-arcanum-Q+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    72.4,
+    72.4
+   ],
+   "enemy_enemy": [
+    72.4,
+    72.4
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.88,
+   13.69
+  ]
+ },
+ "61-arcanum-Q-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    72.4,
+    72.4
+   ],
+   "enemy_enemy": [
+    72.4,
+    72.4
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.88,
+   13.69
+  ]
+ },
+ "54-cairn-Q+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    41.5,
+    41.5
+   ],
+   "enemy_enemy": [
+    41.5,
+    41.5
+   ]
+  },
+  "peak_turns_incl_characters": [
+   18.04,
+   16.73
+  ]
+ },
+ "54-cairn-Q-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    41.5,
+    41.5
+   ],
+   "enemy_enemy": [
+    41.5,
+    41.5
+   ]
+  },
+  "peak_turns_incl_characters": [
+   18.04,
+   16.73
+  ]
+ }
+}

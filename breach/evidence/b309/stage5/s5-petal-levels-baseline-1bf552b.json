@@ -1,0 +1,812 @@
+{
+ "foe same L1 v0 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L1 v0 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L1 v1 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L1 v1 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L1 v2 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L1 v2 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L5 v0 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L5 v0 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L5 v1 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L5 v1 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L5 v2 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L5 v2 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L10 v0 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L10 v0 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L10 v1 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L10 v1 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L10 v2 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe same L10 v2 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L1 v0 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   38.97,
+   64.95,
+   103.92
+  ],
+  "totalTaken": 207.84,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L1 v0 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   9.74,
+   9.74,
+   9.74,
+   9.74
+  ],
+  "totalTaken": 38.97,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L1 v1 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   38.97,
+   64.95,
+   103.92
+  ],
+  "totalTaken": 207.84,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L1 v1 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   9.74,
+   9.74,
+   9.74,
+   9.74
+  ],
+  "totalTaken": 38.97,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L1 v2 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   38.97,
+   64.95,
+   103.92
+  ],
+  "totalTaken": 207.84,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L1 v2 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   9.74,
+   9.74,
+   9.74,
+   9.74
+  ],
+  "totalTaken": 38.97,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L5 v0 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   17.55,
+   29.24,
+   46.79
+  ],
+  "totalTaken": 93.58,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L5 v0 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   4.39,
+   4.39,
+   4.39,
+   4.39
+  ],
+  "totalTaken": 17.55,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L5 v1 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   17.55,
+   29.24,
+   46.79
+  ],
+  "totalTaken": 93.58,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L5 v1 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   4.39,
+   4.39,
+   4.39,
+   4.39
+  ],
+  "totalTaken": 17.55,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L5 v2 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   17.55,
+   29.24,
+   46.79
+  ],
+  "totalTaken": 93.58,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L5 v2 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   4.39,
+   4.39,
+   4.39,
+   4.39
+  ],
+  "totalTaken": 17.55,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L10 v0 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L10 v0 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 36.04,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 36.036,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L10 v1 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L10 v1 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 42.47,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 42.471,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L10 v2 12/20/32": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   9.23,
+   15.39,
+   24.63
+  ],
+  "totalTaken": 49.25,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ },
+ "foe L10 L10 v2 3x4": {
+  "ok": true,
+  "maxHP": 321,
+  "healed": 43.76,
+  "petalsGiven": 0,
+  "taken": [
+   2.31,
+   2.31,
+   2.31,
+   2.31
+  ],
+  "totalTaken": 9.23,
+  "petalsLeft": 0,
+  "popoContrib": {
+   "assists": 0,
+   "damage": 0,
+   "taken": 0,
+   "healing": 43.758,
+   "selfHeal": 0,
+   "blocked": 0,
+   "core": 0
+  }
+ }
+}
