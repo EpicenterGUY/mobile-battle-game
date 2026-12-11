@@ -17,7 +17,18 @@
 - **증거:** [evidence/b311](./evidence/b311/README.md#구현-1차-래티스릴레이아넥서스-1안-소유자-육안-대기).
   - 1280, 1280 저품질, 360 저품질, 656 저품질.
   - 좌우, 아군/적 시점 전후 프레임.
-- **회귀(로컬):** B311_REGRESSION
+- **회귀(로컬):**
+  - full 프로필 통과.
+  - 대상 회귀 exit 0:
+    - `browser_b293_regular`
+    - `browser_contact_cues --reference a84a2fd`
+    - `browser_b308_dash_contact --survey --reference a84a2fd`(피해 변화 0, 4겹 이상 경계 0)
+    - `browser_b307_combat_followup` 1280
+    - `browser_b300 --only quiver-current`
+  - `browser_b299 --reference a84a2fd`:
+    - 전투 타임라인 90개가 같다.
+    - 효과 집합 차이는 릴레이아의 의도된 FX 차이(`ring:` 제거, `b311RelayAfter` 추가)뿐이다. 테스트에 이 차이를 문서화해 허용했다.
+    - 뒤쪽 B298→B299 서비스워커 갱신 게이트는 B299 빌드를 기대하는 historical 모드라 시간 초과로 끝난다. 보관용으로 두고 고치지 않았다.
 - **원격 CI:** B311_CI
 - **미확인:** 소유자 육안, 실제 Fold, 성능, 소리, 장시간 난전, 공개 배포.
 - **승인 수 변화 없음:** 후반 종합 0/20, 상체 3/12, 정규 2차 42/70.

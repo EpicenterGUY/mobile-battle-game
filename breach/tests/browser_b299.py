@@ -308,7 +308,11 @@ def main():
         for key,row in old.items():
             assert row['timeline']==new[key]['timeline'],key
             if key.split('/')[0] in HEROES[3:]:
-                assert row['effects']==new[key]['effects'] and row['fields']==new[key]['fields'],key
+                # B311 documented FX delta (Relaya relay ribbon): the quiet pulse drops the hero-colour 'ring:' and adds
+                # the delayed after-cue 'b311RelayAfter'; timelines and fields must still match exactly.
+                fx_old,fx_new=set(row['effects']),set(new[key]['effects'])
+                if key.startswith('relaya/'):fx_old-={'ring:'};fx_new-={'ring:','b311RelayAfter'}
+                assert fx_old==fx_new and row['fields']==new[key]['fields'],key
             before,after=row.pop('images'),new[key].pop('images')
             if before and args.out:
                 frames=paired_frames(before,after,key)
