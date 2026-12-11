@@ -21,8 +21,8 @@
   - 이 순위는 진단 숫자이지 승인이 아니다.
 - **판정·피해:** `browser_b309_lens_compare --damage --set stage4` 52구성이 기준선 `2e9110f`와 같다.
 - **증거:** [evidence/b309/stage4, flatness](./evidence/b309/README.md#구현-4단계). 전 = `506f399`.
-- **회귀:** syntax·full 프로필 통과. 대상 회귀는 실행 중이며 다음 문서 커밋에 기록한다.
-- **원격 CI:** 이 커밋 push 뒤 수동 실행 예정.
+- **회귀(로컬 Chromium, `91ff9ba` 런타임):** syntax·full 프로필 통과. 대상 회귀 exit 0: `browser_b307_combat_followup` 1280·360(`b293DeckPulse` 연결 확인 포함), `browser_b308_dash_contact --survey --reference`(피해 변화 0, 경계 변화는 3단계와 같은 케른 E·루베르 E뿐), `browser_contact_cues --reference`, `browser_b307_transitions`, `browser_last12_arm_review --shigure-chain`, `browser_b309_parallax_compare` 360. 기존 실패 3건(`b300`·`glyph_review`·`b299`)은 다시 돌리지 않았다.
+- **원격 CI:** `91ff9ba` 수동 실행: 후반 12인 시각 48714686860, 출시 준비 48714689312 둘 다 **성공**(이후 커밋은 문서만).
 - **미확인:** 포포·라이멘 소유자 육안, 실기기 Fold, 소리·타격감.
 - **승인 수 변화 없음:** 후반 종합 0/20, 상체 3/12, 정규 2차 42/70. 육안 승인은 B309 FX 항목 승인이고, 등급 승인 수와는 별개다.
 - **다음:**
