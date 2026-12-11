@@ -95,6 +95,10 @@ SETS['b310'] = [
     (21, 'S', (30, 40, 56, 110), 200),
     (21, 'E', (14, 28, 42, 100), 200),
     (21, 'Q', (30, 38, 47, 95, 200), 200),
+    # Seraph: S light 0.52 s, E mark (+ heal area when it marks), Q sanctum waves at 0.22/0.74/1.26 s.
+    (2, 'S', (2, 10, 30, 55), 150),
+    (2, 'E', (2, 10, 30, 48), 150),
+    (2, 'Q', (14, 30, 90, 160), 200),
 ]
 
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
