@@ -13072,10 +13072,10 @@ function b310Art(f){
 // range stay in the skill code; auroraPulse is quiet for both (the team contact edge stays). Every pulse cue keeps its style
 // and life; b311Cue queues one delayed after-cue (r20, true radius in art.R) so the rise -> break -> fragments rhythm runs
 // past the short pulse cue without touching the pulse itself. Floor marks use the true floor chord (b309Ground/b309Chord).
-const B311_AFTER={b253Deploy:.7,b253Fallback:.7,b253Ult:.7,b77bGrid:.7,b251RelayDeploy:.75,b251RelayAid:.7,b251RelayAttack:.7,b251RelayUlt:.75};
+const B311_AFTER={b66NexusAidQ:.6,b66NexusAtkQ:.6,b253Deploy:.7,b253Fallback:.7,b253Ult:.7,b77bGrid:.7,b251RelayDeploy:.75,b251RelayAid:.7,b251RelayAttack:.7,b251RelayUlt:.75};
 function b311Cue(a,style,x,y,r,angle,life,art){
- const tail=B311_AFTER[style];if(!tail||(a.hero!==32&&a.hero!==29))return;
- fx.push({kind:'followArt',style:a.hero===32?'b311LatticeAfter':'b311RelayAfter',art:{...(art||{}),src:style,R:r,delay:life,ang:angle},hero:a.hero,team:a.team,owner:a.id,x,y,r:20,angle,life:life+tail,max:life+tail,vx:0,vy:0,color:HERO[a.hero].color});
+ const tail=B311_AFTER[style];if(!tail||(a.hero!==32&&a.hero!==29&&a.hero!==20))return;
+ fx.push({kind:'followArt',style:a.hero===32?'b311LatticeAfter':a.hero===29?'b311RelayAfter':'b311NexusAfter',art:{...(art||{}),src:style,R:r,delay:a.hero===20?life*.75:life,ang:angle},hero:a.hero,team:a.team,owner:a.id,x,y,r:20,angle,life:life+tail,max:life+tail,vx:0,vy:0,color:HERO[a.hero].color});
 }
 const B311_LA='#e3a98e',B311_LW='#fff1e6',B311_LD='#4a2f27',B311_LG='rgba(227,169,142,';
 function b311Hash(i,j=0){const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v);}
@@ -13233,30 +13233,55 @@ function b311RelayWind(f){
 // Nexus to the drone for Q. No long filled triangle (Parallax owns triangulation).
 function b311NexusBracket(x,y,s,ink,w){for(const [dx,dy] of [[-1,-1],[1,-1],[1,1],[-1,1]])poly([[x+dx*s,y+dy*s],[x+dx*(s-9),y+dy*s],[x+dx*(s-9),y+dy*(s-3)],[x+dx*(s-3),y+dy*(s-3)],[x+dx*(s-3),y+dy*(s-9)],[x+dx*s,y+dy*(s-9)]],ink,'#203a30',w);}
 function b311NexusCross(x,y,s,w){poly([[x-s*.3,y-s],[x+s*.3,y-s],[x+s*.3,y-s*.3],[x+s,y-s*.3],[x+s,y+s*.3],[x+s*.3,y+s*.3],[x+s*.3,y+s],[x-s*.3,y+s],[x-s*.3,y+s*.3],[x-s,y+s*.3],[x-s,y-s*.3],[x-s*.3,y-s*.3]],'#a7efcb','#203a30',1.2*w);}
+function b311NexusLock(x,y,s,k,w){b310Alpha(k,()=>{poly(b310Jag(x,y,s,4,.28,.4),'#fffaf0','#f4cd8a',1.4*w);line(x-s*1.6,y,x+s*1.6,y,'#fffaf0',2*w);line(x,y-s*1.6,x,y+s*1.6,'#fffaf0',2*w);});}
 function b311NexusPulse(f){
+ // B311b (owner: too plain without the face): several thick scan bands sweep from the drone down to the true floor chord,
+ // large team posts with caps stand at the chord ends, the drone fires a muzzle flash, locked targets flash on lock.
+ // Bands are horizontal and the posts vertical: no triangle/edge between points (Parallax owns triangulation).
  const k=f.style,t=Math.max(0,f.max-f.life),life=Math.max(.1,f.max),u=clamp(t/life,0,1),low=b311Low(),w=low?1.35:1,R=f.r,gy=f.b309Gy??(f.b309Gy=b309Ground(f)),hw=b309Chord(R,gy),team=b311Team(f),
-  ult=k.endsWith('Q'),tick=k==='b279DronePulse',aid=k.includes('Aid')||tick||k==='b242NexusRecallHeal'||!!f.art?.medical,after=!!f.art?.after,ink=aid?'#a7efcb':'#f4cd8a',hot='#fffaf0',
-  fade=1-clamp((u-.55)/.45,0,1),kk=(tick||after?.65:1)*fade,floor=Math.max(gy,8);
+  ult=k.endsWith('Q'),tick=k==='b279DronePulse',aid=k.includes('Aid')||tick||k==='b242NexusRecallHeal'||!!f.art?.medical,after=!!f.art?.after,ink=aid?'#a7efcb':'#f4cd8a',dark=aid?'#1f3d35':'#3d2f1c',hot='#fffaf0',
+  fade=1-clamp((u-.6)/.4,0,1),kk=(tick||after?.6:1)*fade,floor=Math.max(gy,8);
  ctx.save();try{ctx.translate(f.x,f.y);
-  if(ult&&!after){const o=actors.find(z=>z.id===f.owner);if(o&&b47Live(o)&&Math.hypot(o.x-f.x,o.y-40-f.y)>30)b310Alpha(.8*fade,()=>{ctx.setLineDash([7,6]);ctx.lineDashOffset=-elapsed*40;b309Stroke([[o.x-f.x,o.y-40-f.y],[0,-6]],'#203a30',4*w);b309Stroke([[o.x-f.x,o.y-40-f.y],[0,-6]],'#9ed4b1',1.8*w);ctx.setLineDash([]);});}
-  // short, very faint scan face (top 40 % only)
-  if(!tick)b310Alpha(.5*kk,()=>{const y1=floor*.4,x1=lerp(8,hw,.4);b311Grad([[-8,4],[8,4],[x1,y1],[-x1,y1]],4,y1,ink+'33',ink+'00');});
-  // scan line: sweeps from the drone to the floor chord, then rests on the floor as the true span
-  const e=b309Ease(clamp(u/(tick?.6:.35),0,1)),y=lerp(4,gy-1,e),half=lerp(10,hw,e);
-  b310Alpha(kk,()=>{b311Glow([[-half,y],[half,y]],ink,1.8*w,hot);if(ult&&!low&&e<1)b311Glow([[-half*.7,y-10],[half*.7,y-10]],ink,1*w);
-   if(e>=1){for(const s of [-1,1]){poly([[s*hw,gy-16],[s*(hw-6),gy-23],[s*(hw+6),gy-23]],hot,ink,w);}}});
-  b310Alpha(kk,()=>b311Ends(hw,gy,team,w,e>=1?15:8));
-  if(t<.12&&!tick)b310Alpha(1-t/.12,()=>b309Twinkle(0,-2,ult?20:14,hot,ink));
+  if(ult&&!after){const o=actors.find(z=>z.id===f.owner);if(o&&b47Live(o)&&Math.hypot(o.x-f.x,o.y-40-f.y)>30)b310Alpha(.9*fade,()=>{const P=[[o.x-f.x,o.y-40-f.y],[0,-6]];ctx.setLineDash([9,6]);ctx.lineDashOffset=-elapsed*60;b309Stroke(P,'#203a30',6*w);b309Stroke(P,'#9ed4b1',3*w);b309Stroke(P,hot,1*w);ctx.setLineDash([]);});}
+  // scan bands: n thick lines, staggered, each sweeping drone -> floor chord then resting as a floor bar
+  const n=tick?1:low?2:ult?4:3,span=tick?.6:.42,y0=tick?4:Math.min(4,gy-90);
+  for(let i=0;i<n;i++){const e=b309Ease(clamp((u-i*.07)/span,0,1));if(u<i*.07)continue;const y=lerp(y0,gy-1-i*5,e),half=lerp(12,hw,e),th=(ult?4.2:3.2)*(1-i*.15);
+   b310Alpha(kk*(1-i*.12),()=>{b311Grad([[-half,y],[half,y],[half*.94,y-9],[-half*.94,y-9]],y-9,y,ink+'00',ink+'55');b309Stroke([[-half,y],[half,y]],dark,(th+3)*w);b309Stroke([[-half,y],[half,y]],ink,th*w);b309Stroke([[-half,y],[half,y]],hot,th*.35*w);
+    if(e<1&&!low)for(const s of [-1,1])poly([[s*half,y-5],[s*(half+9),y],[s*half,y+5]],hot,ink,w);});}
+  // big team posts at the true chord ends
+  const rise=b309Ease(clamp(u/.25,0,1)),ph=tick?14:34*rise;
+  b310Alpha(kk,()=>{for(const s of [-1,1]){const x=s*hw;line(x,gy+3,x,gy-ph,'#0d1420',8*w);line(x,gy+3,x,gy-ph,team,4*w);line(x,gy+1,x,gy-ph+2,hot,1.2*w);
+   poly([[x,gy-ph-4],[x-s*9,gy-ph-14],[x-s*2,gy-ph-12],[x+s*7,gy-ph-18],[x+s*4,gy-ph-6]],hot,team,1.2*w);poly([[x-9,gy+2],[x+9,gy+2],[x+6,gy-3],[x-6,gy-3]],team,'#0d1420',w);}});
+  // drone muzzle flash
+  if(!tick&&t<.16)b310Alpha(1-t/.16,()=>{poly(b310Jag(0,6,ult?26:19,6,.32,.2),hot,ink,1.6*w);poly(b310Jag(0,6,ult?12:9,5,.45,.7),ink);for(const s of [-1,1])line(s*6,12,s*16,30,hot,2.2*w);line(0,12,0,34,hot,2.6*w);});
+  if(tick&&t<.08)b310Alpha(1-t/.08,()=>b309Twinkle(0,6,10,hot,ink));
   if(tick||after)return;
   if(!f.b311Foe)f.b311Foe=aid&&!ult?[]:actors.filter(b=>b.team!==f.team&&b47Live(b)&&bodyContact(f.x,f.y,b,R)).map(b=>b.id);
   if(!f.b311Ally)f.b311Ally=aid||ult?actors.filter(b=>b.team===f.team&&b47Live(b)&&bodyContact(f.x,f.y,b,R)).map(b=>b.id):[];
-  for(const id of f.b311Foe){const b=actors.find(z=>z.id===id);if(b&&b47Live(b))b310Alpha(fade,()=>b311NexusBracket(b.x-f.x,b.y-28-f.y,24+12*(1-b309Ease(u/.2))+18*clamp((u-.6)/.4,0,1),'#f4cd8a',w));}
-  for(const id of f.b311Ally){const b=actors.find(z=>z.id===id);if(b&&b47Live(b))b310Alpha(fade,()=>{const yy=lerp(0,b.y-70-f.y,b309Ease(u/.35));b311NexusCross(b.x-f.x,yy,8,w);});}
+  const lock=clamp((u-.14)/.12,0,1),lit=u>=.14&&u<.32;
+  for(const id of f.b311Foe){const b=actors.find(z=>z.id===id);if(!b||!b47Live(b))continue;const x=b.x-f.x,y=b.y-28-f.y;
+   b310Alpha(fade,()=>{b311NexusBracket(x,y,22+16*(1-b309Ease(lock))+18*clamp((u-.65)/.35,0,1),lit?hot:'#f4cd8a',(lit?1.6:1)*w);if(lit)b311NexusLock(x,y,9+6*(1-lock),1-(u-.14)/.18,w);});}
+  for(const id of f.b311Ally){const b=actors.find(z=>z.id===id);if(b&&b47Live(b))b310Alpha(fade,()=>{const yy=lerp(10,b.y-70-f.y,b309Ease(u/.35));b311NexusCross(b.x-f.x,yy,9,w);if(u>.3&&u<.45)b309Twinkle(b.x-f.x,b.y-70-f.y,10,hot,'#a7efcb');});}
+ }finally{ctx.restore();}
+}
+// Nexus Q after-beat: the floor bars thin out, the posts sink, lock brackets of the caught enemies split into corner shards.
+function b311NexusAfter(f){
+ const a=f.art||{},t=Math.max(0,f.max-f.life)-a.delay;if(t<0)return;const u=clamp(t/Math.max(.1,f.max-a.delay),0,1),low=b311Low(),w=low?1.35:1,R=a.R,
+  gy=f.b309Gy??(f.b309Gy=b309Ground({x:f.x,y:f.y,r:R})),hw=b309Chord(R,gy),team=b311Team(f),aid=a.src==='b66NexusAidQ',ink=aid?'#a7efcb':'#f4cd8a',hot='#fffaf0',k=u<.55?1:clamp((1-u)/.45,0,1);
+ // Own timing: the shared life/max fade would hide this delayed after-beat, so its alpha is set here (k fades it).
+ ctx.save();try{ctx.globalAlpha=.95;ctx.translate(f.x,f.y);
+  b310Alpha(k,()=>{for(let i=0;i<(low?2:3);i++){const half=hw*(1-u*.35),y=gy-1-i*6-u*10*i;b309Stroke([[-half,y],[half,y]],'#0d1420',(5.4-i)*w);b309Stroke([[-half,y],[half,y]],ink,(3.4-i*.7)*w);if(!i)b309Stroke([[-half,y],[half,y]],hot,1.1*w);}
+   for(const s of [-1,1]){const x=s*hw,h=34*(1-u*.6);line(x,gy+3,x,gy-h,'#0d1420',8*w);line(x,gy+3,x,gy-h,team,4*w);line(x,gy+1,x,gy-h+2,'#ffffff',1.2*w);poly([[x-7,gy-h],[x,gy-h-8],[x+7,gy-h]],team,'#0d1420',w);}});
+  if(!f.b311Foe)f.b311Foe=actors.filter(b=>b.team!==f.team&&b47Live(b)&&bodyContact(f.x,f.y,b,R)).map(b=>b.id);
+  for(const id of f.b311Foe){const b=actors.find(z=>z.id===id);if(!b||!b47Live(b))continue;const x=b.x-f.x,y=b.y-28-f.y,d=40+40*b309Ease(u);
+   b310Alpha(k,()=>{for(const [dx,dy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const cx=x+dx*d,cy=y+dy*d*.7;ctx.save();try{ctx.translate(cx,cy);ctx.rotate(u*2*dx);ctx.scale(1.5,1.5);poly([[0,0],[-dx*9,0],[-dx*9,-dy*3],[-dx*3,-dy*3],[-dx*3,-dy*9],[0,-dy*9]],u<.25?hot:ink,'#203a30',w);}finally{ctx.restore();}}});}
+  if(!low)b310Alpha(k*.8,()=>{for(let i=0;i<6;i++){const x=(b311Hash(i,21)*2-1)*hw,y=gy-6-u*(30+30*b311Hash(i,22));poly([[x,y-4],[x+2,y],[x,y+4],[x-2,y]],hot);}});
  }finally{ctx.restore();}
 }
 function b311Art(f){
  if(f.hero===32){if(['b253Deploy','b253Fallback','b253Ult','b77bGrid','b311LatticeAfter'].includes(f.style)){b311LatticeCue(f);return true;}return false;}
  if(f.hero===29){if(f.style==='b77bWind'){b311RelayWind(f);return true;}if(['b251RelayDeploy','b251RelayAid','b251RelayAttack','b251RelayUlt','b311RelayAfter'].includes(f.style)){b311RelayCue(f);return true;}return false;}
+ if(f.hero===20&&f.style==='b311NexusAfter'){b311NexusAfter(f);return true;}
  if(f.hero===20&&['b66NexusAidQ','b66NexusAtkQ','b279DronePulse','b66NexusAidE','b66NexusAtkE','b242NexusRecallHeal'].includes(f.style)){b311NexusPulse(f);return true;}
  return false;
 }
