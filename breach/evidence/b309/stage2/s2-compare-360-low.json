@@ -1,0 +1,242 @@
+{
+ "66-baryon-B+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    32.3,
+    32.3
+   ],
+   "enemy_enemy": [
+    32.3,
+    32.3
+   ]
+  },
+  "peak_turns_incl_characters": [
+   10.19,
+   5.88
+  ]
+ },
+ "66-baryon-B-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    32.3,
+    32.3
+   ],
+   "enemy_enemy": [
+    32.3,
+    32.3
+   ]
+  },
+  "peak_turns_incl_characters": [
+   10.19,
+   5.88
+  ]
+ },
+ "66-baryon-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14.27,
+   7.74
+  ]
+ },
+ "66-baryon-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14.27,
+   7.74
+  ]
+ },
+ "62-sanguis-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   11.5,
+   8.5
+  ]
+ },
+ "62-sanguis-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   11.5,
+   8.5
+  ]
+ },
+ "62-sanguis-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   10.2,
+   10.5
+  ]
+ },
+ "62-sanguis-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   10.2,
+   10.5
+  ]
+ },
+ "63-astraea-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   15.71,
+   10.71
+  ]
+ },
+ "63-astraea-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   15.71,
+   10.71
+  ]
+ },
+ "63-astraea-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    29.8,
+    29.8
+   ],
+   "enemy_enemy": [
+    29.8,
+    29.8
+   ]
+  },
+  "peak_turns_incl_characters": [
+   24.71,
+   16.71
+  ]
+ },
+ "63-astraea-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    29.8,
+    29.8
+   ],
+   "enemy_enemy": [
+    29.8,
+    29.8
+   ]
+  },
+  "peak_turns_incl_characters": [
+   24.71,
+   16.71
+  ]
+ }
+}
