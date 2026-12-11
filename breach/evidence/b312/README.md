@@ -31,3 +31,23 @@
 - `motion/b312m-damage.json`: 180구성이 공개 B311과 같다(`--damage`). `motion/b312m-compare-*.json`은 시전별 비교 결과다.
 - `motion/b312-motion-perf-360-low.json`: `tests/browser_b312_motion_perf.py`로 쟀다. 360x840 터치, reduceMotion, render() 시간이다. 기준과 후보의 평균이 겹친다. 헤드리스 수치이며 기기 FPS가 아니다.
 - 남은 것: 트라이곤 Q의 공용 팀 경계선(`b270BeamEdge`)은 팀 위험 표식이라 유지했다. 앵커 말뚝 상태 원과 넥서스 드론 범위 원도 남아 있다. 움직임은 헤드리스 프레임으로만 확인했고, 소리·실제 Fold·장시간 플레이는 미확인이다.
+
+## B312c · 흔들림 수정(10명) + 트라이곤 무지개 제거 + 트라이곤 Q 1·2안 (공개 보류)
+- 소유자 폰 판정:
+  - 모션 도우미 10명이 거의 다 너무 흔들린다.
+  - 트라이곤 무지개가 촌스럽고, Q 연출이 안 멋지다.
+  - 넥서스 Q 주황 육각은 유지한다.
+- 흔들림 측정: `tests/browser_b312_motion_survey.py --every 2`. 효과 인스턴스별 vshake·imove·shape를 잰다. 표는 [B312_MOTION_AUDIT.md](../../B312_MOTION_AUDIT.md)의 B312c 절에 있다.
+  - `motion/motion-survey-shake-b311.json`: 공개 B311 `0ed0da2`.
+  - `motion/motion-survey-shake-4d44907.json`: 이전 후보.
+  - `motion/motion-survey-shake-b312c.json`: 이번 수정.
+- 전후 시트(`--set b312m`, 기준 공개 B311 `0ed0da2`): `b312c/motion/b312m-key-{1280,1280-low,360-low,656-low}.jpg`, 시전별 1280 `b312c/motion/b312m-<번호>-<영웅>-<시전>-1280.jpg`(좌우·아군/적 시점).
+- 판정·피해: `b312c/motion/b312m-damage.json`. 180구성이 공개 B311과 같다.
+- 저품질 렌더 시간: `b312c/motion/b312-motion-perf-360-low.json`. 헤드리스이며 FPS가 아니다.
+- 채팅용 시트: `b312c/motion/b312c-chat-motion10-1280.jpg`. 첫 열이 공개 B311, 이어지는 6열이 B312c 연속 프레임이다.
+- 트라이곤 Q 1·2안: `b312c/trigon-q/b312c-trigon-q-options-{1280,1280-left,360-low}.jpg`. 도구는 `tests/browser_b312c_trigon_q_sheet.py`, 스케치는 `tests/b312c_trigon_q_sketches.js`다.
+  - 실제 시전과 실제 게임 카메라로 찍었다. 열은 실제 명중 틱(시전 후 39틱)을 0으로 둔 상대 틱이다.
+  - 행 1: 현재 런타임(무지개 제거 임시).
+  - 행 2: 1안 결정 수렴.
+  - 행 3: 2안 굴절 연쇄.
+  - 시안이며 런타임이 아니다. 화면 위 잘림 없음(`cut_top:false`).

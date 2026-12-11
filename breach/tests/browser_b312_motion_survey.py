@@ -112,6 +112,7 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--only', help='comma-separated display numbers (1-70)')
+    parser.add_argument('--plan', help='JSON {heroId:{key:plan}} merged into B312M_PLAN (diagnosis only)')
     parser.add_argument('--cap', help='JSON merged into B312M_CAP / B312M_LOW (diagnosis only)')
     parser.add_argument('--every', type=int, default=4, choices=(1, 2, 4), help='fine sampling step in ticks for jitter (2 = one 60 Hz frame)')
     args = parser.parse_args()
@@ -130,6 +131,8 @@ def main():
             page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
             if args.cap:
                 page.evaluate("c=>{if(typeof B312M_CAP!=='undefined'){Object.assign(B312M_CAP,c);Object.assign(B312M_LOW,c);}}", json.loads(args.cap))
+            if args.plan:
+                page.evaluate("p=>{for(const [h,v] of Object.entries(p))Object.assign(B312M_PLAN[h]||(B312M_PLAN[h]={}),v);}", json.loads(args.plan))
             for i in ids:
                 r = page.evaluate(SURVEY, dict(prepare=PREPARE, id=i, every=args.every))
                 for v in r['casts'].values():
@@ -138,7 +141,7 @@ def main():
                 print('MOTION', i + 1, r['slug'], *(f"{c}:vis={v['visible']},shape={v['shape']},form={v['form']},shake={v['shake']},ishake={v['ishake']},vshake={v['vshake']},imove={v['imove']},jit={v['jitter']},turn={v['turn']},fade={v['fade']}"
                                                    for c, v in r['casts'].items()), flush=True)
             assert not errors, errors
-    name = ('motion-survey-1280' + ('-cap' if args.cap else '') + (f'-e{args.every}' if args.every != 4 else '') + ('' if not args.only else '-' + args.only.replace(',', '-')) + '.json')
+    name = ('motion-survey-1280' + ('-cap' if args.cap or args.plan else '') + (f'-e{args.every}' if args.every != 4 else '') + ('' if not args.only else '-' + args.only.replace(',', '-')) + '.json')
     (args.out / name).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
