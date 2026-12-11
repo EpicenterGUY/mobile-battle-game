@@ -13455,21 +13455,24 @@ function b312Anchor(f){
 // ---------------- 42 Trigon: prism spectrum (teal, spectrum) ----------------
 const B312_TG='#91d6c4',B312_TW='#e4fff6',B312_TD='#1f3a40',B312_SPEC=['#ff7a7a','#ffb45c','#ffe56a','#7be38f','#6fb6ff','#b48cff'];
 // B312c (owner: the rainbow is tacky): Trigon Q is teal / white crystal; spectrum only as one or two thin refraction
-// edges (B312_TREF) on the outside of a crystal. S/E keep their spectrum curtain until the owner reviews them.
+// edges (B312_TREF) on the outside of a crystal. The same material applies to S/E (curtain and link lines keep their
+// shapes; only the colours change: teal/white lines inside, the two outermost lines thin violet / pale gold).
 const B312_TC='#bff3ea',B312_TREF=['#b9a8ff','#ffe2a0'];
+// Line i of n: teal / white inside, the two outermost lines carry the thin refraction colours.
+function b312TCol(i,n){return i===0?B312_TREF[0]:i===n-1?B312_TREF[1]:i%2?B312_TG:B312_TC;}
 function b312Refract(P,w,side){b309Stroke(P.map(([x,y])=>[x+side*1.6,y]),B312_TREF[side>0?1:0]+'cc',.9*w);}
 function b312Prism(x,y,s,hot,w){b311Grad([[x,y-s],[x+s*.9,y+s*.6],[x-s*.9,y+s*.6]],y-s,y+s*.6,hot?B312_TW:'rgba(145,214,196,.9)','rgba(31,58,64,.9)',B312_TW,1.4*w);line(x,y-s,x,y+s*.6,B312_TW+'aa',w);}
 // Six colour lines between two points, spread to the true half-width `hw` in the middle and gathered at both nodes.
 function b312Spectrum(x0,y0,x1,y1,hw,u,k,w,n){const an=Math.atan2(y1-y0,x1-x0),nx=-Math.sin(an),ny=Math.cos(an);
- b310Alpha(k,()=>B312_SPEC.slice(0,n).forEach((c,i)=>{const off=(-1+2*i/(n-1))*hw*.85,P=[];for(let j=0;j<=20;j++){const s=j/20*u,e=Math.min(1,s/.12,(1-s)/.12);P.push([lerp(x0,x1,s)+nx*off*e,lerp(y0,y1,s)+ny*off*e]);}b309Stroke(P,B312_TD,3*w);b309Stroke(P,c,1.6*w);}));}
+ b310Alpha(k,()=>{for(let i=0;i<n;i++){const c=b312TCol(i,n),edge=i===0||i===n-1,off=(-1+2*i/(n-1))*hw*.85,P=[];for(let j=0;j<=20;j++){const s=j/20*u,e=Math.min(1,s/.12,(1-s)/.12);P.push([lerp(x0,x1,s)+nx*off*e,lerp(y0,y1,s)+ny*off*e]);}b309Stroke(P,B312_TD,(edge?2:3)*w);b309Stroke(P,c,(edge?.9:1.6)*w);}});}
 function b312TrigonCurtain(hw,gy,py,t,k,big,w,low,mono){
  // Light leaves the prism as one white line, splits sideways across the true chord at prism height, each colour falls
  // straight down (a spectrum curtain, never a fan or triangle).
  const u=b309Ease(t/.1),fall=b309Ease((t-.04)/.12),n=low?4:6;
  b310Alpha(k,()=>{b311Glow([[-hw*u,py+8],[hw*u,py+8]],B312_TW,1.4*w);
-  for(let i=0;i<n;i++){const c=mono?(i%2?B312_TG:B312_TC):B312_SPEC[low?[0,2,3,4][i]:i],x=hw*(-1+2*i/(n-1))*u;if(fall>0){b309Stroke([[x,py+8],[x,lerp(py+8,gy-1,fall)]],B312_TD,(big?4:3.4)*w);b309Stroke([[x,py+8],[x,lerp(py+8,gy-1,fall)]],c,(big?2.4:1.8)*w);}}
+  for(let i=0;i<n;i++){const c=mono?(i%2?B312_TG:B312_TC):b312TCol(i,n),edge=!mono&&(i===0||i===n-1),x=hw*(-1+2*i/(n-1))*u;if(fall>0){b309Stroke([[x,py+8],[x,lerp(py+8,gy-1,fall)]],B312_TD,(edge?2.2:big?4:3.4)*w);b309Stroke([[x,py+8],[x,lerp(py+8,gy-1,fall)]],c,(edge?1:big?2.4:1.8)*w);}}
   if(fall>.9){if(mono){b309Stroke([[-hw,gy-1],[hw,gy-1]],B312_TW,1.6*w);b309Stroke([[-hw,gy-4],[hw,gy-4]],B312_TG,1.2*w);for(const s of [-1,1])b312Refract([[s*hw,py+8],[s*hw,gy-1]],w,s);}
-   else for(let i=0;i<n;i++)b309Stroke([[-hw,gy-1-i*2],[hw,gy-1-i*2]],B312_SPEC[low?[0,2,3,4][i]:i],1.3*w);}});}
+   else for(let i=0;i<n;i++)b309Stroke([[-hw,gy-1-i*2],[hw,gy-1-i*2]],b312TCol(i,n),(i===0||i===n-1?.9:1.3)*w);}});}
 function b312Trigon(f){
  const T=b312Time(f);if(!T)return;const {src,t,life,R,after}=T,low=b311Low(),w=low?1.35:1,team=b311Team(f);
  ctx.save();try{ctx.globalAlpha=1;ctx.translate(f.x,f.y);
@@ -13563,8 +13566,8 @@ function b312LatticeSE(f,src,t,after,R,brk,low,w,team){
 // cue position, timing, hit and damage are unchanged; the team contact edge (b270TeamCue) is drawn once, untransformed.
 // Plans come from browser_b312_motion_survey.py (top 10 static, B309-B312 reworked heroes excluded); keys are follow-art
 // styles, 'b134:<type>' or 'cast' (cast flash of that hero).
-const B312M_CAP={move:.26,grow:.62,rot:.30,spin:.34,fly:16,hit:.035,ghost:2,ghostA:.3,split:.62,spread:.2,sink:6,K:5},
- B312M_LOW={move:.26,grow:.78,rot:.16,spin:0,fly:9,hit:.02,ghost:0,ghostA:0,split:.62,spread:.12,sink:4,K:3},B312M_HIT_SEC=.034;
+const B312M_CAP={move:.34,grow:.7,rot:.24,spin:.26,fly:12,hit:.03,ghost:2,ghostA:.26,split:.62,spread:.18,sink:5,K:5},
+ B312M_LOW={move:.34,grow:.82,rot:.14,spin:0,fly:7,hit:.018,ghost:0,ghostA:0,split:.62,spread:.11,sink:3,K:3},B312M_HIT_SEC=.034;
 const B312M_PLAN={
  18:{b213ReapSweep:'sweep ghost shatter',b213ReapTip:'spin shatter'},
  58:{b293DrawSlash:'sweep ghost shatter'},
