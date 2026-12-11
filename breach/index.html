@@ -12413,7 +12413,7 @@ function b75bFx(a,kind,p,r,angle=0,life=.45){b67dFx(a,kind,p.x,p.y,r,angle,life)
 function b75bBasic(a){const z=b75bState(a),h=a.hero,c=HERO[h].color;if(h===63){const r=mode==='survival'?(z.open?155:115):z.open?125:92;a.attack=a.attackDur=.34;a.basicArtT=.34;a.actionLock=Math.max(a.actionLock,.18);z.fan={at:elapsed+(mode==='survival'?.10:.15),angle:a.angle,r,n:z.open?24:28,knock:mode==='survival'?20:z.open?35:65};}else if(h===61)b75eBloodBasic(a);else fire(a,a.angle,h===60?19:20,h===62?1050:1150,h===62?.59:.55,c,false,{b75bSpell:true});}
 // B124p: never charge HP for a resource that cannot be gained.
 function b75bBlood(a){const z=b75bState(a);if(z.blood>=3)return 0;const cost=Math.ceil(maxHP(a)*.045);if(a.hp<=cost+1)return 0;a.hp-=cost;z.blood=Math.min(3,z.blood+1);return cost;}
-function b75bLeech(a,p,r,n,heal){const list=nearbyAt(a,p.x,p.y,r).filter(b=>clearLine(p.x,p.y,b.x,b.y-28)).map(b=>[b,b.hp]);for(const [b] of list)hit(a,b,n,0,0,p);b654AreaDamage(a,p.x,p.y,r,n);coreArea(a,p.x,p.y,r,n);const dealt=list.reduce((v,[b,hp])=>v+Math.max(0,hp-Math.max(0,b.hp)),0);b221DirectHeal(a,Math.min(heal,dealt*.4));b75bFx(a,r===165?'b75cEclipse':'b75cDrain',p,r,0,r===165?.72:.5);return list.some(([b,hp])=>!b.b71Neutral&&b.hp<hp);}
+function b75bLeech(a,p,r,n,heal){const list=nearbyAt(a,p.x,p.y,r).filter(b=>clearLine(p.x,p.y,b.x,b.y-28)).map(b=>[b,b.hp]);if(r!==165&&n>0)b88ContactCue(a,p.x,p.y,r,0,Math.PI);for(const [b] of list)hit(a,b,n,0,0,p);b654AreaDamage(a,p.x,p.y,r,n);coreArea(a,p.x,p.y,r,n);const dealt=list.reduce((v,[b,hp])=>v+Math.max(0,hp-Math.max(0,b.hp)),0);b221DirectHeal(a,Math.min(heal,dealt*.4));b75bFx(a,r===165?'b75cEclipse':'b75cDrain',p,r,0,r===165?.72:.5);if(r!==165)b309BloodStreams(a,list);return list.some(([b,hp])=>!b.b71Neutral&&b.hp<hp);}
 function b75bQueue(a,p,r,n,slow,delay,kind){b75bState(a).jobs.push({x:p.x,y:p.y,r,n,slow,at:elapsed+delay,kind});b75bFx(a,'b75bWarn',p,r,0,delay);}
 function b75bSkill(a,k){const h=a.hero,z=b75bState(a),v=k===2?Number(a.transcend):a.mutations[k],alt=v===2,o={x:a.x,y:a.y-28},c=HERO[h].color;
  if(h===60){
@@ -12435,13 +12435,13 @@ function b75bSkill(a,k){const h=a.hero,z=b75bState(a),v=k===2?Number(a.transcend
    b79aTrace(a,muzzle(a),trace,'b79aRuneTrace',.35);
   }
  }
- else if(h===61){if(k===0){const full=z.blood>=3,paid=b75bBlood(a),p=orbAimPoint(a,240);pulseAt(a,p.x,p.y,95,(alt?20:v===1?32:26)+(paid?8:full?4:0),alt?1.8:.7);b75bFx(a,'b75bBlood',p,95,0,.46);}else if(k===1){const n=z.blood;z.blood=0;const struck=b75bLeech(a,o,v===1?150:125,(alt?30:24)+n*6,(alt?12:20)+n*8);if(n===3&&struck&&b47Live(a)){giveAuxSpeed(a,.12,1.4);a.cool[0]=Math.max(0,a.cool[0]-b125hMidRefund(a.level));}}else{const n=z.blood;z.blood=0;b294BloodCast(a,o,n,v);}}
- else if(h===62){if(k===0){const p=orbAimPoint(a,300),stars=b75bStars(a);stars.push({...p,until:elapsed+(v===1?10:7)});z.stars=stars.slice(-(alt?1:2));pulseAt(a,p.x,p.y,65,alt?30:22,.8);b75bFx(a,'b75bStar',p,65);}else if(k===1){const stars=b75bStars(a);if(stars.length){
+ else if(h===61){if(k===0){const full=z.blood>=3,paid=b75bBlood(a),p=orbAimPoint(a,240);pulseAt(a,p.x,p.y,95,(alt?20:v===1?32:26)+(paid?8:full?4:0),alt?1.8:.7,0,true);b75bFx(a,'b75bBlood',p,95,0,.62);}else if(k===1){const n=z.blood;z.blood=0;const struck=b75bLeech(a,o,v===1?150:125,(alt?30:24)+n*6,(alt?12:20)+n*8);if(n===3&&struck&&b47Live(a)){giveAuxSpeed(a,.12,1.4);a.cool[0]=Math.max(0,a.cool[0]-b125hMidRefund(a.level));}}else{const n=z.blood;z.blood=0;b294BloodCast(a,o,n,v);}}
+ else if(h===62){if(k===0){const p=orbAimPoint(a,300),stars=b75bStars(a);stars.push({...p,until:elapsed+(v===1?10:7)});z.stars=stars.slice(-(alt?1:2));pulseAt(a,p.x,p.y,65,alt?30:22,.8,0,true);b75bFx(a,'b75bStar',p,65);}else if(k===1){const stars=b75bStars(a);if(stars.length){
    const held=alt&&stars.length===2?stars[1]:null;
-   for(const p of b307StarCollapseTargets(a,stars))b75bQueue(a,p,v===1?125:105,alt?32:27,alt?2:1.2,.20,'b75cCollapse');
+   const targets=b307StarCollapseTargets(a,stars);for(const p of targets)b75bQueue(a,p,v===1?125:105,alt?32:27,alt?2:1.2,.20,'b75cCollapse');if(targets.length===2)b309StarLink(a,targets);
    z.stars=held?[held]:[];
    if(held)b73Cue(a,'b307StarHold',held.x,held.y,16,0,.44);
-  }else{const p=orbAimPoint(a,180);pulseAt(a,p.x,p.y,95,18,.8);b75bFx(a,'b75cCollapse',p,95,0,.42);}}else{let stars=b75bStars(a);let p=stars.length?{x:stars.reduce((n,p)=>n+p.x,0)/stars.length,y:stars.reduce((n,p)=>n+p.y,0)/stars.length}:orbAimPoint(a,240);const directed=a.qaCastPoint||(!a.isPlayer&&a.brain?.supportPoint);if(directed&&stars.length){const q=orbAimPoint(a,240);if(Math.hypot(q.x-p.x,q.y-p.y)>(v?155:130)){b79bStarUlt(a,[],q,v);return;}}z.stars=[];b79bStarUlt(a,stars,p,v);}}
+  }else{const p=orbAimPoint(a,180);pulseAt(a,p.x,p.y,95,18,.8,0,true);b75bFx(a,'b75cCollapse',p,95,0,.42);}}else{let stars=b75bStars(a);let p=stars.length?{x:stars.reduce((n,p)=>n+p.x,0)/stars.length,y:stars.reduce((n,p)=>n+p.y,0)/stars.length}:orbAimPoint(a,240);const directed=a.qaCastPoint||(!a.isPlayer&&a.brain?.supportPoint);if(directed&&stars.length){const q=orbAimPoint(a,240);if(Math.hypot(q.x-p.x,q.y-p.y)>(v?155:130)){b79bStarUlt(a,[],q,v);return;}}z.stars=[];b79bStarUlt(a,stars,p,v);}}
  else{if(k===0){const from=b307FanSpread(z);z.open=!z.open;z.fold={at:elapsed,from};const r=mode==='survival'?(z.open?165:120):b100Team(a)?(z.open?150:110):z.open?135:100;area(a,r,(alt?24:28)+(v===1?6:0),{cone:true,knock:mode==='survival'?25:z.open?25:125,wall:15});if((mode==='survival'||b100Team(a))&&z.open)giveAuxSpeed(a,mode==='survival'?.28:.18,2);b75bFx(a,'b75cFanOpen',o,r,a.angle,.36);}else if(k===1){const r=mode==='survival'?(z.open?190:140):b100Team(a)?(z.open?170:125):z.open?155:115;
  if(alt&&!z.open){b307FanCounter(a,z,r);return;}
  area(a,r,alt||v===1?30:24,{cone:true,knock:mode==='survival'?35:z.open?60:35,wall:20});if(z.open)for(const b of nearbyAt(a,o.x,o.y,r))if(bodyContact(o.x,o.y,b,r,a.angle)&&b.protect<=0&&clearLine(o.x,o.y,b.x,b.y-28))b.slow=Math.max(b.slow,mode==='survival'?1.2:.8);if(!z.open)a.auxArmorT=Math.max(a.auxArmorT,1.6);else giveAuxSpeed(a,.14,1.3);b75bFx(a,'b75cFanDrive',o,r,a.angle,.42);}else{b79bFanStart(a,z.open,v);}}}
@@ -12461,7 +12461,7 @@ function b75bTick(a){const z=b75bState(a);if(a.hero===63){b76aFanContact(a,z);b3
   if(clear)trailHit(a,p.from,p.to,38,p.n,.8);
   b307StarCue(a,p,clear?'b79bStarImpact':'b307StarBreak',.32);
   continue;
- }pulseAt(a,p.x,p.y,p.r,p.n,p.slow);b75bFx(a,p.kind,p,p.r,p.angle||0,.55);if(p.kind==='b79aConfluence')fx.at(-1).b79aRunes=p.b79aRunes;}finally{b94ActiveUlt=prev;}}z.jobs=z.jobs.filter(p=>p.at>elapsed);}
+ }pulseAt(a,p.x,p.y,p.r,p.n,p.slow,0,a.hero===62&&p.kind==='b75cCollapse');b75bFx(a,p.kind,p,p.r,p.angle||0,.55);if(p.b309Link)fx.at(-1).b309Link=p.b309Link;if(p.kind==='b79aConfluence')fx.at(-1).b79aRunes=p.b79aRunes;}finally{b94ActiveUlt=prev;}}z.jobs=z.jobs.filter(p=>p.at>elapsed);}
 // B124u: select preparation, payoff or emergency retreat instead of spending every ready resource.
 function b124uResourceBot(a,b,d,z){
  if(!b47Live(b)||b.protect>0||b493Wait(a)>0||a.dash>0||a.knock>0)return false;
@@ -12493,7 +12493,91 @@ if(h===63&&!z.open&&a.cool[0]<=0&&d>100&&d<200)return skill(a,0);if(ultReady(a))
 function b75bPose(a,p){if(reduceMotion||a.knock>0||a.reload>0)return p;const cast=a.castTime>0,basic=a.basicArt&&a.basicArtT>0;if(!cast&&!basic)return p;const q=cast?clamp(1-a.castTime/Math.max(.01,a.castDur),0,1):clamp(1-a.basicArtT/(BASIC_STYLE[a.hero][0]||.34),0,1),k=cast?a.castKind:-1,h=a.hero,f=p.flip;if(h!==63&&a.flash>0)return p;const tracks=h===60?(k===2?[[0,[0,0,0]],[.25,[-5,-7,-.5]],[.48,[3,-5,.12]],[.75,[5,-2,.1]],[1,[0,0,0]]]:[[0,[0,0,0]],[.25,[-3,-5,-.45]],[.48,[6,-2,.12]],[1,[0,0,0]]]):h===61?(k===2?[[0,[0,0,0]],[.22,[-7,3,.25]],[.48,[8,-7,-.65]],[.75,[3,-2,-.1]],[1,[0,0,0]]]:[[0,[0,0,0]],[.22,[-5,3,.22]],[.48,[6,-4,-.3]],[1,[0,0,0]]]):h===62?[[0,[0,0,0]],[.28,[-2,-8,-.6]],[.53,[4,-4,.35]],[.8,[1,-2,-.2]],[1,[0,0,0]]]:[[0,[0,0,0]],[.25,[-5,-4,-1.2]],[.44,[9,1,.62]],[.7,[6,3,.72]],[1,[0,0,0]]];const e=sampleHeavy(tracks,q);return b61Turn(a,b61Shift(p,f*e[0],e[1],Math.min(1,Math.abs(e[0])/9)),e[2]);}
 function b75bWeapon(a,p,c){const z=p.point(p.def.tip),L=IDENTITIES[a.hero][2],h=a.hero,state=b75bState(a),t=reduceMotion?0:elapsed*2;ctx.save();try{if(h===63&&p.b79aFan){b79aFanWeapon(a,p,c,L);return;}if(h===63){ctx.translate(p.ox,p.oy);ctx.rotate(p.angle);const w=state.open?19:5,tip=p.def.tip;line(-5,0,tip-8,0,'#34434d',6);line(-3,0,7,0,L,1.5);poly([[6,0],[tip-7,-w],[tip,-w*.5],[tip+1,0],[tip,w*.5],[tip-7,w]],'#475568',c,1.5);for(let i=-3;i<=3;i++){const y=i*w/3,x=tip-5-Math.abs(i)*.8;line(7,0,x,y,L,1.2);line(x-3,y,x,y,'#fff0cb',1.6);}circle(7,0,2.8,L,c,1);}else{ctx.translate(z.x,z.y);if(h===60){for(const d of [-1,1]){poly([[-13,d*1],[-3,d*3],[-1,d*10],[-12,d*8]],'#5d426f',L,1.2);line(-11,d*4,-5,d*5,c,1.2);}line(-2,-10,-2,10,c,2);for(let j=0;j<2;j++){const an=t+j*Math.PI,ink=j?'#a7eaff':'#ffb47d';arcLine(0,0,14+j*3,an,an+1.9,state.runes&(1<<j)?ink:c,1.8);}}else if(h===61){poly([[8,0],[0,-11],[-8,0],[0,11]],'#8d324c',L,1.5);poly([[8,0],[0,-11],[0,0]],'#e987a1',L,.7);line(0,-9,0,9,L,1.1);for(let j=0;j<state.blood;j++){const an=t+j*TAU/3;circle(Math.cos(an)*15,Math.sin(an)*15,2.4,c,L,.8);}}else{circle(0,0,6,'#263b68',L,1.5);for(let j=0;j<2;j++){const an=t*(j?-.8:1)+j*Math.PI;arcLine(0,0,11+j*4,an,an+2.7,c,1.4);circle(Math.cos(an)*(11+j*4),Math.sin(an)*(11+j*4),1.8,L);}}}}finally{ctx.restore();}}
 function b75bProjectile(s){const c=s.color,L='#f5efff',h=s.a.hero;if(h===63)return false;if(h===60&&s.b79aFire){poly([[13,0],[2,-6],[-9,-3],[-15,0],[-9,3],[2,6]],'#e77b43','#fff0c7',1.4);line(-26,0,-5,0,'#ffbc7e',3.1);line(-19,-6,-7,-3,c,1.8);line(-19,6,-7,3,c,1.8);return true;}if(h===61){line(-23,0,-5,0,c,3);poly([[9,0],[0,-5],[-6,0],[0,5]],'#d66082',L,1.2);line(-2,0,6,0,L,1.4);}else if(h===62){line(-20,0,-5,0,c,2.2);circle(0,0,5,c,L,1.2);arcLine(0,0,9,-1.5,1.5,L,1.2);line(-8,-6,-2,-3,c,1.4);line(-8,6,-2,3,c,1.4);}else{line(-20,0,-4,0,c,2.4);poly([[8,0],[-5,-5],[-2,0],[-5,5]],c,L,1.2);line(-12,-4,-5,-2,L,1);line(-12,4,-5,2,L,1);}return true;}
-function b75bArt(f){if(b75cArt(f))return true;if(!['b75bWarn','b75bRune','b75bBlood','b75bStar','b75bFan'].includes(f.style))return false;const q=clamp(1-f.life/f.max,0,1),r=f.r,c=f.color;ctx.save();try{ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.globalAlpha*=f.style==='b75bWarn'?.75:1-q;if(f.style==='b75bFan'){arcLine(0,0,r,-1.16,1.16,c,5);for(let j=-2;j<=2;j++)line(0,0,Math.cos(j*.48)*r*.88,Math.sin(j*.48)*r*.88,c,1.5);}else{arcLine(0,0,r,0,TAU,c,2);for(let j=0;j<(reduceMotion||visualDensity===2?3:6);j++){const an=j*TAU/6,x=Math.cos(an)*r*.8,y=Math.sin(an)*r*.8;poly([[x-5,y],[x,y-7],[x+5,y],[x,y+7]],c,'#fff2df',.8);}if(f.style==='b75bWarn')arcLine(0,0,r*.92,-Math.PI/2,-Math.PI/2+q*TAU,'#fff2df',2);else if(f.style==='b75bStar')arcLine(0,0,r*.65,0,TAU,'#fff2df',2);}}finally{ctx.restore();}return true;}
+// B309 Ruber / Astraea (owner option 1 each). FX only: hit areas, timings, damage and healing are unchanged.
+// Shapes instead of rings; the only circles left are the team contact/field boundaries.
+function b309Star(x,y,R,inner,rot,fill,edge,w=1.6,points=5){const pts=[];for(let i=0;i<points*2;i++){const t=rot+i*Math.PI/points-Math.PI/2,rr=i%2?R*inner:R;pts.push([x+Math.cos(t)*rr,y+Math.sin(t)*rr]);}poly(pts,fill,edge,w);}
+function b309Ease(t){t=clamp(t,0,1);return 1-(1-t)*(1-t);}
+// Ruber S: a cluster of blood crystals bursts out of the bound point, then shatters into falling shards.
+function b309BloodCrystal(f,q){
+ // Uneven prisms (fixed per-index angle/length jitter) instead of a symmetric bloom; shatter starts at 35%.
+ const r=f.r,low=reduceMotion||visualDensity>=2,n=low?5:8,grow=b309Ease(q/.2),shatter=clamp((q-.35)/.65,0,1),dark='#5a0a1c',edge='#ff8ea2',hi='#ffd6de';
+ const J=[[-.2,.92,1],[.35,.55,.7],[.1,.8,.9],[-.3,.62,.75],[.25,.95,1.1],[-.05,.5,.65],[.3,.72,.85],[-.15,.85,.95]];
+ if(q<.2){ctx.save();ctx.globalAlpha*=1-q/.2;b309Star(0,0,26*(1-q/.2)+8,.3,.3,'#ffe2e8',edge,1.4,4);ctx.restore();}
+ for(let i=0;i<n;i++){const [jt,jl,jw]=J[i],t=i*TAU/n-Math.PI/2+jt,L=r*jl*grow,w=8*jw,cs=Math.cos(t),sn=Math.sin(t);
+  if(shatter<=0){ctx.save();ctx.rotate(t);
+   poly([[3,-w*.45],[L*.5,-w],[L*.82,-w*.7],[L,0],[L*.82,w*.7],[L*.5,w],[3,w*.45]],dark,edge,1.8);
+   line(L*.12,0,L*.9,0,'#ff5c78',1.2);line(L*.5,-w*.95,L*.82,-w*.6,hi,1.4);
+   if(!low&&i%2===0){ctx.rotate(.38);poly([[4,-3],[L*.35,-5],[L*.48,0],[L*.35,5],[4,3]],dark,edge,1.2);}ctx.restore();}
+  else{const parts=low?2:3;for(let j=0;j<parts;j++){const u=(j+.6)/(parts+.2),fly=shatter*r*(.3+.22*j),gx=cs*(L*u+fly),gy=sn*(L*u+fly)+shatter*shatter*r*.6,rot=t+shatter*(j%2?4:-4),k=1.25-j*.2;
+    ctx.save();ctx.globalAlpha*=1-shatter*shatter;ctx.translate(gx,gy);ctx.rotate(rot);poly([[-7*k,-4*k],[8*k,-2*k],[5*k,5*k],[-6*k,3*k]],dark,hi,1.4);ctx.restore();}}}
+ // Blood droplets splatter outward and fall.
+ if(!low)for(let i=0;i<7;i++){const t=i*TAU/7+.5,d=r*(.2+.75*q),y=Math.sin(t)*d+q*q*r*.55;ctx.save();ctx.globalAlpha*=1-q;circle(Math.cos(t)*d,y,2.8,'#c8203f');ctx.restore();}
+ circle(0,0,7*(1-q)+2,dark,edge,1.6);
+}
+// Ruber E: blood is pulled from the whole drain area into the caster (fixed cast point).
+function b309BloodDrain(f,q){
+ const r=f.r,low=reduceMotion||visualDensity>=2,n=low?5:9,ink='#3a0612';
+ for(let j=0;j<n;j++){const path=u=>{const rho=r*(.95-.85*u),th=j*TAU/n+u*1.3;return [Math.cos(th)*rho,Math.sin(th)*rho];},u=Math.min(.95,q*1.35),pts=[];
+  for(let i=0;i<=6;i++)pts.push(path(Math.max(0,u-.28)+(u-Math.max(0,u-.28))*i/6));
+  b309Stroke(pts,ink,4.6);b309Stroke(pts,j%2?'#e0294f':'#ff7d93',2.6);const [x,y]=path(u);circle(x,y,3.4,'#ffd0d9');}
+ const k=10+8*Math.max(0,q-.5);circle(0,0,k*(1-.4*q),'#5a0a1c','#ff8ea2',2);
+}
+function b309BloodStreams(a,list){let k=0;for(const [b,hp] of list){if(b.hp>=hp||b.b71Neutral||k++>=4)continue;
+ fx.push({kind:'followArt',style:'b309BloodStream',hero:a.hero,team:a.team,owner:a.id,target:b.id,x:b.x,y:b.y-30,r:12,angle:0,life:.62,max:.62,color:HERO[a.hero].color,vx:0,vy:0});}}
+// Per struck enemy: a blood stream flows from the target into Ruber's hand (heal source and drain distance are visible).
+function b309BloodStreamArt(f){
+ const q=clamp(1-f.life/f.max,0,1),a=actors.find(x=>x.id===f.owner),b=actors.find(x=>x.id===f.target);if(!a||!b47Live(a))return;
+ const low=reduceMotion||visualDensity>=2,sx=b&&b.hp>0?b.x:f.x,sy=b&&b.hp>0?b.y-30:f.y,face=Math.cos(a.angle)>=0?1:-1,ex=a.x+face*9,ey=a.y-36,
+  mx=(sx+ex)/2,my=Math.min(sy,ey)-40-Math.hypot(ex-sx,ey-sy)*.12,at=u=>{const v=1-u;return [v*v*sx+2*v*u*mx+u*u*ex,v*v*sy+2*v*u*my+u*u*ey];},seg=(lo,hi)=>{const o=[];for(let i=0;i<=8;i++)o.push(at(lo+(hi-lo)*i/8));return o;};
+ ctx.save();try{ctx.globalAlpha*=1-q*q;
+  ctx.save();ctx.globalAlpha*=.45;b309Stroke(seg(0,1),'#8a1028',4.6);ctx.restore();
+  for(let j=0;j<(low?3:5);j++){const u=q*1.7-j*.16;if(u<=0||u>=1)continue;const tail=Math.max(0,u-.1);b309Stroke(seg(tail,u),'#3a0612',7);b309Stroke(seg(tail,u),j%2?'#ff7d93':'#e0294f',4.4);const [x,y]=at(u);circle(x,y,3.8,'#ffd0d9');}
+  const fill=clamp(q*1.7-1,0,1);if(fill>0){ctx.globalAlpha*=fill;for(let j=0;j<3;j++){const y=ey-6-j*7-fill*8;poly([[ex-3,y],[ex,y-4],[ex+3,y],[ex,y+4]],'#ff9fb1','#ffe3e9',1);}}
+ }finally{ctx.restore();}
+}
+// Astraea S: a sharp five-point star is set at the point with rays that shoot to the boundary.
+function b309StarSet(f,q){
+ const r=f.r,c=f.color,L='#fff6d8',low=reduceMotion||visualDensity>=2,set=b309Ease(q/.3),R=r*.42*(1.7-.7*set),rot=(1-set)*.9;
+ if(!low){ctx.save();ctx.globalAlpha*=.35;b309Star(0,0,R*1.15,.42,rot+.35,undefined,c,1.4);ctx.restore();}
+ b309Star(0,0,R,.42,rot,'#1d2a55cc',L,2.4);
+ const n=low?5:10,reach=r*(.5+.48*b309Ease(q/.45));
+ for(let i=0;i<n;i++){const t=rot+i*TAU/n-Math.PI/2,inner=R*(i%2?.55:1.05),x=Math.cos(t),y=Math.sin(t);line(x*inner,y*inner,x*reach*(i%2?.8:1),y*reach*(i%2?.8:1),i%2?c:L,i%2?1.4:2.2);
+  if(i%2===0)b309Star(x*reach,y*reach,4.5*(1-q)+1.5,.35,0,L,undefined,1,4);}
+ b309Star(0,0,6,.35,0,'#ffffff',L,1,4);
+}
+// Astraea E warning: light converges on the core inside the real (team) warning boundary; linked cores share a line.
+function b309StarWarn(f,q){
+ const r=f.r,c=f.color,L='#fff6d8',low=reduceMotion||visualDensity>=2,enemy=f.team!==me?.team,n=low?4:8;
+ // One thin team-coloured boundary (enemy view dashed); the converging rays carry the timing instead of a timer ring.
+ ctx.save();ctx.globalAlpha*=.8;if(enemy)ctx.setLineDash([7,5]);arcLine(0,0,r,0,TAU,enemy?'#ff968d':'#8dd8ed',1.6);ctx.setLineDash([]);ctx.restore();
+ for(let i=0;i<n;i++){const t=i*TAU/n+.2,head=r*(.92-.78*q),x=Math.cos(t),y=Math.sin(t);ctx.save();ctx.globalAlpha*=.35;line(x*r*.9,y*r*.9,x*head,y*head,c,1.2);ctx.restore();line(x*(head+14),y*(head+14),x*head,y*head,L,2.4);}
+ b309Star(0,0,9+6*q,.42,q*.6,'#1d2a55',L,2,5);
+}
+function b309StarLink(a,targets){const warns=fx.filter(f=>f.owner===a.id&&f.style==='b75bWarn'&&f.life===f.max).slice(-2),jobs=b75bState(a).jobs.slice(-2);
+ for(let i=0;i<2;i++){const other=targets[1-i];if(warns[i])warns[i].b309Link={x:other.x,y:other.y};if(jobs[i])jobs[i].b309Link={x:other.x,y:other.y};}}
+function b309StarLinkLine(f,bright){if(!f.b309Link)return;const dx=f.b309Link.x-f.x,dy=f.b309Link.y-f.y,L='#fff6d8';ctx.save();ctx.globalAlpha*=bright?.9:.55;line(0,0,dx*.5,dy*.5,'#141c38',bright?6:4);line(0,0,dx*.5,dy*.5,bright?L:f.color,bright?3:1.8);ctx.restore();}
+// Astraea E collapse: rays snap into the core, then an eight-point flare and star shards burst out.
+function b309StarCollapse(f,q){
+ const r=f.r,c=f.color,L='#fff6d8',low=reduceMotion||visualDensity>=2,inn=clamp(q/.28,0,1),out=clamp((q-.28)/.72,0,1);
+ b309StarLinkLine(f,q<.5);
+ if(out<=0){const n=low?5:9;for(let i=0;i<n;i++){const t=i*TAU/n,head=r*.95*(1-inn);line(Math.cos(t)*(head+18),Math.sin(t)*(head+18),Math.cos(t)*head,Math.sin(t)*head,i%2?c:L,2.6);}b309Star(0,0,10*(1-inn)+6,.4,0,'#ffffff',L,1.4,4);return;}
+ const spike=r*(.25+.6*b309Ease(out));ctx.save();ctx.globalAlpha*=1-out;b309Star(0,0,spike,.16,out*.4,'#fff6d8aa',c,2.2,8);b309Star(0,0,spike*.55,.22,-out*.5,'#ffffff',L,1.4,4);ctx.restore();
+ if(!low)for(let i=0;i<6;i++){const t=i*TAU/6+.4,d=r*(.3+.6*out);ctx.save();ctx.globalAlpha*=1-out;ctx.translate(Math.cos(t)*d,Math.sin(t)*d);ctx.rotate(t+out*4);poly([[-5,0],[0,-3],[6,0],[0,3]],L,c,1);ctx.restore();}
+}
+// Live star cores: a slowly turning five-point star; two cores are joined by a faint constellation line.
+function b309StarCores(a){const stars=b75bStars(a),c=HERO[a.hero].color,seen=a.team===me?.team?stars:stars.filter(p=>visibleInFrame(p.x,p.y));
+ if(seen.length===2){ctx.save();ctx.globalAlpha*=.5;ctx.setLineDash([6,6]);line(seen[0].x,seen[0].y,seen[1].x,seen[1].y,c,1.6);ctx.setLineDash([]);ctx.restore();}
+ for(const p of seen){if(!onScreen(p.x,p.y,40))continue;const rot=reduceMotion?0:elapsed*.8;b309Star(p.x,p.y,13,.42,rot,'#273b68',c,2);b309Star(p.x,p.y,5,.35,0,'#fff6d8',undefined,1,4);}}
+function b309RubyStarArt(f){
+ if(f.style==='b309BloodStream'){b309BloodStreamArt(f);return true;}
+ const own=f.style==='b75bBlood'&&f.hero===61||f.style==='b75cDrain'&&f.hero===61||f.hero===62&&['b75bStar','b75bWarn','b75cCollapse'].includes(f.style);
+ if(!own)return false;const q=clamp(1-f.life/Math.max(.001,f.max),0,1);
+ ctx.save();try{ctx.translate(f.x,f.y);
+  if(f.style==='b75bWarn'){ctx.globalAlpha*=.85;b309StarLinkLine(f,false);b309StarWarn(f,q);}
+  else{ctx.globalAlpha*=f.style==='b75bBlood'?1:1-q*.5;
+   if(f.style==='b75bBlood')b309BloodCrystal(f,q);else if(f.style==='b75cDrain')b309BloodDrain(f,q);else if(f.style==='b75bStar')b309StarSet(f,q);else b309StarCollapse(f,q);}
+ }finally{ctx.restore();}return true;}
+function b75bArt(f){if(b309RubyStarArt(f))return true;if(b75cArt(f))return true;if(!['b75bWarn','b75bRune','b75bBlood','b75bStar','b75bFan'].includes(f.style))return false;const q=clamp(1-f.life/f.max,0,1),r=f.r,c=f.color;ctx.save();try{ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.globalAlpha*=f.style==='b75bWarn'?.75:1-q;if(f.style==='b75bFan'){arcLine(0,0,r,-1.16,1.16,c,5);for(let j=-2;j<=2;j++)line(0,0,Math.cos(j*.48)*r*.88,Math.sin(j*.48)*r*.88,c,1.5);}else{arcLine(0,0,r,0,TAU,c,2);for(let j=0;j<(reduceMotion||visualDensity===2?3:6);j++){const an=j*TAU/6,x=Math.cos(an)*r*.8,y=Math.sin(an)*r*.8;poly([[x-5,y],[x,y-7],[x+5,y],[x,y+7]],c,'#fff2df',.8);}if(f.style==='b75bWarn')arcLine(0,0,r*.92,-Math.PI/2,-Math.PI/2+q*TAU,'#fff2df',2);else if(f.style==='b75bStar')arcLine(0,0,r*.65,0,TAU,'#fff2df',2);}}finally{ctx.restore();}return true;}
 function b75bDraw(a){
  if(a.hero===61&&a.b75b){
   for(const p of a.b75b.jobs)if(p.kind==='b294BloodDue'&&b47Live(p.target)&&
@@ -12504,7 +12588,7 @@ function b75bDraw(a){
     life:p.at-elapsed,max:.58,art:{linked}},me?.team,visualDensity===2);
   }
  }
- if(a.hero!==62)return;for(const p of b75bStars(a)){if(!onScreen(p.x,p.y,40)||a.team!==me?.team&&!visibleInFrame(p.x,p.y))continue;circle(p.x,p.y,8,'#273b68',HERO[a.hero].color,2);arcLine(p.x,p.y,13,0,TAU,HERO[a.hero].color,1.5);}}
+ if(a.hero!==62)return;b309StarCores(a);}
 
 function b71eDeposit(progress,t,value,now=0){return Math.min(100,progress[t]+value+b76bDepositBonus(progress,t,value,now));}
 function b71eStep(state,present,now,dt){
@@ -13829,7 +13913,8 @@ function b155HitArt(f){
  if(f.style!=='b155Hit')return false;
  const q=clamp(1-f.life/f.max,0,1),r=f.r*(.65+.35*q),l=IDENTITIES[f.hero][2],c=f.color;
  ctx.save();try{ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.globalAlpha*=1-q;
- if(f.hero===65||f.hero===66&&f.form===2){for(const d of [-1,1]){line(0,0,d*r*.8,r*.55,c,2);line(d*r*.8,r*.55,d*r,r*.12,l,1.4);}}
+ if(f.hero===65)b309BaryonHit(f,q);
+ else if(f.hero===66&&f.form===2){for(const d of [-1,1]){line(0,0,d*r*.8,r*.55,c,2);line(d*r*.8,r*.55,d*r,r*.12,l,1.4);}}
  else if(f.hero===66&&f.form===1){line(-r,0,r,0,l,2.3);for(const d of [-1,1])line(0,d*r*.45,r*.8,0,c,1.3);}
  else if(f.hero===64){for(let j=0;j<3;j++)line(-r*.5,j*4-4,r*.65,j*4-8,l,1.5);}
  else {line(-r*.7,r*.6,r*.7,-r*.6,l,2);line(-r*.45,r*.75,r*.75,-r*.4,c,1.4);}
@@ -14233,24 +14318,41 @@ function b309Stroke(pts,col,w){ctx.strokeStyle=col;ctx.lineWidth=b66FxWidth(w);c
 function b309LensCurve(R,t,lo,hi,g){const x0=Math.cos(t)*R,y0=Math.sin(t)*R,cx=R*.58*Math.cos(t*.5),cy=Math.sin(t)*R*.30,out=[];
  for(let i=0;i<=10;i++){const u=lo+(hi-lo)*i/10,v=1-u;out.push([v*v*x0+2*v*u*cx+u*u*g,v*v*y0+2*v*u*cy]);}return out;}
 function b309GravityLens(f,q){
- const r=f.r,l=IDENTITIES[f.hero][2],c=f.color,low=reduceMotion||visualDensity>=2,ram=f.type==='shift',g=24;
+ const r=f.r,l=IDENTITIES[f.hero][2],c=f.color,low=reduceMotion||visualDensity>=2,ram=f.type==='shift',g=24,ink='#0b1528';
  ctx.rotate(f.angle||0);ctx.globalAlpha*=1-q*q;
+ // Compression flash at the gauntlet at the moment of the punch: a white star that collapses with inward ticks.
+ const flash=Math.max(0,1-q/.32);
+ if(flash>0){const k=(ram?22:15)*flash+4,m=low?6:8;
+  ctx.save();ctx.globalAlpha*=flash;
+  poly([[g-k,0],[g,-k*.32],[g+k,0],[g,k*.32]],'#ffffff',l,1.4);poly([[g,-k*.9],[g+k*.22,0],[g,k*.9],[g-k*.22,0]],'#ffffff',l,1.2);
+  for(let j=0;j<m;j++){const t=j*TAU/m,R0=(ram?34:26)*(1-.6*(1-flash)),R1=R0*.45;line(g+Math.cos(t)*R0,Math.sin(t)*R0,g+Math.cos(t)*R1,Math.sin(t)*R1,j%2?c:l,2.4);}
+  ctx.restore();}
  if(ram){
-  // SHIFT: compression streaks enter from beyond the cone rim; the pull lines come from the contact FX.
-  const n=low?3:5,head=r*(1.18-.5*Math.min(1,q*1.4));
-  for(let i=0;i<n;i++){const t=(-1+2*i/(n-1))*1.05,cs=Math.cos(t),sn=Math.sin(t);
-   line(cs*head,sn*head,cs*(head-r*.22),sn*(head-r*.22),l,3.4);
-   if(!low)line(cs*(head+r*.08),sn*(head+r*.08),cs*head,sn*head,c,1.4);}
-  circle(g,0,9*(1-.3*q),'#0b1222',l,1.8);
+  // SHIFT: heavy compression streaks enter from beyond the cone rim (the pull lines come from the contact FX).
+  const n=low?5:7,head=r*(1.22-.55*Math.min(1,q*1.4)),len=r*.26;
+  for(let i=0;i<n;i++){const t=(-1+2*i/(n-1))*1.08,cs=Math.cos(t),sn=Math.sin(t);
+   line(cs*head,sn*head,cs*(head-len),sn*(head-len),ink,6.4);
+   line(cs*head,sn*head,cs*(head-len),sn*(head-len),i%2?c:l,4.2);
+   ctx.save();ctx.globalAlpha*=.45;line(cs*(head+len*.9),sn*(head+len*.9),cs*head,sn*head,c,2.2);ctx.restore();}
+  circle(g,0,10*(1-.3*q),'#0b1222',l,2.2);
   return;
  }
- // Contact: bent pull lines flow inward (head travels rim -> gauntlet) inside the true cone (+-1.35 rad).
- const n=low?3:5,s=Math.min(.68,q*1.2);
- for(let i=0;i<n;i++){const t=(-1+2*i/(n-1))*1.05,R=r*(.97-.07*Math.abs(t));
-  ctx.save();ctx.globalAlpha*=.4;b309Stroke(b309LensCurve(R,t,0,1,g),c,1.3);ctx.restore();
-  b309Stroke(b309LensCurve(R,t,s,Math.min(1,s+.34),g),i%2?l:c,3);
-  if(!low)b309Stroke(b309LensCurve(R,t,Math.max(0,s-.26),s,g),c,1.1);}
- circle(g,0,6*(1-.3*q),'#0b1222',l,1.3);
+ // Contact: bent pull lines flow inward (head travels rim -> gauntlet) inside the true cone (+-1.35 rad),
+ // with an ink outline for contrast and fading afterimages behind each head.
+ const n=low?5:7,s=Math.min(.68,q*1.25);
+ for(let i=0;i<n;i++){const t=(-1+2*i/(n-1))*1.08,R=r*(.98-.08*Math.abs(t)),head=b309LensCurve(R,t,s,Math.min(1,s+.32),g);
+  ctx.save();ctx.globalAlpha*=.45;b309Stroke(b309LensCurve(R,t,0,1,g),c,1.6);ctx.restore();
+  for(const [back,alpha,w] of low?[[.2,.5,2.6]]:[[.16,.6,3],[.32,.32,2.4]]){ctx.save();ctx.globalAlpha*=alpha;b309Stroke(b309LensCurve(R,t,Math.max(0,s-back),Math.max(0,s-back+.18),g),c,w);ctx.restore();}
+  b309Stroke(head,ink,6.2);b309Stroke(head,i%2?l:c,4);}
+ circle(g,0,7*(1-.3*q),'#0b1222',l,1.6);
+}
+// Baryon hit: shards collapse into the struck target around a white compression flash.
+function b309BaryonHit(f,q){
+ const r=f.r*1.6,l=IDENTITIES[f.hero][2],c=f.color,low=reduceMotion||visualDensity>=2,m=low?4:6,in_=r*(1.9-1.5*q);
+ for(let j=0;j<m;j++){const t=j*TAU/m+.3,x=Math.cos(t)*in_,y=Math.sin(t)*in_,d=Math.atan2(-y,-x);
+  poly([[x+Math.cos(d)*7,y+Math.sin(d)*7],[x+Math.cos(d+2.4)*4,y+Math.sin(d+2.4)*4],[x+Math.cos(d-2.4)*4,y+Math.sin(d-2.4)*4]],j%2?c:l,'#0b1528',1);}
+ const k=r*(1-q)*.9+3;poly([[-k,0],[0,-k*.4],[k,0],[0,k*.4]],'#ffffff',l,1.4);
+ for(const d of [-1,1]){line(0,0,d*r*.8,r*.55,c,2.4);line(d*r*.8,r*.55,d*r,r*.12,l,1.6);}
 }
 // E cast: the anti-gravity floor lens stamps out to its real horizontal reach and lift streaks rise.
 function b309GravityStamp(f,q){
