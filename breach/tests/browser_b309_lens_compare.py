@@ -24,9 +24,16 @@ from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
 SEED = "if(id===64)b132State(a).n=3;"
 assert SEED in AUDIT_PROBE
 PROBE = AUDIT_PROBE.replace(SEED, SEED + "if(id===69){const z=b132State(a);z.runes=['열','결','결'];z.n=3;}")
+# Stage 2: per-case target distance (melee reach / drain range) and two seeded star cores for Astraea E.
+for old, new in (("({prepare,id,cast,side,low,ticks,attribute})", "({prepare,id,cast,side,low,ticks,attribute,dist})"),
+                 ("place(b,a.x+side*300)", "place(b,a.x+side*(dist||300))"),
+                 ("out.ok=!!skill(a,k);}", "if(id===62&&k===1)b75bState(a).stars=[{x:p.x-side*150,y:722,until:elapsed+7},{x:p.x,y:722,until:elapsed+7}];out.ok=!!skill(a,k);}")):
+    assert PROBE.count(old) == 1, old
+    PROBE = PROBE.replace(old, new)
 
-# (runtime id, cast, ticks at 1/120 s)
-CASES = [
+# (runtime id, cast, ticks at 1/120 s[, target distance])
+SETS = {}
+SETS['lens'] = CASES = [
     (65, 'B', (4, 12, 22, 32)),
     (65, 'S', (3, 9, 17, 28)),
     (65, 'E', (4, 16, 60, 240)),
@@ -34,22 +41,32 @@ CASES = [
     (69, 'E', (3, 12, 24, 40)),
     (69, 'Q', (6, 30, 60, 90)),
 ]
+SETS['stage2'] = [
+    (65, 'B', (3, 8, 14, 24), 90),
+    (65, 'S', (3, 8, 14, 24), 100),
+    (61, 'S', (3, 12, 30, 60)),
+    (61, 'E', (4, 16, 34, 60), 100),
+    (62, 'S', (3, 10, 24, 44)),
+    (62, 'E', (6, 20, 30, 50)),
+]
 
 
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
 DAMAGE = """({prepare})=>{
  const setup=eval(prepare),out={};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
- for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200]])for(const side of [1,-1]){
+ for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150]])for(const side of [1,-1]){
   elapsed=35;clearInput();setup({id:HERO[id].id,side,dist,transcend:false});platforms=[{x:0,y:750,w:W}];walls=[];
   const [a,b]=actors;a.level=5;a.ultLock=0;a.arrivalAt=-100;a.mutations=[0,0];a.cool=[0,0,0,0,0];a.ult=100;
   place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
-  const p={x:b.x,y:b.y-28},k='SEQ'.indexOf(cast),z=b132State(a),log=[];
+  const p={x:b.x,y:b.y-28},k='SEQ'.indexOf(cast[0]),orb=id===61||id===62,z=orb?b75bState(a):b132State(a),log=[];
   if(id===65)z.n=3;if(id===69&&cast==='Q'){z.runes=['열','결','결'];z.n=3;}
+  if(id===61&&cast==='E3')z.blood=3;if(id===62&&cast==='E')z.stars=[{x:b.x-40,y:b.y-28,until:elapsed+7},{x:b.x+40,y:b.y-28,until:elapsed+7}];
+  a.hp=Math.round(maxHP(a)*.6);
   a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);
   const ok=cast==='B'?true:(a.qaCastPoint=p,!!skill(a,k));
   for(let i=0;i<90;i++){if(cast==='B'){firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
-   if(i%15===14)log.push([+(2000-b.hp).toFixed(2),+b.x.toFixed(1),+(b.slow||0).toFixed(2),+(z.shield||0).toFixed(1),z.n||0,a.b163Winds?.gravity?a.b163Winds.gravity.boost:0]);}
+   if(i%15===14)log.push([+(2000-b.hp).toFixed(2),+b.x.toFixed(1),+(b.slow||0).toFixed(2),+(z.shield||0).toFixed(1),orb?[z.blood,z.stars.length]:z.n||0,a.b163Winds?.gravity?a.b163Winds.gravity.boost:0,+a.hp.toFixed(2)]);}
   out[id+cast+side]={ok,log};}
  return out;}"""
 
@@ -66,7 +83,7 @@ def damage(root):
             return page.evaluate(DAMAGE, dict(prepare=PREPARE))
 
 
-def run(root, width, low, ids):
+def run(root, width, low, ids, cases):
     size = {1280: 800, 360: 840, 656: 728}[width]
     mobile = width != 1280
     out = {}
@@ -81,12 +98,12 @@ def run(root, width, low, ids):
             select_hero(page, 0)
             page.evaluate(OBSERVE)
             page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
-            for hid, cast, ticks in CASES:
+            for hid, cast, ticks, *dist in cases:
                 if ids and hid not in ids:
                     continue
                 for side in (1, -1):
                     r = page.evaluate(PROBE, dict(prepare=PREPARE, id=hid, cast=cast, side=side, low=low,
-                                                  ticks=list(ticks), attribute=False))
+                                                  ticks=list(ticks), attribute=False, dist=dist[0] if dist else 300))
                     out[(hid, cast, side)] = r
             assert not errors, errors
     return out
@@ -121,23 +138,25 @@ def main():
     parser.add_argument('--only', help='comma-separated runtime IDs')
     parser.add_argument('--shrink', type=float, default=.75)
     parser.add_argument('--damage', action='store_true', help='only the in-reach damage/state comparison')
+    parser.add_argument('--set', default='lens', choices=tuple(SETS), help='lens = stage 1 (Baryon/Glyph), stage2 = Baryon B/S near + Ruber/Astraea S/E')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     ids = {int(x) for x in args.only.split(',')} if args.only else set()
     if args.damage:
         ref, cand = damage(args.reference), damage(args.root)
         for key in cand:
-            print('DAMAGE', key, 'ok', cand[key]['ok'], 'final [hpLoss,x,slow,shield,n,boost]', cand[key]['log'][-1],
+            print('DAMAGE', key, 'ok', cand[key]['ok'], 'final [hpLoss,x,slow,shield,n|[blood,stars],boost,casterHP]', cand[key]['log'][-1],
                   'same' if ref[key] == cand[key] else 'CHANGED', flush=True)
-        (args.out / 'lens-damage.json').write_text(json.dumps({'reference': ref, 'candidate': cand}, indent=1), encoding='utf-8')
+        (args.out / f'{"lens" if args.set == "lens" else "s2"}-damage.json').write_text(json.dumps({'reference': ref, 'candidate': cand}, indent=1), encoding='utf-8')
         assert ref == cand, 'damage/state changed'
         return
     low = args.width != 1280 or args.low
     tag = f"{args.width}{'-low' if low else ''}"
-    before = run(args.reference, args.width, low, ids)
-    after = run(args.root, args.width, low, ids)
+    cases, prefix = SETS[args.set], 'lens' if args.set == 'lens' else 's2'
+    before = run(args.reference, args.width, low, ids, cases)
+    after = run(args.root, args.width, low, ids, cases)
     summary, keys = {}, []
-    for hid, cast, ticks in CASES:
+    for hid, cast, ticks, *_ in cases:
         if ids and hid not in ids:
             continue
         rows, n = [], len(ticks)
@@ -157,7 +176,7 @@ def main():
                   'peak turns', peak, flush=True)
             if side == 1:
                 keys.append((hid, slug, cast, b['frames'][:n], a['frames'][:n]))
-        sheet(args.out / f'lens-{hid + 1:02d}-{slug}-{cast}-{tag}.jpg',
+        sheet(args.out / f'{prefix}-{hid + 1:02d}-{slug}-{cast}-{tag}.jpg',
               f'{hid + 1} {slug} {cast} @{tag} - BEFORE (2e9110f, public B308 runtime) vs AFTER (B309 candidate); '
               f'turns = circle arcs swept r>=10 incl. characters', rows, args.shrink)
     # Key sheet: per cast one BEFORE frame and the AFTER sequence, side +1, ally view.
@@ -166,9 +185,9 @@ def main():
         krows.append((f'{hid + 1} {slug} {cast}', [(f"BEFORE {bf[1]['label']} turns {bf[1]['rings']}", load(bf[1]['image']))] +
                       [(f"AFTER {f['label']} turns {f['rings']}", load(f['image'])) for f in af]))
     if krows:
-        sheet(args.out / f'lens-key-{tag}.jpg', f'B309 gravity lens + 결 rune @{tag}: side +1 ally view, 1 BEFORE frame then AFTER sequence',
+        sheet(args.out / f'{prefix}-key-{tag}.jpg', f'B309 {args.set} @{tag}: side +1 ally view, 1 BEFORE frame then AFTER sequence',
               krows, 1 if args.width == 360 else args.shrink)
-    (args.out / f'lens-compare-{tag}.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
+    (args.out / f'{prefix}-compare-{tag}.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
     bad = [k for k, v in summary.items() if v['enemy_hp_loss']['enemy_ally'][0] != v['enemy_hp_loss']['enemy_ally'][1]
            or v['enemy_hp_loss']['enemy_enemy'][0] != v['enemy_hp_loss']['enemy_enemy'][1] or v['ok'][0] != v['ok'][1]]
     assert not bad, ('damage/cast result changed', bad)
