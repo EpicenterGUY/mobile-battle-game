@@ -28,3 +28,25 @@
 - 재현:
   - `python breach/tests/browser_b309_lens_compare.py --reference <2e9110f 체크아웃> --width {1280|360|656} [--low] --out <경로>`
   - `python breach/tests/browser_b309_lens_compare.py --reference <2e9110f 체크아웃> --damage --out <경로>`
+
+## 구현 2단계
+- 판정·설명: [B309_RING_FX_AUDIT 구현 2단계](../../B309_RING_FX_AUDIT.md#구현-2단계-바리온-기본s-강화--루베르-se--아스트레아-se-후보-소유자-육안-대기). 전 = `2e9110f`(공개 B308 런타임), 후 = B309 후보.
+- `stage2/s2-<번호>-<영웅>-<시전>-<폭>[-low].jpg`
+  - 대상: 바리온 B/S(표적 90·100, 명중 압축 표식 포함), 루베르 S/E(E는 표적 100, 피 줄기 포함), 아스트레아 S/E(E는 별핵 2개 연결).
+  - 행: BEFORE/AFTER × 좌우 × 아군/적 시점.
+  - 조건: 1280 일반, 1280 저품질, 360·656 저품질.
+- `stage2/s2-key-<폭>.jpg` — 시전마다 전 1칸과 후 연속 4칸.
+- `stage2/s2-compare-<폭>.json` — 최대 원 회전량·시전 결과.
+- `stage2/s2-damage.json` — 사거리 안 24구성의 피해·당김·둔화·방벽·혈정·별핵·시전자 체력 시계열(기준선과 동일).
+- 재현: `python breach/tests/browser_b309_lens_compare.py --reference <2e9110f 체크아웃> --set stage2 --width {1280|360|656} [--low] --out <경로>`. `--damage`를 붙이면 피해 비교만 한다.
+
+## 패럴랙스 연출 감사
+- 판정·제안: [B309_PARALLAX_FX_AUDIT.md](../../B309_PARALLAX_FX_AUDIT.md). 런타임 변경 없음.
+- `parallax/prx-<영웅>-<폭>.jpg`
+  - 패럴랙스는 기본·S·E 3종·Q, 비교군(밴티지·모노리스·볼트)은 기본·Q다.
+  - 행: 시전 × 좌우 × 시전자/적 시점. 열: 연속 tick. 칸 제목의 fx%는 시전자 FX·투사체가 바꾼 픽셀 비율이다.
+  - 0.42배로 줄인 사본이다.
+- `parallax/prx-key-<폭>.jpg` — +1 시전자 시점만 모은 비교 격자.
+- `parallax/prx-<폭>.json` — 시전 결과·피해·tick별 FX 면적·FX 종류.
+- `parallax/b308-audit/` — `browser_b308_parallax_audit.py`(관측 표식, 교차 0°/최소/넓음/2단계, E 3종 발사·명중, 엄폐 해제·삼각 확정)를 3해상도·좌우로 다시 돌린 시트다.
+- 재현: `python breach/tests/browser_b309_parallax_fx.py --width {1280|360|656} --out <경로>`, `python breach/tests/browser_b308_parallax_audit.py --width <폭> --side {1|-1} --out <경로>`.
