@@ -51,3 +51,15 @@
   - 행 2: 1안 결정 수렴.
   - 행 3: 2안 굴절 연쇄.
   - 시안이며 런타임이 아니다. 화면 위 잘림 없음(`cut_top:false`).
+
+## B312d · 트라이곤 Q 1안 구현 + 정적/흐린 FX 그림 재작업 + 넥서스 S·E 안정 (공개 후보, 공개 보류)
+- 런타임 `02c88ae`, 도구 `a4df99c`. 기준은 공개 B311 `0ed0da2`.
+- 전후 시트(`--set b312d`): `b312d/b312d-key-{1280,1280-low,360-low,656-low}.jpg`. 시전별 1280은 `b312d/frames/b312d-<번호>-<영웅>-<시전>-1280.jpg`(좌우·아군/적 시점, 첫 칸 BEFORE).
+  - 대상: 스위치백 Q, 벡터 S·Q, 풀크럼 S, 텍톤 S·평타, 콜로서스 평타, 모로우 Q, 넥서스 S·E, 트라이곤 Q.
+- 판정·피해: `b312d/b312d-damage.json`. 180구성이 공개 B311과 같다. 비교 요약은 `b312d/b312d-compare-*.json`.
+- 트라이곤 Q: `b312d/trigon-q/b312d-trigon-q-runtime-vs-sketches-{1280,1280-left,360-low}.jpg`.
+  - 행 1: 실제 런타임 1안.
+  - 행 2·3: B312c 1·2안 스케치(비교용).
+  - 명중 틱 39, 피해 48.9, `cut_top:false`.
+- 흔들림(`--every 2 --full`): `b312d/shake/motion-survey-full-{b311,b312d}.json`. 표는 [B312_MOTION_AUDIT.md](../../B312_MOTION_AUDIT.md) B312d 절에 있다. 초과 0개.
+- 저품질 렌더 시간: `b312d/b312-motion-perf-360-low.json`. 헤드리스이며 FPS가 아니다.
