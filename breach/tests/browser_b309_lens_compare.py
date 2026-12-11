@@ -27,9 +27,12 @@ PROBE = AUDIT_PROBE.replace(SEED, SEED + "if(id===69){const z=b132State(a);z.run
 # Stage 2: per-case target distance (melee reach / drain range) and two seeded star cores for Astraea E.
 for old, new in (("({prepare,id,cast,side,low,ticks,attribute})", "({prepare,id,cast,side,low,ticks,attribute,dist})"),
                  ("place(b,a.x+side*300)", "place(b,a.x+side*(dist||300))"),
-                 ("out.ok=!!skill(a,k);}", "if(id===62&&k===1)b75bState(a).stars=[{x:p.x-side*150,y:722,until:elapsed+7},{x:p.x,y:722,until:elapsed+7}];if(id===53&&k>0)a.stake={x:p.x-side*40,y:p.y,r:115,until:elapsed+5};out.ok=!!skill(a,k);}")):
+                 ("out.ok=!!skill(a,k);}", "if(id===62&&k===1)b75bState(a).stars=[{x:p.x-side*150,y:722,until:elapsed+7},{x:p.x,y:722,until:elapsed+7}];if(id===53&&k>0)a.stake={x:p.x-side*40,y:p.y,r:115,until:elapsed+5};if(id===57&&cast==='El')b66nPlace(a,{x:p.x-side*90,y:700},125,6,1.35);if(id===64&&cast==='E')a.hp=Math.round(maxHP(a)*.6);if(id===64&&cast==='Ef')c.hp=maxHP(c);if(id===64&&(cast==='Eb'||cast==='Qf'))Object.assign(b132State(a),{until:elapsed+8,n:3});out.ok=!!skill(a,k);}")):
     assert PROBE.count(old) == 1, old
     PROBE = PROBE.replace(old, new)
+# Cast suffixes (Ef/Eb/Qf) select the skill slot by their first letter.
+assert PROBE.count("k='SEQ'.indexOf(cast)") == 1
+PROBE = PROBE.replace("k='SEQ'.indexOf(cast)", "k='SEQ'.indexOf(cast[0])")
 
 # (runtime id, cast, ticks at 1/120 s[, target distance])
 SETS = {}
@@ -56,13 +59,25 @@ SETS['stage3'] = [
     (53, 'E', (4, 14, 30, 60)),
     (53, 'Q', (12, 26, 84, 100)),
 ]
+# Stage 4: Popo starlight petals and Raimen E deck planks. E = heal (caster at 60%; the probe's 50% ally is a dummy, which heals skip), Ef = nobody to heal (damage burst),
+# Eb = beast E bloom, Q = transform starfall, Qf = beast Q finish.
+SETS['stage4'] = [
+    (64, 'E', (3, 14, 30, 50)),
+    (64, 'Ef', (3, 10, 20, 30), 90),
+    (64, 'Eb', (3, 10, 20, 30), 100),
+    (64, 'Q', (8, 30, 60, 90), 100),
+    (64, 'Qf', (8, 30, 60, 90), 120),
+    # Raimen E: plain pulse and linked pulse (own deck seeded beside the impact so the relay route is live).
+    (57, 'E', (3, 10, 22, 40), 200),
+    (57, 'El', (3, 10, 22, 40), 200),
+]
 
 
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
 DAMAGE = """({prepare})=>{
  const setup=eval(prepare),out={};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
- for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150]])for(const side of [1,-1]){
+ for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200]])for(const side of [1,-1]){
   elapsed=35;clearInput();setup({id:HERO[id].id,side,dist,transcend:false});platforms=[{x:0,y:750,w:W}];walls=[];
   const [a,b]=actors;a.level=5;a.ultLock=0;a.arrivalAt=-100;a.mutations=[0,0];a.cool=[0,0,0,0,0];a.ult=100;
   if(cast==='EA')a.mutations=[0,2];place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
@@ -70,6 +85,8 @@ DAMAGE = """({prepare})=>{
   if(id===65)z.n=3;if(id===69&&cast==='Q'){z.runes=['열','결','결'];z.n=3;}
   if(id===61&&cast==='E3')z.blood=3;if(id===62&&cast==='E')z.stars=[{x:b.x-40,y:b.y-28,until:elapsed+7},{x:b.x+40,y:b.y-28,until:elapsed+7}];
   a.hp=Math.round(maxHP(a)*.6);
+  if(id===57&&cast==='El')b66nPlace(a,{x:p.x-side*90,y:700},125,6,1.35);
+  if(cast==='Ef')a.hp=maxHP(a);if(id===64&&(cast==='Eb'||cast==='Qf'))Object.assign(z,{until:elapsed+8,n:3});if(id===64&&cast[0]==='Q'&&cast!=='Qf')z.n=3;
   a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);
   const ok=cast==='B'?true:(a.qaCastPoint=p,!!skill(a,k));
   for(let i=0;i<90;i++){if(cast==='B'){firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
@@ -135,7 +152,7 @@ def sheet(path, title, rows, shrink):
     img.save(path, quality=72)
 
 
-PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3'}
+PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4'}
 
 
 def main():

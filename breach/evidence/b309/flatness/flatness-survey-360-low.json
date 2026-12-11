@@ -1,0 +1,2941 @@
+[
+ {
+  "id": 0,
+  "slug": "rupture",
+  "ko": "럽처",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "tech"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b224Exit",
+     "b272ExitHit",
+     "jet",
+     "thrust"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "blast",
+     "blastWave",
+     "breachWave",
+     "impact"
+    ],
+    "turns": 19.79,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 1,
+  "slug": "tempest",
+  "ko": "템페스트",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b182SwordRise",
+     "blade"
+    ],
+    "turns": 4.61,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b1831DashHit",
+     "b225Drive",
+     "edge",
+     "impact",
+     "thrust"
+    ],
+    "turns": 1.09,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "blade",
+     "qaSwordCut"
+    ],
+    "turns": 10.78,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 2,
+  "slug": "seraph",
+  "ko": "세라프",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b183Life",
+     "b226LightGain",
+     "impact",
+     "wave"
+    ],
+    "turns": 10,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b1831HealArea",
+     "b183Mark",
+     "b226LightGain",
+     "b226ResonanceTarget",
+     "impact",
+     "sigil"
+    ],
+    "turns": 10,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b183SanctumFirst",
+     "b226LightGain",
+     "impact",
+     "sigil"
+    ],
+    "turns": 13.84,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 3,
+  "slug": "aegis",
+  "ko": "이지스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b184ShieldDrive",
+     "b227GuardStart",
+     "dash",
+     "guard",
+     "heavy",
+     "impact",
+     "slash"
+    ],
+    "turns": 4.3,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b184Counter",
+     "blast"
+    ],
+    "turns": 3.48,
+    "ok": true
+   },
+   "Q": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b184Fortress",
+     "b227Ward",
+     "guard",
+     "impact"
+    ],
+    "turns": 5.71,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 4,
+  "slug": "volt",
+  "ko": "볼트",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b185VoltRail",
+     "impact",
+     "rail"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b185VoltStep",
+     "b228VoltGain",
+     "impact",
+     "step",
+     "tech"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b185VoltUlt",
+     "impact",
+     "rail"
+    ],
+    "turns": 3.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 5,
+  "slug": "polaris",
+  "ko": "폴라리스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b229PolPlusSet",
+     "b75aRune",
+     "impact",
+     "tech"
+    ],
+    "turns": 9.66,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b229PolReverse",
+     "b75aRune",
+     "impact",
+     "magnet"
+    ],
+    "turns": 6.79,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b75aRune",
+     "magnet"
+    ],
+    "turns": 1.67,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 6,
+  "slug": "shade",
+  "ko": "셰이드",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b190ShadeRush",
+     "edge",
+     "impact",
+     "slash",
+     "thrust"
+    ],
+    "turns": 8.07,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b190ShadeExecute",
+     "blade"
+    ],
+    "turns": 4.74,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b230Shade0",
+     "blade"
+    ],
+    "turns": 16.73,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 7,
+  "slug": "weaver",
+  "ko": "위버",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b66WireAnchor",
+     "impact",
+     "wire"
+    ],
+    "turns": 3.99,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "impact",
+     "wire"
+    ],
+    "turns": 1,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "impact",
+     "wire"
+    ],
+    "turns": 7.22,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 8,
+  "slug": "forge",
+  "ko": "포지",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b275ForgeDeploy",
+     "beam",
+     "impact",
+     "tech"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "blast",
+     "blastWave",
+     "impact"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b275ForgeDeploy",
+     "beam",
+     "guard",
+     "impact",
+     "qaForgeFrame",
+     "qaForgeTurret"
+    ],
+    "turns": 1.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 9,
+  "slug": "mirage",
+  "ko": "미라지",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b276MirageDeploy",
+     "beam",
+     "ghost",
+     "impact"
+    ],
+    "turns": 6.72,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "ghost",
+     "impact"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b66MirageCenter",
+     "b66MirageFlank",
+     "beam",
+     "ghost",
+     "impact"
+    ],
+    "turns": 20.76,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ignis",
+  "ko": "이그니스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "flame",
+     "impact"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "flame",
+     "slash"
+    ],
+    "turns": 2.42,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b196Furnace",
+     "flame",
+     "impact"
+    ],
+    "turns": 20.9,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 11,
+  "slug": "chronos",
+  "ko": "크로노스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "clock",
+     "impact"
+    ],
+    "turns": 1.38,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b198TimeLeave",
+     "b288ChronosFail",
+     "clock"
+    ],
+    "turns": 12,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "clock"
+    ],
+    "turns": 10.14,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 12,
+  "slug": "vantage",
+  "ko": "밴티지",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b201VantageImpact",
+     "b201VantageLaunch",
+     "b88Trace",
+     "impact",
+     "rail"
+    ],
+    "turns": 1.88,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b201VantageImpact",
+     "b201VantageLaunch",
+     "impact",
+     "rail"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b201VantageImpact",
+     "b201VantageLaunch",
+     "b88Trace",
+     "impact",
+     "rail"
+    ],
+    "turns": 2.11,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 13,
+  "slug": "graven",
+  "ko": "그레이븐",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b202GravenSlam",
+     "b277FaultSet",
+     "blade"
+    ],
+    "turns": 8.94,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b202GravenPulse",
+     "b202GravenShield",
+     "b202GravenWard",
+     "guard",
+     "impact"
+    ],
+    "turns": 14.39,
+    "ok": true
+   },
+   "Q": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b202GravenPulse",
+     "blast",
+     "impact"
+    ],
+    "turns": 15.41,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 14,
+  "slug": "orbit",
+  "ko": "오르빗",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b203OrbitDeploy",
+     "b203OrbitImpact",
+     "b203OrbitSettle",
+     "b75aRune",
+     "impact",
+     "wave"
+    ],
+    "turns": 3.82,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b203OrbitFixed",
+     "b75aRune",
+     "wave"
+    ],
+    "turns": 12.41,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b203OrbitIn",
+     "b75aRune",
+     "impact",
+     "sigil"
+    ],
+    "turns": 20.7,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 15,
+  "slug": "arclight",
+  "ko": "아크라이트",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b205ArrowImpact",
+     "b205ArrowLaunch",
+     "b205ArrowMark",
+     "b237ArrowReady",
+     "impact",
+     "wave"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b205ArrowImpact",
+     "b205ArrowLaunch",
+     "impact",
+     "thrust"
+    ],
+    "turns": 0.38,
+    "ok": true
+   },
+   "Q": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b205ArrowMark",
+     "b205ArrowVolley",
+     "impact",
+     "wave"
+    ],
+    "turns": 14.51,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 16,
+  "slug": "talon",
+  "ko": "탈론",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b206LanceImpact",
+     "b206LanceRush",
+     "edge",
+     "impact",
+     "slash",
+     "thrust"
+    ],
+    "turns": 2.9,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b214TalonRange",
+     "blade"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b206LanceImpact",
+     "b206LanceUlt",
+     "edge",
+     "impact",
+     "slash",
+     "thrust"
+    ],
+    "turns": 7.13,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 17,
+  "slug": "aurora",
+  "ko": "오로라",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b212PrismPlace",
+     "impact",
+     "sigil"
+    ],
+    "turns": 14,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b239AuroraWard",
+     "beam",
+     "impact",
+     "wave"
+    ],
+    "turns": 2,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b239AuroraWard",
+     "beam",
+     "impact",
+     "sigil"
+    ],
+    "turns": 6.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 18,
+  "slug": "reaper",
+  "ko": "리퍼",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b213ReapSweep",
+     "b213ReapTip",
+     "b240SoulGain",
+     "blade",
+     "impact"
+    ],
+    "turns": 6.1,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b213ReapSweep",
+     "b213ReapTip",
+     "blade",
+     "impact"
+    ],
+    "turns": 4.87,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b66Harvest0",
+     "b66ReapContact",
+     "blade",
+     "impact"
+    ],
+    "turns": 25.68,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 19,
+  "slug": "vector",
+  "ko": "벡터",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b292VectorReady",
+     "burst"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b215VectorStep",
+     "step",
+     "thrust"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b215VectorUlt",
+     "burst"
+    ],
+    "turns": 1.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 20,
+  "slug": "nexus",
+  "ko": "넥서스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b66NexusDeploy",
+     "beam",
+     "impact",
+     "tech"
+    ],
+    "turns": 5.89,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 0,
+    "styles": [
+     "b279DronePulse",
+     "b66NexusAidE",
+     "wave"
+    ],
+    "turns": 11.89,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b242NexusWard",
+     "b66NexusAtkQ",
+     "beam",
+     "impact",
+     "sigil"
+    ],
+    "turns": 19.69,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 21,
+  "slug": "barrage",
+  "ko": "배라지",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b218Coord",
+     "blast"
+    ],
+    "turns": 17.43,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b218Command",
+     "b218Impact",
+     "blastWave",
+     "impact",
+     "step",
+     "thrust"
+    ],
+    "turns": 14,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "blast"
+    ],
+    "turns": 33.82,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 22,
+  "slug": "onyx",
+  "ko": "오닉스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b244OnyxChain",
+     "heavy",
+     "impact",
+     "qaOnyxJab",
+     "qaOnyxRush",
+     "thrust"
+    ],
+    "turns": 0.93,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b244OnyxWard",
+     "guard",
+     "qaOnyxGuard"
+    ],
+    "turns": 2,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b219Quake",
+     "blast"
+    ],
+    "turns": 19.57,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 23,
+  "slug": "cantor",
+  "ko": "칸토르",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b245CantorNotes",
+     "b66CantorAttack",
+     "impact",
+     "wave"
+    ],
+    "turns": 11,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b245CantorNotes",
+     "b280CantorHeal",
+     "b280CantorSpeed",
+     "b280CantorWard",
+     "b66CantorAid",
+     "sigil",
+     "support437"
+    ],
+    "turns": 7.42,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b280CantorWard",
+     "b66CantorAttackQ",
+     "impact",
+     "wave"
+    ],
+    "turns": 20.48,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 24,
+  "slug": "kestrel",
+  "ko": "케스트럴",
+  "casts": {
+   "S": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b221Lift",
+     "b281KestrelHit",
+     "burst",
+     "impact"
+    ],
+    "turns": 2.38,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b221DiveImpact",
+     "b221DiveJet",
+     "impact",
+     "jet",
+     "thrust"
+    ],
+    "turns": 7,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b221Lift",
+     "blast"
+    ],
+    "turns": 0.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 25,
+  "slug": "mantis",
+  "ko": "맨티스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b223DiscHit",
+     "b247MantisSet",
+     "b247MantisThrow",
+     "impact",
+     "wave"
+    ],
+    "turns": 0.83,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b222Counter",
+     "blade"
+    ],
+    "turns": 3.16,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b223DiscHit",
+     "b247MantisUlt",
+     "blade",
+     "impact"
+    ],
+    "turns": 15.19,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 26,
+  "slug": "vesper",
+  "ko": "베스퍼",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b248VesperDeploy",
+     "impact",
+     "tech"
+    ],
+    "turns": 15,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b248VesperLocal",
+     "b248VesperSpeed",
+     "b248VesperWard",
+     "guard"
+    ],
+    "turns": 9,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "sigil"
+    ],
+    "turns": 1.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 27,
+  "slug": "anchor",
+  "ko": "앵커",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b249Plant",
+     "impact",
+     "plant",
+     "tech"
+    ],
+    "turns": 7.39,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b249Pull",
+     "thrust"
+    ],
+    "turns": 7,
+    "ok": true
+   },
+   "Q": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b249Quake",
+     "blast",
+     "impact"
+    ],
+    "turns": 16.78,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 28,
+  "slug": "ricochet",
+  "ko": "리코셰",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b250Hit",
+     "b250Launch",
+     "impact",
+     "rail"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b250Hit",
+     "b250Launch",
+     "burst",
+     "impact"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b250Hit",
+     "b250Launch",
+     "impact",
+     "rail"
+    ],
+    "turns": 0.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 29,
+  "slug": "relaya",
+  "ko": "릴레이아",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b251RelayCharge",
+     "b251RelayDeploy",
+     "b251RelayHeal",
+     "b251RelayWard",
+     "b77bWind",
+     "relay",
+     "support437",
+     "wave"
+    ],
+    "turns": 11.4,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b251RelayAid",
+     "b251RelayHeal",
+     "b251RelayWard",
+     "sigil",
+     "support437"
+    ],
+    "turns": 13.4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b251RelayHeal",
+     "b251RelayUlt",
+     "b251RelayWard",
+     "support437",
+     "wave"
+    ],
+    "turns": 23.09,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 30,
+  "slug": "meridian",
+  "ko": "메리디언",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b291CoilVault",
+     "survey"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b291DeckImpact",
+     "impact"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [],
+    "turns": 2.9,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 31,
+  "slug": "updraft",
+  "ko": "업드래프트",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b252WindRise",
+     "b77bWind",
+     "wave"
+    ],
+    "turns": 11.11,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b252WindCrush",
+     "b77bWind",
+     "blast",
+     "impact"
+    ],
+    "turns": 18.34,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b252WindUlt",
+     "b77bWind",
+     "impact",
+     "wave"
+    ],
+    "turns": 26.78,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 32,
+  "slug": "lattice",
+  "ko": "래티스",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b253Deploy",
+     "impact",
+     "tech"
+    ],
+    "turns": 9,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b253Fallback",
+     "b253Heal",
+     "b253Ward",
+     "guard",
+     "support437"
+    ],
+    "turns": 9.42,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b253Heal",
+     "b253Speed",
+     "b253Ult",
+     "b253Ward",
+     "impact",
+     "sigil",
+     "support437"
+    ],
+    "turns": 18.28,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 33,
+  "slug": "rampart",
+  "ko": "램파트",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b254Barrier",
+     "b254Rush",
+     "barrier",
+     "heavy",
+     "impact",
+     "slash",
+     "thrust"
+    ],
+    "turns": 8.06,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b254Link",
+     "guard",
+     "link"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b254Barrier",
+     "b254Link",
+     "b254Ult",
+     "barrier",
+     "guard",
+     "impact",
+     "link"
+    ],
+    "turns": 11.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 34,
+  "slug": "caliber",
+  "ko": "캘리버",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b255Charge",
+     "b255Hit",
+     "b255Launch",
+     "impact",
+     "rail"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b255Hit",
+     "b255Launch",
+     "burst",
+     "impact"
+    ],
+    "turns": 2,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b255Hit",
+     "b255Launch",
+     "impact",
+     "rail"
+    ],
+    "turns": 0.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 35,
+  "slug": "tecton",
+  "ko": "텍톤",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b256Drive",
+     "thrust"
+    ],
+    "turns": 3.48,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b256Armor",
+     "b256Crush",
+     "guard"
+    ],
+    "turns": 3.48,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b256Ult",
+     "blast",
+     "impact"
+    ],
+    "turns": 7.62,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 36,
+  "slug": "suture",
+  "ko": "수처",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b257Mixed",
+     "impact",
+     "wave"
+    ],
+    "turns": 8,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b257Aid",
+     "b257Heal",
+     "b257Ward",
+     "sigil",
+     "support437"
+    ],
+    "turns": 6.42,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b257Ult",
+     "b257Ward",
+     "impact",
+     "wave"
+    ],
+    "turns": 9.45,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 37,
+  "slug": "glacier",
+  "ko": "글레이셔",
+  "casts": {
+   "S": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b258Hit",
+     "b258Launch",
+     "b75aRune",
+     "blast",
+     "blastWave",
+     "impact"
+    ],
+    "turns": 7,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b258Shatter",
+     "b75aRune",
+     "impact",
+     "sigil"
+    ],
+    "turns": 7,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b258Ult",
+     "b66h2Ice",
+     "b75aRune",
+     "impact",
+     "wave"
+    ],
+    "turns": 19.06,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 38,
+  "slug": "inertia",
+  "ko": "이너시아",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b259Charge",
+     "b259Drive",
+     "b259DriveHit",
+     "edge",
+     "impact",
+     "slash",
+     "thrust"
+    ],
+    "turns": 9.75,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b259Reverse",
+     "blade",
+     "impact"
+    ],
+    "turns": 4.5,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b259Zero",
+     "blade",
+     "impact"
+    ],
+    "turns": 13.67,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 39,
+  "slug": "switchback",
+  "ko": "스위치백",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b289Morph"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b289Protocol"
+    ],
+    "turns": 0,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 40,
+  "slug": "colossus",
+  "ko": "콜로서스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b261Armor",
+     "b261Drive",
+     "thrust"
+    ],
+    "turns": 3.48,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b261Counter",
+     "b261Heal",
+     "blast"
+    ],
+    "turns": 6,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b261Armor",
+     "b261Ult",
+     "b288FistHit",
+     "blast",
+     "impact"
+    ],
+    "turns": 7.4,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 41,
+  "slug": "trigon",
+  "ko": "트라이곤",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b286PrismDeploy",
+     "b75aRune",
+     "impact",
+     "tech"
+    ],
+    "turns": 7,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b286PrismSweep",
+     "b75aRune",
+     "sigil",
+     "slash"
+    ],
+    "turns": 6.24,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b286PrismPulse",
+     "b75aRune",
+     "sigil"
+    ],
+    "turns": 9.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 42,
+  "slug": "halberd",
+  "ko": "핼버드",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b263Edge",
+     "b78Edge",
+     "blade",
+     "impact"
+    ],
+    "turns": 4.69,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b263Hook",
+     "impact",
+     "thrust"
+    ],
+    "turns": 3.09,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "blade",
+     "impact",
+     "qaHalberd"
+    ],
+    "turns": 9.1,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 43,
+  "slug": "fulcrum",
+  "ko": "풀크럼",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b291Cylinder"
+    ],
+    "turns": 0.89,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b291DuelStep",
+     "step"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b291CounterReady"
+    ],
+    "turns": 0,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 44,
+  "slug": "bloom",
+  "ko": "블룸",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b108BloomS",
+     "b75aRune",
+     "b78Bloom",
+     "sigil",
+     "support437"
+    ],
+    "turns": 6.42,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b108BloomE",
+     "b75aRune",
+     "support437",
+     "tech"
+    ],
+    "turns": 5.42,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b75aRune",
+     "impact",
+     "qaBloomOpen",
+     "sigil",
+     "support437"
+    ],
+    "turns": 14.8,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 45,
+  "slug": "ballast",
+  "ko": "밸러스트",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b266Crush",
+     "blade"
+    ],
+    "turns": 3.48,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b266Gravity",
+     "magnet"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b266Ult",
+     "blast",
+     "impact"
+    ],
+    "turns": 9.29,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 46,
+  "slug": "breaknot",
+  "ko": "브레이크노트",
+  "casts": {
+   "S": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "impact",
+     "qaBreakImpact",
+     "qaBreakRush",
+     "step",
+     "thrust"
+    ],
+    "turns": 2.76,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "blast",
+     "qaBreakLaunch",
+     "step"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b57Fracture",
+     "blast",
+     "impact"
+    ],
+    "turns": 6.62,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 47,
+  "slug": "splinter",
+  "ko": "스플린터",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b268Charge",
+     "b268Hit",
+     "b268Launch",
+     "burst",
+     "impact"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b268Blast",
+     "b268Launch",
+     "blast",
+     "impact"
+    ],
+    "turns": 4.19,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b268Blast",
+     "b268Launch",
+     "blast",
+     "impact"
+    ],
+    "turns": 10.07,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 48,
+  "slug": "vitalis",
+  "ko": "비탈리스",
+  "casts": {
+   "S": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b269Triage",
+     "impact",
+     "sigil"
+    ],
+    "turns": 7,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b269Speed",
+     "b290VitalisLane",
+     "tech"
+    ],
+    "turns": 1,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b269Ult",
+     "b269Ward",
+     "impact",
+     "sigil"
+    ],
+    "turns": 11.56,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 49,
+  "slug": "pendulum",
+  "ko": "펜듈럼",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b270Pull",
+     "impact"
+    ],
+    "turns": 3.83,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b270Lift",
+     "impact"
+    ],
+    "turns": 3.09,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b270Ult",
+     "impact"
+    ],
+    "turns": 9.87,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 50,
+  "slug": "rivet",
+  "ko": "리벳",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b271RivetRush",
+     "blade",
+     "dash",
+     "impact",
+     "phase"
+    ],
+    "turns": 1.78,
+    "ok": true
+   },
+   "E": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b271RivetHook",
+     "b271RivetLock",
+     "blade",
+     "impact"
+    ],
+    "turns": 4.35,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b66ChainSweep",
+     "blade",
+     "impact"
+    ],
+    "turns": 14.32,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 51,
+  "slug": "parallax",
+  "ko": "패럴랙스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b291LensHit",
+     "b291LensLaunch",
+     "b309PrxRail",
+     "impact",
+     "rail"
+    ],
+    "turns": 2,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b307ParallaxEHit",
+     "b307ParallaxELaunch",
+     "b309PrxRail",
+     "impact",
+     "rail"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b291LensHit",
+     "b291LensLaunch",
+     "b309PrxRail",
+     "b309PrxShard",
+     "impact",
+     "rail"
+    ],
+    "turns": 2.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 52,
+  "slug": "morrow",
+  "ko": "모로우",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b307MorrowFizzle",
+     "b307MorrowLaunch",
+     "heal"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b307MorrowGuide",
+     "heal",
+     "support437"
+    ],
+    "turns": 0.42,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b307MorrowRally",
+     "heal",
+     "impact"
+    ],
+    "turns": 11.23,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 53,
+  "slug": "cairn",
+  "ko": "케른",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b309CairnStrike",
+     "blade",
+     "impact"
+    ],
+    "turns": 4.39,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b309CairnFault",
+     "blade"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b309CairnQuake",
+     "b66h2Seismic",
+     "blade"
+    ],
+    "turns": 11.7,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 54,
+  "slug": "banneret",
+  "ko": "배너렛",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b292BannerPlant",
+     "nGuardOpen"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "dash",
+     "impact",
+     "nRam",
+     "slash",
+     "step"
+    ],
+    "turns": 3.59,
+    "ok": true
+   },
+   "Q": {
+    "shared": 3,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b292BannerFault",
+     "impact",
+     "nBannerFault",
+     "nSlamPrep"
+    ],
+    "turns": 8.21,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 55,
+  "slug": "intercept",
+  "ko": "인터셉트",
+  "casts": {
+   "S": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "nInterceptOpen"
+    ],
+    "turns": 2,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "impact",
+     "nCrossBurst"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "nCorridorOpen"
+    ],
+    "turns": 0,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 56,
+  "slug": "escrow",
+  "ko": "에스크로",
+  "casts": {
+   "S": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "nContractCast"
+    ],
+    "turns": 2,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "nSettleCast"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 1,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "nLedgerCast"
+    ],
+    "turns": 2,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 57,
+  "slug": "limen",
+  "ko": "라이멘",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b293DeckBuild",
+     "b293DeckLock",
+     "nProjectCast"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b293DeckPulse",
+     "impact",
+     "nSlopeCast"
+    ],
+    "turns": 4,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b293DeckBuild",
+     "b293DeckImpact",
+     "b293DeckLock",
+     "impact",
+     "nLayerCast",
+     "nLimenGate"
+    ],
+    "turns": 16.39,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 58,
+  "slug": "shigure",
+  "ko": "시구레",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b293DrawSlash",
+     "edge",
+     "impact"
+    ],
+    "turns": 1.66,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b293DrawSlash"
+    ],
+    "turns": 3.15,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b293DrawSlash"
+    ],
+    "turns": 4.12,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 59,
+  "slug": "monolith",
+  "ko": "모노리스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b293SiegeImpact",
+     "b293SiegeMuzzle",
+     "impact"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b293SiegeDeploy"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt"
+    ],
+    "turns": 0,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 60,
+  "slug": "arcanum",
+  "ko": "아르카눔",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b75cLaunch",
+     "b79aFireCast",
+     "impact"
+    ],
+    "turns": 0.88,
+    "ok": true
+   },
+   "E": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b79aIce",
+     "b79aIceTrace",
+     "impact"
+    ],
+    "turns": 7.38,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b75bWarn",
+     "b79aRuneTrace"
+    ],
+    "turns": 3.48,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 61,
+  "slug": "sanguis",
+  "ko": "루베르",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b75bBlood",
+     "b75cCast0",
+     "impact"
+    ],
+    "turns": 2.7,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b75cCast1",
+     "b75cDrain"
+    ],
+    "turns": 4.7,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b294BloodMark",
+     "b294BloodSeal",
+     "b75cCast2",
+     "impact"
+    ],
+    "turns": 3.7,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 62,
+  "slug": "astraea",
+  "ko": "아스트레아",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b75bStar",
+     "b75cCast0",
+     "impact"
+    ],
+    "turns": 2.8,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b75cCast1",
+     "b75cCollapse",
+     "impact"
+    ],
+    "turns": 2.8,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b294StarWarn",
+     "b75cCast2"
+    ],
+    "turns": 5.5,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 63,
+  "slug": "tessen",
+  "ko": "텟센",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b75cFanOpen"
+    ],
+    "turns": 3.48,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b75cFanDrive"
+    ],
+    "turns": 3.48,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b75cFanDrive",
+     "b79bFanWarn"
+    ],
+    "turns": 2.34,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 64,
+  "slug": "popo",
+  "ko": "포포",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:shift",
+     "impact"
+    ],
+    "turns": 2,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b134:contact",
+     "slash"
+    ],
+    "turns": 6.78,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b134:ult",
+     "slash"
+    ],
+    "turns": 7.11,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 65,
+  "slug": "baryon",
+  "ko": "바리온",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:contact",
+     "b134:shift",
+     "b155Hit",
+     "impact"
+    ],
+    "turns": 1.24,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:e",
+     "b77bWind"
+    ],
+    "turns": 3,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b134:impact",
+     "b134:ult",
+     "impact"
+    ],
+    "turns": 8.05,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 66,
+  "slug": "vark",
+  "ko": "레반트",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:contact",
+     "b134:shift",
+     "b155Hit",
+     "impact"
+    ],
+    "turns": 0.86,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:contact"
+    ],
+    "turns": 1.46,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b134:contact",
+     "b134:ult",
+     "b149Hit",
+     "impact"
+    ],
+    "turns": 4.91,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 67,
+  "slug": "nox",
+  "ko": "녹스",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:contact",
+     "b134:shift",
+     "dash",
+     "impact",
+     "slash",
+     "step"
+    ],
+    "turns": 5.49,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:contact",
+     "b307NoxWarn"
+    ],
+    "turns": 2.86,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:contact",
+     "b149Hit",
+     "b307NoxUltWarn",
+     "impact",
+     "step"
+    ],
+    "turns": 3.72,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 68,
+  "slug": "quiver",
+  "ko": "퀴버",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:quiverSwitch"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:quiverPrecisionHit",
+     "b134:quiverPrecisionLaunch",
+     "b134:quiverRecover",
+     "impact"
+    ],
+    "turns": 0,
+    "ok": true
+   },
+   "Q": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b124kUlt",
+     "b134:quiverOutboundHit",
+     "b134:quiverQLaunch",
+     "b134:quiverReturnPoint",
+     "b134:quiverTurn",
+     "impact"
+    ],
+    "turns": 0.65,
+    "ok": true
+   }
+  }
+ },
+ {
+  "id": 69,
+  "slug": "glyph",
+  "ko": "글리프",
+  "casts": {
+   "S": {
+    "shared": 0,
+    "edges": 0,
+    "styles": [
+     "b134:glyphHeat",
+     "impact"
+    ],
+    "turns": 1,
+    "ok": true
+   },
+   "E": {
+    "shared": 0,
+    "edges": 1,
+    "styles": [
+     "b134:glyphBind",
+     "impact"
+    ],
+    "turns": 2,
+    "ok": true
+   },
+   "Q": {
+    "shared": 2,
+    "edges": 1,
+    "styles": [
+     "b124kUlt",
+     "b134:glyphWarn",
+     "b134:ult",
+     "impact"
+    ],
+    "turns": 5,
+    "ok": true
+   }
+  }
+ }
+]

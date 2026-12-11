@@ -77,3 +77,28 @@
   - `python breach/tests/browser_b309_lens_compare.py --reference <08cce01 체크아웃> --before-label "08cce01, B309 stage 2" --set stage3 --width {1280|360|656} [--low] --out <경로>`
   - 피해 비교: `python breach/tests/browser_b309_lens_compare.py --reference <2e9110f 체크아웃> --damage --set stage3 --out <경로>`
   - `python breach/tests/browser_b309_parallax_compare.py --reference <08cce01 체크아웃> --width <폭> [--low] --out <경로>`
+
+## 구현 4단계
+- 판정·설명: [B309_RING_FX_AUDIT 구현 4단계](../../B309_RING_FX_AUDIT.md#구현-4단계-포포-별빛-꽃잎-eq--라이멘-발판-판재-e-후보-소유자-육안-대기). 전 = `506f399`(3단계 후속), 후 = 4단계 후보.
+- `stage4/s4-<번호>-<영웅>-<시전>-<폭>[-low].jpg`
+  - 포포:
+    - `E`: 치유. 시전자 체력 60%이고, 장면의 50% 아군은 허수아비라 치유 대상에서 빠진다.
+    - `Ef`: 치유할 대상이 없는 피해 펄스, 적 90.
+    - `Eb`: 환수 E, 적 100.
+    - `Q`: 변신, 적 100.
+    - `Qf`: 환수 Q 마무리, 적 120.
+  - 라이멘:
+    - `E`: 기본, 적 200.
+    - `El`: 강화. 충격점 옆에 자기 발판을 미리 깔아 연결선이 산다.
+  - 행: BEFORE/AFTER × 좌우 × 아군/적 시점.
+  - 조건: 1280 일반, 1280 저품질, 360·656 저품질.
+- `stage4/s4-key-<폭>.jpg` — 시전마다 전 1칸과 후 연속 4칸.
+- `stage4/s4-compare-<폭>.json` — 최대 원 회전량과 시전 결과.
+- `stage4/s4-damage.json` — 사거리 안 52구성의 피해·위치·둔화·상태 시계열. 1–3단계 36구성에 포포 12, 라이멘 4를 더했다. 기준선 `2e9110f`와 같다.
+- `flatness/` — 70명 밋밋함 조사.
+  - [B309_FX_FLATNESS_RANKING.md](../../B309_FX_FLATNESS_RANKING.md)의 원자료 `flatness-survey-360-low.json`.
+  - 상위 10명 S/E/Q 프레임 `flatness-sheet-22-3-32-33-30-21-24-28-42-14.jpg`.
+- 재현:
+  - `python breach/tests/browser_b309_lens_compare.py --reference <506f399 체크아웃> --before-label "506f399, B309 stage 3" --set stage4 --width {1280|360|656} [--low] --out <경로>`
+  - 피해: `python breach/tests/browser_b309_lens_compare.py --reference <2e9110f 체크아웃> --damage --set stage4 --out <경로>`
+  - 조사: `python breach/tests/browser_b309_flatness_survey.py --out <경로> [--sheet 22,3,... --tick 10]`

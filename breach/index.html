@@ -2694,7 +2694,7 @@ function ninthDraw(){for(const a of actors){if(a.hp<=0||a.dead>0)continue;const 
  for(const f of heroFields)if(f.type==='mantisSpin'&&onScreen(f.x,f.y,145)&&(f.owner.team===me?.team||visibleInFrame(f.x,f.y))){for(const b of f.blades)if(f.owner.team===me?.team||visibleInFrame(b.pos.x,b.pos.y))b222DiscWorld(f.owner,b.pos,HERO[25].color,true,b);}}
 function ninthBladeArt(p,c){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(elapsed*14);poly([[0,-13],[9,-8],[13,0],[8,9],[0,13],[-9,8],[-13,0],[-8,-9]],'#45552c',c,2);circle(0,0,4,'#e7f4b2',c,1);for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);line(5,0,11,0,'#f0f8d2',1.5);}ctx.restore();}
 
-function b82SkillCore(a,k){if(bQVolleyActive(a))return false;if(b291SkillReason(a,k)||a.hero===30&&(k===1||k===2)&&!b291MeridianTarget(a,k))return false;if(k===2&&b133Beast(a)){if(!b47Live(a)||b66s2Restricted(a,k)||b493Wait(a)>0)return false;const z=b132State(a);syncFacing(a);a.protect=0;a.actionLock=.32;a.castKind=2;a.castAngle=a.angle;a.castTime=a.castDur=.42;a.basicArt=false;a.basicArtT=0;sfx(a,"ult");b137BeastAction(a,'finish',.42);a.b307PopoReturn={at:elapsed+.12,dur:.30};b132Melee(a,165,64+8*z.n+(a.transcend?8:0),true);b134FX(a,'finish',a.x,a.y-28,165,a.angle,true);ring(a.x,a.y-28,165,"#fff0c9");ring(a.x,a.y-28,105,"#f5a9c0");z.until=0;z.n=0;return true;}if(a.hero===64&&k===2&&b132State(a).n<=0)return false;if(a.hero===68&&(k===1||k===2)&&a.ammo<(k===1&&b132State(a).form?3:1))return false;if(!b47Live(a)||!Number.isInteger(k)||k<0||k===3||b66s2Restricted(a,k))return false;if(b56Ready(a,k))return b56Recast(a,k);if(k>=4)return b54Cast(a,k);if(!Number.isInteger(k)||k<0||k>2)return false;if(a.dead>0||a.hp<=0||a.eliminated)return false;if(b56CanCancel(a,k))b56Cancel(a);else if(b493Wait(a)>0)return false;syncFacing(a);let h=HERO[a.hero];if(k===2){if(!ultReady(a))return false;a.ult=0;if(mode!=='practice')a.ultRechargeAt=elapsed+ULT_RULES.recharge;a.ultLock=a.hero>=27?1.4:a.hero===1?.8:a.hero===3?4:a.hero===4?1:a.hero===5?2.6:a.hero>=6?[1.1,4.1,5.2,1.8,4.3,2.1,.6,1.5,3.1,.7,.8,1.1,1.2,a.transcend?5.5:4,1.1,a.transcend?2.2:1.7,a.transcend?1.2:.75,1.1,.65,1.9,1.1][a.hero-6]:.3;}else{if(a.cool[k]>0)return false;a.cool[k]=b111Cooldown(a,h.cd[k]);}B61_ACTION.delete(a);a.b67hHeavyFull=false;b47Cast(a,k);a.protect=0;a.basicArt=false;a.basicArtT=0;a.flashHands=0;if(a.hero===6)a.shadePair=null;a.heavyPair=null;a.actionLock=b493SkillLock(a,k);a.chainVisual=false;a.castKind=k;a.castAngle=a.angle;if(a.hero===66)a.b307VarkCastFace=a.face;if(a.hero===6){a.b190CastFace=a.face;a.b190ShadeUlt=null;}if(a.hero===22)a.onyxBasic=false;a.castVariant=k===2?(a.transcend?3:0):a.mutations[k];const art=activeArt(a,k);a.visualCast=art?{hero:a.hero,k,v:a.castVariant}:null;a.castTime=a.castDur=art?art[2]:CHOREO[a.hero][k][0];castFX(a,k);if(k===2)b92UltCue(a);if(a===me)castSound(a,k);a.attack=a.attackDur=Math.min(.30,CHOREO[a.hero][k][0]);a.swingDir=-(a.swingDir||1);
+function b82SkillCore(a,k){if(bQVolleyActive(a))return false;if(b291SkillReason(a,k)||a.hero===30&&(k===1||k===2)&&!b291MeridianTarget(a,k))return false;if(k===2&&b133Beast(a)){if(!b47Live(a)||b66s2Restricted(a,k)||b493Wait(a)>0)return false;const z=b132State(a);syncFacing(a);a.protect=0;a.actionLock=.32;a.castKind=2;a.castAngle=a.angle;a.castTime=a.castDur=.42;a.basicArt=false;a.basicArtT=0;sfx(a,"ult");b137BeastAction(a,'finish',.42);a.b307PopoReturn={at:elapsed+.12,dur:.30};b132Melee(a,165,64+8*z.n+(a.transcend?8:0),true);b134FX(a,'finish',a.x,a.y-28,165,a.angle,true);z.until=0;z.n=0;return true;}if(a.hero===64&&k===2&&b132State(a).n<=0)return false;if(a.hero===68&&(k===1||k===2)&&a.ammo<(k===1&&b132State(a).form?3:1))return false;if(!b47Live(a)||!Number.isInteger(k)||k<0||k===3||b66s2Restricted(a,k))return false;if(b56Ready(a,k))return b56Recast(a,k);if(k>=4)return b54Cast(a,k);if(!Number.isInteger(k)||k<0||k>2)return false;if(a.dead>0||a.hp<=0||a.eliminated)return false;if(b56CanCancel(a,k))b56Cancel(a);else if(b493Wait(a)>0)return false;syncFacing(a);let h=HERO[a.hero];if(k===2){if(!ultReady(a))return false;a.ult=0;if(mode!=='practice')a.ultRechargeAt=elapsed+ULT_RULES.recharge;a.ultLock=a.hero>=27?1.4:a.hero===1?.8:a.hero===3?4:a.hero===4?1:a.hero===5?2.6:a.hero>=6?[1.1,4.1,5.2,1.8,4.3,2.1,.6,1.5,3.1,.7,.8,1.1,1.2,a.transcend?5.5:4,1.1,a.transcend?2.2:1.7,a.transcend?1.2:.75,1.1,.65,1.9,1.1][a.hero-6]:.3;}else{if(a.cool[k]>0)return false;a.cool[k]=b111Cooldown(a,h.cd[k]);}B61_ACTION.delete(a);a.b67hHeavyFull=false;b47Cast(a,k);a.protect=0;a.basicArt=false;a.basicArtT=0;a.flashHands=0;if(a.hero===6)a.shadePair=null;a.heavyPair=null;a.actionLock=b493SkillLock(a,k);a.chainVisual=false;a.castKind=k;a.castAngle=a.angle;if(a.hero===66)a.b307VarkCastFace=a.face;if(a.hero===6){a.b190CastFace=a.face;a.b190ShadeUlt=null;}if(a.hero===22)a.onyxBasic=false;a.castVariant=k===2?(a.transcend?3:0):a.mutations[k];const art=activeArt(a,k);a.visualCast=art?{hero:a.hero,k,v:a.castVariant}:null;a.castTime=a.castDur=art?art[2]:CHOREO[a.hero][k][0];castFX(a,k);if(k===2)b92UltCue(a);if(a===me)castSound(a,k);a.attack=a.attackDur=Math.min(.30,CHOREO[a.hero][k][0]);a.swingDir=-(a.swingDir||1);
 const alternate=k<2&&a.mutations[k]===2;b57MStart(a,k);b58Start(a,k);b59Start(a,k);if(a.hero<3){reworkSkill(a,k);}else if(a.hero<6){reworkSecond(a,k);}else if(a.hero<9){reworkThird(a,k);}else if(a.hero<12){reworkFourth(a,k);}else if(a.hero<15){fifthRework(a,k);}else if(a.hero<18){sixthRework(a,k);}else if(a.hero<21){seventhRework(a,k);}else if(a.hero<24){eighthRework(a,k);}else if(a.hero<27){ninthRework(a,k);}else{tenthSkill(a,k);}if((k<2&&a.mutations[k])||(k===2&&a.transcend)){/* B43.1 branches already executed by tenthSkill */if(a.field&&a.hero===5&&k===2)a.field.evolution=a.visualCast;if(a.turret&&a.hero===8&&k===0)a.turret.evolution=a.visualCast;}a.visualCast=null;b56AfterCast(a,k);b71dEvent(a,'cast',null,{k});a.b57MCapture=null;a.b58Capture=null;a.b59Capture=null;if(a===me&&k===2)announce(a.transcend?ASCEND[a.hero][0]:h.ult,1.2);return true;}
 function alternateSkill(a,k){if(a.hero>=12){expansionAlternate(a,k);return;}const c=HERO[a.hero].color,p=aimPoint(a,150),origin={x:a.x,y:a.y-28},dash=(vx,vy,t=.22)=>{a.dash=t;a.vx=vx;a.vy=vy;a.ground=false;},back=(v,y,t)=>dash(-Math.cos(a.angle)*v,-Math.sin(a.angle)*v*.48-y,t);
 switch(a.hero*2+k){
@@ -7944,7 +7944,7 @@ function b307BloomSeedMark(a){
 function drawFollowArt(f){
  if(f.style==='b294ArcWarn'&&f.art?.from)f=b307ArcWarning(f);
  if(b299FanCue(f))return;
- b270TeamCue(f);if(b307CombatArt(f)||drawExternalFollowArt(ctx,f,me?.team,reduceMotion||visualDensity===2,
+ b270TeamCue(f);if(b309LimenDeck(f)||b307CombatArt(f)||drawExternalFollowArt(ctx,f,me?.team,reduceMotion||visualDensity===2,
  drawB294Effect,drawB293Effect,drawB292Effect,drawB291Effect,drawB290Effect,drawB289Effect,
  drawB288Effect,drawB287Effect,drawB286Effect,drawB285Effect,drawB284Effect)||b283Art(f)||b282Art(f)||b281Art(f)||b280Art(f)||b279Art(f)||b278Art(f)||b277Art(f)||b276Art(f)||b275Art(f)||b274Art(f)||b273Art(f)||b271Art(f)||b269Art(f)||b268Art(f)||b267Art(f)||b266BloomArt(f)||b266Art(f)||b265Art(f)||b264Art(f)||b263Art(f)||b261Art(f)||b253Art(f)||b252WindArt(f)||b251Art(f)||b250Art(f)||b249Art(f)||b248VesperArt(f)||b240ReapStatusArt(f)||b239AuroraArt(f)||b238TalonWardArt(f)||b237ArrowReadyArt(f)||b236OrbitAuxArt(f)||b230ShadeArt(f)||b229PolArt(f)||b228VoltArt(f)||b227AegisArt(f)||b226SeraphArt(f)||b225TempestArt(f)||b224RuptureArt(f)||b222MantisArt(f)||b221KestrelArt(f)||b220CantorArt(f)||b219OnyxArt(f)||b218Art(f)||b216NexusArt(f)||b215VectorArt(f)||b213ReapArt(f)||b212PrismArt(f)||b209SweepArt(f)||b206LanceArt(f)||b205ArcArt(f)||b203OrbitArt(f)||b235GravenBasicArt(f)||b202GravenArt(f)||b201VantageArt(f)||b199VantageArt(f)||b198TimeArt(f)||b234IgnisArt(f)||b196FurnaceArt(f)||b149HitArt(f)||b108BloomArt(f)||b92UltArt(f))return;b77cPulse(f);if(b79bArt(f)||b79aArt(f)||b78Art(f)||b77bArt(f)||b76cArt(f)||b75bArt(f)||b75aArt(f)||b73dxArt(f)||b73dArt(f)||b73bArt(f)||b73Art(f)||b71dArt(f)||b66nArt(f)||b66qa3bArt(f)||b66qa3Art(f)||b66qa2bArt(f)||b66qa1cArt(f)||b66qa1bArt(f)||b66qa1Art(f)||b66h3cArt(f)||b66h3bArt(f)||b66h3aArt(f)||b66h2fArt(f)||b66h2eArt(f)||b66h2dArt(f)||b66h2cArt(f)||b491Pulse(f))return;const q=1-f.life/f.max,r=f.r,c=f.color,rr=r*(.35+.65*q),n=reduceMotion||visualDensity===2?3:6;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);
 switch(f.style){
@@ -12055,10 +12055,37 @@ function b293LimenGate(a,p,r,n,delay,seen){
  field.nSeen=seen;field.b94Ult=b94ActiveUlt;
  return field;
 }
+// B309 stage 4 Raimen E "projected deck planks". FX only: area, damage, slow and timing are unchanged.
+// The shared hero ring is off (team edge kept). A deck plate slams down and projected planks flip on along the real
+// floor from the impact out to the true radius, where tall brackets stop. A linked pulse (own-deck relay, route line
+// kept) runs gold with a doubled rail. The cue name and art.linked stay as they were for tools and tests.
+function b309LimenDeck(f){
+ if(f.style!=='b293DeckPulse')return false;
+ const q=clamp(1-f.life/Math.max(.001,f.max),0,1),r=f.r,low=reduceMotion||visualDensity>=2,ally=!me||f.team===me.team,edge=ally?'#91eee0':'#ffab8e',core=ally?'#e4fff3':'#fff0dc',
+  base=ally?'#294957':'#55363a',gold='#ffda97',linked=!!f.art?.linked,tone=linked?gold:edge,gy=b309Ground(f),hw=b309Chord(r,gy),n=low?4:6,tw=hw/n,pw=Math.min(hw*.36,34);
+ ctx.save();try{ctx.translate(f.x,f.y);ctx.globalAlpha*=1-clamp((q-.62)/.38,0,1);
+  // Impact plate with corner brackets.
+  if(q<.5){const yy=gy-4-26*(1-b309Ease(q/.14));ctx.save();ctx.globalAlpha*=1-clamp((q-.3)/.2,0,1);
+   poly([[-pw,yy-6],[pw,yy-6],[pw-6,yy+3],[-pw+6,yy+3]],base,tone,2.4);line(-pw+3,yy-6,pw-3,yy-6,core,2.2);
+   for(const d of [-1,1]){line(d*(pw+6),yy-15,d*(pw+6),yy-3,tone,2.4);line(d*(pw+6),yy-15,d*(pw-2),yy-15,tone,2.4);}ctx.restore();}
+  // Planks flip on from the centre outward; each throws a short projection beam while it lands.
+  for(let i=0;i<n;i++)for(const d of [-1,1]){const t0=.04+i*.045,k=clamp((q-t0)/.12,0,1);if(k<=0)continue;
+   const x0=d*(i*tw+2),x1=d*((i+1)*tw-2),h=(linked?11:8)*(1+(i%2)*.2),lift=(1-b309Ease(k))*12,out=clamp((q-t0-.25)/.3,0,1);
+   ctx.save();ctx.globalAlpha*=Math.min(1,k*2)*(1-out*.75);
+   poly([[x0,gy-lift-h],[x1,gy-lift-h],[x1+d*3,gy-lift],[x0+d*3,gy-lift]],linked?'#6b5a3399':'#24485477',tone,low?2.2:1.6);
+   line(x0,gy-lift-h,x1,gy-lift-h,core,low?2:1.4);
+   if(linked)line(x0,gy-lift-h-5,x1,gy-lift-h-5,gold,low?1.8:1.2);
+   if(!low&&k<1){ctx.globalAlpha*=1-k;line((x0+x1)/2,gy-lift-h,(x0+x1)/2,gy-lift-h-34,tone,1.6);}
+   ctx.restore();}
+  // Tall brackets stop the row at the true reach.
+  const e=clamp((q-.04-n*.045)/.1,0,1);if(e>0)for(const d of [-1,1]){const top=gy-24*e;line(d*hw,gy+2,d*hw,top,'#10202a',low?6:5);line(d*hw,gy+2,d*hw,top,tone,low?3:2.2);line(d*hw,top,d*(hw-9),top,tone,low?3:2.2);}
+  // Shock streaks off the plate.
+  if(q<.35&&!low)for(const [y,l] of [[-14,.5],[-26,.32],[-6,.72]])for(const d of [-1,1]){ctx.save();ctx.globalAlpha*=1-q/.35;line(d*pw,gy+y,d*(pw+hw*l*b309Ease(q/.35)),gy+y,core,1.5);ctx.restore();}
+ }finally{ctx.restore();}return true;}
 function b293LimenCast(a,k,v){
  const alt=v===2,p=orbAimPoint(a,k===2?280:k===1?230:240),relay=b307LimenRelay(a,p),linked=!!relay;
  if(k===1){
-  pulseAt(a,p.x,p.y,110,(alt?24:v===1?36:30)+(linked?12:0),linked?1.7:1.25);
+  pulseAt(a,p.x,p.y,110,(alt?24:v===1?36:30)+(linked?12:0),linked?1.7:1.25,0,true);
   b73Cue(a,'b293DeckPulse',p.x,p.y,110,0,.44,{linked});
   if(relay)b73Cue(a,'b307DeckRoute',p.x,p.y,110,0,.44,relay);
   if(alt){for(const b of nearbyAt(a,p.x,p.y,100))impulse(b,0,-200);b78Collapse(a,p);}
@@ -14187,7 +14214,7 @@ function bGlyphSealTick(a,z){
 function b132Skill(a,k){const z=b132State(a),h=a.hero,c=HERO[h].color,plus=k===2?(a.transcend?8:0):(a.mutations[k]===1?5:0),alt=k<2&&a.mutations[k]===2,p=h===69&&k>0?orbAimPoint(a,270):aimPoint(a,270),o={x:a.x,y:a.y-28},n=z.n;
 if(!((h===66||h===68)&&k===0))b134CastFX(a,k,o,p);
 switch(h){
-case 64:if(k===0){if(alt)giveAuxSpeed(a,.12,1.5);if(z.until>elapsed){b137BeastAction(a,'slam',.42);if(b132Melee(a,145,42+plus,true)){b132Gain(a);b137Refund(a,1,.75);}}else fire(a,a.angle,24+plus,1200,.52,c);}else if(k===1){if(z.until>elapsed){b137BeastAction(a,'bloom',.52);const landed=b132Melee(a,150,34+plus,true),healed=b132Heal(a,16+plus+(alt?6:0));if(landed||healed>0)b137Refund(a,0,.75);}else if(b132Heal(a,28+plus+(alt?6:0))>0)b132Gain(a);else if(b132Melee(a,120,14+plus,true))b132Gain(a);}else{z.until=elapsed+8;z.n=0;a.b136TransformAt=elapsed;b137BeastAction(a,'transform',.50);b137Refund(a,0,2);b137Refund(a,1,2);ring(o.x,o.y,120,c);ring(o.x,o.y,70,'#fff0c9');burst(o.x,o.y,'#fff0c9',10);b134FX(a,'ult',o.x,o.y,125,a.angle,true);giveAuxSpeed(a,.18,2);b132Melee(a,125,22+plus,true);}break;
+case 64:if(k===0){if(alt)giveAuxSpeed(a,.12,1.5);if(z.until>elapsed){b137BeastAction(a,'slam',.42);if(b132Melee(a,145,42+plus,true)){b132Gain(a);b137Refund(a,1,.75);}}else fire(a,a.angle,24+plus,1200,.52,c);}else if(k===1){if(z.until>elapsed){b137BeastAction(a,'bloom',.52);const landed=b132Melee(a,150,34+plus,true),healed=b132Heal(a,16+plus+(alt?6:0));if(landed||healed>0)b137Refund(a,0,.75);}else if(b132Heal(a,28+plus+(alt?6:0))>0)b132Gain(a);else if(b132Melee(a,120,14+plus,true))b132Gain(a);}else{z.until=elapsed+8;z.n=0;a.b136TransformAt=elapsed;b137BeastAction(a,'transform',.50);b137Refund(a,0,2);b137Refund(a,1,2);burst(o.x,o.y,'#fff0c9',10);b134FX(a,'ult',o.x,o.y,125,a.angle,true);giveAuxSpeed(a,.18,2);b132Melee(a,125,22+plus,true);}break;
 case 65:if(k===0){if(n)z.n--;const stored=Math.min(12,(z.absorbed||0)*.3);if(b132Melee(a,140,28+(n?12:0)+plus+stored,false,a.angle,undefined,undefined,false,n?(alt?2.5:2):0,true)){
  if(stored)b73Cue(a,'b307BaryonRamSpend',o.x+Math.cos(a.angle)*35,o.y+Math.sin(a.angle)*35,20,a.angle,.26);
  z.absorbed=0;if(n)b137Refund(a,1,1);
@@ -14752,7 +14779,7 @@ function b309GlyphRune(kind,x,y,s,edge){
 }
 function b134DrawFX(f){const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,c=f.color,l=IDENTITIES[h][2],a=f.angle||0,ult=f.type==='ult'||f.type==='finish',contact=f.type==='contact',count=visualDensity>=2||reduceMotion?3:6;ctx.save();ctx.translate(f.x,f.y);
  const A=(rr,lo,hi,col,w)=>arcLine(0,0,Math.max(1,rr),lo,hi,col,w),L=(x,y,X,Y,col,w)=>line(x,y,X,Y,col,w);
- if(h===64&&f.type==='heal'){b299FamiliarHeal(f,q);ctx.restore();return;}
+ if(h===64&&f.type==='heal'){ctx.save();b309PopoHealPetals(f,q);ctx.restore();b299FamiliarHeal(f,q);ctx.restore();return;}
  if(h===65&&f.type==='impact'){b300GravityImpact(f,q);ctx.restore();return;}
  if(h===65&&f.type==='ult'){b300GravityHorizon(f,q);ctx.restore();return;}
  if((h===66||h===67)&&f.type==='ult'){b300SequenceArt(f);ctx.restore();return;}
@@ -14836,7 +14863,7 @@ function b134DrawFX(f){const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,c=f.colo
  }
  if(h===68&&f.type==='quiverRecover'){ctx.rotate(a);ctx.globalAlpha*=1-q;for(const d of [-1,1])line(-r*.65*q,d*8,-2,d*3,l,2);poly([[-6,-5],[4,-5],[8,0],[4,5],[-6,5]],l,c,1);ctx.restore();return;}
  if(h===68&&Number.isInteger(f.stage)){ctx.rotate(a);b300QuiverRounds(f,q,l);ctx.restore();return;}
- if(h===64&&f.move&&f.move!=='idle'&&(f.beast||f.move==='transform'||f.move==='finish')){b137FamiliarFX(f,q,count);ctx.restore();return;}if(h===64){const rr=r*(.35+.65*q);if(contact&&!f.full){A(rr,a-1.35,a+1.35,c,5);A(rr*.91,a-1.2,a+1.2,l,2);}else{A(rr,0,TAU,c,ult?4:2);A(rr*.83,0,TAU,l,1.5);}for(let j=0;j<count;j++){const t=j*TAU/count+q*.45;b134Star(Math.cos(t)*rr,Math.sin(t)*rr,ult?8:4,ult?3:2,l,c);}}
+ if(h===64&&(contact&&f.full&&(!f.move||f.move==='bloom')||f.move==='transform'||f.move==='finish')){if(contact)b309PopoBurst(f,q);else b309PopoStarfall(f,q);ctx.restore();return;}if(h===64&&f.move&&f.move!=='idle'&&(f.beast||f.move==='transform'||f.move==='finish')){b137FamiliarFX(f,q,count);ctx.restore();return;}if(h===64){const rr=r*(.35+.65*q);if(contact&&!f.full){A(rr,a-1.35,a+1.35,c,5);A(rr*.91,a-1.2,a+1.2,l,2);}else{A(rr,0,TAU,c,ult?4:2);A(rr*.83,0,TAU,l,1.5);}for(let j=0;j<count;j++){const t=j*TAU/count+q*.45;b134Star(Math.cos(t)*rr,Math.sin(t)*rr,ult?8:4,ult?3:2,l,c);}}
  else if(h===65&&f.type==='e'){const rr=r*(1.55-.7*Math.min(1,q*1.8));for(let j=0;j<count;j++){const t=j*TAU/count;ctx.save();ctx.rotate(t);poly([[rr*.78,-8],[rr,-5],[rr,5],[rr*.78,8]],'#6589b644',l,1.7);ctx.restore();}}
  else if(h===65&&(contact||f.type==='shift'))b309GravityLens(f,q);
  else if(h===65){const rr=r*(ult?1-.65*q:.55+.45*q);for(let j=0;j<3;j++)A(rr*(1-j*.2),a+j*.65,a+j*.65+TAU*.74,j%2?l:c,ult?4:2);if(ult)for(let j=0;j<count;j++){const t=j*TAU/count;L(Math.cos(t)*r,Math.sin(t)*r,Math.cos(t)*rr,Math.sin(t)*rr,l,2);}}
@@ -14862,6 +14889,65 @@ function b134DrawFX(f){const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,c=f.colo
  else{const rr=r*(.45+.55*q);for(let j=0;j<(ult?3:1);j++){const t=(reduceMotion?0:q*.7)+j*TAU/3;ctx.save();ctx.rotate(t);poly([[0,-rr],[rr*.72,0],[0,rr],[-rr*.72,0]],'#533d7222',j%2?'#ffc28f':l,ult?2.5:1.8);ctx.restore();}A(rr,0,TAU,c,2);}
  ctx.restore();}
 function b137FamiliarFX(f,q,count){const r=f.r,c=f.color,l='#fff2d4',pink='#f3a9ca',rr=r*(.35+.65*q),kind=f.move;ctx.save();if(kind==='claw'){ctx.rotate(f.angle||0);for(let j=-1;j<=1;j++){const y=j*10;arcLine(0,y,rr*.92,-1.0,-1.0+2*q,pink,5*(1-q)+1.5);arcLine(0,y,rr*.96,-.9,-.9+1.8*q,l,1.5);}}else if(kind==='slam'){arcLine(0,0,rr,0,TAU,c,5*(1-q)+1);for(let j=0;j<count;j++){const t=j*TAU/count;line(Math.cos(t)*rr*.6,Math.sin(t)*rr*.6,Math.cos(t)*rr,Math.sin(t)*rr,l,2);}}else if(kind==='bloom'){for(let j=0;j<count;j++){const t=j*TAU/count;ctx.save();ctx.rotate(t);poly([[rr*.35,0],[rr*.72,-7],[rr,0],[rr*.72,7]],'#f6c8db22',pink,1.5);ctx.restore();}arcLine(0,0,rr*.76,0,TAU,l,2);}else if(kind==='leap'){ctx.rotate(f.angle||0);for(let j=0;j<count;j++)b134Star(-j*9*q,j%2?7:-7,4,1.7,l,pink);}else{const d=kind==='transform'?r*(1-.6*q):rr;for(let j=0;j<count;j++){const t=j*TAU/count+(reduceMotion?0:q*.3);b134Star(Math.cos(t)*d,Math.sin(t)*d,8,3.2,l,c);}arcLine(0,0,rr,0,TAU,l,3);arcLine(0,0,rr*.76,0,TAU,pink,2);}ctx.restore();}
+// B309 stage 4 Popo "starlight petals". FX only: hit areas, heal, timings and damage are unchanged.
+// E damage = a short, lopsided shooting-star burst: heads stop at the true reach and petals settle along the floor to it.
+// Heal = petals and twinkles rising from each healed body (team mark kept). Q transform/finish = a starfall that lands
+// across the true radius plus familiar paw prints stamped into the floor. No hero-colour circles; the team edge stays.
+function b309Twinkle(x,y,s,col,edge){poly([[x,y-s],[x+s*.2,y-s*.2],[x+s*.62,y],[x+s*.2,y+s*.2],[x,y+s*.7],[x-s*.2,y+s*.2],[x-s*.62,y],[x-s*.2,y-s*.2]],col,edge,1.1);}
+function b309Petal(x,y,s,rot,fill,edge){ctx.save();ctx.translate(x,y);ctx.rotate(rot);poly([[0,s*.62],[-s*.42,s*.05],[-s*.36,-s*.6],[-s*.12,-s],[0,-s*.8],[s*.12,-s],[s*.36,-s*.6],[s*.42,s*.05]],fill,edge,1);line(0,-s*.6,0,s*.4,edge,.8);ctx.restore();}
+function b309PopoPaw(x,y,s,col,edge){ctx.save();ctx.translate(x,y);ctx.scale(1,.5);poly([[-s*.55,s*.12],[-s*.3,-s*.3],[s*.3,-s*.3],[s*.55,s*.12],[s*.3,s*.45],[-s*.3,s*.45]],col,edge,1.4);
+ for(const [tx,ty] of [[-s*.66,-s*.52],[-s*.24,-s*.86],[s*.24,-s*.86],[s*.66,-s*.52]])poly([[tx,ty-s*.2],[tx+s*.17,ty],[tx,ty+s*.2],[tx-s*.17,ty]],col,edge,1.1);ctx.restore();}
+// [angle deg, reach fraction, head size]: lopsided on purpose; the near-horizontal heads stop exactly at the true reach.
+const B309_POPO_BURST=[[-176,.97,11],[-133,.74,8],[-101,.88,9],[-61,.66,7],[-19,.95,11],[4,.97,9],[-152,.48,6],[-38,.5,6]];
+function b309PopoBurst(f,q){
+ const r=f.r,low=reduceMotion||visualDensity>=2,bloom=f.move==='bloom',gy=b309Ground(f),hw=b309Chord(r,gy),c=f.color,gold='#ffe08a',cream='#fff4dc',pink='#f3a9ca',
+  go=b309Ease(q/.42),fade=clamp((q-.5)/.5,0,1),list=low?[0,1,2,4,5].map(i=>B309_POPO_BURST[i]):B309_POPO_BURST;
+ if(q<.26){const k=1-q/.26;ctx.save();ctx.globalAlpha*=k;b309Twinkle(0,0,(bloom?34:26)*k+10,'#fffaf0',gold);ctx.restore();}
+ list.forEach(([deg,u,sz],i)=>{const t=deg*Math.PI/180,R=r*u*go,x=Math.cos(t)*R,y=Math.min(gy-3,Math.sin(t)*R),tl=Math.min(R,r*.4)*(1-fade*.7),
+  tx=Math.cos(t)*(R-tl),ty=Math.min(gy-3,Math.sin(t)*(R-tl)),nx=-Math.sin(t)*sz*.6,ny=Math.cos(t)*sz*.6,s=sz*(low?1.25:1)*(bloom?1.15:1);
+  ctx.save();ctx.globalAlpha*=1-fade;poly([[tx,ty],[x+nx,y+ny],[x-nx,y-ny]],i%3===1?'#f7b9d455':'#ffe9b866');line(tx,ty,x,y,i%3===1?pink:cream,low?2.8:2.2);
+  b309Star(x,y,s,.46,q*(i%2?5:-4),i%3===1?pink:gold,'#fff8ec',low?1.8:1.3);ctx.restore();});
+ // Petals blown out of the burst flutter down and settle along the floor up to the true reach (a floor-level range read).
+ const n=low?6:11;for(let i=0;i<n;i++){const side=i%2?1:-1,u=(.18+.82*((i*.37+.11)%1)),land=side*hw*Math.min(.97,u),air=clamp((q-.04*i)/.55,0,1),k=b309Ease(air),
+  x=land*k,y=lerp(-r*(.25+.2*((i*7)%3)/2),gy-3,k*k)+Math.sin(air*6+i)*6*(1-k);
+  ctx.save();ctx.globalAlpha*=Math.min(1,air*6)*(1-fade*fade);b309Petal(x,y,(low?10:8)+(i%3)*1.5,air*(side*4+i*.3)+(k>=1?side*1.2:0),i%3===0?cream:pink,i%3===0?pink:c);ctx.restore();}
+ if(bloom&&!low)for(const d of [-1,1]){ctx.save();ctx.globalAlpha*=.8*(1-fade);b309Stroke([[d*8,gy-4],[d*hw*.5*go,gy-10*(1-go)-6],[d*hw*.97*go,gy-3]],pink,2.2);ctx.restore();}
+}
+// [floor-chord landing fraction, start delay, head size]: the two outermost land on the true radius.
+const B309_POPO_FALL=[[-.96,.1,12],[.62,0,11],[-.34,.05,9],[.95,.14,12],[.12,.18,10],[-.7,.22,8],[.36,.27,9],[-.08,.31,11],[.8,.36,8],[-.52,.4,9]];
+function b309PopoStarfall(f,q){
+ const r=f.r,low=reduceMotion||visualDensity>=2,fin=f.type==='finish',gy=b309Ground(f),hw=b309Chord(r,gy),c=f.color,gold='#ffe08a',cream='#fff4dc',pink='#f3a9ca',
+  dir=Math.cos(f.angle||0)<0?-1:1,fade=clamp((q-.7)/.3,0,1),list=low?[0,1,3,4,5,7].map(i=>B309_POPO_FALL[i]):B309_POPO_FALL;
+ ctx.save();ctx.globalAlpha*=1-fade;
+ if(!fin){
+  // The familiar gathers: motes are pulled into the body, then a tall twinkle marks the change.
+  if(q<.34){const m=low?3:6;for(let i=0;i<m;i++){const t=-Math.PI*(.05+.9*i/(m-1))+(i%2?.2:-.15),d=r*(.95-.85*b309Ease(q/.34));b309Twinkle(Math.cos(t)*d,Math.sin(t)*d*.8,6+(i%3)*2,cream,pink);}}
+  if(q>.24&&q<.6){const k=Math.sin(Math.PI*(q-.24)/.36);b309Twinkle(0,-6,42*k+6,'#fffaf0',gold);}
+ }else{
+  // Finish: the familiar's star bursts and its shards fly out over the true radius.
+  if(q<.3){const k=b309Ease(q/.3),R=r*.3*k+8;ctx.save();ctx.globalAlpha*=1-q/.3*.5;b309Star(0,-4,R,.42,q*2,'#ffe9b855',gold,low?3:2.4);b309Star(0,-4,R*.45,.45,-q*3,'#fffaf0aa',cream,1.2);ctx.restore();}
+  else{const m=low?4:6,u=b309Ease((q-.3)/.4);for(let i=0;i<m;i++){const t=-Math.PI*(.06+.88*i/(m-1))+(i%2?.12:-.1),d=r*(.18+.7*u)*(.8+.2*(i%3)/2);ctx.save();ctx.globalAlpha*=1-u*u;ctx.translate(Math.cos(t)*d,Math.min(gy-4,Math.sin(t)*d));ctx.rotate(t+u*(i%2?4:-3));poly([[-8,-5],[9,0],[-8,5],[-3,0]],gold,'#fff8ec',1.4);ctx.restore();}}
+ }
+ // Starfall: each star streaks down at the facing slant and lands on the floor; the landing flash pops petals.
+ list.forEach(([u,d0,sz],i)=>{const lx=u*hw*.98,p=clamp((q-d0)/.2,0,1),after=clamp((q-d0-.2)/.3,0,1);if(p<=0)return;
+  const sx=lx-dir*r*.55,sy=gy-r*1.3,x=lerp(sx,lx,p*p),y=lerp(sy,gy-4,p*p),s=sz*(low?1.2:1)*(fin?1.15:1);
+  if(p<1){const tx=lerp(sx,x,.55),ty=lerp(sy,y,.55);ctx.save();ctx.globalAlpha*=.85;poly([[tx,ty],[x+s*.55,y-s*.25],[x-s*.55,y+s*.25]],'#ffe9b877');line(tx,ty,x,y,i%2?pink:cream,low?2.8:2.2);ctx.restore();b309Star(x,y,s,.46,p*3*dir,gold,'#fff8ec',low?1.8:1.3);}
+  else{ctx.save();ctx.globalAlpha*=1-after;b309Twinkle(lx,gy-8,s*2.6*(1-after*.5)+4,'#fffaf0',gold);
+   for(const e of low?[1]:[-1,1])b309Petal(lx+e*(8+18*after),gy-8-20*after+14*after*after,low?9:7.5,after*e*4,pink,c);ctx.restore();}});
+ // Paw prints: transform walks outward from the caster (both sides), finish leaves one deep pair where the familiar fades.
+ const paws=fin?[[-.14,.12],[.14,.16]]:[[.22,.18],[-.3,.26],[.52,.34],[-.64,.42]];
+ for(const [u,d0] of low&&!fin?paws.slice(0,3):paws){const k=clamp((q-d0)/.08,0,1);if(k<=0)continue;ctx.save();ctx.globalAlpha*=k*(1-clamp((q-d0-.25)/.4,0,1)*.6);
+  b309PopoPaw(u*hw*dir,gy+4,(fin?22:17)*(low?1.15:1)*(1+.3*(1-k)),pink,cream);ctx.restore();}
+ ctx.restore();
+}
+function b309PopoHealPetals(f,q){
+ const low=reduceMotion||visualDensity>=2,enemy=!!me&&f.team!==me.team,tone=enemy?'#ffb4a5':'#aaf5df',pink='#f6c2d8',cream='#fff4dc';
+ // [x, start y, rise, sway, spin, size, delay]: petals drift up off the healed body at uneven speeds.
+ const P=[[-14,10,52,7,2.2,10,0],[11,6,66,-8,-1.8,11,.05],[-3,16,84,6,1.4,8,.12],[17,14,46,-5,-2.6,8,.18],[-19,2,70,9,1.9,9,.09],[5,20,58,-6,2.4,7,.24],[-8,-6,40,5,-1.5,7,.3]],list=low?P.slice(0,4):P;
+ list.forEach(([x,y0,rise,sway,spin,s,d],i)=>{const u=clamp((q-d)/(1-d),0,1);if(u<=0)return;const k=b309Ease(u);ctx.save();ctx.globalAlpha*=Math.min(1,u*5)*(1-u*u);
+  b309Petal(x+Math.sin(u*5+x)*sway,y0-rise*k,s*(low?1.15:1),spin*u+x*.1,i%2?pink:cream,tone);ctx.restore();});
+ if(!low)for(const [x,y,s,d] of [[-22,-16,9,.06],[20,-28,8,.18],[3,-46,11,.28],[-12,-58,7,.4]]){const u=clamp((q-d)/.4,0,1);if(u>0&&u<1){ctx.save();ctx.globalAlpha*=Math.sin(Math.PI*u);b309Twinkle(x,y,s,'#fffaf0',tone);ctx.restore();}}
+}
 function b135UltLayer(f){if((f.hero>=65&&f.hero<=69)||f.type!=='ult'&&f.type!=='finish'||f.hero===64&&f.move)return;const q=clamp(1-f.life/f.max,0,1),h=f.hero,r=f.r,l=IDENTITIES[h][2],c=f.color,n=reduceMotion||visualDensity>=2?3:6;ctx.save();ctx.translate(f.x,f.y);ctx.globalAlpha*=.75;const R=r*(.38+.62*q);if(h===64){for(let j=0;j<n;j++){const t=j*TAU/n;const d=f.type==='finish'?R:r*(1-.62*q);b134Star(Math.cos(t)*d,Math.sin(t)*d,6+4*(1-q),3,l,c);}arcLine(0,0,R,0,TAU,l,2);}ctx.restore();}
 // B138: weapon finish in local grip space. The projectile tip stays at p.def.tip.
 function b138Projection(p){const x=b437r4Projection(p);return (x<0?-1:1)*Math.max(.34,Math.abs(x));}
