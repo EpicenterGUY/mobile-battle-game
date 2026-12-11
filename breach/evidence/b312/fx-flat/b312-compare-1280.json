@@ -1,0 +1,642 @@
+{
+ "24-cantor-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   19,
+   12
+  ]
+ },
+ "24-cantor-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   19,
+   12
+  ]
+ },
+ "24-cantor-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14.42,
+   9.42
+  ]
+ },
+ "24-cantor-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14.42,
+   9.42
+  ]
+ },
+ "24-cantor-Q+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    39,
+    39
+   ],
+   "enemy_enemy": [
+    39,
+    39
+   ]
+  },
+  "peak_turns_incl_characters": [
+   27.24,
+   19.24
+  ]
+ },
+ "24-cantor-Q-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    39,
+    39
+   ],
+   "enemy_enemy": [
+    39,
+    39
+   ]
+  },
+  "peak_turns_incl_characters": [
+   27.24,
+   19.24
+  ]
+ },
+ "28-anchor-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.37,
+   13.37
+  ]
+ },
+ "28-anchor-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.37,
+   13.37
+  ]
+ },
+ "28-anchor-EL+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   15.39,
+   12.3
+  ]
+ },
+ "28-anchor-EL-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   15.39,
+   12.3
+  ]
+ },
+ "28-anchor-QL+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    98.1,
+    98.1
+   ],
+   "enemy_enemy": [
+    98.1,
+    98.1
+   ]
+  },
+  "peak_turns_incl_characters": [
+   24.42,
+   17.42
+  ]
+ },
+ "28-anchor-QL-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    98.1,
+    98.1
+   ],
+   "enemy_enemy": [
+    98.1,
+    98.1
+   ]
+  },
+  "peak_turns_incl_characters": [
+   24.42,
+   17.42
+  ]
+ },
+ "42-trigon-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    19.6,
+    19.6
+   ],
+   "enemy_enemy": [
+    19.6,
+    19.6
+   ]
+  },
+  "peak_turns_incl_characters": [
+   17,
+   13
+  ]
+ },
+ "42-trigon-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    19.6,
+    19.6
+   ],
+   "enemy_enemy": [
+    19.6,
+    19.6
+   ]
+  },
+  "peak_turns_incl_characters": [
+   17,
+   13
+  ]
+ },
+ "42-trigon-ELL+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.89,
+   12.88
+  ]
+ },
+ "42-trigon-ELL-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   16.89,
+   12.88
+  ]
+ },
+ "42-trigon-QLL+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    65.2,
+    65.2
+   ],
+   "enemy_enemy": [
+    65.2,
+    65.2
+   ]
+  },
+  "peak_turns_incl_characters": [
+   12.8,
+   9.8
+  ]
+ },
+ "42-trigon-QLL-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    65.2,
+    65.2
+   ],
+   "enemy_enemy": [
+    65.2,
+    65.2
+   ]
+  },
+  "peak_turns_incl_characters": [
+   12.8,
+   9.8
+  ]
+ },
+ "33-lattice-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   12,
+   12
+  ]
+ },
+ "33-lattice-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   12,
+   12
+  ]
+ },
+ "33-lattice-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   11.42,
+   11.42
+  ]
+ },
+ "33-lattice-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   11.42,
+   11.42
+  ]
+ },
+ "33-lattice-QL+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    52.6,
+    52.6
+   ],
+   "enemy_enemy": [
+    52.6,
+    52.6
+   ]
+  },
+  "peak_turns_incl_characters": [
+   18.36,
+   18.36
+  ]
+ },
+ "33-lattice-QL-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    52.6,
+    52.6
+   ],
+   "enemy_enemy": [
+    52.6,
+    52.6
+   ]
+  },
+  "peak_turns_incl_characters": [
+   18.36,
+   18.36
+  ]
+ },
+ "21-nexus-S+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    10.8,
+    10.8
+   ],
+   "enemy_enemy": [
+    10.8,
+    10.8
+   ]
+  },
+  "peak_turns_incl_characters": [
+   12.86,
+   12.86
+  ]
+ },
+ "21-nexus-S-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    10.8,
+    10.8
+   ],
+   "enemy_enemy": [
+    10.8,
+    10.8
+   ]
+  },
+  "peak_turns_incl_characters": [
+   12.86,
+   12.86
+  ]
+ },
+ "21-nexus-EL+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14.41,
+   14.41
+  ]
+ },
+ "21-nexus-EL-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14.41,
+   14.41
+  ]
+ },
+ "21-nexus-E+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14.86,
+   14.86
+  ]
+ },
+ "21-nexus-E-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    0,
+    0
+   ],
+   "enemy_enemy": [
+    0,
+    0
+   ]
+  },
+  "peak_turns_incl_characters": [
+   14.86,
+   14.86
+  ]
+ },
+ "21-nexus-QL+1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    14.1,
+    14.1
+   ],
+   "enemy_enemy": [
+    14.1,
+    14.1
+   ]
+  },
+  "peak_turns_incl_characters": [
+   19.84,
+   19.84
+  ]
+ },
+ "21-nexus-QL-1": {
+  "ok": [
+   true,
+   true
+  ],
+  "enemy_hp_loss": {
+   "enemy_ally": [
+    14.1,
+    14.1
+   ],
+   "enemy_enemy": [
+    14.1,
+    14.1
+   ]
+  },
+  "peak_turns_incl_characters": [
+   19.84,
+   19.84
+  ]
+ }
+}
