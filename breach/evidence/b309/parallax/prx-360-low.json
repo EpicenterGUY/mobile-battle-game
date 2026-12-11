@@ -1,0 +1,1414 @@
+{
+ "parallax basic +1": {
+  "ok": true,
+  "damage": 88.7,
+  "footprint": [
+   [
+    "owner t1",
+    0.32
+   ],
+   [
+    "enemy t1",
+    0.42
+   ],
+   [
+    "owner t3",
+    0.31
+   ],
+   [
+    "enemy t3",
+    0.35
+   ],
+   [
+    "owner t6",
+    0.29
+   ],
+   [
+    "enemy t6",
+    0.34
+   ],
+   [
+    "owner t10",
+    0.24
+   ],
+   [
+    "enemy t10",
+    0.29
+   ],
+   [
+    "owner t16",
+    0.21
+   ],
+   [
+    "enemy t16",
+    0.26
+   ],
+   [
+    "owner t26",
+    0.08
+   ],
+   [
+    "enemy t26",
+    0.08
+   ]
+  ],
+  "styles": [
+   "b291LensHit",
+   "b291LensLaunch"
+  ]
+ },
+ "parallax basic -1": {
+  "ok": true,
+  "damage": 88.7,
+  "footprint": [
+   [
+    "owner t1",
+    0.32
+   ],
+   [
+    "enemy t1",
+    0.36
+   ],
+   [
+    "owner t3",
+    0.35
+   ],
+   [
+    "enemy t3",
+    0.39
+   ],
+   [
+    "owner t6",
+    0.34
+   ],
+   [
+    "enemy t6",
+    0.39
+   ],
+   [
+    "owner t10",
+    0.25
+   ],
+   [
+    "enemy t10",
+    0.27
+   ],
+   [
+    "owner t16",
+    0.21
+   ],
+   [
+    "enemy t16",
+    0.25
+   ],
+   [
+    "owner t26",
+    0.08
+   ],
+   [
+    "enemy t26",
+    0.08
+   ]
+  ],
+  "styles": [
+   "b291LensHit",
+   "b291LensLaunch"
+  ]
+ },
+ "parallax S observe +1": {
+  "ok": true,
+  "damage": 94.6,
+  "footprint": [
+   [
+    "owner t1",
+    0.96
+   ],
+   [
+    "enemy t1",
+    0.97
+   ],
+   [
+    "owner t3",
+    0.96
+   ],
+   [
+    "enemy t3",
+    1
+   ],
+   [
+    "owner t6",
+    0.92
+   ],
+   [
+    "enemy t6",
+    0.95
+   ],
+   [
+    "owner t10",
+    0.68
+   ],
+   [
+    "enemy t10",
+    0.68
+   ],
+   [
+    "owner t16",
+    0.64
+   ],
+   [
+    "enemy t16",
+    0.64
+   ],
+   [
+    "owner t40",
+    0
+   ],
+   [
+    "enemy t40",
+    0
+   ]
+  ],
+  "styles": [
+   "b291LensHit",
+   "b291LensLaunch",
+   "rail"
+  ]
+ },
+ "parallax S observe -1": {
+  "ok": true,
+  "damage": 94.6,
+  "footprint": [
+   [
+    "owner t1",
+    0.93
+   ],
+   [
+    "enemy t1",
+    0.98
+   ],
+   [
+    "owner t3",
+    0.91
+   ],
+   [
+    "enemy t3",
+    0.98
+   ],
+   [
+    "owner t6",
+    0.9
+   ],
+   [
+    "enemy t6",
+    0.94
+   ],
+   [
+    "owner t10",
+    0.64
+   ],
+   [
+    "enemy t10",
+    0.65
+   ],
+   [
+    "owner t16",
+    0.6
+   ],
+   [
+    "enemy t16",
+    0.61
+   ],
+   [
+    "owner t40",
+    0
+   ],
+   [
+    "enemy t40",
+    0
+   ]
+  ],
+  "styles": [
+   "b291LensHit",
+   "b291LensLaunch",
+   "rail"
+  ]
+ },
+ "parallax E range +1": {
+  "ok": true,
+  "damage": 127.1,
+  "footprint": [
+   [
+    "owner t1",
+    1.2
+   ],
+   [
+    "enemy t1",
+    1.19
+   ],
+   [
+    "owner t3",
+    1.22
+   ],
+   [
+    "enemy t3",
+    1.19
+   ],
+   [
+    "owner t6",
+    1.19
+   ],
+   [
+    "enemy t6",
+    1.16
+   ],
+   [
+    "owner t10",
+    1.12
+   ],
+   [
+    "enemy t10",
+    1.12
+   ],
+   [
+    "owner t16",
+    1.73
+   ],
+   [
+    "enemy t16",
+    1.6
+   ],
+   [
+    "owner t30",
+    1.23
+   ],
+   [
+    "enemy t30",
+    1.11
+   ]
+  ],
+  "styles": [
+   "b307ParallaxEHit",
+   "b307ParallaxELaunch",
+   "rail"
+  ]
+ },
+ "parallax E range -1": {
+  "ok": true,
+  "damage": 127.1,
+  "footprint": [
+   [
+    "owner t1",
+    1.18
+   ],
+   [
+    "enemy t1",
+    1.13
+   ],
+   [
+    "owner t3",
+    1.21
+   ],
+   [
+    "enemy t3",
+    1.19
+   ],
+   [
+    "owner t6",
+    1.13
+   ],
+   [
+    "enemy t6",
+    1.12
+   ],
+   [
+    "owner t10",
+    1.09
+   ],
+   [
+    "enemy t10",
+    1.08
+   ],
+   [
+    "owner t16",
+    1.72
+   ],
+   [
+    "enemy t16",
+    1.59
+   ],
+   [
+    "owner t30",
+    1.28
+   ],
+   [
+    "enemy t30",
+    1.14
+   ]
+  ],
+  "styles": [
+   "b307ParallaxEHit",
+   "b307ParallaxELaunch",
+   "rail"
+  ]
+ },
+ "parallax E heavy +1": {
+  "ok": true,
+  "damage": 144.9,
+  "footprint": [
+   [
+    "owner t1",
+    1.65
+   ],
+   [
+    "enemy t1",
+    1.58
+   ],
+   [
+    "owner t3",
+    1.73
+   ],
+   [
+    "enemy t3",
+    1.63
+   ],
+   [
+    "owner t6",
+    1.67
+   ],
+   [
+    "enemy t6",
+    1.58
+   ],
+   [
+    "owner t10",
+    1.56
+   ],
+   [
+    "enemy t10",
+    1.53
+   ],
+   [
+    "owner t16",
+    1.88
+   ],
+   [
+    "enemy t16",
+    1.7
+   ],
+   [
+    "owner t30",
+    1.19
+   ],
+   [
+    "enemy t30",
+    1.11
+   ]
+  ],
+  "styles": [
+   "b307ParallaxEHit",
+   "b307ParallaxELaunch",
+   "evolutionArt",
+   "rail"
+  ]
+ },
+ "parallax E heavy -1": {
+  "ok": true,
+  "damage": 144.9,
+  "footprint": [
+   [
+    "owner t1",
+    1.67
+   ],
+   [
+    "enemy t1",
+    1.55
+   ],
+   [
+    "owner t3",
+    1.74
+   ],
+   [
+    "enemy t3",
+    1.65
+   ],
+   [
+    "owner t6",
+    1.62
+   ],
+   [
+    "enemy t6",
+    1.57
+   ],
+   [
+    "owner t10",
+    1.56
+   ],
+   [
+    "enemy t10",
+    1.51
+   ],
+   [
+    "owner t16",
+    1.9
+   ],
+   [
+    "enemy t16",
+    1.75
+   ],
+   [
+    "owner t30",
+    1.24
+   ],
+   [
+    "enemy t30",
+    1.12
+   ]
+  ],
+  "styles": [
+   "b307ParallaxEHit",
+   "b307ParallaxELaunch",
+   "evolutionArt",
+   "rail"
+  ]
+ },
+ "parallax E stride +1": {
+  "ok": true,
+  "damage": 100.5,
+  "footprint": [
+   [
+    "owner t1",
+    1.29
+   ],
+   [
+    "enemy t1",
+    1.18
+   ],
+   [
+    "owner t3",
+    1.29
+   ],
+   [
+    "enemy t3",
+    1.15
+   ],
+   [
+    "owner t6",
+    1.27
+   ],
+   [
+    "enemy t6",
+    1.12
+   ],
+   [
+    "owner t10",
+    1.22
+   ],
+   [
+    "enemy t10",
+    1.08
+   ],
+   [
+    "owner t16",
+    1.58
+   ],
+   [
+    "enemy t16",
+    1.28
+   ],
+   [
+    "owner t30",
+    1.19
+   ],
+   [
+    "enemy t30",
+    0.94
+   ]
+  ],
+  "styles": [
+   "b307ParallaxEHit",
+   "b307ParallaxELaunch",
+   "b307ParallaxStride",
+   "evolutionArt",
+   "rail"
+  ]
+ },
+ "parallax E stride -1": {
+  "ok": true,
+  "damage": 100.5,
+  "footprint": [
+   [
+    "owner t1",
+    1.26
+   ],
+   [
+    "enemy t1",
+    1.1
+   ],
+   [
+    "owner t3",
+    1.27
+   ],
+   [
+    "enemy t3",
+    1.14
+   ],
+   [
+    "owner t6",
+    1.21
+   ],
+   [
+    "enemy t6",
+    1.08
+   ],
+   [
+    "owner t10",
+    1.2
+   ],
+   [
+    "enemy t10",
+    1.05
+   ],
+   [
+    "owner t16",
+    1.51
+   ],
+   [
+    "enemy t16",
+    1.3
+   ],
+   [
+    "owner t30",
+    1.21
+   ],
+   [
+    "enemy t30",
+    0.91
+   ]
+  ],
+  "styles": [
+   "b307ParallaxEHit",
+   "b307ParallaxELaunch",
+   "b307ParallaxStride",
+   "evolutionArt",
+   "rail"
+  ]
+ },
+ "parallax Q +1": {
+  "ok": true,
+  "damage": 183.3,
+  "footprint": [
+   [
+    "owner t1",
+    2.22
+   ],
+   [
+    "enemy t1",
+    2.09
+   ],
+   [
+    "owner t4",
+    2.48
+   ],
+   [
+    "enemy t4",
+    2.3
+   ],
+   [
+    "owner t8",
+    2.5
+   ],
+   [
+    "enemy t8",
+    2.33
+   ],
+   [
+    "owner t14",
+    2.5
+   ],
+   [
+    "enemy t14",
+    2.23
+   ],
+   [
+    "owner t24",
+    1.92
+   ],
+   [
+    "enemy t24",
+    1.69
+   ],
+   [
+    "owner t44",
+    1.12
+   ],
+   [
+    "enemy t44",
+    0.91
+   ]
+  ],
+  "styles": [
+   "b124kUlt",
+   "b291LensHit",
+   "b291LensLaunch",
+   "rail"
+  ]
+ },
+ "parallax Q -1": {
+  "ok": true,
+  "damage": 183.3,
+  "footprint": [
+   [
+    "owner t1",
+    2.22
+   ],
+   [
+    "enemy t1",
+    2.06
+   ],
+   [
+    "owner t4",
+    2.39
+   ],
+   [
+    "enemy t4",
+    2.27
+   ],
+   [
+    "owner t8",
+    2.39
+   ],
+   [
+    "enemy t8",
+    2.23
+   ],
+   [
+    "owner t14",
+    2.4
+   ],
+   [
+    "enemy t14",
+    2.2
+   ],
+   [
+    "owner t24",
+    1.79
+   ],
+   [
+    "enemy t24",
+    1.57
+   ],
+   [
+    "owner t44",
+    1.09
+   ],
+   [
+    "enemy t44",
+    0.89
+   ]
+  ],
+  "styles": [
+   "b124kUlt",
+   "b291LensHit",
+   "b291LensLaunch",
+   "rail"
+  ]
+ },
+ "vantage basic +1": {
+  "ok": true,
+  "damage": 106.3,
+  "footprint": [
+   [
+    "owner t1",
+    0.3
+   ],
+   [
+    "enemy t1",
+    0.3
+   ],
+   [
+    "owner t3",
+    0.32
+   ],
+   [
+    "enemy t3",
+    0.34
+   ],
+   [
+    "owner t6",
+    0.34
+   ],
+   [
+    "enemy t6",
+    0.38
+   ],
+   [
+    "owner t10",
+    0.2
+   ],
+   [
+    "enemy t10",
+    0.19
+   ],
+   [
+    "owner t16",
+    0.18
+   ],
+   [
+    "enemy t16",
+    0.18
+   ],
+   [
+    "owner t26",
+    0.13
+   ],
+   [
+    "enemy t26",
+    0.14
+   ]
+  ],
+  "styles": [
+   "b201VantageImpact",
+   "b201VantageLaunch"
+  ]
+ },
+ "vantage basic -1": {
+  "ok": true,
+  "damage": 106.3,
+  "footprint": [
+   [
+    "owner t1",
+    0.3
+   ],
+   [
+    "enemy t1",
+    0.32
+   ],
+   [
+    "owner t3",
+    0.34
+   ],
+   [
+    "enemy t3",
+    0.35
+   ],
+   [
+    "owner t6",
+    0.33
+   ],
+   [
+    "enemy t6",
+    0.35
+   ],
+   [
+    "owner t10",
+    0.18
+   ],
+   [
+    "enemy t10",
+    0.17
+   ],
+   [
+    "owner t16",
+    0.19
+   ],
+   [
+    "enemy t16",
+    0.19
+   ],
+   [
+    "owner t26",
+    0.14
+   ],
+   [
+    "enemy t26",
+    0.15
+   ]
+  ],
+  "styles": [
+   "b201VantageImpact",
+   "b201VantageLaunch"
+  ]
+ },
+ "vantage Q +1": {
+  "ok": true,
+  "damage": 215.6,
+  "footprint": [
+   [
+    "owner t1",
+    2.43
+   ],
+   [
+    "enemy t1",
+    2.27
+   ],
+   [
+    "owner t4",
+    3.63
+   ],
+   [
+    "enemy t4",
+    3.51
+   ],
+   [
+    "owner t8",
+    4.95
+   ],
+   [
+    "enemy t8",
+    4.77
+   ],
+   [
+    "owner t14",
+    5.16
+   ],
+   [
+    "enemy t14",
+    5.26
+   ],
+   [
+    "owner t24",
+    4.26
+   ],
+   [
+    "enemy t24",
+    4.31
+   ],
+   [
+    "owner t44",
+    1.12
+   ],
+   [
+    "enemy t44",
+    0.96
+   ]
+  ],
+  "styles": [
+   "b124kUlt",
+   "b201VantageImpact",
+   "b201VantageLaunch",
+   "rail"
+  ]
+ },
+ "vantage Q -1": {
+  "ok": true,
+  "damage": 215.6,
+  "footprint": [
+   [
+    "owner t1",
+    2.41
+   ],
+   [
+    "enemy t1",
+    2.28
+   ],
+   [
+    "owner t4",
+    3.64
+   ],
+   [
+    "enemy t4",
+    3.49
+   ],
+   [
+    "owner t8",
+    4.97
+   ],
+   [
+    "enemy t8",
+    4.79
+   ],
+   [
+    "owner t14",
+    5.13
+   ],
+   [
+    "enemy t14",
+    5.23
+   ],
+   [
+    "owner t24",
+    4.02
+   ],
+   [
+    "enemy t24",
+    4.11
+   ],
+   [
+    "owner t44",
+    1.12
+   ],
+   [
+    "enemy t44",
+    0.95
+   ]
+  ],
+  "styles": [
+   "b124kUlt",
+   "b201VantageImpact",
+   "b201VantageLaunch",
+   "rail"
+  ]
+ },
+ "monolith basic +1": {
+  "ok": true,
+  "damage": 104.2,
+  "footprint": [
+   [
+    "owner t1",
+    0.36
+   ],
+   [
+    "enemy t1",
+    0.41
+   ],
+   [
+    "owner t3",
+    0.37
+   ],
+   [
+    "enemy t3",
+    0.41
+   ],
+   [
+    "owner t6",
+    0.43
+   ],
+   [
+    "enemy t6",
+    0.39
+   ],
+   [
+    "owner t10",
+    0.37
+   ],
+   [
+    "enemy t10",
+    0.35
+   ],
+   [
+    "owner t16",
+    0.34
+   ],
+   [
+    "enemy t16",
+    0.33
+   ],
+   [
+    "owner t26",
+    0.11
+   ],
+   [
+    "enemy t26",
+    0.11
+   ]
+  ],
+  "styles": [
+   "b293SiegeImpact",
+   "b293SiegeMuzzle"
+  ]
+ },
+ "monolith basic -1": {
+  "ok": true,
+  "damage": 104.2,
+  "footprint": [
+   [
+    "owner t1",
+    0.37
+   ],
+   [
+    "enemy t1",
+    0.39
+   ],
+   [
+    "owner t3",
+    0.41
+   ],
+   [
+    "enemy t3",
+    0.43
+   ],
+   [
+    "owner t6",
+    0.42
+   ],
+   [
+    "enemy t6",
+    0.44
+   ],
+   [
+    "owner t10",
+    0.36
+   ],
+   [
+    "enemy t10",
+    0.34
+   ],
+   [
+    "owner t16",
+    0.34
+   ],
+   [
+    "enemy t16",
+    0.34
+   ],
+   [
+    "owner t26",
+    0.11
+   ],
+   [
+    "enemy t26",
+    0.11
+   ]
+  ],
+  "styles": [
+   "b293SiegeImpact",
+   "b293SiegeMuzzle"
+  ]
+ },
+ "monolith Q +1": {
+  "ok": true,
+  "damage": 0,
+  "footprint": [
+   [
+    "owner t1",
+    0.2
+   ],
+   [
+    "enemy t1",
+    0.15
+   ],
+   [
+    "owner t4",
+    0.25
+   ],
+   [
+    "enemy t4",
+    0.2
+   ],
+   [
+    "owner t8",
+    0.31
+   ],
+   [
+    "enemy t8",
+    0.24
+   ],
+   [
+    "owner t14",
+    0.35
+   ],
+   [
+    "enemy t14",
+    0.27
+   ],
+   [
+    "owner t24",
+    0.34
+   ],
+   [
+    "enemy t24",
+    0.26
+   ],
+   [
+    "owner t44",
+    0.34
+   ],
+   [
+    "enemy t44",
+    0.25
+   ]
+  ],
+  "styles": [
+   "b124kUlt"
+  ]
+ },
+ "monolith Q -1": {
+  "ok": true,
+  "damage": 0,
+  "footprint": [
+   [
+    "owner t1",
+    0.18
+   ],
+   [
+    "enemy t1",
+    0.14
+   ],
+   [
+    "owner t4",
+    0.28
+   ],
+   [
+    "enemy t4",
+    0.22
+   ],
+   [
+    "owner t8",
+    0.32
+   ],
+   [
+    "enemy t8",
+    0.24
+   ],
+   [
+    "owner t14",
+    0.33
+   ],
+   [
+    "enemy t14",
+    0.25
+   ],
+   [
+    "owner t24",
+    0.33
+   ],
+   [
+    "enemy t24",
+    0.25
+   ],
+   [
+    "owner t44",
+    0.36
+   ],
+   [
+    "enemy t44",
+    0.26
+   ]
+  ],
+  "styles": [
+   "b124kUlt"
+  ]
+ },
+ "volt basic +1": {
+  "ok": true,
+  "damage": 119.1,
+  "footprint": [
+   [
+    "owner t1",
+    0.19
+   ],
+   [
+    "enemy t1",
+    0.22
+   ],
+   [
+    "owner t3",
+    0.21
+   ],
+   [
+    "enemy t3",
+    0.25
+   ],
+   [
+    "owner t6",
+    0.21
+   ],
+   [
+    "enemy t6",
+    0.25
+   ],
+   [
+    "owner t10",
+    0.23
+   ],
+   [
+    "enemy t10",
+    0.25
+   ],
+   [
+    "owner t16",
+    0.41
+   ],
+   [
+    "enemy t16",
+    0.41
+   ],
+   [
+    "owner t26",
+    0.34
+   ],
+   [
+    "enemy t26",
+    0.34
+   ]
+  ],
+  "styles": [
+   "b228VoltGain"
+  ]
+ },
+ "volt basic -1": {
+  "ok": true,
+  "damage": 119.1,
+  "footprint": [
+   [
+    "owner t1",
+    0.2
+   ],
+   [
+    "enemy t1",
+    0.23
+   ],
+   [
+    "owner t3",
+    0.21
+   ],
+   [
+    "enemy t3",
+    0.25
+   ],
+   [
+    "owner t6",
+    0.21
+   ],
+   [
+    "enemy t6",
+    0.26
+   ],
+   [
+    "owner t10",
+    0.2
+   ],
+   [
+    "enemy t10",
+    0.23
+   ],
+   [
+    "owner t16",
+    0.39
+   ],
+   [
+    "enemy t16",
+    0.38
+   ],
+   [
+    "owner t26",
+    0.33
+   ],
+   [
+    "enemy t26",
+    0.34
+   ]
+  ],
+  "styles": [
+   "b228VoltGain"
+  ]
+ },
+ "volt Q +1": {
+  "ok": true,
+  "damage": 231.6,
+  "footprint": [
+   [
+    "owner t1",
+    2.42
+   ],
+   [
+    "enemy t1",
+    2.28
+   ],
+   [
+    "owner t4",
+    2.97
+   ],
+   [
+    "enemy t4",
+    2.79
+   ],
+   [
+    "owner t8",
+    3.14
+   ],
+   [
+    "enemy t8",
+    2.97
+   ],
+   [
+    "owner t14",
+    2.51
+   ],
+   [
+    "enemy t14",
+    2.4
+   ],
+   [
+    "owner t24",
+    2.06
+   ],
+   [
+    "enemy t24",
+    1.91
+   ],
+   [
+    "owner t44",
+    1.27
+   ],
+   [
+    "enemy t44",
+    1.05
+   ]
+  ],
+  "styles": [
+   "b124kUlt",
+   "b185VoltUlt",
+   "rail"
+  ]
+ },
+ "volt Q -1": {
+  "ok": true,
+  "damage": 231.6,
+  "footprint": [
+   [
+    "owner t1",
+    2.44
+   ],
+   [
+    "enemy t1",
+    2.3
+   ],
+   [
+    "owner t4",
+    2.94
+   ],
+   [
+    "enemy t4",
+    2.75
+   ],
+   [
+    "owner t8",
+    3.13
+   ],
+   [
+    "enemy t8",
+    2.95
+   ],
+   [
+    "owner t14",
+    2.47
+   ],
+   [
+    "enemy t14",
+    2.36
+   ],
+   [
+    "owner t24",
+    2.05
+   ],
+   [
+    "enemy t24",
+    1.84
+   ],
+   [
+    "owner t44",
+    1.27
+   ],
+   [
+    "enemy t44",
+    1.05
+   ]
+  ],
+  "styles": [
+   "b124kUlt",
+   "b185VoltUlt",
+   "rail"
+  ]
+ }
+}
