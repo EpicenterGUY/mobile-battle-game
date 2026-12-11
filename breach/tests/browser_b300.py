@@ -105,7 +105,13 @@ COMBAT = """({prepare,heroes,capture,current,quiverMode='legacy',includeBaryon=t
       if(action==='q'&&shots.filter(s=>s.a===a).length!==(variant?cost:1))throw Error(key+' fired rounds');
      }
     }
-    if(current&&['vark','nox'].includes(id)&&action==='q'){
+    // B307 moved Nox Q's warning from the shared b134 'ult' FX to its own b307NoxUltWarn cue, linked to the first
+    // hit job; check that contract (same radius/angle as the real first hit) instead of the retired FX.
+    if(current&&id==='nox'&&action==='q'){
+     const job=a.b132.jobs[0],warn=fx.find(f=>f.style==='b307NoxUltWarn'&&f.hero===a.hero);
+     if(!job||!warn||job.warning!==warn||warn.r!==job.r||warn.angle!==job.angle)throw Error(key+' boundary');
+    }
+    if(current&&id==='vark'&&action==='q'){
      const marks=[],real=b88Boundary;
      b88Boundary=f=>marks.push(f);
      try{b134DrawFX(fx.find(f=>f.kind==='b134'&&f.type==='ult'));}
