@@ -6,7 +6,7 @@ Real engine scene as browser_b312_concept_sheet.py: Trigon, enemy 200 px ahead, 
 their tick. Pass 2 replays the cast with the REAL game camera (the caster's own view, so a spire or shard that leaves the
 top of the screen is visibly cut; off-canvas area is painted dark red) and paints consecutive frames from the tell to the
 after-beat at ticks relative to the real hit tick (1/120 s):
-  row 1 - the current runtime (B312c interim: rainbow removed),
+  row 1 - the current runtime of --root (B312c: interim, rainbow removed; B312d: option 1 implemented),
   row 2 - option 1 sketch, row 3 - option 2 sketch: the same frame with Trigon's own Q art removed (the shared team edge on
           the real link, prisms, characters and damage labels kept) and tests/b312c_trigon_q_sketches.js drawn in world
           space from the real links only.
@@ -95,10 +95,10 @@ def main():
     fr = second['frames']
     tiles = [load(f['image']) for f in fr]
     tw, th = tiles[0].size
-    rows = (('current runtime (B312c interim, rainbow removed)', 0), ('option 1 crystal convergence', 1), ('option 2 refraction chain', 2))
+    rows = (('current runtime of --root (B312d: option 1 implemented)', 0), ('option 1 crystal convergence', 1), ('option 2 refraction chain', 2))
     img = Image.new('RGB', (len(REL) * (tw + 4) + 4, 24 + len(rows) * (th + 30)), '#10161f')
     d = ImageDraw.Draw(img)
-    d.text((4, 4), f'B312c Trigon Q concept (proposal, not runtime) @{tag}: real cast, real camera; hit tick {first["hitTick"]} '
+    d.text((4, 4), f'B312c Trigon Q concept rows 2-3 (sketch overlays on the runtime) @{tag}: real cast, real camera; hit tick {first["hitTick"]} '
            f'(1/120 s after cast), links r {first["links"][0]["r"]}, damage {first["damage"]}; columns = ticks from the real hit', fill='#ffd27a')
     y = 24
     for label, k in rows:

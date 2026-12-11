@@ -29,6 +29,10 @@ every 2 ticks (1/60 s, one display frame); shape/iou/shift above still use the 1
            settles) do not count as shake.
   vshake - ishake counting only VISIBLE reversals (both frame speeds >= 2 px; below that the 8 px grid's sub-cell
            sampling noise dominates). Gate: candidate vshake <= public B311 vshake + 0.15 px/frame per cast.
+  --full   (B312d) the per-instance centroid is taken from the full-resolution canvas instead of the 160x100 grid. On the grid
+           a thin line moving through the 8 px cells aliases into 2-6 px back-and-forth centroid steps (e.g. Vector S: grid
+           track 627 -> 624 -> 627 while the full-resolution track of the same frames rises 623.5 -> 629.3 -> 632.8), so the
+           grid counted motion itself as shake. Compare reference and candidate with the same setting.
   imove  - mean one-way speed of those instances (px/frame): motion that is alive but not shaking scores imove > 0 with
            ishake ~ 0.
   --cap '{"hit":0}' overrides fields of the runtime motion caps (B312M_CAP and B312M_LOW) for diagnosis only.
@@ -48,7 +52,7 @@ from browser_b293 import FREEZE_LOOP
 from browser_quality import serve
 from browser_regression import OBSERVE, PREPARE, ROOT, select_hero
 
-SURVEY = """({prepare,id,every})=>{
+SURVEY = """({prepare,id,every,full})=>{
  const setup=eval(prepare),slug=HERO[id].id,out={id,slug,ko:HERO[id].ko,casts:{}};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
  const aimAt=(a,p)=>{mouse.active=true;mouse.x=(p.x-camX)*scale;mouse.y=(p.y-camY)*scale;};
@@ -59,9 +63,10 @@ SURVEY = """({prepare,id,every})=>{
   for(const x of actors)x.locomotion=makeLocomotion(x);return [a,b,c];};
  const GW=160,GH=100,small=document.createElement('canvas');small.width=GW;small.height=GH;const sc=small.getContext('2d',{willReadFrequently:true});
  const grab=()=>{sc.clearRect(0,0,GW,GH);sc.drawImage(cv,0,0,GW,GH);return sc.getImageData(0,0,GW,GH).data;};
+ const FW=cv.width,FH=cv.height,fsc=1280/FW,grabFull=()=>cv.getContext('2d').getImageData(0,0,FW,FH).data;
  const keep=f=>!(f.damageTarget!==undefined||['text','float','hitText','dmg','b88Contact'].includes(f.kind));
- const paint=(a,withFx,only)=>{const saved=me,run=running,F=fx,S=shots;me=a;running=false;fx=only?F.filter(f=>f===only):withFx?F.filter(keep):[];shots=withFx&&!only?S:[];
-  try{camX=a.x+60-vw*.5/scale;camY=a.y-50-vh*.6/scale;shake=0;render(1,STEP);}finally{fx=F;shots=S;me=saved;running=run;}return grab();};
+ const paint=(a,withFx,only,hi)=>{const saved=me,run=running,F=fx,S=shots;me=a;running=false;fx=only?F.filter(f=>f===only):withFx?F.filter(keep):[];shots=withFx&&!only?S:[];
+  try{camX=a.x+60-vw*.5/scale;camY=a.y-50-vh*.6/scale;shake=0;render(1,STEP);}finally{fx=F;shots=S;me=saved;running=run;}return hi?grabFull():grab();};
  const layer=a=>{const b=paint(a,false),f=paint(a,true),v=new Float32Array(GW*GH);for(let i=0;i<GW*GH;i++){const j=i*4;v[i]=Math.abs(f[j]-b[j])+Math.abs(f[j+1]-b[j+1])+Math.abs(f[j+2]-b[j+2]);}return v;};
  const kinds=new Set();
  for(const cast of ['B','S','E','Q']){
@@ -73,9 +78,11 @@ SURVEY = """({prepare,id,every})=>{
   const grids=[],energy=[],fine=[],fineE=[],inst=new Map();
   for(let i=0;i<=66;i++){clearInput();aimAt(a,p);if(cast==='B'){firing=i<24;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;if(i>=1)a.qaCastPoint=null;
    for(const f of fx)if(!before.has(f)&&keep(f))kinds.add(f.style||(f.kind==='b134'?'b134:'+f.type:f.kind));
-   if(i>=2&&(i-2)%every===0){const base=paint(a,false);
+   if(i>=2&&(i-2)%every===0){const base=paint(a,false),baseHi=full?paint(a,false,null,true):null;
     for(const f of fx)if(!before.has(f)&&keep(f)&&!inst.has(f)&&inst.size<8&&f.kind!=='spark')inst.set(f,[]);
-    for(const [f,tr] of inst){if(!fx.includes(f)){tr.push(null);continue;}const g=paint(a,true,f);let s=0,sx=0,sy=0;for(let j=0;j<GW*GH;j++){const q=j*4,d=Math.abs(g[q]-base[q])+Math.abs(g[q+1]-base[q+1])+Math.abs(g[q+2]-base[q+2]);s+=d;sx+=d*(j%GW);sy+=d*Math.floor(j/GW);}tr.push(s>400?[sx/s*8,sy/s*8]:null);}
+    for(const [f,tr] of inst){if(!fx.includes(f)){tr.push(null);continue;}
+     if(full){const g=paint(a,true,f,true);let s=0,sx=0,sy=0;for(let j=0;j<FW*FH;j++){const q=j*4,d=Math.abs(g[q]-baseHi[q])+Math.abs(g[q+1]-baseHi[q+1])+Math.abs(g[q+2]-baseHi[q+2]);if(!d)continue;s+=d;sx+=d*(j%FW);sy+=d*Math.floor(j/FW);}tr.push(s>400*64/(fsc*fsc)?[sx/s*fsc,sy/s*fsc]:null);continue;}
+     const g=paint(a,true,f);let s=0,sx=0,sy=0;for(let j=0;j<GW*GH;j++){const q=j*4,d=Math.abs(g[q]-base[q])+Math.abs(g[q+1]-base[q+1])+Math.abs(g[q+2]-base[q+2]);s+=d;sx+=d*(j%GW);sy+=d*Math.floor(j/GW);}tr.push(s>400?[sx/s*8,sy/s*8]:null);}
     const v=layer(a);let e=0;for(const x of v)e+=x;fine.push(v);fineE.push(e);if((i-2)%4===0){grids.push(v);energy.push(e);}}}
   a.qaCastPoint=null;
   const peak=Math.max(...energy),on=energy.map(e=>peak>1500&&e>=peak*.08);
@@ -115,6 +122,7 @@ def main():
     parser.add_argument('--plan', help='JSON {heroId:{key:plan}} merged into B312M_PLAN (diagnosis only)')
     parser.add_argument('--cap', help='JSON merged into B312M_CAP / B312M_LOW (diagnosis only)')
     parser.add_argument('--every', type=int, default=4, choices=(1, 2, 4), help='fine sampling step in ticks for jitter (2 = one 60 Hz frame)')
+    parser.add_argument('--full', action='store_true', help='B312d: per-instance centroids (ishake/vshake/imove/itracks) at full canvas resolution instead of the 8 px grid')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     ids = [int(x) - 1 for x in args.only.split(',')] if args.only else list(range(70))
@@ -134,14 +142,14 @@ def main():
             if args.plan:
                 page.evaluate("p=>{for(const [h,v] of Object.entries(p))Object.assign(B312M_PLAN[h]||(B312M_PLAN[h]={}),v);}", json.loads(args.plan))
             for i in ids:
-                r = page.evaluate(SURVEY, dict(prepare=PREPARE, id=i, every=args.every))
+                r = page.evaluate(SURVEY, dict(prepare=PREPARE, id=i, every=args.every, full=args.full))
                 for v in r['casts'].values():
                     v['fade'] = bool(v['visible'] >= 3 and v['shape'] is not None and v['shape'] < .06 and v['iou'] < .25)
                 rows.append(r)
                 print('MOTION', i + 1, r['slug'], *(f"{c}:vis={v['visible']},shape={v['shape']},form={v['form']},shake={v['shake']},ishake={v['ishake']},vshake={v['vshake']},imove={v['imove']},jit={v['jitter']},turn={v['turn']},fade={v['fade']}"
                                                    for c, v in r['casts'].items()), flush=True)
             assert not errors, errors
-    name = ('motion-survey-1280' + ('-cap' if args.cap or args.plan else '') + (f'-e{args.every}' if args.every != 4 else '') + ('' if not args.only else '-' + args.only.replace(',', '-')) + '.json')
+    name = ('motion-survey-1280' + ('-cap' if args.cap or args.plan else '') + (f'-e{args.every}' if args.every != 4 else '') + ('-full' if args.full else '') + ('' if not args.only else '-' + args.only.replace(',', '-')) + '.json')
     (args.out / name).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding='utf-8')
 
 

@@ -160,6 +160,16 @@ SETS['b312m'] = [
     (20, 'QL', (2, 10, 20, 30, 45, 60, 80), 200), (41, 'QLL', (39, 42, 46, 52, 60, 75, 100), 200),
 ]
 
+# B312d art rework (owner: Switchback Q / Vector S / Fulcrum S barely visible, Tecton S faint, Morrow Q only a circle) plus
+# Tecton/Colossus basic attack, Vector Q, Nexus S/E shake and the Trigon Q option 1 runtime (converge -> burst -> shards).
+_D = (2, 5, 9, 14, 20, 28, 38, 50)
+SETS['b312d'] = [
+    (39, 'Q', (3, 8, 14, 22, 32, 46, 64, 84), 150), (19, 'S', _D, 150), (19, 'Q', (3, 8, 14, 22, 32, 46, 64, 84), 150),
+    (43, 'S', _D, 150), (35, 'S', _D, 150), (35, 'B', _D, 70), (40, 'B', _D, 70),
+    (52, 'Q', (3, 8, 14, 22, 32, 46, 64, 84), 150), (20, 'S', (2, 8, 16, 26, 40, 60, 90), 200),
+    (20, 'E', (2, 8, 16, 26, 40, 60, 90), 200), (41, 'QLL', (8, 20, 32, 39, 42, 46, 52, 62, 80, 110), 200),
+]
+
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
 DAMAGE = """({prepare})=>{
  const setup=eval(prepare),out={};
@@ -240,7 +250,7 @@ def sheet(path, title, rows, shrink):
     img.save(path, quality=72)
 
 
-PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5', 'b310': 'b310', 'b311': 'b311', 'b312': 'b312', 'b312m': 'b312m'}
+PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5', 'b310': 'b310', 'b311': 'b311', 'b312': 'b312', 'b312m': 'b312m', 'b312d': 'b312d'}
 
 
 def main():
