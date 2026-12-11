@@ -13454,33 +13454,40 @@ function b312Anchor(f){
 
 // ---------------- 42 Trigon: prism spectrum (teal, spectrum) ----------------
 const B312_TG='#91d6c4',B312_TW='#e4fff6',B312_TD='#1f3a40',B312_SPEC=['#ff7a7a','#ffb45c','#ffe56a','#7be38f','#6fb6ff','#b48cff'];
+// B312c (owner: the rainbow is tacky): Trigon Q is teal / white crystal; spectrum only as one or two thin refraction
+// edges (B312_TREF) on the outside of a crystal. S/E keep their spectrum curtain until the owner reviews them.
+const B312_TC='#bff3ea',B312_TREF=['#b9a8ff','#ffe2a0'];
+function b312Refract(P,w,side){b309Stroke(P.map(([x,y])=>[x+side*1.6,y]),B312_TREF[side>0?1:0]+'cc',.9*w);}
 function b312Prism(x,y,s,hot,w){b311Grad([[x,y-s],[x+s*.9,y+s*.6],[x-s*.9,y+s*.6]],y-s,y+s*.6,hot?B312_TW:'rgba(145,214,196,.9)','rgba(31,58,64,.9)',B312_TW,1.4*w);line(x,y-s,x,y+s*.6,B312_TW+'aa',w);}
 // Six colour lines between two points, spread to the true half-width `hw` in the middle and gathered at both nodes.
 function b312Spectrum(x0,y0,x1,y1,hw,u,k,w,n){const an=Math.atan2(y1-y0,x1-x0),nx=-Math.sin(an),ny=Math.cos(an);
  b310Alpha(k,()=>B312_SPEC.slice(0,n).forEach((c,i)=>{const off=(-1+2*i/(n-1))*hw*.85,P=[];for(let j=0;j<=20;j++){const s=j/20*u,e=Math.min(1,s/.12,(1-s)/.12);P.push([lerp(x0,x1,s)+nx*off*e,lerp(y0,y1,s)+ny*off*e]);}b309Stroke(P,B312_TD,3*w);b309Stroke(P,c,1.6*w);}));}
-function b312TrigonCurtain(hw,gy,py,t,k,big,w,low){
+function b312TrigonCurtain(hw,gy,py,t,k,big,w,low,mono){
  // Light leaves the prism as one white line, splits sideways across the true chord at prism height, each colour falls
  // straight down (a spectrum curtain, never a fan or triangle).
  const u=b309Ease(t/.1),fall=b309Ease((t-.04)/.12),n=low?4:6;
  b310Alpha(k,()=>{b311Glow([[-hw*u,py+8],[hw*u,py+8]],B312_TW,1.4*w);
-  for(let i=0;i<n;i++){const c=B312_SPEC[low?[0,2,3,4][i]:i],x=hw*(-1+2*i/(n-1))*u;if(fall>0){b309Stroke([[x,py+8],[x,lerp(py+8,gy-1,fall)]],B312_TD,(big?4:3.4)*w);b309Stroke([[x,py+8],[x,lerp(py+8,gy-1,fall)]],c,(big?2.4:1.8)*w);}}
-  if(fall>.9)for(let i=0;i<n;i++)b309Stroke([[-hw,gy-1-i*2],[hw,gy-1-i*2]],B312_SPEC[low?[0,2,3,4][i]:i],1.3*w);});}
+  for(let i=0;i<n;i++){const c=mono?(i%2?B312_TG:B312_TC):B312_SPEC[low?[0,2,3,4][i]:i],x=hw*(-1+2*i/(n-1))*u;if(fall>0){b309Stroke([[x,py+8],[x,lerp(py+8,gy-1,fall)]],B312_TD,(big?4:3.4)*w);b309Stroke([[x,py+8],[x,lerp(py+8,gy-1,fall)]],c,(big?2.4:1.8)*w);}}
+  if(fall>.9){if(mono){b309Stroke([[-hw,gy-1],[hw,gy-1]],B312_TW,1.6*w);b309Stroke([[-hw,gy-4],[hw,gy-4]],B312_TG,1.2*w);for(const s of [-1,1])b312Refract([[s*hw,py+8],[s*hw,gy-1]],w,s);}
+   else for(let i=0;i<n;i++)b309Stroke([[-hw,gy-1-i*2],[hw,gy-1-i*2]],B312_SPEC[low?[0,2,3,4][i]:i],1.3*w);}});}
 function b312Trigon(f){
  const T=b312Time(f);if(!T)return;const {src,t,life,R,after}=T,low=b311Low(),w=low?1.35:1,team=b311Team(f);
  ctx.save();try{ctx.globalAlpha=1;ctx.translate(f.x,f.y);
   if(src==='b286PrismNode'){
-   // Q node: a tall crystal spire stands on every real node with a vertical spectrum column; after-beat: it shatters.
-   const rise=b309Ease(t/.14),brk=after?clamp((t-life)/Math.max(.1,f.max-life),0,1):0,H=78*rise,n=low?4:6;
-   if(brk<1){b310Alpha(1-brk,()=>{for(let i=0;i<n;i++){const x=(-1+2*i/(n-1))*9,c=B312_SPEC[low?[0,2,3,4][i]:i];b309Stroke([[x,6],[x*.4,-H]],B312_TD,3.4*w);b309Stroke([[x,6],[x*.4,-H]],c,1.8*w);}
-     b311Grad([[0,-H-22],[11,-H+4],[0,-H+12],[-11,-H+4]],-H-22,-H+12,B312_TW,'rgba(145,214,196,.8)',B312_TD,1.4*w);
-     if(t<.16)b310Alpha(1-t/.16,()=>{poly(b310Jag(0,-H*.5,26,6,.35,.4),B312_TW+'cc',B312_TG,1.2*w);});});}
-   if(brk>0)for(let i=0;i<(low?5:10);i++){const x=(b311Hash(i,41)-.5)*40+(b311Hash(i,44)-.5)*brk*50,y=-H*b311Hash(i,42)+brk*brk*80;b310Alpha(1-brk,()=>{ctx.save();try{ctx.translate(x,y);ctx.rotate(brk*6*(b311Hash(i,43)-.5));poly([[-2,-6],[3,-1],[1,6],[-3,2]],B312_SPEC[i%6],B312_TD,w);}finally{ctx.restore();}});}
+   // Q node: a crystal spire stands on every real node (teal/white, thin refraction edges); after-beat: it shatters and
+   // the pieces fall a short way and fade (B312c: no rainbow column, lower spire so a high node is not cut off).
+   const rise=b309Ease(t/.14),brk=after?clamp((t-life)/Math.max(.1,f.max-life),0,1):0,H=60*rise;
+   if(brk<1){b310Alpha(1-brk,()=>{const P=[[0,-H-18],[9,-H+2],[6,6],[-6,6],[-9,-H+2]];
+     b311Grad(P,-H-18,6,B312_TW,'rgba(145,214,196,.75)',B312_TD,1.4*w);line(0,-H-14,0,4,B312_TW+'aa',w);
+     b312Refract([[-9,-H+2],[-6,6]],w,-1);if(!low)b312Refract([[9,-H+2],[6,6]],w,1);
+     if(t<.16)b310Alpha(1-t/.16,()=>{poly(b310Jag(0,-H*.5,24,6,.35,.4),B312_TW+'cc',B312_TG,1.2*w);});});}
+   if(brk>0)for(let i=0;i<(low?5:9);i++){const x=(b311Hash(i,41)-.5)*30+(b311Hash(i,44)-.5)*b312MOut(brk)*44,y=-H*b311Hash(i,42)+b312MOut(brk)*30;b310Alpha(1-brk,()=>{ctx.save();try{ctx.translate(x,y);ctx.rotate((b311Hash(i,43)-.5)*1.2);poly([[-2,-6],[3,-1],[1,6],[-3,2]],i%3?B312_TC:B312_TW,B312_TD,w);}finally{ctx.restore();}});}
    return;}
   const gy=f.b309Gy??(f.b309Gy=b309Ground({x:f.x,y:f.y,r:R})),hw=b309Chord(R,gy),big=src==='b286PrismPulse'&&R>=120;
   if(big){
    // Q without prisms (pulse 135 at Trigon): one large prism rises and drops a full curtain across the true range.
    const k=1-clamp((t-.36)/Math.max(.1,f.max-.36),0,1),py=-70;
-   b310Alpha(k,()=>{b312Prism(0,lerp(-20,py,b309Ease(t/.12)),18,t<.14,w);b312TrigonCurtain(hw,gy,py,t,1,true,w,low);for(const s of [-1,1]){b312Post(s*hw,gy,24,team,null,w);b312Prism(s*hw,gy-30,6,true,w);}});
+   b310Alpha(k,()=>{b312Prism(0,lerp(-20,py,b309Ease(t/.12)),18,t<.14,w);b312TrigonCurtain(hw,gy,py,t,1,true,w,low,true);for(const s of [-1,1]){b312Post(s*hw,gy,24,team,null,w);b312Prism(s*hw,gy-30,6,true,w);}});
    return;}
   // S (deploy) and E alt (radial pulse at each prism): small and short. A short curtain under the prism and small end ticks.
   const k=1-clamp((t-.22)/.24,0,1),py=-26;
@@ -13507,11 +13514,15 @@ function b312TrigonBand(f){
 // no edge line across the link. Spectrum shards fly node -> node inside the true half-width with short trails, so the
 // path reads from motion; the node spires (b286PrismNode) are the signature.
 function b312TrigonUltLink(f,t,low,w,hw,an){
+ // B312c interim (owner: rainbow removed; final Q design is chosen from the two concept sheets): teal/white crystal shards
+ // fly node -> node inside the true half-width with short trails; the outermost shards carry a thin refraction edge.
  const n=low?4:7,c=Math.cos(an),sn=Math.sin(an),L=Math.hypot(f.x2-f.x,f.y2-f.y),k=1-clamp((t-.2)/Math.max(.05,f.max-.2),0,1);
  ctx.save();try{ctx.globalAlpha=1;
-  for(let i=0;i<n;i++){const d=clamp(t/.22-i*.07,0,1.2);if(d<=0)continue;const s=Math.min(d,1),off=(b311Hash(i,51)*2-1)*hw*.8,x=f.x+c*L*s-sn*off,y=f.y+sn*L*s+c*off,col=B312_SPEC[i%6],tl=Math.min(22,L*s);
-   b310Alpha(k*(d>1?1-(d-1)*5:1),()=>{b309Stroke([[x-c*tl,y-sn*tl],[x,y]],col+'88',2.4*w);ctx.save();try{ctx.translate(x,y);ctx.rotate(an+t*9*(i%2?1:-1));poly([[-6,0],[0,-3],[6,0],[0,3]],col,B312_TD,w);}finally{ctx.restore();}});}
-  if(t>.16&&t<.36)b310Alpha(1-(t-.16)/.2,()=>{for(let i=0;i<(low?3:6);i++){const a=i*TAU/6+.3,r=10+(t-.16)*120;poly([[f.x2+Math.cos(a)*r,f.y2+Math.sin(a)*r-3],[f.x2+Math.cos(a)*(r+6),f.y2+Math.sin(a)*(r+6)],[f.x2+Math.cos(a)*r,f.y2+Math.sin(a)*r+3]],B312_SPEC[i],B312_TD,w);}});
+  for(let i=0;i<n;i++){const d=clamp(t/.22-i*.07,0,1.2);if(d<=0)continue;const s=Math.min(d,1),h=b311Hash(i,51)*2-1,off=h*hw*.8,x=f.x+c*L*s-sn*off,y=f.y+sn*L*s+c*off,col=i%2?B312_TG:B312_TC,tl=Math.min(22,L*s);
+   b310Alpha(k*(d>1?1-(d-1)*5:1),()=>{b309Stroke([[x-c*tl,y-sn*tl],[x,y]],B312_TW+'88',2.2*w);
+    if(Math.abs(h)>.6&&!low)b309Stroke([[x-c*tl-sn*2*Math.sign(h),y-sn*tl+c*2*Math.sign(h)],[x-sn*2*Math.sign(h),y+c*2*Math.sign(h)]],B312_TREF[h>0?1:0]+'cc',.9*w);
+    ctx.save();try{ctx.translate(x,y);ctx.rotate(an);poly([[-7,0],[0,-3],[7,0],[0,3]],col,B312_TD,w);}finally{ctx.restore();}});}
+  if(t>.16&&t<.36)b310Alpha(1-(t-.16)/.2,()=>{for(let i=0;i<(low?3:6);i++){const a=i*TAU/6+.3,r=10+b312MOut((t-.16)/.2)*24;poly([[f.x2+Math.cos(a)*r,f.y2+Math.sin(a)*r-3],[f.x2+Math.cos(a)*(r+6),f.y2+Math.sin(a)*(r+6)],[f.x2+Math.cos(a)*r,f.y2+Math.sin(a)*r+3]],i%2?B312_TG:B312_TW,B312_TD,w);}});
  }finally{ctx.restore();}
  return true;
 }
@@ -13543,11 +13554,17 @@ function b312LatticeSE(f,src,t,after,R,brk,low,w,team){
 }
 // B312 motion helpers (owner: "apart from the reworked heroes, effects are static overall"). Common shape motion for
 // existing effect art: unfold (펼침), sweep (쓸기), spin (회전), fly (비행), shatter (파쇄) and ghost (잔상). Each effect
-// changes SHAPE through its phases (tell/activation -> hit -> after-beat) instead of only fading: it unfolds or sweeps
-// in, bumps on the hit window, and breaks into drifting wedge pieces in the after-beat. The art itself, the cue position,
-// timing, hit and damage are unchanged; the team contact edge (b270TeamCue) is drawn once, untransformed. Low quality /
-// reduced motion: no ghosts, three shatter pieces, no spin. Plans come from browser_b312_motion_survey.py (top 10 static,
-// B309-B312 reworked heroes excluded); keys are follow-art styles, 'b134:<type>' or 'cast' (cast flash of that hero).
+// changes SHAPE through its phases (tell/activation -> hit -> after-beat) instead of only fading.
+// B312c (owner, phone: "almost all of them shake too much"): every move happens ONCE in one direction and decelerates to
+// a stop (ease-out cubic, no overshoot, no bump back, no random or periodic term). The only shake is a single small scale
+// pulse lasting B312M_HIT_SEC (about two frames) right after the activation phase. The after-beat only spreads or sinks
+// (pieces drift outward and settle, no tumbling). At most two ghost layers, only while the art is still moving. Caps are
+// shared constants; low quality / reduced motion uses the smaller set (no ghosts, three pieces, no spin). The art itself,
+// cue position, timing, hit and damage are unchanged; the team contact edge (b270TeamCue) is drawn once, untransformed.
+// Plans come from browser_b312_motion_survey.py (top 10 static, B309-B312 reworked heroes excluded); keys are follow-art
+// styles, 'b134:<type>' or 'cast' (cast flash of that hero).
+const B312M_CAP={move:.26,grow:.62,rot:.30,spin:.34,fly:16,hit:.035,ghost:2,ghostA:.3,split:.62,spread:.2,sink:6,K:5},
+ B312M_LOW={move:.26,grow:.78,rot:.16,spin:0,fly:9,hit:.02,ghost:0,ghostA:0,split:.62,spread:.12,sink:4,K:3},B312M_HIT_SEC=.034;
 const B312M_PLAN={
  18:{b213ReapSweep:'sweep ghost shatter',b213ReapTip:'spin shatter'},
  58:{b293DrawSlash:'sweep ghost shatter'},
@@ -13561,25 +13578,29 @@ const B312M_PLAN={
  67:{'b134:contact':'sweep ghost shatter'},
 };
 function b312MPlan(f){const p=B312M_PLAN[f.hero];if(!p)return null;return (f.kind==='b134'?p['b134:'+f.type]:f.kind==='followArt'?p[f.style]:p.cast)||null;}
-function b312MBack(t){t=clamp(t,0,1)-1;return 1+2.7*t*t*t+1.7*t*t;}
-function b312MXform(f,plan,q){
- const dir=Math.cos(f.angle||0)<0?-1:1,rm=reduceMotion;let rot=0,sx=1,sy=1,dx=0,dy=0;
- if(plan.includes('unfold')){const s=q<.24?lerp(.35,1,b312MBack(q/.24)):1;sx*=s;sy*=s;}
- if(plan.includes('sweep')){rot+=dir*lerp(rm?-.25:-.6,.12,b309Ease(q/.32));sx*=lerp(.55,1,b309Ease(q/.2));}
- if(plan.includes('spin')&&!rm)rot+=dir*(q-.3)*1.6;
- if(plan.includes('fly')){const an=f.angle||0,d=q<.3?-30*(1-b309Ease(q/.3)):8*Math.sin(clamp((q-.3)/.3,0,1)*Math.PI);dx+=Math.cos(an)*d;dy+=Math.sin(an)*d;}
- if(q>.3&&q<.44){const b=1+.07*Math.sin((q-.3)/.14*Math.PI);sx*=b;sy*=b;}
+function b312MCap(){return b311Low()?B312M_LOW:B312M_CAP;}
+function b312MOut(t){t=clamp(t,0,1);return 1-(1-t)*(1-t)*(1-t);}
+function b312MXform(f,plan,q,C){
+ // Monotonic: every term below moves one way and stops at the end of the activation phase (or slowly over the life for spin).
+ const dir=Math.cos(f.angle||0)<0?-1:1,e=b312MOut(q/C.move);let rot=0,sx=1,sy=1,dx=0,dy=0;
+ if(plan.includes('unfold')){const s=lerp(C.grow,1,e);sx*=s;sy*=s;}
+ if(plan.includes('sweep')){rot-=dir*C.rot*(1-e);sx*=lerp(.78,1,e);}
+ if(plan.includes('spin'))rot+=dir*C.spin*(b312MOut(q)-.5);
+ if(plan.includes('fly')){const an=f.angle||0,d=-C.fly*(1-e);dx+=Math.cos(an)*d;dy+=Math.sin(an)*d;}
+ const hs=(q-C.move)*Math.max(.05,f.max)/B312M_HIT_SEC;if(hs>0&&hs<1){const b=1+C.hit*Math.sin(hs*Math.PI);sx*=b;sy*=b;}
  return {rot,sx,sy,dx,dy};
 }
 function b312MApply(f,X){ctx.translate(f.x+X.dx,f.y+X.dy);ctx.rotate(X.rot);ctx.scale(X.sx,X.sy);ctx.translate(-f.x,-f.y);}
 function b312MDraw(f,plan,inner){
- const q=clamp(1-f.life/Math.max(.001,f.max),0,1),low=b311Low(),R=Math.min(110,Math.max(24,f.r||40));
- if(plan.includes('ghost')&&!low&&q<.55)for(const [dq,k] of [[.14,.28],[.07,.5]]){const q2=q-dq;if(q2<0)continue;const L=f.life;f.life=Math.min(f.max,L+dq*f.max);
-  ctx.save();try{ctx.globalAlpha*=k;b312MApply(f,b312MXform(f,plan,q2));inner();}finally{ctx.restore();f.life=L;}}
- const X=b312MXform(f,plan,q);
- if(plan.includes('shatter')&&q>.58){const u=(q-.58)/.42,K=low?3:5,a00=f.angle||0;
-  for(let i=0;i<K;i++){const a0=a00+i*TAU/K,a1=a0+TAU/K,am=(a0+a1)/2,off=u*R*(low?.3:.45),px=f.x+Math.cos(am)*R*.4,py=f.y+Math.sin(am)*R*.4;
-   ctx.save();try{ctx.translate(Math.cos(am)*off,Math.sin(am)*off+u*u*26);ctx.translate(px,py);ctx.rotate((i%2?1:-1)*u*.7);ctx.translate(-px,-py);
+ const q=clamp(1-f.life/Math.max(.001,f.max),0,1),C=b312MCap(),R=Math.min(110,Math.max(24,f.r||40));
+ if(plan.includes('ghost')&&C.ghost&&q<C.move)for(let g=C.ghost;g>=1;g--){const dq=g*.06,q2=q-dq;if(q2<0)continue;const L=f.life;f.life=Math.min(f.max,L+dq*f.max);
+  ctx.save();try{ctx.globalAlpha*=C.ghostA*(1-q/C.move)*(1-.35*(g-1));b312MApply(f,b312MXform(f,plan,q2,C));inner();}finally{ctx.restore();f.life=L;}}
+ const X=b312MXform(f,plan,q,C);
+ if(plan.includes('shatter')&&q>C.split){
+  // After-beat: wedge pieces drift straight out from the cue centre and settle a few pixels lower; decelerating, no turn.
+  const u=b312MOut((q-C.split)/(1-C.split)),K=C.K,a00=f.angle||0;
+  for(let i=0;i<K;i++){const a0=a00+i*TAU/K,a1=a0+TAU/K,am=(a0+a1)/2,off=u*R*C.spread;
+   ctx.save();try{ctx.translate(Math.cos(am)*off,Math.sin(am)*off+u*C.sink);
     ctx.beginPath();ctx.moveTo(f.x,f.y);for(let j=0;j<=4;j++){const a=a0+(a1-a0)*j/4;ctx.lineTo(f.x+Math.cos(a)*R*5,f.y+Math.sin(a)*R*5);}ctx.closePath();ctx.clip();
     b312MApply(f,X);inner();}finally{ctx.restore();}}
   return;}
