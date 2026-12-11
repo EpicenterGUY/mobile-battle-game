@@ -29,6 +29,9 @@ PHASES = """({prepare,current,low})=>{
   if(f.style==='b291StakeWarning')warnings.push([f.r,f.art.inner,f.art.stage??null]);
   return original(context,f,team,compact);
  };
+ // B309 stage 5: the Cairn Q warning is drawn by b309CairnWarn (floor pre-crack); same one-warning-per-phase contract.
+ const cairnWarn=typeof b309CairnWarn==='function'?b309CairnWarn:null;
+ if(cairnWarn)b309CairnWarn=(f,progress)=>{warnings.push([f.r,f.inner||0,f.b306FaultStage??null]);return cairnWarn(f,progress);};
  try{
   check(skill(a,2)&&!a.stake,'real Cairn Q consumed the placed anchor');
   const start=elapsed;
@@ -44,7 +47,7 @@ PHASES = """({prepare,current,low})=>{
        'the center is safe in phase two and exposed in phase three');
   if(current)check(JSON.stringify(warnings)==='[[100,0,1],[180,75,2],[180,0,3]]','one active warning '+JSON.stringify(warnings));
   return {images,hp};
- }finally{drawB291Effect=original;}
+ }finally{drawB291Effect=original;if(cairnWarn)b309CairnWarn=cairnWarn;}
 }"""
 
 

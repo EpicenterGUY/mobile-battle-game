@@ -540,7 +540,7 @@ function togglePause(){if(!$('rotationPanel').hidden){rlabClose();return;}if(!$(
 function recordLife(a,now){const life=Math.max(0,now-a.lifeStart);a.lifeTotal+=life;a.lifeLongest=Math.max(a.lifeLongest,life);if(a.firstLife===null)a.firstLife=life;}
 function survivalReadout(a,now){const current=a.hp>0&&a.dead<=0&&!a.eliminated?Math.max(0,now-a.lifeStart):0;const fmt=x=>Math.round(x)+'초';return '첫 사망 '+(a.firstLife===null?'없음':fmt(a.firstLife))+' · 평균 생존 '+(a.deaths?fmt(a.lifeTotal/a.deaths):'—')+' · 최장 생존 '+fmt(Math.max(a.lifeLongest,current));}
 function end(){if(mode==='ascension'){b71End();return;}if(mode==='survival'){finishBR();return;}finished=true;running=false;clearInput();$('end').hidden=false;$('verdict').textContent=(mode==='frontline'?cores:score)[0]>(mode==='frontline'?cores:score)[1]?'VICTORY':(mode==='frontline'?cores:score)[0]<(mode==='frontline'?cores:score)[1]?'DEFEAT':'DRAW';$('summary').textContent=(mode==='frontline'?cores.map(Math.ceil):score).join(' : ')+' · '+me.kills+' 처치 / '+me.deaths+' 사망';$('resultSurvival').textContent=survivalReadout(me,elapsed);prepareResult();}
-function spawn(a){a.b71dCast=null;a.b71dFlash=0;B481_COOL.delete(a);B442_PROCS.delete(a);resetIdentity(a);resetCloth(a);a.vesperRefundAt=-10;a.lifeStart=elapsed;let h=HERO[a.hero];a.x=a.dummy?520+(a.id-1)*340:a.team?W-180-rand(0,130):180+rand(0,130);a.y=750;a.px=a.x;a.py=a.y;a.vx=a.vy=0;a.hp=maxHP(a);a.actionLock=0;a.skillQueue=[];a.jumpBufferUntil=0;a.dashStrike=null;a.ccLoad=0;a.markProc=-10;a.teamMarkProc=-10;a.judgment=null;a.lastDamage=elapsed;a.attackers={};a.assistRecent={};a.supportRecent={};a.edgeRefundAt=-10;a.onyxLinkUntil=0;a.mobCD=0;a.mobBuff=0;a.mobGuard=0;a.auxSpeedT=0;a.auxSpeedValue=0;a.auxArmorT=0;a.auxRateT=0;a.shot=0;a.ammo=b111Ammo(a);a.reload=0;a.protect=1.4;a.ground=true;a.mark=0;a.combo=0;a.dash=0;a.flash=0;a.flashHands=0;a.basicArt=false;a.basicArtT=0;a.shadePair=null;a.heavyPair=null;a.attack=0;a.bladeSequence=0;a.arrivalAt=elapsed;a.mirageEcho=null;a.focus=0;a.wardT=0;a.wardBy=null;a.orb=null;a.vantageMark=null;a.b199VantageMarks={};a.landPose=0;a.gait=0;a.walk=0;a.readyPose=0;a.poseLean=0;a.retreatPose=0;a.retreatBrake=0;a.locomotion=null;a.castTime=0;a.castKind=-1;a.castVariant=0;a.visualCast=null;a.chainVisual=false;a.followLanding=a.followDash=a.followCombo=null;a.castAngle=0;a.castDur=.3;a.guard=0;a.charge=0;a.ultLock=0;a.knock=0;a.botTimer=0;a.brain={memory:null,plan:null,patrol:0,nextPatrol:0,strafe:0,retreatUntil:0,recoverUntil:0,escape:null};a.magMark=0;a.magOwner=-1;a.field=null;a.turret=null;a.slow=0;a.burns=[];a.bleeds={};a.wireMarks={};a.arrowMarks={};a.history=[];a.historyAt=0;a.frameBuff=0;a.landingBlast=false;a.dashSlash=false;a.talonUlt=false;a.polarity=1;a.face=a.team?-1:1;a.moveFace=a.face;a.angle=a.team?Math.PI:0;if(mode==='survival')placeBR(a,safeBRSpawn(a),2);else if(a.dummy)placeBR(a,practiceSpot(a.id),1.4);else placeBR(a,teamSpawn(a),2.5);if(a===me)announce('REDEPLOY',1.1);}
+function spawn(a){a.b71dCast=null;a.b71dFlash=0;B481_COOL.delete(a);B442_PROCS.delete(a);resetIdentity(a);resetCloth(a);a.vesperRefundAt=-10;a.lifeStart=elapsed;let h=HERO[a.hero];a.x=a.dummy?520+(a.id-1)*340:a.team?W-180-rand(0,130):180+rand(0,130);a.y=750;a.px=a.x;a.py=a.y;a.vx=a.vy=0;a.hp=maxHP(a);a.actionLock=0;a.skillQueue=[];a.jumpBufferUntil=0;a.dashStrike=null;a.ccLoad=0;a.markProc=-10;a.teamMarkProc=-10;a.judgment=null;a.lastDamage=elapsed;a.attackers={};a.assistRecent={};a.supportRecent={};a.edgeRefundAt=-10;a.onyxLinkUntil=0;a.mobCD=0;a.mobBuff=0;a.mobGuard=0;a.auxSpeedT=0;a.auxSpeedValue=0;a.auxArmorT=0;a.auxRateT=0;a.b309Petals=null;a.shot=0;a.ammo=b111Ammo(a);a.reload=0;a.protect=1.4;a.ground=true;a.mark=0;a.combo=0;a.dash=0;a.flash=0;a.flashHands=0;a.basicArt=false;a.basicArtT=0;a.shadePair=null;a.heavyPair=null;a.attack=0;a.bladeSequence=0;a.arrivalAt=elapsed;a.mirageEcho=null;a.focus=0;a.wardT=0;a.wardBy=null;a.orb=null;a.vantageMark=null;a.b199VantageMarks={};a.landPose=0;a.gait=0;a.walk=0;a.readyPose=0;a.poseLean=0;a.retreatPose=0;a.retreatBrake=0;a.locomotion=null;a.castTime=0;a.castKind=-1;a.castVariant=0;a.visualCast=null;a.chainVisual=false;a.followLanding=a.followDash=a.followCombo=null;a.castAngle=0;a.castDur=.3;a.guard=0;a.charge=0;a.ultLock=0;a.knock=0;a.botTimer=0;a.brain={memory:null,plan:null,patrol:0,nextPatrol:0,strafe:0,retreatUntil:0,recoverUntil:0,escape:null};a.magMark=0;a.magOwner=-1;a.field=null;a.turret=null;a.slow=0;a.burns=[];a.bleeds={};a.wireMarks={};a.arrowMarks={};a.history=[];a.historyAt=0;a.frameBuff=0;a.landingBlast=false;a.dashSlash=false;a.talonUlt=false;a.polarity=1;a.face=a.team?-1:1;a.moveFace=a.face;a.angle=a.team?Math.PI:0;if(mode==='survival')placeBR(a,safeBRSpawn(a),2);else if(a.dummy)placeBR(a,practiceSpot(a.id),1.4);else placeBR(a,teamSpawn(a),2.5);if(a===me)announce('REDEPLOY',1.1);}
 function impulse(b,kx,ky,weight=1){if(b.b71Neutral||b.protect>0||b.hp<=0||b.dead>0)return;const strength=Math.hypot(kx,ky);if(strength<1)return;const scale=1/(1+b.ccLoad*.85);b.ccLoad=Math.min(3,b.ccLoad+Math.min(1,strength/300)*weight);b.vx=clamp(b.vx+kx*scale,-850,850);b.vy=clamp(b.vy+ky*scale,-850,970);if(Math.abs(kx)>15)b.knock=Math.max(b.knock,.13*scale);if(ky<0)b.ground=false;}
 const PASSIVES=[["파괴 본능","폭발 및 직접 공격의 엄폐물 피해 15% 증가."],["전진의 의지","X 또는 E 돌진 후 2초간 이동속도 8% 증가."],["생명 순환","실제 공격 피해의 4% 자기 회복."],["불굴의 선봉","체력 35% 미만일 때 받는 피해 10% 감소."],["정밀 조준","350 이상 떨어진 적에게 피해 8% 증가. 330 미만에서는 거리별 피해 감소(최대 22%). 평타 재사용 대기 중 후진 목표 이동속도 25% 감소(돌진 제외)."],["극성 반응","자신의 극성 표식 적에게 피해 6% 증가."],["포식 본능","체력 30% 미만 적에게 피해 8% 증가."],["구속 추적","둔화된 적에게 피해 7% 증가."],["기계 효율","재장전 시간 12% 감소. 포탑 적중당 폭파 충전 1(최대 3), E 폭파 시 충전당 기본 피해 4 추가."],["잔상 기동","X 또는 S1 이동기 사용 후 2초간 받는 피해 10% 감소. 자신의 연막은 200 이내 시야를 가리지 않는다."],["연소 증폭","자신의 화상 적에게 피해 6% 증가."],["시간 회복","이동기 사용 시 일반 스킬 남은 쿨타임 0.6초 감소."],["정밀 집중","지상 정지 상태에서 1.6초 동안 집중 충전. 평타 피해 34~52로 집중 소비. 330 미만에서는 거리별 피해 감소(최대 32%)."],["수호 본능","반경 150 내 생존 아군 존재 시 자신 피해 8% 감소."],["궤도 공명","배치한 구체 반경 145 내 적에게 자신의 피해 8% 증가."],["추적 각인","평타와 각인 화살 적중 시 대상별 5초 각인 1중첩(최대 2). 섬광 관통으로 소모."],["돌진 기세","X 또는 S1 사용 후 2초 내 다음 평타 기본 피해 8 증가(1회)."],["보호 공명","자신이 수호 효과를 받는 동안 평타 기본 피해 4 증가(21→25)."],["낫의 외곽","평타·S1·E의 기본 낫 공격은 대상 중심 거리 95 이상일 때 피해 12 추가(대체형 E 제외). X 쿨타임 중 외곽 적중 시 0.8초 반환(1.5초마다 최대 1회)."],["기동 연사","이동 가속 또는 X 기세가 유지되는 동안 기본 공격 간격 추가 감소(분모 +0.15)."],["전술 링크","드론이 유지되는 동안 자신 기본 공격 피해 21→25."],["공성 압력","유탄·범위 공격·지연 폭격의 엄폐물 피해 12% 증가."],["전투 의지","수호 중 기본 건틀릿 피해 26→32."],["화음 증폭","자신 이외 아군 치유량 8% 증가."],
 ["공중 우세","공중에서 발사하는 기본 공격 피해 17→24."],
@@ -771,7 +771,7 @@ function impactVisual(a,b,n,source){
  for(let i=0;i<count;i++){const spread=(i-(count-1)*.5)*.38,an=angle+spread+(i%2?Math.PI:0),v=55+tier*27+(i%3)*25;fx.push({kind:'spark',x:b.x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,life:.13+tier*.035,max:.13+tier*.035,color:HERO[a.hero].color});}
  fx.push({kind:'impact',hero:a.hero,b172Kind:family,b172Basic:basic,x:b.x,y,r:(priority?15:12)+Math.min(18,n*.35),tier,angle,life,max:life,color:HERO[a.hero].color,vx:0,vy:0,priority,received:b===me});
 }
-function hit(a,b,n,kx=0,ky=0,source=null){if(!a||a===b||a.team===b.team||b.dead>0||b.hp<=0||b.protect>0)return;const crit=b122cCritical(a,b,n,source);if(crit>0)n+=crit;n*=(1+a.damageBonus)*b71dbOffense(a,b);n*=1-b.armor;if(b.hero===43)n=b291FulcrumGuard(a,b,n,source);if(b.hero===65){const z=b132State(b);if(z.shieldUntil>elapsed&&z.shield>0){const absorb=Math.max(0,Math.min(z.shield,n));z.shield-=absorb;n-=absorb;z.absorbed=Math.min(40,(z.absorbed||0)+absorb);if(absorb>0){b307BaryonShieldHit(b,z,a,source);if(elapsed-z.gainAt>=.5){b132Gain(b);z.gainAt=elapsed;}}if(n<=0)return;}}const dist=Math.hypot(a.x-b.x,a.y-b.y);const attackKeys=b47AttackKeys(a,b),guardKeys=b47GuardKeys(b,a),gearAttack=b44eAttack(a,b,dist,attackKeys),gearGuard=b44eGuard(b,dist,guardKeys);n*=gearAttack*gearGuard;if(a.hero===25&&dist<=150)n*=1.10;if(a.hero===4&&dist>=350)n*=1.08;if(a.hero===4||a.hero===12)n*=lerp(a.hero===12?.68:.78,1,clamp((dist-130)/200,0,1));if(a.hero===12&&vantageMarked(a,b))n*=1.12;if(a.hero===14&&a.orb&&Math.hypot(a.orb.x-b.x,a.orb.y-(b.y-28))<=145)n*=1.08;if(b.hero===13&&actors.some(t=>t!==b&&t.team===b.team&&t.hp>0&&t.dead<=0&&Math.hypot(t.x-b.x,t.y-b.y)<=150))n*=.92;if(a.hero===5&&b.magOwner===a.id&&b.magMark>0)n*=1.06;if(a.hero===6&&b.hp/maxHP(b)<.30)n*=1.08;if(a.hero===7&&b.slow>0)n*=1.07;if(a.hero===10&&b.burns.some(v=>v.a===a))n*=1.06;if(b.frameBuff>0)n*=.8;if(b.hero===3&&b.guard>0&&((source?source.x:a.x)-b.x)*b.face>0){sfx(b,'guard');b.charge=Math.min(90,b.charge+n*.65);if(!a.b71Neutral&&b187GuardReward(b,n,elapsed))b73Cue(b,'b187Guard',b.x,b.y-28,30,b.face>0?0:Math.PI,.32);n*=.35;kx*=.4;ky*=.4;b73Cue(b,'b227GuardHit',b.x,b.y-28,28,b.face>0?0:Math.PI,.22);} if(b.judgment&&b.judgment.until>=elapsed){const owner=b.judgment.owner===a.id?a:liveAllyOwner(b.judgment.owner,a);if(owner&&(owner===a||a.hp>0&&a.dead<=0)){b.judgment=null;n+=22;if(owner.hero===2)b73Cue(owner,'b226JudgmentBreak',b.x,b.y-28,25,0,.24);if(owner!==a){b.assistRecent[owner.id]=elapsed;earn(owner,2,1);}}}if(b.mark>0&&b.markBy===a.id&&elapsed>=b.markProc+.24){b.markProc=elapsed;n+=5;if(a.hero===2)b73Cue(a,'b226ResonanceHit',b.x,b.y-28,16,0,.19);if(a.hp>0&&a.dead<=0)b221DirectHeal(a,3);}if(b.mark>0&&b.markBy!==a.id&&a.hp>0&&a.dead<=0&&elapsed>=(b.teamMarkProc??-10)+.85){const owner=liveAllyOwner(b.markBy,a);if(owner){b.teamMarkProc=elapsed;n+=3;if(owner.hero===2)b73Cue(owner,'b226ResonanceHit',b.x,b.y-28,16,0,.19);const heal=allyHealAmount(owner,a,4);if(heal>0){a.hp+=heal;supportCredit(owner,a,heal);}b.assistRecent[owner.id]=elapsed;earn(owner,1,1);ring(a.x,a.y-28,18,HERO[2].color);}}if(b.hero===3&&b.hp/maxHP(b)<.35)n*=.90;if(b.hero===9&&b.mobBuff>0)n*=.90;if(b.mobGuard>0)n*=.75;if(b.auxArmorT>0)n*=.78;n*=b107Scale(a,b)*b441DamageScale(mode,elapsed)*b82PvPScale(a,b,mode,elapsed)*b83bLevelScale(a,b,mode)*b83cTempo(a,b,mode)*b84SoloDamage(a,b,mode);b.lastDamage=elapsed;b.attackers=b.attackers||{};for(const id in b.attackers)if(b.attackers[id]<elapsed-FOCUS_WINDOW)delete b.attackers[id];b.attackers[a.id]=elapsed;if(!a.b71Neutral&&!b.b71Neutral)n*=b77dFocus(Math.max(1,b124yFocusCount(b)),b71dbTank(b),mode==='ascension'||mode==='practice'&&a.b71Growth&&b.b71Growth);n=onyxParry(b,a,n);n=b52Guard(a,b,n,source);const unwarded=n;n=wardAdjustedDamage(n,b.wardT);const warded=n;n=rampartDamage(a,b,n);n=b66nDefer(a,b,n);n=b67c2Guard(a,b,n);n=b67hCoverGuard(a,b,n,source);const effective=Math.min(b.hp,n);if(b.hero===40)b46Taken(b,effective);if(effective>0){if(gearAttack>1&&a===me)b442Proc(a,'attack',[...b442AttackKeys(a,b,dist),...attackKeys]);if(gearGuard<1&&b===me)b442Proc(b,'guard',[...b442GuardKeys(b,dist),...guardKeys]);}damageCredit(a,b,effective);if(b.wardT>0&&b.wardBy!==null&&b.wardBy!==b.id){const guardian=liveAllyOwner(b.wardBy,b);if(guardian){const prevented=wardPrevented(unwarded,warded,b.hp);if(prevented>0){supportCredit(guardian,b,prevented,'blocked');if(guardian.hero===3)guardian.charge=Math.min(90,guardian.charge+prevented*2);if(guardian.hero===26&&elapsed>=(guardian.vesperRefundAt??-10)+1){guardian.vesperRefundAt=elapsed;gainNinth(guardian);guardian.cool[0]=Math.max(0,guardian.cool[0]-.5);}}}}b.hp-=n;if(effective>0){b94Damage(a,b,effective,source?.b94Ult||b94ActiveUlt);if(source?.b78Bank)b78BankHit(a,b,source);if(source?.b76cBreachPellet)b76cBreachContact(a,b);if(a.hero===4)b229VoltBasicGain(a,b,source,elapsed);if(source?.b289Round&&a.hero===39)b73Cue(a,source.b289Round==='burst'?'b289ScatterHit':'b289PrecisionHit',b.x,b.y-28,source.b289Round==='burst'?16:26,source.b289ImpactAngle,.24);if(!a.b71Neutral)b.b80HeroHit=elapsed;b67c2Event(a,'hit',b,{amount:effective});b67c2Event(b,'taken',a,{amount:effective});b71dEvent(a,'hit',b,{amount:effective});b71dEvent(b,'taken',a,{amount:effective});if(b.hero===52&&b.b307Morrow?.tag&&!a.b71Neutral)b308MorrowHurt(b,a,effective);}b44eRefund(a,effective);b47Hit(a,b,effective);b57MContact(a,b,effective);b58Contact(a,source?.b58Token,effective,b,source);if(a.hero===11&&a.hp>0&&a.dead<=0){const m=timeDebt(a,b);if(m)m.n=Math.min(m.cap,m.n+effective*.5);}if(a.hero===2&&a.hp>0&&a.dead<=0){b221DirectHeal(a,effective*.04);b226LightGain(a,effective);}b.hit=.12;b435RememberHit(a,b,effective,source,kx);if(a.hp>0&&a.dead<=0)earn(a,effective*.18,effective*.12);if(effective>0&&a===me){if(a.hero===68&&source?.bQSound){if(impactGate(elapsed,lastImpactSound,effective)){lastImpactSound=elapsed;bQImpactSound(source.bQSound,effective,false,source.bQSoundStage);}}else if(a.hero===34&&source?.b306Sound){if(impactGate(elapsed,lastImpactSound,effective)){lastImpactSound=elapsed;b306ImpactSound(source.b306Sound,effective);}}else sfx(a,'impact',a.hero,effective);}else if(effective>0&&b===me&&impactGate(elapsed,lastReceivedSound,effective)){lastReceivedSound=elapsed;if(a.hero===68&&source?.bQSound)bQImpactSound(source.bQSound,effective,true,source.bQSoundStage);else if(a.hero===34&&source?.b306Sound)b306ImpactSound(source.b306Sound,effective,true);else impactSound(a.hero,effective,true);}if(b.hp>0)impulse(b,kx,ky);b75d2UltCombat(a,b,effective,'damage');b75d2UltCombat(b,a,effective,'taken');if(effective>0){impactVisual(a,b,effective,source);fx.push(damageLabel(a,b,effective,n,crit>0?'crit':!!source?.b120Head));b492Contact(a,b,effective);if(a===me||b===me)shake=Math.max(shake,Math.min(4,effective*.095));const stop=a===me&&!reduceMotion&&!source?.punch?b492Stop(a.hero,effective):0;if(stop>0&&elapsed>=lastStop+.28){hitStop=Math.max(hitStop,stop);lastStop=elapsed;}}if(b.hp<=0)defeatActor(b,a);}
+function hit(a,b,n,kx=0,ky=0,source=null){if(!a||a===b||a.team===b.team||b.dead>0||b.hp<=0||b.protect>0)return;const crit=b122cCritical(a,b,n,source);if(crit>0)n+=crit;n*=(1+a.damageBonus)*b71dbOffense(a,b);n*=1-b.armor;if(b.hero===43)n=b291FulcrumGuard(a,b,n,source);if(b.hero===65){const z=b132State(b);if(z.shieldUntil>elapsed&&z.shield>0){const absorb=Math.max(0,Math.min(z.shield,n));z.shield-=absorb;n-=absorb;z.absorbed=Math.min(40,(z.absorbed||0)+absorb);if(absorb>0){b307BaryonShieldHit(b,z,a,source);if(elapsed-z.gainAt>=.5){b132Gain(b);z.gainAt=elapsed;}}if(n<=0)return;}}const dist=Math.hypot(a.x-b.x,a.y-b.y);const attackKeys=b47AttackKeys(a,b),guardKeys=b47GuardKeys(b,a),gearAttack=b44eAttack(a,b,dist,attackKeys),gearGuard=b44eGuard(b,dist,guardKeys);n*=gearAttack*gearGuard;if(a.hero===25&&dist<=150)n*=1.10;if(a.hero===4&&dist>=350)n*=1.08;if(a.hero===4||a.hero===12)n*=lerp(a.hero===12?.68:.78,1,clamp((dist-130)/200,0,1));if(a.hero===12&&vantageMarked(a,b))n*=1.12;if(a.hero===14&&a.orb&&Math.hypot(a.orb.x-b.x,a.orb.y-(b.y-28))<=145)n*=1.08;if(b.hero===13&&actors.some(t=>t!==b&&t.team===b.team&&t.hp>0&&t.dead<=0&&Math.hypot(t.x-b.x,t.y-b.y)<=150))n*=.92;if(a.hero===5&&b.magOwner===a.id&&b.magMark>0)n*=1.06;if(a.hero===6&&b.hp/maxHP(b)<.30)n*=1.08;if(a.hero===7&&b.slow>0)n*=1.07;if(a.hero===10&&b.burns.some(v=>v.a===a))n*=1.06;if(b.frameBuff>0)n*=.8;if(b.hero===3&&b.guard>0&&((source?source.x:a.x)-b.x)*b.face>0){sfx(b,'guard');b.charge=Math.min(90,b.charge+n*.65);if(!a.b71Neutral&&b187GuardReward(b,n,elapsed))b73Cue(b,'b187Guard',b.x,b.y-28,30,b.face>0?0:Math.PI,.32);n*=.35;kx*=.4;ky*=.4;b73Cue(b,'b227GuardHit',b.x,b.y-28,28,b.face>0?0:Math.PI,.22);} if(b.judgment&&b.judgment.until>=elapsed){const owner=b.judgment.owner===a.id?a:liveAllyOwner(b.judgment.owner,a);if(owner&&(owner===a||a.hp>0&&a.dead<=0)){b.judgment=null;n+=22;if(owner.hero===2)b73Cue(owner,'b226JudgmentBreak',b.x,b.y-28,25,0,.24);if(owner!==a){b.assistRecent[owner.id]=elapsed;earn(owner,2,1);}}}if(b.mark>0&&b.markBy===a.id&&elapsed>=b.markProc+.24){b.markProc=elapsed;n+=5;if(a.hero===2)b73Cue(a,'b226ResonanceHit',b.x,b.y-28,16,0,.19);if(a.hp>0&&a.dead<=0)b221DirectHeal(a,3);}if(b.mark>0&&b.markBy!==a.id&&a.hp>0&&a.dead<=0&&elapsed>=(b.teamMarkProc??-10)+.85){const owner=liveAllyOwner(b.markBy,a);if(owner){b.teamMarkProc=elapsed;n+=3;if(owner.hero===2)b73Cue(owner,'b226ResonanceHit',b.x,b.y-28,16,0,.19);const heal=allyHealAmount(owner,a,4);if(heal>0){a.hp+=heal;supportCredit(owner,a,heal);}b.assistRecent[owner.id]=elapsed;earn(owner,1,1);ring(a.x,a.y-28,18,HERO[2].color);}}if(b.hero===3&&b.hp/maxHP(b)<.35)n*=.90;if(b.hero===9&&b.mobBuff>0)n*=.90;if(b.mobGuard>0)n*=.75;if(b.auxArmorT>0)n*=.78;n*=b107Scale(a,b)*b441DamageScale(mode,elapsed)*b82PvPScale(a,b,mode,elapsed)*b83bLevelScale(a,b,mode)*b83cTempo(a,b,mode)*b84SoloDamage(a,b,mode);b.lastDamage=elapsed;b.attackers=b.attackers||{};for(const id in b.attackers)if(b.attackers[id]<elapsed-FOCUS_WINDOW)delete b.attackers[id];b.attackers[a.id]=elapsed;if(!a.b71Neutral&&!b.b71Neutral)n*=b77dFocus(Math.max(1,b124yFocusCount(b)),b71dbTank(b),mode==='ascension'||mode==='practice'&&a.b71Growth&&b.b71Growth);n=onyxParry(b,a,n);n=b52Guard(a,b,n,source);const unwarded=n;n=wardAdjustedDamage(n,b.wardT);const warded=n;n=rampartDamage(a,b,n);n=b66nDefer(a,b,n);n=b67c2Guard(a,b,n);n=b67hCoverGuard(a,b,n,source);n=b309PetalGuard(a,b,n);const effective=Math.min(b.hp,n);if(b.hero===40)b46Taken(b,effective);if(effective>0){if(gearAttack>1&&a===me)b442Proc(a,'attack',[...b442AttackKeys(a,b,dist),...attackKeys]);if(gearGuard<1&&b===me)b442Proc(b,'guard',[...b442GuardKeys(b,dist),...guardKeys]);}damageCredit(a,b,effective);if(b.wardT>0&&b.wardBy!==null&&b.wardBy!==b.id){const guardian=liveAllyOwner(b.wardBy,b);if(guardian){const prevented=wardPrevented(unwarded,warded,b.hp);if(prevented>0){supportCredit(guardian,b,prevented,'blocked');if(guardian.hero===3)guardian.charge=Math.min(90,guardian.charge+prevented*2);if(guardian.hero===26&&elapsed>=(guardian.vesperRefundAt??-10)+1){guardian.vesperRefundAt=elapsed;gainNinth(guardian);guardian.cool[0]=Math.max(0,guardian.cool[0]-.5);}}}}b.hp-=n;if(effective>0){b94Damage(a,b,effective,source?.b94Ult||b94ActiveUlt);if(source?.b78Bank)b78BankHit(a,b,source);if(source?.b76cBreachPellet)b76cBreachContact(a,b);if(a.hero===4)b229VoltBasicGain(a,b,source,elapsed);if(source?.b289Round&&a.hero===39)b73Cue(a,source.b289Round==='burst'?'b289ScatterHit':'b289PrecisionHit',b.x,b.y-28,source.b289Round==='burst'?16:26,source.b289ImpactAngle,.24);if(!a.b71Neutral)b.b80HeroHit=elapsed;b67c2Event(a,'hit',b,{amount:effective});b67c2Event(b,'taken',a,{amount:effective});b71dEvent(a,'hit',b,{amount:effective});b71dEvent(b,'taken',a,{amount:effective});if(b.hero===52&&b.b307Morrow?.tag&&!a.b71Neutral)b308MorrowHurt(b,a,effective);}b44eRefund(a,effective);b47Hit(a,b,effective);b57MContact(a,b,effective);b58Contact(a,source?.b58Token,effective,b,source);if(a.hero===11&&a.hp>0&&a.dead<=0){const m=timeDebt(a,b);if(m)m.n=Math.min(m.cap,m.n+effective*.5);}if(a.hero===2&&a.hp>0&&a.dead<=0){b221DirectHeal(a,effective*.04);b226LightGain(a,effective);}b.hit=.12;b435RememberHit(a,b,effective,source,kx);if(a.hp>0&&a.dead<=0)earn(a,effective*.18,effective*.12);if(effective>0&&a===me){if(a.hero===68&&source?.bQSound){if(impactGate(elapsed,lastImpactSound,effective)){lastImpactSound=elapsed;bQImpactSound(source.bQSound,effective,false,source.bQSoundStage);}}else if(a.hero===34&&source?.b306Sound){if(impactGate(elapsed,lastImpactSound,effective)){lastImpactSound=elapsed;b306ImpactSound(source.b306Sound,effective);}}else sfx(a,'impact',a.hero,effective);}else if(effective>0&&b===me&&impactGate(elapsed,lastReceivedSound,effective)){lastReceivedSound=elapsed;if(a.hero===68&&source?.bQSound)bQImpactSound(source.bQSound,effective,true,source.bQSoundStage);else if(a.hero===34&&source?.b306Sound)b306ImpactSound(source.b306Sound,effective,true);else impactSound(a.hero,effective,true);}if(b.hp>0)impulse(b,kx,ky);b75d2UltCombat(a,b,effective,'damage');b75d2UltCombat(b,a,effective,'taken');if(effective>0){impactVisual(a,b,effective,source);fx.push(damageLabel(a,b,effective,n,crit>0?'crit':!!source?.b120Head));b492Contact(a,b,effective);if(a===me||b===me)shake=Math.max(shake,Math.min(4,effective*.095));const stop=a===me&&!reduceMotion&&!source?.punch?b492Stop(a.hero,effective):0;if(stop>0&&elapsed>=lastStop+.28){hitStop=Math.max(hitStop,stop);lastStop=elapsed;}}if(b.hp<=0)defeatActor(b,a);}
 function defeatActor(b,a=null){if(b.dead>0||b.eliminated)return;if(b.b71Neutral){b71aDefeat(b,a);return;}if(b.hero===52&&b.b307Morrow?.tag)b307MorrowFail(b,'caster');if(mode==='ascension')b71Drop(b);resetIdentity(b);recordAssists(b,a);recordLife(b,elapsed);rememberFall(b,a);b.hp=0;if(b===me)clearInput();b.mirageEcho=null;b.orb=null;b.wardT=0;b.wardBy=null;b.onyxLinkUntil=0;b.focus=0;b.vantageMark=null;b.b199VantageMarks={};b.deaths++;b.judgment=null;b.actionLock=0;b.skillQueue=[];b.dashStrike=null;b.talonUlt=false;b.combo=0;b.field=null;b.turret=null;b.burns=[];b.bleeds={};b.wireMarks={};b.arrowMarks={};for(const other of actors)if(other.vectorLink)delete other.vectorLink[b.id];for(const other of actors)if(other.timeDebts)delete other.timeDebts[b.id];for(const other of actors)if(other.arrowMarks)delete other.arrowMarks[b.id];for(const other of actors)if(other.wireMarks)delete other.wireMarks[b.id];b.frameBuff=0;heroFields=heroFields.filter(f=>f.owner!==b);for(const other of actors)other.burns=other.burns.filter(v=>v.a!==b);gadgets=gadgets.filter(g=>g.owner!==b.id);if(mode==='survival'){if(elapsed>=660||(elapsed>=240&&b.energy<=0)){eliminateBR(b);}else{if(elapsed>=240)b.energy--;b.dead=elapsed<240?5:elapsed<480?7:9;}dropBR(b);}else b.dead=mode==='ascension'?(elapsed<300?6:elapsed<900?9:12):mode==='practice'&&b.dummy?2:mode==='frontline'?(elapsed<180?5:elapsed<420?8:12):5;if(a&&a!==b&&!a.b71Neutral){a.kills++;score[a.team]++;earn(a,45,60);}feed.unshift({text:(a?.b71Neutral?B71A_MOBS[a.b71Neutral.kind].name:a?HERO[a.hero].name+(mode==='survival'?' #'+(a.id+1):''):'ZONE')+'  ›  '+HERO[b.hero].name+(mode==='survival'?' #'+(b.id+1):''),color:a===me?'#8ecbff':'#f49291',until:elapsed+4});burst(b.x,b.y-24,b.team?'#e98a83':'#82baf2',16);if(b===me)announce(b.eliminated?'FINAL ELIMINATION':'SIGNAL LOST',1.5);if(a===me)announce('ELIMINATION',.85);}
 
 function burst(x,y,color,n=8){for(let i=0;i<n;i++){let angle=rand(0,TAU),v=rand(30,210);fx.push({kind:'spark',x,y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,life:rand(.15,.45),max:.45,color});}}
@@ -7714,6 +7714,7 @@ function b220StatusArt(a,rig,dir){
  if(a.protect>0){ctx.globalAlpha=.9;arcLine(0,cy,25,-Math.PI*.87,-Math.PI*.13,'#dcfff5',2.8);for(const d of [-1,1]){line(d*24,cy-7,d*24,cy+11,'#a8e9db',2);line(d*24,cy+11,d*16,cy+18,'#e1fff8',2);}}
  if(a.wardT>0){const c='#ffd4a0',w='#fff1cf',self=a.wardBy===a.id;ctx.globalAlpha=.87;for(const d of [-1,1]){poly([[d*20,cy-ry*.70],[d*26,cy-ry*.36],[d*26,cy+ry*.22],[d*20,cy+ry*.66]],undefined,'#573f30',5);poly([[d*20,cy-ry*.70],[d*26,cy-ry*.36],[d*26,cy+ry*.22],[d*20,cy+ry*.66]],undefined,c,2.4);if(self)line(d*28,cy-4,d*28,cy+4,w,2);}poly([[0,cy-ry-3],[4,cy-ry+1],[0,cy-ry+5],[-4,cy-ry+1]],self?w:c,c,1);}
  if(a.auxArmorT>0||a.guard>0){ctx.globalAlpha=.92;const c=a.guard>0?'#bdebd2':'#9acaff',d=a.wardT>0?31:19;for(const k of [-1,1]){poly([[k*d,cy-10],[k*(d+4),cy-7],[k*(d+4),cy+9],[k*d,cy+13]],'#263e50',c,2);line(k*(d+2),cy-4,k*(d+2),cy+4,'#eaf7ff',1.8);}}
+ if(b309PetalLive(a)){ctx.globalAlpha=.95;b309PetalBody(a,cy,ry,low);}
  if(a.auxSpeedT>0){ctx.globalAlpha=.90;const d=dir||a.face||1;for(let j=0;j<(low?2:3);j++){const x=-d*(15+j*7),y=-6-j*3;line(x-d*7,y-4,x,y,'#b5f6e8',2.4);line(x,y,x-d*7,y+4,'#b5f6e8',2.4);}line(-12,-1,12,-1,'#83dbc8',2);}
  if(a.auxRateT>0){ctx.globalAlpha=.92;const p=rig.point(Math.max(0,rig.def.tip-8));for(let j=0;j<3;j++){const x=p.x+(j-1)*5,y=p.y-10;poly([[x-2,y+3],[x,y-3],[x+2,y+3]],'#ffdca0','#533f2e',.8);}}
  if(heal&&heal.life===a.lifeStart&&elapsed>=heal.at&&elapsed-heal.at<.52){const q=(elapsed-heal.at)/.52;ctx.globalAlpha=1-q*.85;for(const d of [-1,1]){const x=d*(13+q*8),y=cy-10-(low?0:q*13);line(x-4,y,x+4,y,'#c5ffbb',3);line(x,y-4,x,y+4,'#c5ffbb',3);if(heal.self)line(x-2,y+7,x+2,y+7,'#f5ffe4',1.8);}}
@@ -8307,7 +8308,7 @@ function b65Statuses(a){
  if(a.protect>0)add('protect','부활 보호 '+hudTime(a.protect),'safe',2,'◇','#b6eee4');
  if(a.wardT>0)add('ward','수호 '+hudTime(a.wardT),'safe',2,'⬡','#ffd4b0');
  if(a.guard>0)add('guard','방어 '+hudTime(a.guard),'safe',2,'▣','#bdebd2',true);
- if(a.auxArmorT>0)add('armor','중갑 '+hudTime(a.auxArmorT),'safe',2,'▰','#a8d4ff');
+ if(a.auxArmorT>0)add('armor','중갑 '+hudTime(a.auxArmorT),'safe',2,'▰','#a8d4ff');if(b309PetalLive(a))add('petal','꽃잎 '+a.b309Petals.n+' · '+hudTime(a.b309Petals.until-elapsed),'safe',2,'❀','#ffc6d9',true);
  if(a.judgment&&a.judgment.until>=elapsed)add('judgment','심판 표식','danger',3,'✦','#e7b5ff',true);
  if(a.mark>0)add('mark','공명 표식 '+hudTime(a.mark),'danger',3,'◎','#e3c2ff',true);
  if(a.magMark>0)add('mag','극성 '+(a.magSign>0?'+':'−'),'danger',3,a.magSign>0?'+':'−',a.magSign>0?'#ef9f9b':'#8ccaff',true);
@@ -11067,8 +11068,7 @@ function b66h2Impact(f){
 function b66h2Warning(f,w,progress){
  if(f.owner.hero===53&&f.type==='b66h2Seismic'){
   if(!f.b306FaultGroup||!heroFields.some(g=>g.b306FaultGroup===f.b306FaultGroup&&g.t>0&&g.next>0&&g.b306FaultStage<f.b306FaultStage))
-   drawB291Effect(ctx,{...f,x:0,y:0,style:'b291StakeWarning',team:f.owner.team,life:progress,max:1,
-    art:{inner:f.inner,stage:f.b306FaultStage,count:f.b306FaultCount}},me?.team,reduceMotion||visualDensity===2);
+   b309CairnWarn(f,progress);
   return;
  }
  if(f.owner.hero===49&&f.type==='b66h2Sweep'){b270PendWarning(f,progress);return;}const c=HERO[f.owner.hero].color,r=f.r;ctx.save();ctx.globalAlpha=.7;
@@ -12558,8 +12558,8 @@ function b75bSkill(a,k){const h=a.hero,z=b75bState(a),v=k===2?Number(a.transcend
   }else if(k===1){
    z.runes|=2;z.lastRune=2;
    const p=orbAimPoint(a,280);
-   b76aRelease(a,Math.atan2(p.y-o.y,p.x-o.x));pulseAt(a,p.x,p.y,v===1?125:105,alt?31:23,alt?.6:1.4);
-   b79aTrace(a,muzzle(a),p,'b79aIceTrace',.27);b75bFx(a,'b79aIce',p,v===1?125:105,0,.58);
+   b76aRelease(a,Math.atan2(p.y-o.y,p.x-o.x));pulseAt(a,p.x,p.y,v===1?125:105,alt?31:23,alt?.6:1.4,0,true);
+   b79aTrace(a,muzzle(a),p,'b79aIceTrace',.27);b75bFx(a,'b79aIce',p,v===1?125:105,0,.58);b309ArcFrost(a,p,v===1?125:105,alt?.6:1.4);
   }else{
    const runes=z.runes,n=46+(runes?8:0)+(runes===3?14:0)+(v?8:0);
    const p=b307ArcFire(runes,z.lastRune)?b307ArcAim(a):orbAimPoint(a,280);
@@ -12594,7 +12594,7 @@ function b75bTick(a){const z=b75bState(a);if(a.hero===63){b76aFanContact(a,z);b3
   if(clear)trailHit(a,p.from,p.to,38,p.n,.8);
   b307StarCue(a,p,clear?'b79bStarImpact':'b307StarBreak',.32);
   continue;
- }pulseAt(a,p.x,p.y,p.r,p.n,p.slow,0,a.hero===62&&p.kind==='b75cCollapse');b75bFx(a,p.kind,p,p.r,p.angle||0,.55);if(p.b309Link)fx.at(-1).b309Link=p.b309Link;if(p.kind==='b79aConfluence')fx.at(-1).b79aRunes=p.b79aRunes;}finally{b94ActiveUlt=prev;}}z.jobs=z.jobs.filter(p=>p.at>elapsed);}
+ }pulseAt(a,p.x,p.y,p.r,p.n,p.slow,0,a.hero===62&&p.kind==='b75cCollapse'||a.hero===60&&p.kind==='b79bArcFinal');b75bFx(a,p.kind,p,p.r,p.angle||0,.55);if(p.b309Link)fx.at(-1).b309Link=p.b309Link;if(p.kind==='b79aConfluence')fx.at(-1).b79aRunes=p.b79aRunes;}finally{b94ActiveUlt=prev;}}z.jobs=z.jobs.filter(p=>p.at>elapsed);}
 // B124u: select preparation, payoff or emergency retreat instead of spending every ready resource.
 function b124uResourceBot(a,b,d,z){
  if(!b47Live(b)||b.protect>0||b493Wait(a)>0||a.dash>0||a.knock>0)return false;
@@ -12776,6 +12776,130 @@ function b309CairnArt(f){
  ctx.save();try{ctx.translate(f.x,f.y);ctx.globalAlpha*=f.style==='b309CairnQuake'?1:1-q*.35;
   if(f.style==='b309CairnStrike')b309CairnStrike(f,q);else if(f.style==='b309CairnFault')b309CairnFault(f,q);else b309CairnQuake(f,q);
  }finally{ctx.restore();}return true;}
+// B309 stage 5. Popo E variant 2 "꽃잎 맡김" (provisional numbers; see B309_RING_FX_AUDIT stage 5), Arcanum rune crystals, Cairn Q floor warning.
+const B309_PETAL={n:3,life:2.5,cut:4};
+function b309PopoQuietSwing(a){return a.hero===64&&(!b133Beast(a)||b137Pose(a).kind==='bloom');}
+function b309PetalLive(b){const z=b?.b309Petals;return !!z&&z.n>0&&z.until>elapsed&&z.life===b.lifeStart&&b.hp>0&&b.dead<=0;}
+function b309EntrustPetals(a,healed){
+ const others=healed.filter(b=>b!==a).sort((u,v)=>u.hp/maxHP(u)-v.hp/maxHP(v)),b=others[0]||(healed.includes(a)?a:null);
+ if(!b)return null;
+ b.b309Petals={owner:a.id,team:a.team,n:B309_PETAL.n,until:elapsed+B309_PETAL.life,at:elapsed,life:b.lifeStart};
+ b73Cue(a,'b309PetalGive',b.x,b.y-28,18,0,.42,{fromX:a.x,fromY:a.y-44,to:b.id});
+ if(a===me||b===me)tone(990,1480,.09,.07,'sine');
+ return b;
+}
+function b309PetalGuard(a,b,n){
+ if(!(n>0)||!b309PetalLive(b))return n;
+ const z=b.b309Petals,cut=Math.min(B309_PETAL.cut,n);z.n--;
+ const owner=liveAllyOwner(z.owner,b);if(owner&&owner!==b)supportCredit(owner,b,cut,'blocked');
+ fx.push({kind:'followArt',style:'b309PetalBreak',art:{to:b.id,left:z.n,side:Math.sign(b.x-a.x)||1},hero:64,team:z.team,owner:z.owner,x:b.x,y:b.y-28,r:14,angle:0,life:.46,max:.46,color:HERO[64].color,vx:0,vy:0});
+ if(b===me)tone(1180,700,.07,.06,'triangle');
+ if(z.n<=0)b.b309Petals=null;
+ return n-cut;
+}
+function b309PetalBotNeed(a){
+ if(a.mutations[1]!==2)return false;
+ return actors.some(t=>t!==a&&t.team===a.team&&b47Live(t)&&!t.b71Neutral&&!t.dummy&&!b309PetalLive(t)&&maxHP(t)-t.hp>=6&&elapsed-(t.lastDamage??-9)<.9&&bodyContact(a.x,a.y-28,t,155)&&clearLine(a.x,a.y-28,t.x,t.y-28));
+}
+function b309PetalEdge(team){return team===me?.team?'#bff6ff':'#ff9a89';}
+// Body-local: the entrusted petals circle the chest; the remaining count is the petal count. Edge = team (ally cyan, enemy coral).
+function b309PetalBody(a,cy,ry,low){
+ const z=a.b309Petals,edge=b309PetalEdge(z.team),left=z.until-elapsed,blink=left<.6&&!reduceMotion?.55+.45*Math.abs(Math.sin(elapsed*18)):1,spin=reduceMotion?0:elapsed*1.9;
+ ctx.save();ctx.globalAlpha*=blink;
+ for(let i=0;i<z.n;i++){const t=spin+i*TAU/3-Math.PI/2,x=Math.cos(t)*27,y=cy+Math.sin(t)*Math.min(28,ry*.95),s=low?12:10;
+  b309Petal(x,y,s+2.6,t+Math.PI/2,'#2a1424','#2a1424');b309Petal(x,y,s,t+Math.PI/2,'#ff9ec0','#fff0f5');circle(x+Math.cos(t)*2,y+Math.sin(t)*2,low?2.6:2,edge);}
+ ctx.restore();
+}
+function b309ActorById(id){return actors.find(t=>t.id===id)||null;}
+function b309PetalGiveArt(f,q){
+ const t=b309ActorById(f.art.to),tx=t?t.x:f.x,ty=t?t.y-28:f.y,low=reduceMotion||visualDensity>=2,edge=b309PetalEdge(f.team),u=b309Ease(q/.7);
+ for(let i=0;i<3;i++){const k=clamp(u-i*.08,0,1),x=lerp(f.art.fromX,tx,k)+Math.sin(k*Math.PI)*(i-1)*14,y=lerp(f.art.fromY,ty,k)-Math.sin(k*Math.PI)*(30+i*6);
+  if(k<1){ctx.save();ctx.globalAlpha*=1-q*.3;b309Petal(x,y,low?12:10,k*6+i,'#ff9ec0',edge);ctx.restore();}}
+ if(q>.6){const k=(q-.6)/.4;ctx.save();ctx.globalAlpha*=1-k;b309Twinkle(tx,ty-30,8+10*k,'#fff6dc',edge);ctx.restore();}
+}
+function b309PetalBreakArt(f,q){
+ const t=b309ActorById(f.art.to),x=t?t.x:f.x,y=t?t.y-28:f.y,d=f.art.side||1,low=reduceMotion||visualDensity>=2,edge=b309PetalEdge(f.team);
+ ctx.save();ctx.globalAlpha*=1-q;
+ if(q<.25)line(x-d*14,y-14,x+d*14,y+10,'#fff6dc',low?3:2.2);
+ for(const h of [-1,1]){const px=x+d*(6+q*18)+h*q*10,py=y-6+q*q*34+h*4;ctx.save();ctx.translate(px,py);ctx.rotate(h*(.6+q*3));ctx.scale(h,1);
+  poly([[0,0],[-6,-4],[-8,-11],[-3,-16],[0,-13]],'#ff9ec0',edge,1.2);ctx.restore();}
+ ctx.restore();
+}
+// Arcanum E: rune-carved ice crystals erupt from the floor across the true chord (no circles); the outermost pair sits at
+// the real radius. They hold, then shatter. The rime line on the floor shows the reach.
+function b309RuneCrystal(x,y,h,w,tilt,low,rune,fire){
+ ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
+ const edge=fire?'#ffe1c2':'#dff8ff',dark=fire?'#4a2a2a':'#21405a',lit=fire?'#ffb47d':'#7fcde8';
+ poly([[0,2],[-w*.5,-h*.42],[-w*.08,-h],[w*.5,-h*.52]],dark,edge,low?2.2:1.5);
+ poly([[0,2],[-w*.08,-h],[w*.5,-h*.52]],lit);
+ line(0,2,-w*.08,-h,edge,low?1.6:1.1);
+ if(rune){const c='#d9b8ff';line(w*.02,-h*.28,w*.02,-h*.7,c,low?2.2:1.6);line(w*.02,-h*.62,w*.2,-h*.52,c,low?2:1.4);line(w*.2,-h*.52,w*.02,-h*.42,c,low?2:1.4);}
+ ctx.restore();
+}
+function b309CrystalShards(x,y,h,q,low,fire,seed){
+ const n=low?2:3,edge=fire?'#ffe1c2':'#dff8ff';for(let i=0;i<n;i++){const d=((i+seed)%2?1:-1)*(.6+.4*i),px=x+d*q*26,py=y-h*(.45+.2*i)-q*30+q*q*70;
+  ctx.save();ctx.translate(px,py);ctx.rotate(q*(i%2?7:-6));poly([[-4,-3],[3,-5],[5,2],[-2,4]],fire?'#ffb47d':'#9bd9ef',edge,1.1);ctx.restore();}
+}
+function b309ArcRuneIce(f,q){
+ const r=f.r,low=reduceMotion||visualDensity>=2,gy=b309Ground(f),hw=b309Chord(r,gy)||r,rise=b309Ease(q/.22),shatter=clamp((q-.58)/.42,0,1),sc=r/105;
+ const xs=low?[-.86,0,.88]:[-.88,-.47,0,.5,.9],hs=low?[30,50,32]:[28,40,52,38,30],tilts=low?[-.22,0,.2]:[-.24,-.1,.02,.12,.22];
+ ctx.save();ctx.translate(f.x,f.y);
+ // Impact sigil at the aim point: purple diamond with an ice cross; a short frost line drops to the floor.
+ if(q<.26){const k=1-q/.26,s=9+8*(1-k);ctx.save();ctx.globalAlpha*=k;poly([[0,-s],[s*.7,0],[0,s],[-s*.7,0]],'#3a2b5a','#d9b8ff',2);line(-s*1.3,0,s*1.3,0,'#dff8ff',2);line(0,-s*1.3,0,s*1.3,'#dff8ff',2);if(gy>12)line(0,s,0,gy,'#a7eaff',1.4);ctx.restore();}
+ // Rime line along the floor out to the true chord.
+ ctx.save();ctx.globalAlpha*=.85*(1-shatter);b309Stroke([[-hw*rise,gy],[hw*rise,gy]],'#16303d',low?6:5);b309Stroke([[-hw*rise,gy],[hw*rise,gy]],'#bfefff',low?2.6:1.8);
+ for(const d of [-1,1])for(let i=1;i<=(low?2:3);i++){const x=d*hw*rise*i/((low?2:3)+.4);line(x,gy,x+d*6,gy-7,'#dff8ff',low?1.8:1.2);}ctx.restore();
+ for(let i=0;i<xs.length;i++){const x=xs[i]*hw,h=hs[i]*sc*rise*(1-.25*shatter),w=Math.max(12,h*.42);
+  ctx.save();ctx.globalAlpha*=1-shatter;if(h>2)b309RuneCrystal(x,gy,h*(1+.08*Math.max(0,1-q/.22)),w,tilts[i],low,i%2===0,false);ctx.restore();
+  if(shatter>0)b309CrystalShards(x,gy,hs[i]*sc,shatter,low,false,i);}
+ ctx.restore();
+}
+// Frost at the feet of each slowed target for the slow's duration (follows the target).
+function b309ArcFrost(a,p,r,slow){let k=0;for(const b of nearbyAt(a,p.x,p.y,r)){if(!(b.slow>0)||k++>=4)continue;b73Cue(a,'b309ArcFrost',b.x,b.y,12,0,Math.max(.4,Math.min(1.4,slow)),{to:b.id});}}
+function b309ArcFrostArt(f,q){
+ const t=b309ActorById(f.art.to);if(!t||!b47Live(t))return;const low=reduceMotion||visualDensity>=2,x=t.x,y=t.y;
+ ctx.save();ctx.globalAlpha*=q>.8?(1-q)/.2:1;
+ for(const [dx,h,tl] of (low?[[-9,12,-.3],[9,12,.3]]:[[-11,10,-.35],[-3,14,-.08],[6,12,.15],[13,9,.4]]))b309RuneCrystal(x+dx,y+1,h,6,tl,low,false,false);
+ line(x-15,y+1,x+15,y+1,'#bfefff',low?2.4:1.6);
+ ctx.restore();
+}
+// Arcanum Q dual-rune finish: two diagonal fire cuts cross the point while rune ice pillars rise from the floor.
+function b309ArcRuneFinal(f,q){
+ const r=f.r,low=reduceMotion||visualDensity>=2,gy=b309Ground(f),hw=b309Chord(r,gy)||r,rise=b309Ease(q/.2),shatter=clamp((q-.55)/.45,0,1),cut=b309Ease(q/.16);
+ ctx.save();ctx.translate(f.x,f.y);
+ if(q<.5){ctx.save();ctx.globalAlpha*=1-q/.5;for(const d of [-1,1]){const L=r*.85*cut;b309Stroke([[-L*.7,-L*.7*d],[L*.7,L*.7*d]],'#4a1f14',low?9:8);b309Stroke([[-L*.7,-L*.7*d],[L*.7,L*.7*d]],'#ffb47d',low?4.4:3.6);b309Stroke([[-L*.55,-L*.55*d],[L*.55,L*.55*d]],'#fff2df',low?1.8:1.4);}ctx.restore();}
+ const xs=low?[-.8,0,.82]:[-.82,-.4,0,.42,.84],hs=low?[44,70,46]:[40,56,74,54,42];
+ for(let i=0;i<xs.length;i++){const x=xs[i]*hw,h=hs[i]*(r/110)*rise*(1-.2*shatter);
+  ctx.save();ctx.globalAlpha*=1-shatter;if(h>2)b309RuneCrystal(x,gy,h,Math.max(14,h*.34),(xs[i])*.18,low,true,i===1||i===3);ctx.restore();
+  if(shatter>0)b309CrystalShards(x,gy,hs[i],shatter,low,i%2===1,i+1);}
+ ctx.restore();
+}
+function b309Stage5Art(f){
+ const st=f.style;
+ if(st!=='b309PetalGive'&&st!=='b309PetalBreak'&&st!=='b309ArcFrost'&&!(st==='b79bArcFinal'&&f.hero===60))return false;
+ const q=clamp(1-f.life/Math.max(.001,f.max),0,1);
+ ctx.save();try{
+  if(st==='b309PetalGive')b309PetalGiveArt(f,q);else if(st==='b309PetalBreak')b309PetalBreakArt(f,q);else if(st==='b309ArcFrost')b309ArcFrostArt(f,q);else b309ArcRuneFinal(f,q);
+ }finally{ctx.restore();}return true;
+}
+// Cairn Q warning: the same single team edge (ally solid-dashed, enemy short dashes); the inner 75 limit is a fault tick on the
+// floor, the build-up is a pre-crack creeping along the floor toward the true chord, pebbles shiver on it; stage pips stay.
+function b309CairnWarn(f,progress){
+ const r=f.r,inner=f.inner||0,stage=f.b306FaultStage||1,count=f.b306FaultCount||2,low=reduceMotion||visualDensity>=2,rival=(f.owner?.team??f.team)!==me?.team,
+  gy=b309Ground(f),hw=b309Chord(r,gy),iw=inner?b309Chord(inner,gy):0,team=rival?'#ff9a89':'#9ef0ed',q=clamp(progress,0,1),front=iw+(hw-iw)*b309Ease(q);
+ ctx.save();try{
+  ctx.globalAlpha*=.86;ctx.setLineDash(rival?[4,5]:[7,4]);arcLine(0,0,r,0,TAU,'#1d3037',5);arcLine(0,0,r,0,TAU,team,2.4);ctx.setLineDash([]);
+  for(const d of [-1,1]){
+   ctx.save();ctx.globalAlpha*=.55;ctx.setLineDash([3,6]);b309Stroke([[d*(iw+3),gy],[d*hw,gy]],'#ffe4b8',low?2.4:1.6);ctx.setLineDash([]);ctx.restore();
+   b309Stroke([[d*(iw+3),gy],[d*front,gy]],'#24180f',low?5.6:4.6);b309Stroke([[d*(iw+3),gy],[d*front,gy]],stage>2?'#fff0c4':'#ffd890',low?2.6:(stage>1?2.2:1.8));
+   line(d*hw,gy+3,d*hw,gy-12,'#24180f',low?5:4);line(d*hw,gy+3,d*hw,gy-12,team,low?2.4:1.8);
+   if(iw>0){line(d*iw,gy+3,d*iw,gy-14,'#24180f',low?6:5);line(d*iw,gy+3,d*iw,gy-14,'#fff0c4',low?2.6:2);}
+   const pebbles=low?2:3,j=reduceMotion?0:Math.sin(elapsed*40+d)*1.5*q;
+   for(let i=0;i<pebbles;i++){const x=d*lerp(iw+12,hw-8,(i+.5)/pebbles);if(Math.abs(x)>front)continue;poly([[x-4,gy-2+j],[x,gy-6-j],[x+4,gy-2+j],[x,gy+1]],'#8e6b49','#ffe0a4',1.3);}
+  }
+  for(let i=0;i<count;i++){const x=(i-count/2+.5)*13,y=gy-46;poly([[x-4,y],[x,y-5],[x+4,y],[x,y+4]],i===stage-1?'#fff0c4':'#3b2a1c',team,1.6);}
+ }finally{ctx.restore();}
+}
 function b309RubyStarArt(f){
  if(b309CairnArt(f))return true;if(b309PrxArt(f))return true;
  if(f.style==='b309BloodStream'){b309BloodStreamArt(f);return true;}
@@ -13290,6 +13414,7 @@ function b79aArt(f){
  if(st.endsWith('Trace')){const col=st==='b79aBloodTrace'?'#f27b9e':st==='b79aIceTrace'?'#a7eaff':'#c7a2ff';line(-r,0,r,0,col,st==='b79aBloodTrace'?5:3);line(-r,0,r,0,L,1.6);for(let i=1;i<=3;i++){const x=-r+2*r*i/4;line(x-5,-4,x,0,col,2);line(x-5,4,x,0,col,2);}}
  else if(st==='b79aBloodImpact'){arcLine(0,0,r,0,TAU,'#ff8cb0',3.4);poly([[0,-r*.7],[r*.7,0],[0,r*.7],[-r*.7,0]],undefined,L,2.5);circle(0,0,4,L);}
  else if(st==='b79aFireCast'){for(const d of [-1,1])poly([[0,0],[r*.45,d*r*.58],[r,0],[r*.4,d*r*.18]],undefined,'#ffb47d',3);arcLine(0,0,r*.55,-1.4,1.4,L,2);}
+ else if(st==='b79aIce'&&f.hero===60){ctx.restore();ctx.save();b309ArcRuneIce(f,q);}
  else if(st==='b79aIce'){arcLine(0,0,r,0,TAU,'#a7eaff',2.6);for(let i=0;i<n;i++){ctx.rotate(TAU/n);const t=r*(.3+.55*q);poly([[t-9,-5],[t+7,0],[t-9,5],[t-3,0]],'#9bd9ef55','#dff8ff',1.7);line(0,0,t*.66,0,'#a7eaff',1.5);}}
  else{const run=f.b79aRunes||0,rr=r*(.35+.6*q);arcLine(0,0,r,0,TAU,c,2.3);for(let i=0;i<n;i++){const t=TAU*i/n,u=t+TAU/n,col=run===3?(i%2?'#a7eaff':'#ffb47d'):run&1?'#ffb47d':run&2?'#a7eaff':c;line(Math.cos(t)*rr,Math.sin(t)*rr,Math.cos(u)*rr,Math.sin(u)*rr,col,4);line(Math.cos(t)*rr*.35,Math.sin(t)*rr*.35,Math.cos(t)*rr,Math.sin(t)*rr,L,1.4);}arcLine(0,0,rr*.65,0,TAU,L,2.2);}
  }finally{ctx.restore();}return true;
@@ -13512,6 +13637,7 @@ function b299FanCue(f){
 }
 function b79bArt(f){
  const st=f.style;
+ if(b309Stage5Art(f))return true;
  if(st==='b307DeckRoute'){
   b307LimenTrace(f.art,f,f.team===me?.team?'#afedff':'#ffb096',clamp(f.life/f.max,0,1));
   return true;
@@ -14104,7 +14230,7 @@ function b155BaryonUlt(a,n){
 function b132Melee(a,r,n,full=false,angle=a.angle,form,stage,spearSlow=false,pull=0,damageOnly=false){
  if(!(a.hero===64&&['transform','finish'].includes(b137Pose(a).kind)))b134FX(a,'contact',a.x,a.y-28,r,angle,full,form,stage);
  const tracked=Number.isInteger(stage)||[64,65,66,67].includes(a.hero)?new Map(actors.filter(b=>b.team!==a.team&&b47Live(b)&&!b.b71Neutral).map(b=>[b,b.hp])):null;
- const seen=new Set();area(a,r,n,{cone:!full,angle,arc:1.35,wall:14,seen,knock:25});if(![65,66,67].includes(a.hero))slash(a,r,HERO[a.hero].color,full,full?Math.PI:1.35,angle);
+ const seen=new Set();area(a,r,n,{cone:!full,angle,arc:1.35,wall:14,seen,knock:25});if(![65,66,67].includes(a.hero)&&!b309PopoQuietSwing(a))slash(a,r,HERO[a.hero].color,full,full?Math.PI:1.35,angle);
  let landed=false,marks=0;
  for(const b of actors){if(b.team===a.team||!seen.has(b.id))continue;landed=true;
  if(b47Live(b)&&!b.b71Neutral){if(spearSlow)b.slow=Math.max(b.slow||0,Math.hypot(b.x-a.x,b.y-a.y)>=100?2:1.5);if(pull)b.vx+=(a.x-b.x)*pull;}
@@ -14156,15 +14282,16 @@ function b149HitArt(f){
  }
  }finally{ctx.restore();}return true;
 }
-function b132Heal(a,n){
- let total=0;
+function b132Heal(a,n,petals=false){
+ let total=0;const healed=[];
  for(const b of actors){
   if(b.team!==a.team||!b47Live(b)||b.b71Neutral||b.dummy||!bodyContact(a.x,a.y-28,b,155)||!clearLine(a.x,a.y-28,b.x,b.y-28))continue;
   const h=allyHealAmount(a,b,n);
   if(h<=0)continue;
-  b.hp+=h;supportCredit(a,b,h);total+=h;
+  b.hp+=h;supportCredit(a,b,h);total+=h;healed.push(b);
   b134FX(a,'heal',b.x,b.y-28,23,0);
  }
+ if(petals&&a.hero===64&&healed.length)b309EntrustPetals(a,healed);
  return total;
 }
 function b132Dash(a,speed,y,dur){a.dash=dur;a.vx=Math.cos(a.angle)*speed;a.vy=Math.sin(a.angle)*speed*.4-y;a.ground=false;}
@@ -14214,7 +14341,7 @@ function bGlyphSealTick(a,z){
 function b132Skill(a,k){const z=b132State(a),h=a.hero,c=HERO[h].color,plus=k===2?(a.transcend?8:0):(a.mutations[k]===1?5:0),alt=k<2&&a.mutations[k]===2,p=h===69&&k>0?orbAimPoint(a,270):aimPoint(a,270),o={x:a.x,y:a.y-28},n=z.n;
 if(!((h===66||h===68)&&k===0))b134CastFX(a,k,o,p);
 switch(h){
-case 64:if(k===0){if(alt)giveAuxSpeed(a,.12,1.5);if(z.until>elapsed){b137BeastAction(a,'slam',.42);if(b132Melee(a,145,42+plus,true)){b132Gain(a);b137Refund(a,1,.75);}}else fire(a,a.angle,24+plus,1200,.52,c);}else if(k===1){if(z.until>elapsed){b137BeastAction(a,'bloom',.52);const landed=b132Melee(a,150,34+plus,true),healed=b132Heal(a,16+plus+(alt?6:0));if(landed||healed>0)b137Refund(a,0,.75);}else if(b132Heal(a,28+plus+(alt?6:0))>0)b132Gain(a);else if(b132Melee(a,120,14+plus,true))b132Gain(a);}else{z.until=elapsed+8;z.n=0;a.b136TransformAt=elapsed;b137BeastAction(a,'transform',.50);b137Refund(a,0,2);b137Refund(a,1,2);burst(o.x,o.y,'#fff0c9',10);b134FX(a,'ult',o.x,o.y,125,a.angle,true);giveAuxSpeed(a,.18,2);b132Melee(a,125,22+plus,true);}break;
+case 64:if(k===0){if(alt)giveAuxSpeed(a,.12,1.5);if(z.until>elapsed){b137BeastAction(a,'slam',.42);if(b132Melee(a,145,42+plus,true)){b132Gain(a);b137Refund(a,1,.75);}}else fire(a,a.angle,24+plus,1200,.52,c);}else if(k===1){if(z.until>elapsed){b137BeastAction(a,'bloom',.52);const landed=b132Melee(a,150,34+plus,true),healed=b132Heal(a,16+plus,alt);if(landed||healed>0)b137Refund(a,0,.75);}else if(b132Heal(a,28+plus,alt)>0)b132Gain(a);else if(b132Melee(a,120,14+plus,true))b132Gain(a);}else{z.until=elapsed+8;z.n=0;a.b136TransformAt=elapsed;b137BeastAction(a,'transform',.50);b137Refund(a,0,2);b137Refund(a,1,2);burst(o.x,o.y,'#fff0c9',10);b134FX(a,'ult',o.x,o.y,125,a.angle,true);giveAuxSpeed(a,.18,2);b132Melee(a,125,22+plus,true);}break;
 case 65:if(k===0){if(n)z.n--;const stored=Math.min(12,(z.absorbed||0)*.3);if(b132Melee(a,140,28+(n?12:0)+plus+stored,false,a.angle,undefined,undefined,false,n?(alt?2.5:2):0,true)){
  if(stored)b73Cue(a,'b307BaryonRamSpend',o.x+Math.cos(a.angle)*35,o.y+Math.sin(a.angle)*35,20,a.angle,.26);
  z.absorbed=0;if(n)b137Refund(a,1,1);
@@ -14331,7 +14458,7 @@ function b132Tick(a){const z=b132State(a);if(a.hero===69)bGlyphSealTick(a,z);if(
  }
  z.jobs=z.jobs.filter(p=>p.at>elapsed);
 }
-function b132Bot(a,b,d){const z=b132State(a),h=a.hero,beast=b133Beast(a),lineOfSight=clearLine(a.x,a.y-28,b.x,b.y-28),near=r=>bodyContact(a.x,a.y-28,b,r);if(h===64&&a.cool[1]<=0&&actors.some(t=>t.team===a.team&&b47Live(t)&&!t.b71Neutral&&!t.dummy&&maxHP(t)-t.hp>=20&&bodyContact(a.x,a.y-28,t,155)))return skill(a,1);if(!lineOfSight)return false;if(beast&&near(150)&&(z.n>=2||z.until-elapsed<1))return skill(a,2);if(ultReady(a)&&d<BOT_STYLE[h].ult&&h===69&&z.runes.length===2){
+function b132Bot(a,b,d){const z=b132State(a),h=a.hero,beast=b133Beast(a),lineOfSight=clearLine(a.x,a.y-28,b.x,b.y-28),near=r=>bodyContact(a.x,a.y-28,b,r);if(h===64&&a.cool[1]<=0&&b309PetalBotNeed(a))return skill(a,1);if(h===64&&a.cool[1]<=0&&actors.some(t=>t.team===a.team&&b47Live(t)&&!t.b71Neutral&&!t.dummy&&maxHP(t)-t.hp>=20&&bodyContact(a.x,a.y-28,t,155)))return skill(a,1);if(!lineOfSight)return false;if(beast&&near(150)&&(z.n>=2||z.until-elapsed<1))return skill(a,2);if(ultReady(a)&&d<BOT_STYLE[h].ult&&h===69&&z.runes.length===2){
  const next=z.runes[0]===z.runes[1]?(z.runes[0]==='열'?1:0):Number(d<260);
  if(a.cool[next]<=0&&d<TOUCH_REACH[h][next+1]&&skill(a,next))return true;
 }
@@ -14973,7 +15100,7 @@ for(const ar of arrays)ar[i]=ar[q]===undefined?null:b66nClone(ar[q]);
 HERO.push({id:d[0],name,ko:d[1],role:d[2]+' / '+['별빛 홀','중력 건틀릿','가변 병장','암살검','가변 소총','룬 홀'][j],sigil:name.slice(0,2),color:c,hp:d[4],speed:[315,250,305,355,305,300][j],ammo:j===4?8:0,rate:[.52,.62,.55,.38,.49,.58][j],reload:j===4?1.4:0,cd:d[8].slice(0,2),s1:d[7][0],s2:d[7][1],ult:d[7][2],desc:B132_INFO[j].slice()});B66N_SRC[i-54]=q;
 IDENTITIES[i]=[c,dark,l,j===2||j===3?'blade':'core'];REAR_ARM_COLORS[i]=rearLimbColor(c,dark);RIGS[i]=j===4?{tip:52,rear:[-2,7],front:[11,4]}:{tip:[26,24,43,32,52,30][j],rear:[9,0]};ROSTER_ENVELOPES[i]=[-35,-85,62,16];
 PASSIVES[i]=[d[6],B127_DESC[j]];BASIC_INFO[i]=['별빛탄17 / 환수30 · 환수 근접 정타','중력 강타24 · 근접 정타','대검28 / 창25 / 철퇴31 · 무기별 정타 거리','암살검22 · 근접 정타','정밀24 / 연사29(2발) · 탄약 1발만 남으면 연사15 · 정밀 기본탄 헤드샷','룬탄18'][j];SKILL_INFO[i]=B132_INFO[j];B124D_SUMMARY[i]=[...B132_INFO[j],j===2||j===5?4:3];B124E_NUMBERS[i]=[null,null,null];B124L_TACTICS[i]=[B127_DESC[j],['회복과 별빛 확보 후 환수 진입.','방벽으로 받아낸 충격을 반격으로 전환.','교전 거리와 무장 특기를 맞춘다.','벽 근처에서 잔영을 모아 진입.','정밀 단일 표적과 연사 다중 표적을 선택하고 탄약 2발 이하에서 X로 E를 순환.','3개 룬의 순서를 설계한다.'][j],['별빛 → Q → SHIFT/E → Q','E → 피격 → SHIFT 또는 Q','SHIFT/X → E → Q','벽 X/SHIFT → E → Q','모드 선택 → E → 탄약 2발 이하 → X → E/Q','SHIFT/E → X 반전 → Q'][j]];
-MUTATIONS[i]=[['증폭 '+d[7][0],'피해 또는 효과 강화.'],['증폭 '+d[7][1],'피해 또는 효과 강화.']];const altNotes=[['이동속도 12% 증가 1.5초.','기본·환수 회복량 +6.'],['끌어당기는 힘 25% 증가.','방벽 지속시간 3→4초.'],['이동속도 15% 증가 1.5초.','무기 종류와 무관하게 보조 방어 1.5초.'],['돌진 속도 780→880.','잔영 소비 후 적중 시 SHIFT 쿨 반환 1.5→2초. 빗나가면 반환 없음.'],['탄창 상한 내 탄약 1발 회복.','탄약 소비 성공 시 이동속도 15% 증가 1.5초.'],['이동속도 12% 증가 1.5초.','둔화 0.5초 증가.']][j];ALT_MUTATIONS[i]=[['전술 '+d[7][0],altNotes[0]],['전술 '+d[7][1],altNotes[1]]];ASCEND[i]=['초월 '+d[7][2],'궁극기 효과 강화.'];AUX_SKILLS[i]=[d[7][3],d[8][3],'강화',['도약 및 별빛 획득','중력층과 방어','무장 교대','벽면 도약','최대 4발 보충 · 2발 이하에서 보충 시 E 쿨 2초 반환','마지막 룬 반전'][j]];
+MUTATIONS[i]=[['증폭 '+d[7][0],'피해 또는 효과 강화.'],['증폭 '+d[7][1],'피해 또는 효과 강화.']];const altNotes=[['이동속도 12% 증가 1.5초.','꽃잎 맡김: 회복한 아군 중 체력 비율이 가장 낮은 1명(자신은 다른 대상이 없을 때만)에게 꽃잎 3장을 2.5초 맡긴다. 그동안 받는 피해 3회를 회당 4씩 줄인다(회복량 증가 없음). 꽃잎은 양 팀에 보이고 다단 히트에 빨리 떨어진다.'],['끌어당기는 힘 25% 증가.','방벽 지속시간 3→4초.'],['이동속도 15% 증가 1.5초.','무기 종류와 무관하게 보조 방어 1.5초.'],['돌진 속도 780→880.','잔영 소비 후 적중 시 SHIFT 쿨 반환 1.5→2초. 빗나가면 반환 없음.'],['탄창 상한 내 탄약 1발 회복.','탄약 소비 성공 시 이동속도 15% 증가 1.5초.'],['이동속도 12% 증가 1.5초.','둔화 0.5초 증가.']][j];ALT_MUTATIONS[i]=[['전술 '+d[7][0],altNotes[0]],['전술 '+d[7][1],altNotes[1]]];ASCEND[i]=['초월 '+d[7][2],'궁극기 효과 강화.'];AUX_SKILLS[i]=[d[7][3],d[8][3],'강화',['도약 및 별빛 획득','중력층과 방어','무장 교대','벽면 도약','최대 4발 보충 · 2발 이하에서 보충 시 E 쿨 2초 반환','마지막 룬 반전'][j]];
 B493_SKILL[i]=[.22,.24,.48];B114_RULES[i]=['hit','near',0,.5];B114_DESC[i]='근거리 적중 시 SHIFT 쿨 0.5초 반환 · 6초 간격.';B71D_RULES[i]={name:'전술 순환',event:'cast',cond:'e',action:'refundS',v:.6,cd:6,desc:'E 사용 시 SHIFT 쿨 0.6초 반환.'};
 TOUCH_REACH[i]=[[510,560,155,140],[108,140,140,200],[156,135,180,155],[104,285,125,150],[900,800,950,Math.round(QUIVER_RETURN.outboundSpeed*QUIVER_RETURN.turnDelay)+46],[570,605,370,425]][j];BOT_STYLE[i]={...BOT_STYLE[q],range:[280,92,100,85,450,260][j],fire:TOUCH_REACH[i][0],ult:TOUCH_REACH[i][3]};
 BASIC_STYLE[i]=[.34,4,1,[1,2,3].includes(j)?'drive':'cast',d[6],BASIC_INFO[i]];IDENTITY_REWORK[i]={...IDENTITY_REWORK[i],names:d[7].slice(0,3),info:SKILL_INFO[i],pass:PASSIVES[i],mut:MUTATIONS[i],alt:ALT_MUTATIONS[i],asc:ASCEND[i],tip:BASIC_INFO[i]};

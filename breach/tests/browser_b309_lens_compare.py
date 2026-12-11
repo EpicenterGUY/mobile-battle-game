@@ -30,6 +30,12 @@ for old, new in (("({prepare,id,cast,side,low,ticks,attribute})", "({prepare,id,
                  ("out.ok=!!skill(a,k);}", "if(id===62&&k===1)b75bState(a).stars=[{x:p.x-side*150,y:722,until:elapsed+7},{x:p.x,y:722,until:elapsed+7}];if(id===53&&k>0)a.stake={x:p.x-side*40,y:p.y,r:115,until:elapsed+5};if(id===57&&cast==='El')b66nPlace(a,{x:p.x-side*90,y:700},125,6,1.35);if(id===64&&cast==='E')a.hp=Math.round(maxHP(a)*.6);if(id===64&&cast==='Ef')c.hp=maxHP(c);if(id===64&&(cast==='Eb'||cast==='Qf'))Object.assign(b132State(a),{until:elapsed+8,n:3});out.ok=!!skill(a,k);}")):
     assert PROBE.count(old) == 1, old
     PROBE = PROBE.replace(old, new)
+# Stage 5: Popo E variant 2 (EP): the 50% ally is made healable for the cast, then the enemy hits it twice so the entrusted
+# petals visibly break (baseline: the same ally just gets the old +6 heal and takes full damage).
+for old, new in (("out.ok=!!skill(a,k);}", "if(id===64&&cast==='EP'){a.mutations=[0,2];c.dummy=false;}out.ok=!!skill(a,k);if(cast==='EP')c.dummy=true;}"),
+                 ("tick(STEP);firing=false;if(i>=1)a.qaCastPoint=null;", "tick(STEP);firing=false;if(i>=1)a.qaCastPoint=null;if(cast==='EP'&&(i===16||i===30))hit(b,actors[2],22,0,0,{x:b.x,y:b.y-28});")):
+    assert PROBE.count(old) == 1, old
+    PROBE = PROBE.replace(old, new)
 # Cast suffixes (Ef/Eb/Qf) select the skill slot by their first letter.
 assert PROBE.count("k='SEQ'.indexOf(cast)") == 1
 PROBE = PROBE.replace("k='SEQ'.indexOf(cast)", "k='SEQ'.indexOf(cast[0])")
@@ -72,15 +78,25 @@ SETS['stage4'] = [
     (57, 'El', (3, 10, 22, 40), 200),
 ]
 
+# Stage 5: Popo damage E / beast E without the hero-colour swing circle, Popo E variant 2 petals (EP), Arcanum E rune crystals and
+# dual-rune Q finish (runes 3, last fire: fire lane + finish), Cairn Q floor warning (early ticks show the warning).
+SETS['stage5'] = [
+    (64, 'Ef', (3, 10, 20, 30), 90),
+    (64, 'Eb', (3, 10, 20, 30), 100),
+    (64, 'EP', (3, 12, 18, 33)),
+    (60, 'E', (4, 14, 30, 60), 240),
+    (60, 'Q', (6, 40, 60, 90)),
+    (53, 'Q', (6, 12, 26, 84)),
+]
 
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
 DAMAGE = """({prepare})=>{
  const setup=eval(prepare),out={};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
- for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200]])for(const side of [1,-1]){
+ for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200],[60,'E',220],[60,'En',90],[60,'Q',240],[60,'Qc',200]])for(const side of [1,-1]){
   elapsed=35;clearInput();setup({id:HERO[id].id,side,dist,transcend:false});platforms=[{x:0,y:750,w:W}];walls=[];
   const [a,b]=actors;a.level=5;a.ultLock=0;a.arrivalAt=-100;a.mutations=[0,0];a.cool=[0,0,0,0,0];a.ult=100;
-  if(cast==='EA')a.mutations=[0,2];place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
+  if(cast==='EA')a.mutations=[0,2];if(id===60&&cast==='Q')Object.assign(b75bState(a),{runes:3,lastRune:1});if(id===60&&cast==='Qc')Object.assign(b75bState(a),{runes:3,lastRune:2});place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
   const p={x:b.x,y:b.y-28},k='SEQ'.indexOf(cast[0]),orb=id===61||id===62,z=orb?b75bState(a):b132State(a),log=[];
   if(id===65)z.n=3;if(id===69&&cast==='Q'){z.runes=['열','결','결'];z.n=3;}
   if(id===61&&cast==='E3')z.blood=3;if(id===62&&cast==='E')z.stars=[{x:b.x-40,y:b.y-28,until:elapsed+7},{x:b.x+40,y:b.y-28,until:elapsed+7}];
@@ -152,7 +168,7 @@ def sheet(path, title, rows, shrink):
     img.save(path, quality=72)
 
 
-PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4'}
+PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5'}
 
 
 def main():
