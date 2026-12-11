@@ -12,7 +12,8 @@
 - **증거:** [evidence/b309/stage5](./evidence/b309/README.md#구현-5단계). 전 = `1bf552b`.
 - **B309 공개 후보:** 빌드 표기 B309, 서비스워커 `breach-offline-v309-b309`, 업데이트 기록 B309, 매뉴얼 B309 절(후보 표기 제거). **main 병합·공개는 소유자 승인 후.**
 - **B310 첫 묶음 개념 스케치(런타임 아님):** 배라지·세라프·업드래프트 각 1·2안, [B310_CONCEPT_SKETCH.md](./B310_CONCEPT_SKETCH.md), 시트 `evidence/b310/concept/`.
-- **회귀·CI:** 아래 "검증" 줄에 기록.
+- **회귀(로컬 Chromium, 최종 런타임 `31ff1b3`):** syntax·full 프로필 통과(브라우저 회귀·업데이트 기록 포함). 대상 회귀 exit 0: `browser_b307_combat_followup` 1280·360(PARALLAX_TRACK 포함), `browser_b308_dash_contact --survey --reference 2e9110f`(피해 변화 0, 경계 변화는 기존 의도분 케른 E·루베르 E뿐), `browser_contact_cues --reference`, `browser_b307_transitions`, `browser_last12_arm_review --shigure-chain`, `browser_b306_followup --reference 1bf552b`(케른 Q 단계별 예고 1개, 새 훅 반영). 기존 실패 3건(`b300`·`glyph_review`·`b299`)은 다시 돌리지 않았다.
+- **원격 CI(`31ff1b3`, 수동 실행):** 후반 12인 시각 48718471743, 출시 준비 48718474847 둘 다 **성공**(이후 커밋은 증거·문서·`.gitignore`만).
 - **미확인:** 포포 원호·꽃잎 맡김·아르카눔·케른 예고 소유자 육안, 꽃잎 실전 밸런스·봇 장기전, 실기기 Fold, 소리.
 - **승인 수 변화 없음:** 후반 종합 0/20, 상체 3/12, 정규 2차 42/70.
 - **다음:**
