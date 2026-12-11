@@ -1,0 +1,362 @@
+{
+ "parallax basic +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   88.7,
+   88.7
+  ]
+ },
+ "parallax basic -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   88.7,
+   88.7
+  ]
+ },
+ "parallax S observe +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   94.6,
+   94.6
+  ]
+ },
+ "parallax S observe -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   94.6,
+   94.6
+  ]
+ },
+ "parallax E range +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   127.1,
+   127.1
+  ]
+ },
+ "parallax E range -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   127.1,
+   127.1
+  ]
+ },
+ "parallax E heavy +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   144.9,
+   144.9
+  ]
+ },
+ "parallax E heavy -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   144.9,
+   144.9
+  ]
+ },
+ "parallax E stride +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   100.5,
+   100.5
+  ]
+ },
+ "parallax E stride -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   100.5,
+   100.5
+  ]
+ },
+ "parallax Q +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   183.3,
+   183.3
+  ]
+ },
+ "parallax Q -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   183.3,
+   183.3
+  ]
+ },
+ "cross1 +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   79.8,
+   79.8
+  ],
+  "observed": [
+   true,
+   true
+  ],
+  "hpAfterS": [
+   94.6,
+   94.6
+  ],
+  "liveBeforeCast": [
+   true,
+   true
+  ],
+  "shots": [
+   1,
+   1
+  ],
+  "tri": [
+   false,
+   false
+  ]
+ },
+ "cross1 -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   79.8,
+   79.8
+  ],
+  "observed": [
+   true,
+   true
+  ],
+  "hpAfterS": [
+   94.6,
+   94.6
+  ],
+  "liveBeforeCast": [
+   true,
+   true
+  ],
+  "shots": [
+   1,
+   1
+  ],
+  "tri": [
+   false,
+   false
+  ]
+ },
+ "cross2 +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   79.8,
+   79.8
+  ],
+  "observed": [
+   true,
+   true
+  ],
+  "hpAfterS": [
+   94.6,
+   94.6
+  ],
+  "liveBeforeCast": [
+   true,
+   true
+  ],
+  "shots": [
+   1,
+   1
+  ],
+  "tri": [
+   true,
+   true
+  ]
+ },
+ "cross2 -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   79.8,
+   79.8
+  ],
+  "observed": [
+   true,
+   true
+  ],
+  "hpAfterS": [
+   94.6,
+   94.6
+  ],
+  "liveBeforeCast": [
+   true,
+   true
+  ],
+  "shots": [
+   1,
+   1
+  ],
+  "tri": [
+   true,
+   true
+  ]
+ },
+ "qtri +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   233.2,
+   217.1
+  ],
+  "observed": [
+   true,
+   true
+  ],
+  "hpAfterS": [
+   94.6,
+   94.6
+  ],
+  "liveBeforeCast": [
+   true,
+   true
+  ],
+  "shots": [
+   1,
+   2
+  ],
+  "tri": [
+   false,
+   false
+  ]
+ },
+ "qtri -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   233.2,
+   217.1
+  ],
+  "observed": [
+   true,
+   true
+  ],
+  "hpAfterS": [
+   94.6,
+   94.6
+  ],
+  "liveBeforeCast": [
+   true,
+   true
+  ],
+  "shots": [
+   1,
+   2
+  ],
+  "tri": [
+   false,
+   false
+  ]
+ },
+ "qtricover +1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   233.2,
+   116.6
+  ],
+  "observed": [
+   true,
+   true
+  ],
+  "hpAfterS": [
+   94.6,
+   94.6
+  ],
+  "liveBeforeCast": [
+   true,
+   true
+  ],
+  "shots": [
+   1,
+   2
+  ],
+  "tri": [
+   false,
+   false
+  ]
+ },
+ "qtricover -1": {
+  "ok": [
+   true,
+   true
+  ],
+  "damage": [
+   233.2,
+   116.6
+  ],
+  "observed": [
+   true,
+   true
+  ],
+  "hpAfterS": [
+   94.6,
+   94.6
+  ],
+  "liveBeforeCast": [
+   true,
+   true
+  ],
+  "shots": [
+   1,
+   2
+  ],
+  "tri": [
+   false,
+   false
+  ]
+ }
+}
