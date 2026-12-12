@@ -1,0 +1,1326 @@
+{
+ "side+1-ally": {
+  "body_differs_at_ticks": [],
+  "before_state": [
+   {
+    "attack": 0.323,
+    "dur": 0.34,
+    "art": 0.323,
+    "lock": 0.199,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.29,
+    "dur": 0.34,
+    "art": 0.29,
+    "lock": 0.165,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.257,
+    "dur": 0.34,
+    "art": 0.257,
+    "lock": 0.132,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.223,
+    "dur": 0.34,
+    "art": 0.223,
+    "lock": 0.099,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.19,
+    "dur": 0.34,
+    "art": 0.19,
+    "lock": 0.065,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.173,
+    "dur": 0.34,
+    "art": 0.173,
+    "lock": 0.049,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.157,
+    "dur": 0.34,
+    "art": 0.157,
+    "lock": 0.032,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.14,
+    "dur": 0.34,
+    "art": 0.14,
+    "lock": 0.015,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.123,
+    "dur": 0.34,
+    "art": 0.123,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.107,
+    "dur": 0.34,
+    "art": 0.107,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.09,
+    "dur": 0.34,
+    "art": 0.09,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.065,
+    "dur": 0.34,
+    "art": 0.065,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.032,
+    "dur": 0.34,
+    "art": 0.032,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 0,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   }
+  ],
+  "after_state": [
+   {
+    "attack": 0.323,
+    "dur": 0.34,
+    "art": 0.323,
+    "lock": 0.199,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.29,
+    "dur": 0.34,
+    "art": 0.29,
+    "lock": 0.165,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.257,
+    "dur": 0.34,
+    "art": 0.257,
+    "lock": 0.132,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.223,
+    "dur": 0.34,
+    "art": 0.223,
+    "lock": 0.099,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.19,
+    "dur": 0.34,
+    "art": 0.19,
+    "lock": 0.065,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.173,
+    "dur": 0.34,
+    "art": 0.173,
+    "lock": 0.049,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.157,
+    "dur": 0.34,
+    "art": 0.157,
+    "lock": 0.032,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.14,
+    "dur": 0.34,
+    "art": 0.14,
+    "lock": 0.015,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.123,
+    "dur": 0.34,
+    "art": 0.123,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.107,
+    "dur": 0.34,
+    "art": 0.107,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.09,
+    "dur": 0.34,
+    "art": 0.09,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.065,
+    "dur": 0.34,
+    "art": 0.065,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.032,
+    "dur": 0.34,
+    "art": 0.032,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 0,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   }
+  ],
+  "damage": [
+   39.2,
+   39.2
+  ]
+ },
+ "side+1-enemy": {
+  "body_differs_at_ticks": [],
+  "before_state": [
+   {
+    "attack": 0.323,
+    "dur": 0.34,
+    "art": 0.323,
+    "lock": 0.199,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.29,
+    "dur": 0.34,
+    "art": 0.29,
+    "lock": 0.165,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.257,
+    "dur": 0.34,
+    "art": 0.257,
+    "lock": 0.132,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.223,
+    "dur": 0.34,
+    "art": 0.223,
+    "lock": 0.099,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.19,
+    "dur": 0.34,
+    "art": 0.19,
+    "lock": 0.065,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.173,
+    "dur": 0.34,
+    "art": 0.173,
+    "lock": 0.049,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.157,
+    "dur": 0.34,
+    "art": 0.157,
+    "lock": 0.032,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.14,
+    "dur": 0.34,
+    "art": 0.14,
+    "lock": 0.015,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.123,
+    "dur": 0.34,
+    "art": 0.123,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.107,
+    "dur": 0.34,
+    "art": 0.107,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.09,
+    "dur": 0.34,
+    "art": 0.09,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.065,
+    "dur": 0.34,
+    "art": 0.065,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.032,
+    "dur": 0.34,
+    "art": 0.032,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 0,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   }
+  ],
+  "after_state": [
+   {
+    "attack": 0.323,
+    "dur": 0.34,
+    "art": 0.323,
+    "lock": 0.199,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.29,
+    "dur": 0.34,
+    "art": 0.29,
+    "lock": 0.165,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.257,
+    "dur": 0.34,
+    "art": 0.257,
+    "lock": 0.132,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.223,
+    "dur": 0.34,
+    "art": 0.223,
+    "lock": 0.099,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.19,
+    "dur": 0.34,
+    "art": 0.19,
+    "lock": 0.065,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.173,
+    "dur": 0.34,
+    "art": 0.173,
+    "lock": 0.049,
+    "cue": 0,
+    "dmg": 0,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.157,
+    "dur": 0.34,
+    "art": 0.157,
+    "lock": 0.032,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.14,
+    "dur": 0.34,
+    "art": 0.14,
+    "lock": 0.015,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.123,
+    "dur": 0.34,
+    "art": 0.123,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.107,
+    "dur": 0.34,
+    "art": 0.107,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.09,
+    "dur": 0.34,
+    "art": 0.09,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.065,
+    "dur": 0.34,
+    "art": 0.065,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0.032,
+    "dur": 0.34,
+    "art": 0.032,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 0,
+    "dmg": 39.2,
+    "face": 1,
+    "angle": 0.114
+   }
+  ],
+  "damage": [
+   39.2,
+   39.2
+  ]
+ },
+ "side-1-ally": {
+  "body_differs_at_ticks": [],
+  "before_state": [
+   {
+    "attack": 0.323,
+    "dur": 0.34,
+    "art": 0.323,
+    "lock": 0.199,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.29,
+    "dur": 0.34,
+    "art": 0.29,
+    "lock": 0.165,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.257,
+    "dur": 0.34,
+    "art": 0.257,
+    "lock": 0.132,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.223,
+    "dur": 0.34,
+    "art": 0.223,
+    "lock": 0.099,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.19,
+    "dur": 0.34,
+    "art": 0.19,
+    "lock": 0.065,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.173,
+    "dur": 0.34,
+    "art": 0.173,
+    "lock": 0.049,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.157,
+    "dur": 0.34,
+    "art": 0.157,
+    "lock": 0.032,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.14,
+    "dur": 0.34,
+    "art": 0.14,
+    "lock": 0.015,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.123,
+    "dur": 0.34,
+    "art": 0.123,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.107,
+    "dur": 0.34,
+    "art": 0.107,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.09,
+    "dur": 0.34,
+    "art": 0.09,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.065,
+    "dur": 0.34,
+    "art": 0.065,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.032,
+    "dur": 0.34,
+    "art": 0.032,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 0,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   }
+  ],
+  "after_state": [
+   {
+    "attack": 0.323,
+    "dur": 0.34,
+    "art": 0.323,
+    "lock": 0.199,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.29,
+    "dur": 0.34,
+    "art": 0.29,
+    "lock": 0.165,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.257,
+    "dur": 0.34,
+    "art": 0.257,
+    "lock": 0.132,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.223,
+    "dur": 0.34,
+    "art": 0.223,
+    "lock": 0.099,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.19,
+    "dur": 0.34,
+    "art": 0.19,
+    "lock": 0.065,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.173,
+    "dur": 0.34,
+    "art": 0.173,
+    "lock": 0.049,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.157,
+    "dur": 0.34,
+    "art": 0.157,
+    "lock": 0.032,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.14,
+    "dur": 0.34,
+    "art": 0.14,
+    "lock": 0.015,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.123,
+    "dur": 0.34,
+    "art": 0.123,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.107,
+    "dur": 0.34,
+    "art": 0.107,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.09,
+    "dur": 0.34,
+    "art": 0.09,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.065,
+    "dur": 0.34,
+    "art": 0.065,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.032,
+    "dur": 0.34,
+    "art": 0.032,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 0,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   }
+  ],
+  "damage": [
+   39.2,
+   39.2
+  ]
+ },
+ "side-1-enemy": {
+  "body_differs_at_ticks": [],
+  "before_state": [
+   {
+    "attack": 0.323,
+    "dur": 0.34,
+    "art": 0.323,
+    "lock": 0.199,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.29,
+    "dur": 0.34,
+    "art": 0.29,
+    "lock": 0.165,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.257,
+    "dur": 0.34,
+    "art": 0.257,
+    "lock": 0.132,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.223,
+    "dur": 0.34,
+    "art": 0.223,
+    "lock": 0.099,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.19,
+    "dur": 0.34,
+    "art": 0.19,
+    "lock": 0.065,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.173,
+    "dur": 0.34,
+    "art": 0.173,
+    "lock": 0.049,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.157,
+    "dur": 0.34,
+    "art": 0.157,
+    "lock": 0.032,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.14,
+    "dur": 0.34,
+    "art": 0.14,
+    "lock": 0.015,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.123,
+    "dur": 0.34,
+    "art": 0.123,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.107,
+    "dur": 0.34,
+    "art": 0.107,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.09,
+    "dur": 0.34,
+    "art": 0.09,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.065,
+    "dur": 0.34,
+    "art": 0.065,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.032,
+    "dur": 0.34,
+    "art": 0.032,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 0,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   }
+  ],
+  "after_state": [
+   {
+    "attack": 0.323,
+    "dur": 0.34,
+    "art": 0.323,
+    "lock": 0.199,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.29,
+    "dur": 0.34,
+    "art": 0.29,
+    "lock": 0.165,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.257,
+    "dur": 0.34,
+    "art": 0.257,
+    "lock": 0.132,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.223,
+    "dur": 0.34,
+    "art": 0.223,
+    "lock": 0.099,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.19,
+    "dur": 0.34,
+    "art": 0.19,
+    "lock": 0.065,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.173,
+    "dur": 0.34,
+    "art": 0.173,
+    "lock": 0.049,
+    "cue": 0,
+    "dmg": 0,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.157,
+    "dur": 0.34,
+    "art": 0.157,
+    "lock": 0.032,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.14,
+    "dur": 0.34,
+    "art": 0.14,
+    "lock": 0.015,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.123,
+    "dur": 0.34,
+    "art": 0.123,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.107,
+    "dur": 0.34,
+    "art": 0.107,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.09,
+    "dur": 0.34,
+    "art": 0.09,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.065,
+    "dur": 0.34,
+    "art": 0.065,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0.032,
+    "dur": 0.34,
+    "art": 0.032,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 1,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   },
+   {
+    "attack": 0,
+    "dur": 0.34,
+    "art": 0,
+    "lock": 0,
+    "cue": 0,
+    "dmg": 39.2,
+    "face": -1,
+    "angle": 3.028
+   }
+  ],
+  "damage": [
+   39.2,
+   39.2
+  ]
+ }
+}
