@@ -81,3 +81,4 @@
 - `b312f/b312f-fulcrum-refusal-{1280,360-low}.jpg`: 거절 4종(0발·장전 중·2변형 만탄·Q 0발)과 허용 S(6발·1발), 좌우.
 - `b312f/duel-fulcrum-{rupture,caliber}-{b312e,b312f}.json`: 봇 결투다. 16판 결과·틱·피해가 같다(봇 S 조건 불변).
 - `b312f/motion-survey-full-44-b312f.json`: 풀크럼 흔들림. B/S/E/Q vshake 0.
+- 원격 CI(`e97385f`): 출시 준비 48955670441, 후반 12인 시각 48955672304 성공.
