@@ -13603,7 +13603,7 @@ function b312eDenied(a,k){
  if(a!==me||a.hero!==43||(k!==0&&k!==2)||!b47Live(a)||b66s2Restricted(a,k))return;
  const reason=b291SkillReason(a,k);if(!reason||elapsed-(a.b312eDenyAt??-9)<.3)return;
  a.b312eDenyAt=elapsed;
- b73Cue(a,'b312eDenied',a.x,a.y-28,22,0,.62,{k,reason,ammo:a.ammo,max:b111Ammo(a),need:k===2?1:2,reload:a.reload>0,
+ b73Cue(a,'b312eDenied',a.x,a.y-28,22,0,.62,{k,reason,ammo:a.ammo,max:b111Ammo(a),need:1,reload:a.reload>0,
   progress:a.reload>0?clamp(1-a.reload/Math.max(.01,a.b291ReloadDuration||a.reload),0,1):0});
  tone(210,150,.028,.07,'square');tone(120,96,.03,.05,'sine',.012);
 }
@@ -17401,7 +17401,9 @@ function b291SkillReason(a,k){
  if(a.hero===43&&(k===0||k===2)){
   if(a.reload>0)return '장전 중';
   if(k===0&&a.mutations[0]===2)return a.ammo>=b111Ammo(a)?'약실 가득 참':'';
-  if(a.ammo<(k===2?1:2))return k===2?'탄약 필요':'탄약 2발 필요';
+  // B312f (owner option 1): S also works at 1 round (still spends that 1 round); 0 rounds and reload are still refused.
+  // Bots keep their own `ammo>1` S condition (b291FulcrumBot), so AI use is unchanged.
+  if(a.ammo<1)return '탄약 필요';
  }
  if(a.hero===30&&k===0&&!a.ground)return '착지 필요';
  if(a.hero===59&&k===1&&a.mutations[1]!==2&&!b293MonolithStable(a))return '정지 설치';
