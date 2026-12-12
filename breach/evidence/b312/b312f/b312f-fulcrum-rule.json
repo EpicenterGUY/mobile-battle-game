@@ -1,0 +1,794 @@
+[
+ {
+  "level": 1,
+  "variant": 0,
+  "policy": "none",
+  "old": {
+   "shots": 78,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 1361,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 78,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 1361,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 0,
+  "policy": "spam",
+  "old": {
+   "shots": 73,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 1272,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 73,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 1272,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 0,
+  "policy": "brake",
+  "old": {
+   "shots": 74,
+   "casts": 10,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 1304,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 74,
+   "casts": 10,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 1304,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 0,
+  "policy": "last",
+  "old": {
+   "shots": 78,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 1361,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 76,
+   "casts": 7,
+   "castsAt1": 7,
+   "reloads": 13,
+   "damage": 1342,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": -1.4
+ },
+ {
+  "level": 1,
+  "variant": 1,
+  "policy": "none",
+  "old": {
+   "shots": 78,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 1361,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 78,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 1361,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 1,
+  "policy": "spam",
+  "old": {
+   "shots": 73,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 1272,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 73,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 1272,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 1,
+  "policy": "brake",
+  "old": {
+   "shots": 80,
+   "casts": 10,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 1408,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 80,
+   "casts": 10,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 1408,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 1,
+  "policy": "last",
+  "old": {
+   "shots": 78,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 1361,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 79,
+   "casts": 7,
+   "castsAt1": 7,
+   "reloads": 14,
+   "damage": 1378,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 1.25
+ },
+ {
+  "level": 1,
+  "variant": 2,
+  "policy": "none",
+  "old": {
+   "shots": 78,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 1361,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 78,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 1361,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 2,
+  "policy": "spam",
+  "old": {
+   "shots": 76,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 21,
+   "damage": 1348,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 76,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 21,
+   "damage": 1348,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 2,
+  "policy": "brake",
+  "old": {
+   "shots": 76,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 21,
+   "damage": 1348,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 76,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 21,
+   "damage": 1348,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 1,
+  "variant": 2,
+  "policy": "last",
+  "old": {
+   "shots": 86,
+   "casts": 8,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 1520,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 86,
+   "casts": 8,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 1520,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 0,
+  "policy": "none",
+  "old": {
+   "shots": 81,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 3386,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 81,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 3386,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 0,
+  "policy": "spam",
+  "old": {
+   "shots": 78,
+   "casts": 12,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 3216,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 78,
+   "casts": 12,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 3216,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 0,
+  "policy": "brake",
+  "old": {
+   "shots": 82,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 3485,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 82,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 3485,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 0,
+  "policy": "last",
+  "old": {
+   "shots": 81,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 3386,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 82,
+   "casts": 8,
+   "castsAt1": 8,
+   "reloads": 15,
+   "damage": 3490,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 3.07
+ },
+ {
+  "level": 5,
+  "variant": 1,
+  "policy": "none",
+  "old": {
+   "shots": 81,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 3389,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 81,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 3389,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 1,
+  "policy": "spam",
+  "old": {
+   "shots": 78,
+   "casts": 12,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 3219,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 78,
+   "casts": 12,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 3219,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 1,
+  "policy": "brake",
+  "old": {
+   "shots": 83,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 3485,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 83,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 15,
+   "damage": 3485,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 1,
+  "policy": "last",
+  "old": {
+   "shots": 81,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 3389,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 82,
+   "casts": 8,
+   "castsAt1": 8,
+   "reloads": 15,
+   "damage": 3492,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 3.04
+ },
+ {
+  "level": 5,
+  "variant": 2,
+  "policy": "none",
+  "old": {
+   "shots": 81,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 3389,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 81,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 3389,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 2,
+  "policy": "spam",
+  "old": {
+   "shots": 77,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 22,
+   "damage": 3268,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 77,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 22,
+   "damage": 3268,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 2,
+  "policy": "brake",
+  "old": {
+   "shots": 77,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 22,
+   "damage": 3268,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 77,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 22,
+   "damage": 3268,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 5,
+  "variant": 2,
+  "policy": "last",
+  "old": {
+   "shots": 88,
+   "casts": 8,
+   "castsAt1": 0,
+   "reloads": 16,
+   "damage": 3891,
+   "maxAmmo": 6
+  },
+  "new": {
+   "shots": 88,
+   "casts": 8,
+   "castsAt1": 0,
+   "reloads": 16,
+   "damage": 3891,
+   "maxAmmo": 6
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 10,
+  "variant": 0,
+  "policy": "none",
+  "old": {
+   "shots": 92,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 11,
+   "damage": 10047,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 92,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 11,
+   "damage": 10047,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 10,
+  "variant": 0,
+  "policy": "spam",
+  "old": {
+   "shots": 89,
+   "casts": 13,
+   "castsAt1": 0,
+   "reloads": 12,
+   "damage": 9575,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 89,
+   "casts": 13,
+   "castsAt1": 0,
+   "reloads": 12,
+   "damage": 9575,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 10,
+  "variant": 0,
+  "policy": "brake",
+  "old": {
+   "shots": 93,
+   "casts": 11,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 10405,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 93,
+   "casts": 12,
+   "castsAt1": 4,
+   "reloads": 13,
+   "damage": 10436,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.3
+ },
+ {
+  "level": 10,
+  "variant": 0,
+  "policy": "last",
+  "old": {
+   "shots": 92,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 11,
+   "damage": 10047,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 94,
+   "casts": 10,
+   "castsAt1": 10,
+   "reloads": 13,
+   "damage": 10502,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 4.53
+ },
+ {
+  "level": 10,
+  "variant": 1,
+  "policy": "none",
+  "old": {
+   "shots": 92,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 11,
+   "damage": 10054,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 92,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 11,
+   "damage": 10054,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 10,
+  "variant": 1,
+  "policy": "spam",
+  "old": {
+   "shots": 90,
+   "casts": 13,
+   "castsAt1": 0,
+   "reloads": 12,
+   "damage": 9924,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 90,
+   "casts": 13,
+   "castsAt1": 0,
+   "reloads": 12,
+   "damage": 9924,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 10,
+  "variant": 1,
+  "policy": "brake",
+  "old": {
+   "shots": 94,
+   "casts": 13,
+   "castsAt1": 0,
+   "reloads": 13,
+   "damage": 10423,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 94,
+   "casts": 12,
+   "castsAt1": 6,
+   "reloads": 13,
+   "damage": 10542,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 1.14
+ },
+ {
+  "level": 10,
+  "variant": 1,
+  "policy": "last",
+  "old": {
+   "shots": 92,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 11,
+   "damage": 10054,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 94,
+   "casts": 10,
+   "castsAt1": 10,
+   "reloads": 13,
+   "damage": 10510,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 4.54
+ },
+ {
+  "level": 10,
+  "variant": 2,
+  "policy": "none",
+  "old": {
+   "shots": 92,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 11,
+   "damage": 10054,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 92,
+   "casts": 0,
+   "castsAt1": 0,
+   "reloads": 11,
+   "damage": 10054,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 10,
+  "variant": 2,
+  "policy": "spam",
+  "old": {
+   "shots": 91,
+   "casts": 12,
+   "castsAt1": 0,
+   "reloads": 18,
+   "damage": 10203,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 91,
+   "casts": 12,
+   "castsAt1": 0,
+   "reloads": 18,
+   "damage": 10203,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 10,
+  "variant": 2,
+  "policy": "brake",
+  "old": {
+   "shots": 92,
+   "casts": 12,
+   "castsAt1": 0,
+   "reloads": 19,
+   "damage": 10407,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 92,
+   "casts": 12,
+   "castsAt1": 0,
+   "reloads": 19,
+   "damage": 10407,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.0
+ },
+ {
+  "level": 10,
+  "variant": 2,
+  "policy": "last",
+  "old": {
+   "shots": 102,
+   "casts": 10,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 11326,
+   "maxAmmo": 8
+  },
+  "new": {
+   "shots": 102,
+   "casts": 10,
+   "castsAt1": 0,
+   "reloads": 14,
+   "damage": 11326,
+   "maxAmmo": 8
+  },
+  "damage_delta_pct": 0.0
+ }
+]

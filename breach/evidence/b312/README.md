@@ -73,3 +73,11 @@
   - 열: 실제 입력 후 시간. 칸 아래 숫자는 신호 실제 나이다.
 - `b312e/motion-survey-full-44-b312e.json`: 풀크럼 흔들림(`--full`)이다. B/S/E/Q vshake 0이다.
 - 원격 CI(`7191976`): 출시 준비 48940664712 성공, 후반 12인 시각 48940666915 성공(2회차; 1회차는 러너 apt 403 설치 실패).
+
+## B312f · 풀크럼 S 1발 허용 (소유자 선택 1번, 공개 보류)
+- 런타임 `5ad7b69`, 테스트 `40c024c`. 기준은 공개 B311 `0ed0da2`, 직전 후보는 B312e `19c6256`.
+- `b312f/b312f-fulcrum-rule.json`: `tests/browser_b312f_fulcrum_rule.py` 결과다. 레벨 1/5/10 × 변형 0/1/2 × S 패턴 4종에 대해, 기존 규칙과 새 규칙의 60초 허수아비 피해·사격·S·S@1발·장전 횟수를 담았다.
+- `b312f/b312f-fulcrum-s-survey.json`: B311·B312e·후보의 26개 조건 조사다(PC 키·360 터치).
+- `b312f/b312f-fulcrum-refusal-{1280,360-low}.jpg`: 거절 4종(0발·장전 중·2변형 만탄·Q 0발)과 허용 S(6발·1발), 좌우.
+- `b312f/duel-fulcrum-{rupture,caliber}-{b312e,b312f}.json`: 봇 결투다. 16판 결과·틱·피해가 같다(봇 S 조건 불변).
+- `b312f/motion-survey-full-44-b312f.json`: 풀크럼 흔들림. B/S/E/Q vshake 0.

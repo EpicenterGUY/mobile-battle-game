@@ -1,0 +1,325 @@
+{
+  "heroes": [
+    "fulcrum",
+    "rupture"
+  ],
+  "repeat_equal": null,
+  "summary": {
+    "trials": 8,
+    "outcomes": {
+      "right": 4,
+      "left": 4
+    },
+    "wins": {
+      "fulcrum": 0,
+      "rupture": 8
+    },
+    "limits": "First-defeat flat-map bot screen, not a human win-rate estimate. Timeout/double KO are not wins; no level, equipment, team-role or map balance approval."
+  },
+  "trials": [
+    {
+      "build": "B312",
+      "seed": 2026,
+      "swap": false,
+      "ticks": 1839,
+      "seconds": 15.325,
+      "outcome": "right",
+      "rows": [
+        {
+          "hero": "fulcrum",
+          "team": 0,
+          "hp": 0,
+          "max_hp": 300,
+          "damage": 195.26804259600004,
+          "dps": 12.741797233017948,
+          "taken": 314.9490000000005,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 0,
+          "deaths": 1,
+          "level": 2
+        },
+        {
+          "hero": "rupture",
+          "team": 1,
+          "hp": 163.51195740400112,
+          "max_hp": 328,
+          "damage": 314.9490000000005,
+          "dps": 20.551321370309985,
+          "taken": 195.26804259600004,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 1,
+          "deaths": 0,
+          "level": 3
+        }
+      ]
+    },
+    {
+      "build": "B312",
+      "seed": 2026,
+      "swap": true,
+      "ticks": 1778,
+      "seconds": 14.816667,
+      "outcome": "left",
+      "rows": [
+        {
+          "hero": "rupture",
+          "team": 0,
+          "hp": 156.59981646400104,
+          "max_hp": 328,
+          "damage": 311.9790000000005,
+          "dps": 21.05595050618676,
+          "taken": 200.452183536,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 1,
+          "deaths": 0,
+          "level": 3
+        },
+        {
+          "hero": "fulcrum",
+          "team": 1,
+          "hp": 0,
+          "max_hp": 300,
+          "damage": 200.452183536,
+          "dps": 13.528831284769405,
+          "taken": 311.9790000000005,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 0,
+          "deaths": 1,
+          "level": 2
+        }
+      ]
+    },
+    {
+      "build": "B312",
+      "seed": 2027,
+      "swap": false,
+      "ticks": 1839,
+      "seconds": 15.325,
+      "outcome": "right",
+      "rows": [
+        {
+          "hero": "fulcrum",
+          "team": 0,
+          "hp": 0,
+          "max_hp": 300,
+          "damage": 195.26804259600004,
+          "dps": 12.741797233017948,
+          "taken": 314.9490000000005,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 0,
+          "deaths": 1,
+          "level": 2
+        },
+        {
+          "hero": "rupture",
+          "team": 1,
+          "hp": 163.51195740400112,
+          "max_hp": 328,
+          "damage": 314.9490000000005,
+          "dps": 20.551321370309985,
+          "taken": 195.26804259600004,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 1,
+          "deaths": 0,
+          "level": 3
+        }
+      ]
+    },
+    {
+      "build": "B312",
+      "seed": 2027,
+      "swap": true,
+      "ticks": 1778,
+      "seconds": 14.816667,
+      "outcome": "left",
+      "rows": [
+        {
+          "hero": "rupture",
+          "team": 0,
+          "hp": 156.59981646400104,
+          "max_hp": 328,
+          "damage": 311.9790000000005,
+          "dps": 21.05595050618676,
+          "taken": 200.452183536,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 1,
+          "deaths": 0,
+          "level": 3
+        },
+        {
+          "hero": "fulcrum",
+          "team": 1,
+          "hp": 0,
+          "max_hp": 300,
+          "damage": 200.452183536,
+          "dps": 13.528831284769405,
+          "taken": 311.9790000000005,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 0,
+          "deaths": 1,
+          "level": 2
+        }
+      ]
+    },
+    {
+      "build": "B312",
+      "seed": 2028,
+      "swap": false,
+      "ticks": 1839,
+      "seconds": 15.325,
+      "outcome": "right",
+      "rows": [
+        {
+          "hero": "fulcrum",
+          "team": 0,
+          "hp": 0,
+          "max_hp": 300,
+          "damage": 195.26804259600004,
+          "dps": 12.741797233017948,
+          "taken": 314.9490000000005,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 0,
+          "deaths": 1,
+          "level": 2
+        },
+        {
+          "hero": "rupture",
+          "team": 1,
+          "hp": 163.51195740400112,
+          "max_hp": 328,
+          "damage": 314.9490000000005,
+          "dps": 20.551321370309985,
+          "taken": 195.26804259600004,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 1,
+          "deaths": 0,
+          "level": 3
+        }
+      ]
+    },
+    {
+      "build": "B312",
+      "seed": 2028,
+      "swap": true,
+      "ticks": 1778,
+      "seconds": 14.816667,
+      "outcome": "left",
+      "rows": [
+        {
+          "hero": "rupture",
+          "team": 0,
+          "hp": 156.59981646400104,
+          "max_hp": 328,
+          "damage": 311.9790000000005,
+          "dps": 21.05595050618676,
+          "taken": 200.452183536,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 1,
+          "deaths": 0,
+          "level": 3
+        },
+        {
+          "hero": "fulcrum",
+          "team": 1,
+          "hp": 0,
+          "max_hp": 300,
+          "damage": 200.452183536,
+          "dps": 13.528831284769405,
+          "taken": 311.9790000000005,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 0,
+          "deaths": 1,
+          "level": 2
+        }
+      ]
+    },
+    {
+      "build": "B312",
+      "seed": 2029,
+      "swap": false,
+      "ticks": 1839,
+      "seconds": 15.325,
+      "outcome": "right",
+      "rows": [
+        {
+          "hero": "fulcrum",
+          "team": 0,
+          "hp": 0,
+          "max_hp": 300,
+          "damage": 195.26804259600004,
+          "dps": 12.741797233017948,
+          "taken": 314.9490000000005,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 0,
+          "deaths": 1,
+          "level": 2
+        },
+        {
+          "hero": "rupture",
+          "team": 1,
+          "hp": 163.51195740400112,
+          "max_hp": 328,
+          "damage": 314.9490000000005,
+          "dps": 20.551321370309985,
+          "taken": 195.26804259600004,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 1,
+          "deaths": 0,
+          "level": 3
+        }
+      ]
+    },
+    {
+      "build": "B312",
+      "seed": 2029,
+      "swap": true,
+      "ticks": 1778,
+      "seconds": 14.816667,
+      "outcome": "left",
+      "rows": [
+        {
+          "hero": "rupture",
+          "team": 0,
+          "hp": 156.59981646400104,
+          "max_hp": 328,
+          "damage": 311.9790000000005,
+          "dps": 21.05595050618676,
+          "taken": 200.452183536,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 1,
+          "deaths": 0,
+          "level": 3
+        },
+        {
+          "hero": "fulcrum",
+          "team": 1,
+          "hp": 0,
+          "max_hp": 300,
+          "damage": 200.452183536,
+          "dps": 13.528831284769405,
+          "taken": 311.9790000000005,
+          "healing": 0,
+          "self_heal": 0,
+          "kills": 0,
+          "deaths": 1,
+          "level": 2
+        }
+      ]
+    }
+  ]
+}

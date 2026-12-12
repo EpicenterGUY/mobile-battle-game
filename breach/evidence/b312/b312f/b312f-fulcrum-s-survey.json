@@ -1,0 +1,9274 @@
+{
+ "b311-pc1280": {
+  "rows": [
+   {
+    "case": "ready",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 17,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 0.6000000000000003,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 0.6000000000000003,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "mash-4x-60ms",
+    "presses": 4,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 1.5833333333333302,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     },
+     {
+      "t": 1.6499999999999966,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.783,
+       "wait": 0.053,
+       "actionLock": 0.053,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.716666666666663,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.717,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.799999999999996,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.633,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 1.5833333333333302,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.15s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.15,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 2.783333333333326,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.108,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 2.8999999999999924,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.30s-left",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.3,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 3.7333333333333227,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.275,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-cooldown",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.103,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 4.833333333333363,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 4.833333333333363,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "ammo-3",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 18,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 5.8833333333334155,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 5.8833333333334155,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "ammo-2",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 6.9166666666668,
+      "ok": true,
+      "gate": {
+       "ammo": 2,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 6.9166666666668,
+      "v": 0,
+      "ammo": 2
+     }
+    ]
+   },
+   {
+    "case": "ammo-1",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 7.85000000000018,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "reloading",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 1.378,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "장전 중",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 8.816666666666807,
+      "ok": false,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 1.353,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "장전 중",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-basic-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 17,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 9.81666666666675,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.032,
+       "actionLock": 0.032,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.517,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 9.850000000000081,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-0.35s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 11.250000000000002,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.183,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 11.250000000000002,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-1.2s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 13.74999999999986,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.4,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 13.74999999999986,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "hit-by-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 15.066666666666451,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 15.066666666666451,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "knocked",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0.18,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 16.0166666666664,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0.155,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 16.0166666666664,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-up",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 17.06666666666634,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 17.06666666666634,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-down",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 18.166666666666277,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 18.166666666666277,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-back",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 19.24999999999955,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 19.24999999999955,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "jumping",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 20.33333333333282,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 20.33333333333282,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-E-step",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 18,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 21.399999999999427,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.043,
+       "actionLock": 0.043,
+       "dash": 0.143,
+       "knock": 0,
+       "shot": 0,
+       "ground": false,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 21.449999999999424,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-Q-duel",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 18,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 22.533333333332696,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.14,
+       "actionLock": 0.14,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 22.674999999999354,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant1",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 1,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 23.549999999999304,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 1,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 23.549999999999304,
+      "v": 1,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant2-full-ammo",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "약실 가득 참",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 24.566666666665913,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "약실 가득 참",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "variant2-ammo-4",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 18,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 4,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 25.63333333333252,
+      "ok": true,
+      "gate": {
+       "ammo": 4,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 25.63333333333252,
+      "v": 2,
+      "ammo": 4
+     }
+    ]
+   },
+   {
+    "case": "ammo-2-then-shot",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 26.749999999999122,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.032,
+       "actionLock": 0.032,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.517,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "ammo-1-mash-3x-80ms",
+    "presses": 3,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 27.799999999999063,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 27.916666666665723,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 28.033333333332383,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "empty-before-reload",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 0,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 29.04999999999899,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   }
+  ],
+  "errors": []
+ },
+ "b311-touch360": {
+  "rows": [
+   {
+    "case": "ready",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 0.40833333333333377,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 0.40833333333333377,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "mash-4x-60ms",
+    "presses": 4,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 1.3166666666666644,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     },
+     {
+      "t": 1.4499999999999973,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.717,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.5833333333333302,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.583,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.716666666666663,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.45,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 1.3166666666666644,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.15s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.15,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 2.61666666666666,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.075,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 2.699999999999993,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.30s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.283,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 3.5333333333333234,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.208,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 3.741666666666656,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "right-after-cooldown",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.12,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 4.583333333333351,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 4.583333333333351,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "ammo-3",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 5.483333333333396,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 5.483333333333396,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "ammo-2",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 6.400000000000108,
+      "ok": true,
+      "gate": {
+       "ammo": 2,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 6.400000000000108,
+      "v": 0,
+      "ammo": 2
+     }
+    ]
+   },
+   {
+    "case": "ammo-1",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 7.31666666666682,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "reloading",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 1.378,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "장전 중",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 8.233333333333507,
+      "ok": false,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 1.303,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "장전 중",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-basic-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 9.23333333333345,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.4,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 9.23333333333345,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-0.35s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 10.51666666666671,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.117,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 10.51666666666671,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-1.2s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 12.84999999999991,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.367,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 12.84999999999991,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "hit-by-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 14.066666666666508,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 14.066666666666508,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "knocked",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0.18,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 14.966666666666457,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0.105,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 14.966666666666457,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-up",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 15.899999999999737,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 15.899999999999737,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-down",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 16.799999999999688,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 16.799999999999688,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-back",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 17.699999999999637,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 17.699999999999637,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "jumping",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 18.749999999999577,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 18.749999999999577,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-E-step",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 19.71666666666619,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0.093,
+       "knock": 0,
+       "shot": 0,
+       "ground": false,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 19.71666666666619,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-Q-duel",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 20.699999999999466,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.107,
+       "actionLock": 0.107,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 20.808333333332794,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant1",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 1,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 21.61666666666608,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 1,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 21.61666666666608,
+      "v": 1,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant2-full-ammo",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "약실 가득 참",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 22.533333333332696,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "약실 가득 참",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "variant2-ammo-4",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 19,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 4,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 23.433333333332644,
+      "ok": true,
+      "gate": {
+       "ammo": 4,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 23.433333333332644,
+      "v": 2,
+      "ammo": 4
+     }
+    ]
+   },
+   {
+    "case": "ammo-2-then-shot",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 24.433333333332588,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.4,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "ammo-1-mash-3x-80ms",
+    "presses": 3,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 25.333333333332536,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 25.483333333332528,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 25.63333333333252,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "empty-before-reload",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 0,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 26.5666666666658,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   }
+  ],
+  "errors": []
+ },
+ "b312e-pc1280": {
+  "rows": [
+   {
+    "case": "ready",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 24,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 0.6833333333333333,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 0.6833333333333333,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "mash-4x-60ms",
+    "presses": 4,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 26,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 1.7333333333333296,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     },
+     {
+      "t": 1.8166666666666627,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.767,
+       "wait": 0.037,
+       "actionLock": 0.037,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.8999999999999957,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.683,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.9999999999999953,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.583,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 1.7333333333333296,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.15s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 28,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.117,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 3.0666666666666584,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.092,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 3.166666666666658,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.30s-left",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.267,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 4.116666666666661,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.242,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-cooldown",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 26,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.103,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 5.283333333333386,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 5.283333333333386,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "ammo-3",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 26,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 6.38333333333344,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 6.38333333333344,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "ammo-2",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 7.4333333333334926,
+      "ok": true,
+      "gate": {
+       "ammo": 2,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 7.4333333333334926,
+      "v": 0,
+      "ammo": 2
+     }
+    ]
+   },
+   {
+    "case": "ammo-1",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 36,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 2발 필요",
+      "ammo": 1,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 8.500000000000158,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "reloading",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 36,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "장전 중",
+      "ammo": 3,
+      "max": 6,
+      "need": 2,
+      "reload": true,
+      "progress": 0.053763440860214895
+     }
+    ],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 1.362,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "장전 중",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 9.58333333333343,
+      "ok": false,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 1.32,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "장전 중",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-basic-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 26,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 10.666666666666702,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.032,
+       "actionLock": 0.032,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.517,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 10.700000000000033,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-0.35s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 12.11666666666662,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.167,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 12.11666666666662,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-1.2s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 26,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 14.616666666666477,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.417,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 14.616666666666477,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "hit-by-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 15.949999999999735,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 15.949999999999735,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "knocked",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 23,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0.13,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 17.016666666666342,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0.088,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 17.016666666666342,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-up",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 26,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 18.19999999999961,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 18.19999999999961,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-down",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 28,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 19.383333333332875,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 19.383333333332875,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-back",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 28,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 20.53333333333281,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 20.53333333333281,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "jumping",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 21.73333333333274,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 21.73333333333274,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-E-step",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 22.74999999999935,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.06,
+       "actionLock": 0.06,
+       "dash": 0.16,
+       "knock": 0,
+       "shot": 0,
+       "ground": false,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 22.816666666666013,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-Q-duel",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 30,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 23.849999999999287,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.157,
+       "actionLock": 0.157,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 24.00833333333261,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant1",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 1,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 24.866666666665896,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 1,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 24.866666666665896,
+      "v": 1,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant2-full-ammo",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 34,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "약실 가득 참",
+      "ammo": 6,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "약실 가득 참",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 25.933333333332502,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "약실 가득 참",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "variant2-ammo-4",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 4,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 26.983333333332443,
+      "ok": true,
+      "gate": {
+       "ammo": 4,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 26.983333333332443,
+      "v": 2,
+      "ammo": 4
+     }
+    ]
+   },
+   {
+    "case": "ammo-2-then-shot",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 2발 필요",
+      "ammo": 1,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 28.033333333332383,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.032,
+       "actionLock": 0.032,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.517,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "ammo-1-mash-3x-80ms",
+    "presses": 3,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 35,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 2발 필요",
+      "ammo": 1,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 29.066666666665657,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 29.183333333332317,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 29.299999999998978,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "empty-before-reload",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 2발 필요",
+      "ammo": 0,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 0,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 30.349999999998918,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   }
+  ],
+  "errors": []
+ },
+ "b312e-touch360": {
+  "rows": [
+   {
+    "case": "ready",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 0.4000000000000004,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 0.4000000000000004,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "mash-4x-60ms",
+    "presses": 4,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 1.3166666666666644,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     },
+     {
+      "t": 1.4499999999999973,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.717,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.5833333333333302,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.583,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.716666666666663,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.45,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 1.3166666666666644,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.15s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.15,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 2.6499999999999932,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.058,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 2.7166666666666597,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.30s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 30,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.283,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 3.5666666666666567,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.208,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 3.7749999999999893,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "right-after-cooldown",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.103,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 4.633333333333353,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 4.633333333333353,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "ammo-3",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 5.5500000000000655,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 5.5500000000000655,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "ammo-2",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 6.466666666666778,
+      "ok": true,
+      "gate": {
+       "ammo": 2,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 6.466666666666778,
+      "v": 0,
+      "ammo": 2
+     }
+    ]
+   },
+   {
+    "case": "ammo-1",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 2발 필요",
+      "ammo": 1,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 7.38333333333349,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "reloading",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "장전 중",
+      "ammo": 3,
+      "max": 6,
+      "need": 2,
+      "reload": true,
+      "progress": 0.053763440860214895
+     }
+    ],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 1.395,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "장전 중",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 8.30000000000017,
+      "ok": false,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 1.32,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "장전 중",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-basic-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 9.266666666666781,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.417,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 9.266666666666781,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-0.35s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 10.51666666666671,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.133,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 10.51666666666671,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-1.2s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 12.84999999999991,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.367,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 12.84999999999991,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "hit-by-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 14.049999999999843,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 14.049999999999843,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "knocked",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0.18,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 14.949999999999791,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0.105,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 14.949999999999791,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-up",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 15.84999999999974,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 15.84999999999974,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-down",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 16.766666666666357,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 16.766666666666357,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-back",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 17.699999999999637,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 17.699999999999637,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "jumping",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 18.749999999999577,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 18.749999999999577,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-E-step",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 19.699999999999523,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0.093,
+       "knock": 0,
+       "shot": 0,
+       "ground": false,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 19.699999999999523,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-Q-duel",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 30,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 20.666666666666135,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.107,
+       "actionLock": 0.107,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 20.774999999999462,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant1",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 1,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 21.566666666666084,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 1,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 21.566666666666084,
+      "v": 1,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant2-full-ammo",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "약실 가득 참",
+      "ammo": 6,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "약실 가득 참",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 22.533333333332696,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "약실 가득 참",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "variant2-ammo-4",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 4,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 23.433333333332644,
+      "ok": true,
+      "gate": {
+       "ammo": 4,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 23.433333333332644,
+      "v": 2,
+      "ammo": 4
+     }
+    ]
+   },
+   {
+    "case": "ammo-2-then-shot",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 2발 필요",
+      "ammo": 1,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 24.416666666665922,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.4,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "ammo-1-mash-3x-80ms",
+    "presses": 3,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 2발 필요",
+      "ammo": 1,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 25.31666666666587,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 25.466666666665862,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 25.616666666665854,
+      "ok": false,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "empty-before-reload",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 2발 필요",
+      "ammo": 0,
+      "max": 6,
+      "need": 2,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 0,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 2발 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 26.516666666665802,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 2발 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   }
+  ],
+  "errors": []
+ },
+ "cand-pc1280": {
+  "rows": [
+   {
+    "case": "ready",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 0.6333333333333335,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 0.6333333333333335,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "mash-4x-60ms",
+    "presses": 4,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 28,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 1.63333333333333,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     },
+     {
+      "t": 1.6999999999999964,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.783,
+       "wait": 0.053,
+       "actionLock": 0.053,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.7666666666666628,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.717,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.8499999999999959,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.633,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 1.63333333333333,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.15s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.117,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 2.916666666666659,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.075,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 2.999999999999992,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.30s-left",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.283,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 3.899999999999989,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.275,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-cooldown",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.103,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 4.983333333333371,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 4.983333333333371,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "ammo-3",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 6.000000000000088,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 6.000000000000088,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "ammo-2",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 7.033333333333473,
+      "ok": true,
+      "gate": {
+       "ammo": 2,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 7.033333333333473,
+      "v": 0,
+      "ammo": 2
+     }
+    ]
+   },
+   {
+    "case": "ammo-1",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 28,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 8.083333333333515,
+      "ok": true,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 8.083333333333515,
+      "v": 0,
+      "ammo": 1
+     }
+    ]
+   },
+   {
+    "case": "reloading",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 35,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "장전 중",
+      "ammo": 3,
+      "max": 6,
+      "need": 1,
+      "reload": true,
+      "progress": 0.041816009557944844
+     }
+    ],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 1.362,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "장전 중",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 9.11666666666679,
+      "ok": false,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 1.337,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "장전 중",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-basic-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 10.233333333333393,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.015,
+       "actionLock": 0.015,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.5,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 10.250000000000059,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-0.35s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 28,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 11.666666666666645,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.167,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 11.666666666666645,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-1.2s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 28,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 14.149999999999837,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.433,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 14.149999999999837,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "hit-by-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 15.483333333333094,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 15.483333333333094,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "knocked",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0.147,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 16.51666666666637,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0.105,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 16.51666666666637,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-up",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 17.666666666666305,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 17.666666666666305,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-down",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 18.78333333333291,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 18.78333333333291,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-back",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 19.94999999999951,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 19.94999999999951,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "jumping",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 21.083333333332778,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 21.083333333332778,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-E-step",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 22.116666666666053,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.06,
+       "actionLock": 0.06,
+       "dash": 0.16,
+       "knock": 0,
+       "shot": 0,
+       "ground": false,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 22.183333333332715,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-Q-duel",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 23.18333333333266,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.157,
+       "actionLock": 0.157,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 23.341666666665983,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant1",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 1,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 24.2333333333326,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 1,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 24.2333333333326,
+      "v": 1,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant2-full-ammo",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "약실 가득 참",
+      "ammo": 6,
+      "max": 6,
+      "need": 1,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "약실 가득 참",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 25.299999999999205,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "약실 가득 참",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "variant2-ammo-4",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 4,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 26.349999999999145,
+      "ok": true,
+      "gate": {
+       "ammo": 4,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 26.349999999999145,
+      "v": 2,
+      "ammo": 4
+     }
+    ]
+   },
+   {
+    "case": "ammo-2-then-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 27,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 27.483333333332414,
+      "ok": true,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.467,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 27.483333333332414,
+      "v": 0,
+      "ammo": 1
+     }
+    ]
+   },
+   {
+    "case": "ammo-1-mash-3x-80ms",
+    "presses": 3,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 28,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 필요",
+      "ammo": 0,
+      "max": 6,
+      "need": 1,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 28.533333333332354,
+      "ok": true,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     },
+     {
+      "t": 28.63333333333235,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.75,
+       "wait": 0.02,
+       "actionLock": 0.02,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 28.74999999999901,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.633,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 28.533333333332354,
+      "v": 0,
+      "ammo": 1
+     }
+    ]
+   },
+   {
+    "case": "empty-before-reload",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 34,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 필요",
+      "ammo": 0,
+      "max": 6,
+      "need": 1,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 0,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 29.783333333332283,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   }
+  ],
+  "errors": []
+ },
+ "cand-touch360": {
+  "rows": [
+   {
+    "case": "ready",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 0.45000000000000057,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 0.45000000000000057,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "mash-4x-60ms",
+    "presses": 4,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 1.3833333333333309,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     },
+     {
+      "t": 1.5166666666666637,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.717,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.6583333333333299,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.575,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     },
+     {
+      "t": 1.8083333333333294,
+      "ok": false,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.425,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": []
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 1.3833333333333309,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.15s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.133,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 2.7333333333333263,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.042,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 2.783333333333326,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "cooldown-0.30s-left",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 30,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.283,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 3.6499999999999897,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0.208,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 3.8583333333333223,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "right-after-cooldown",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0.12,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 4.716666666666691,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 4.716666666666691,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "ammo-3",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 5.633333333333403,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 5.633333333333403,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "ammo-2",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 6.533333333333448,
+      "ok": true,
+      "gate": {
+       "ammo": 2,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 6.533333333333448,
+      "v": 0,
+      "ammo": 2
+     }
+    ]
+   },
+   {
+    "case": "ammo-1",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 7.45000000000016,
+      "ok": true,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 7.45000000000016,
+      "v": 0,
+      "ammo": 1
+     }
+    ]
+   },
+   {
+    "case": "reloading",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "장전 중",
+      "ammo": 3,
+      "max": 6,
+      "need": 1,
+      "reload": true,
+      "progress": 0.10155316606929476
+     }
+    ],
+    "before": {
+     "ammo": 3,
+     "max": 6,
+     "reload": 1.362,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "장전 중",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 8.41666666666683,
+      "ok": false,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 1.253,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "장전 중",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "right-after-basic-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 9.383333333333441,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.417,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 9.383333333333441,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-0.35s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 10.650000000000036,
+      "ok": true,
+      "gate": {
+       "ammo": 5,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.133,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 10.650000000000036,
+      "v": 0,
+      "ammo": 5
+     }
+    ]
+   },
+   {
+    "case": "holding-fire-1.2s",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 12.999999999999902,
+      "ok": true,
+      "gate": {
+       "ammo": 3,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.367,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 12.999999999999902,
+      "v": 0,
+      "ammo": 3
+     }
+    ]
+   },
+   {
+    "case": "hit-by-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 14.2166666666665,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 14.2166666666665,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "knocked",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0.18,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 15.116666666666449,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0.105,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 15.116666666666449,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-up",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 16.033333333333065,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 16.033333333333065,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-down",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 16.94999999999968,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 16.94999999999968,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "aim-back",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 17.866666666666294,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 17.866666666666294,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "jumping",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 18.89999999999957,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 18.89999999999957,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-E-step",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 19.883333333332846,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0.077,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 19.883333333332846,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "during-Q-duel",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 30,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 20.866666666666124,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0.107,
+       "actionLock": 0.107,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 20.97499999999945,
+      "v": 0,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant1",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 1,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 21.783333333332738,
+      "ok": true,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 1,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 21.783333333332738,
+      "v": 1,
+      "ammo": 6
+     }
+    ]
+   },
+   {
+    "case": "variant2-full-ammo",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "약실 가득 참",
+      "ammo": 6,
+      "max": 6,
+      "need": 1,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 6,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "약실 가득 참",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 22.71666666666602,
+      "ok": false,
+      "gate": {
+       "ammo": 6,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "약실 가득 참",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   },
+   {
+    "case": "variant2-ammo-4",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 4,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 2,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 23.6499999999993,
+      "ok": true,
+      "gate": {
+       "ammo": 4,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 2,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 23.6499999999993,
+      "v": 2,
+      "ammo": 4
+     }
+    ]
+   },
+   {
+    "case": "ammo-2-then-shot",
+    "presses": 1,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 0,
+    "deniedDraws": 0,
+    "deniedArt": [],
+    "before": {
+     "ammo": 2,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 24.649999999999242,
+      "ok": true,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0.4,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 24.649999999999242,
+      "v": 0,
+      "ammo": 1
+     }
+    ]
+   },
+   {
+    "case": "ammo-1-mash-3x-80ms",
+    "presses": 3,
+    "accepted": 1,
+    "ran": 1,
+    "cues": 1,
+    "draws": 29,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 필요",
+      "ammo": 0,
+      "max": 6,
+      "need": 1,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 1,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 25.566666666665856,
+      "ok": true,
+      "gate": {
+       "ammo": 1,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "",
+       "queue": [
+        0
+       ]
+      }
+     },
+     {
+      "t": 25.716666666665848,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.7,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 필요",
+       "queue": []
+      }
+     },
+     {
+      "t": 25.86666666666584,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 5.55,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": [
+     {
+      "t": 25.566666666665856,
+      "v": 0,
+      "ammo": 1
+     }
+    ]
+   },
+   {
+    "case": "empty-before-reload",
+    "presses": 1,
+    "accepted": 0,
+    "ran": 0,
+    "cues": 0,
+    "draws": 0,
+    "denied": 1,
+    "deniedDraws": 37,
+    "deniedArt": [
+     {
+      "k": 0,
+      "reason": "탄약 필요",
+      "ammo": 0,
+      "max": 6,
+      "need": 1,
+      "reload": false,
+      "progress": 0
+     }
+    ],
+    "before": {
+     "ammo": 0,
+     "max": 6,
+     "reload": 0,
+     "cool": 0,
+     "wait": 0,
+     "actionLock": 0,
+     "dash": 0,
+     "knock": 0,
+     "shot": 0,
+     "ground": true,
+     "variant": 0,
+     "reason": "탄약 필요",
+     "queue": []
+    },
+    "buffer": [
+     {
+      "t": 26.749999999999122,
+      "ok": false,
+      "gate": {
+       "ammo": 0,
+       "max": 6,
+       "reload": 0,
+       "cool": 0,
+       "wait": 0,
+       "actionLock": 0,
+       "dash": 0,
+       "knock": 0,
+       "shot": 0,
+       "ground": true,
+       "variant": 0,
+       "reason": "탄약 필요",
+       "queue": []
+      }
+     }
+    ],
+    "skill": []
+   }
+  ],
+  "errors": []
+ }
+}
