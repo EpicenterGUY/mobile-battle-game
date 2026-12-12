@@ -26,3 +26,33 @@ This is a portable starting point for any coding assistant, including Claude Cod
 Before switching the primary assistant, compare a small, bounded task against the same baseline on a separate candidate branch. Confirm source changes, required tests, prior regressions, visual examples, manual limitations and handoff accuracy. Compare equivalent work only; record actual tool usage and elapsed time separately from account quota. Do not require identical model output.
 
 B300 is the historical starting point for this migration preparation; always use the latest AI_RESUME for actual roster order and next tasks. Preserve the new-hero freeze and all 12 quality categories unless the owner explicitly changes them. The final goal is a playable game and an evidence-backed portfolio showing design, development, AI collaboration, and quality management.
+
+## AI별 연결 방법 (2026-12-12 추가)
+
+모든 AI는 같은 파일을 읽는다: 루트 [AGENTS.md](../AGENTS.md) → [AI_RULES.md](../AI_RULES.md) → 활성 브랜치의 [AI_RESUME.md](./AI_RESUME.md).
+
+| AI | 자동으로 읽는 파일 | 할 일 |
+|---|---|---|
+| Claude Code / claude.ai(저장소 연결) | `CLAUDE.md` → AGENTS·AI_RULES | 저장소 연결 후 "ㄱ" |
+| ChatGPT Codex | `AGENTS.md` | 저장소 연결 후 "ㄱ" |
+| Gemini CLI / Jules | `GEMINI.md`, `AGENTS.md` | 저장소 연결 후 "ㄱ" |
+| GitHub Copilot | `.github/copilot-instructions.md`, `AGENTS.md` | 저장소 연결 후 "ㄱ" |
+| Cursor 등 기타 | `AGENTS.md` | 저장소 연결 후 "ㄱ" |
+| 저장소 접근 없는 채팅(웹 ChatGPT·Gemini 등) | 없음 | 아래 프롬프트를 붙여 넣고, 필요한 파일 내용을 직접 붙여 넣는다 |
+
+### 저장소 접근 없는 채팅용 시작 프롬프트
+
+```
+너는 METAMORPH : BREACH(github.com/EpicenterGUY/mobile-battle-game, breach/ 폴더) 개발을 이어받는다.
+규칙: 저장소가 유일한 기준이다. 신규 영웅 금지, 기존 영웅 품질 우선, 강제 push·검증 안 된 공개 금지,
+코드 push/CI/육안/실기기/공개는 각각 따로 증명해야 하고 안 한 것은 했다고 하지 않는다.
+먼저 아래에 붙인 AGENTS.md, AI_RULES.md, 활성 브랜치 breach/AI_RESUME.md 맨 위 절을 읽고
+다음 작업 하나를 제안해. 코드를 바꾸면 끝에 AI_RESUME.md 맨 위에 넣을 새 절(한 일/SHA/CI/미확인/다음)을 써 줘.
+보고는 한국어, 반말, 짧게.
+[여기에 파일 내용 붙여 넣기]
+```
+
+### AI를 바꿀 때 체크
+1. 이전 AI가 끝내기 전에 활성 브랜치 `AI_RESUME.md` 맨 위 절을 썼는지 확인한다.
+2. 안 썼으면 새 AI에게 "활성 브랜치의 카드에 없는 커밋부터 검증하고 기록해"라고 시킨다(AGENTS.md 시작 순서 3번).
+3. 동시에 두 AI가 같은 브랜치에 push하지 않는다. 병행하려면 브랜치를 나눈다.
