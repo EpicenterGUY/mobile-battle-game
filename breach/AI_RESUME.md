@@ -15,8 +15,9 @@
 - **로컬 검증(기준 `0ed0da2`):**
   - 흔들림(`browser_b312_motion_survey.py --every 2 --full --only 36`): 평타 vshake **0**(공개 B311 0, 직전 후보 0.15, 게이트 ≤ 0.15). S는 0.2로 직전 후보와 같다(B311 0.1, 게이트 이내).
   - 피해(`browser_b309_lens_compare.py --set b312d --damage`): 180구성이 공개 B311과 같다.
-  - 통과: b293_regular, contact_cues, b308 dash survey, b307 combat followup, b300 quiver-current, b291 focus, release_notes, full 프로필. b299는 기존처럼 `browser_b296.upgrade` 시간 초과로만 실패한다면 회귀가 아니다(결과는 아래 CI 기록 참고).
+  - 통과: b293_regular, contact_cues, b308 dash survey, b307 combat followup, b300 quiver-current, b291 focus, release_notes, full 프로필. b299는 기존처럼 `browser_b296.upgrade` 단계에서 실패한다(이번 변경과 무관한 기존 실패, 위 로그 확인).
   - 몸통 전용 프레임 불변(1280/1280 저품질/360 × 좌우).
+- **원격 CI(`add35e5`):** 출시 준비 48959006199, 후반 12인 시각 48959008164 모두 성공.
 - **증거:** `evidence/b312/b312g/`(3단 비교 `b312g-three-way.jpg`, 전체 시트와 JSON).
 - **한계:** 실제 폰·손맛은 확인하지 않았다. 몸통의 해머 스윙 리듬(예고→타격→복귀)을 더 다듬으려면 FX가 아니라 몸 동작 변경이라 이번 범위 밖이다. 소유자가 어색하다고 한 부분이 몸통 스윙 자체(틱 28~40의 느린 복귀)라면 다음 단계에서 따로 판단해야 한다. 승인 수치는 그대로다(늦은 20 종합 0/20, 상체 3/12, 일반 2차 42/70).
 - **다음:** 폰으로 텍톤 평타를 다시 보고 어색함이 남는지 판정. 남으면 어색한 순간을 알려 달라(몸통 복귀 vs 충격 위치).
