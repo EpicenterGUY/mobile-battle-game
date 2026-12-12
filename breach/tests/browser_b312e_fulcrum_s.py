@@ -84,15 +84,18 @@ CASES = [
     ("empty-before-reload", "me.ammo=0", [("press",)]),
 ]
 
-# B312e expectations. 'ran' = skill executions, 'denied' = refusal cues (candidate only: B311 has no refusal cue).
-# Every refusal here is the unchanged B291 ammo gate; cooldown refusals stay on the button's cooldown label.
+# Expectations for the candidate. 'ran' = skill executions, 'denied' = refusal cues (B311 has no refusal cue).
+# B312f intended delta (owner option 1): S works from 1 round (spends it), so ammo-1, ammo-2-then-shot and the first
+# press of ammo-1-mash now run (B312e/B311: refused). 0 rounds, reload and variant-2 full chamber are still refused.
+# ammo-1-mash: the first press runs and spends the last round; later presses are refused at 0 rounds (cooldown first,
+# so the refusal cue may or may not show: the denial count there is checked only as <= presses).
 EXPECT = {
     "ready": (1, 0), "mash-4x-60ms": (1, 0), "cooldown-0.15s-left": (1, 0), "right-after-cooldown": (1, 0),
-    "ammo-3": (1, 0), "ammo-2": (1, 0), "ammo-1": (0, 1), "reloading": (0, 1), "right-after-basic-shot": (1, 0),
+    "ammo-3": (1, 0), "ammo-2": (1, 0), "ammo-1": (1, 0), "reloading": (0, 1), "right-after-basic-shot": (1, 0),
     "hit-by-shot": (1, 0), "knocked": (1, 0), "aim-up": (1, 0), "aim-down": (1, 0), "aim-back": (1, 0),
     "jumping": (1, 0), "during-E-step": (1, 0), "during-Q-duel": (1, 0), "variant1": (1, 0),
-    "variant2-full-ammo": (0, 1), "variant2-ammo-4": (1, 0), "ammo-1-mash-3x-80ms": (0, 1), "empty-before-reload": (0, 1),
-    "ammo-2-then-shot": (0, 1),
+    "variant2-full-ammo": (0, 1), "variant2-ammo-4": (1, 0), "ammo-1-mash-3x-80ms": (1, 1), "empty-before-reload": (0, 1),
+    "ammo-2-then-shot": (1, 0),
 }
 
 
@@ -209,7 +212,10 @@ def main():
                             want = EXPECT.get(r["case"])
                             if want is None:
                                 continue
-                            ok = r["ran"] == want[0] and (1 <= r["denied"] <= r["presses"] if want[1] else r["denied"] == 0)
+                            if r["case"] == "ammo-1-mash-3x-80ms":
+                                ok = r["ran"] == 1 and r["denied"] <= r["presses"]
+                            else:
+                                ok = r["ran"] == want[0] and (1 <= r["denied"] <= r["presses"] if want[1] else r["denied"] == 0)
                             assert ok, (label, r["case"], r["ran"], r["denied"], want)
                             assert r["ran"] == 0 or r["draws"] > 0, (label, r["case"], "cylinder not drawn")
                             assert r["denied"] == 0 or r["deniedDraws"] > 0, (label, r["case"], "refusal not drawn")

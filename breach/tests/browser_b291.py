@@ -149,6 +149,27 @@ def fulcrum(page,url,out):
     page.evaluate("fire(actors[1],Math.PI,20,800,.65,'#fff')")
     assert page.evaluate("b291FulcrumBot(me,actors[1],175)")
     cue(page,"b291CounterHit")
+    # B312f intended delta (owner option 1): S works from 1 round and spends that round; 0 rounds and reload refuse.
+    prepare(page,"fulcrum",dist=180);flat(page)
+    page.evaluate("me.ammo=1;qa.cues.length=0")
+    page.keyboard.press("ShiftLeft")
+    cue(page,"b291Cylinder")
+    assert page.evaluate("me.ammo")==0
+    prepare(page,"fulcrum",dist=180);flat(page)
+    page.evaluate("me.ammo=0;qa.cues.length=0")
+    assert page.evaluate("b291SkillReason(me,0)")=="탄약 필요"
+    page.keyboard.press("ShiftLeft")
+    page.wait_for_timeout(250)
+    assert page.evaluate("me.ammo===0 && me.cool[0]<=0 && !qa.cues.some(f=>f.style==='b291Cylinder')")
+    prepare(page,"fulcrum",dist=180);flat(page)
+    page.evaluate("me.ammo=3;reload(me);qa.cues.length=0")
+    assert page.evaluate("b291SkillReason(me,0)")=="장전 중"
+    page.keyboard.press("ShiftLeft")
+    page.wait_for_timeout(250)
+    assert page.evaluate("me.cool[0]<=0 && !qa.cues.some(f=>f.style==='b291Cylinder')")
+    # Bot S use is unchanged: the bot still needs more than one round before it skips to the brake round.
+    prepare(page,"fulcrum",dist=175);flat(page)
+    assert page.evaluate("me.ammo=1;me.cool[0]=0;me.cool[1]=9;me.ult=0;b291FulcrumBot(me,actors[1],175);me.cool[0]<=0")
     print("Fulcrum cylinder, wall damage, slow, reload, two movements, duel guard/flank and bot",flush=True)
 
 

@@ -14,9 +14,9 @@ from browser_quality import serve
 from browser_regression import PREPARE, ROOT, aim
 
 TIMES = (30, 90, 160, 260, 380, 520, 700)
-ROWS = [("탄약 2발 필요 (1발)", "me.ammo=1", "ShiftLeft"), ("장전 중", "me.ammo=3;reload(me)", "ShiftLeft"),
+ROWS = [("탄약 필요 (0발, 장전 전)", "me.ammo=0", "ShiftLeft"), ("장전 중", "me.ammo=3;reload(me)", "ShiftLeft"),
         ("약실 가득 참 (2변형)", "me.mutations[0]=2", "ShiftLeft"), ("Q 탄약 필요 (0발)", "me.ammo=0;me.ult=100", "KeyQ"),
-        ("허용 S (6발, 비교용)", "", "ShiftLeft")]
+        ("허용 S (6발, 비교용)", "", "ShiftLeft"), ("허용 S (1발, B312f)", "me.ammo=1", "ShiftLeft")]
 
 
 def shot(page, width, height):
