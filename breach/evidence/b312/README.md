@@ -64,3 +64,11 @@
 - 흔들림(`--every 2 --full`): `b312d/shake/motion-survey-full-{b311,b312d}.json`. 표는 [B312_MOTION_AUDIT.md](../../B312_MOTION_AUDIT.md) B312d 절에 있다. 초과 0개.
 - 저품질 렌더 시간: `b312d/b312-motion-perf-360-low.json`. 헤드리스이며 FPS가 아니다.
 - 원격 CI(`e6772e5`): 출시 준비 48834589034, 후반 12인 시각 48834593544 성공.
+
+## B312e · 풀크럼 S 발동 조사 + 거절 표시 (공개 보류)
+- 런타임 `e9aebb6`, 테스트 `682aa30`. 기준은 공개 B311 `0ed0da2`.
+- `b312e/b312e-fulcrum-s-survey.json`: `tests/browser_b312e_fulcrum_s.py` 결과다. 26개 조건 × (B311·후보) × (PC 키·360 터치)로, 입력 수락·실행·실린더 그리기·거절 신호를 기록했다.
+- `b312e/b312e-fulcrum-refusal-{1280,360-low}.jpg`: `tests/browser_b312e_fulcrum_deny_sheet.py` 결과다.
+  - 행: 탄약 2발 필요(1발)·장전 중·약실 가득 참(2변형)·Q 탄약 필요(0발)·허용 S 비교 × 좌우.
+  - 열: 실제 입력 후 시간. 칸 아래 숫자는 신호 실제 나이다.
+- `b312e/motion-survey-full-44-b312e.json`: 풀크럼 흔들림(`--full`)이다. B/S/E/Q vshake 0이다.
