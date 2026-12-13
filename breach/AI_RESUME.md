@@ -1,4 +1,13 @@
-# BREACH AI 재개 카드 · 공개본 B312 (main d4bbd5c, 롤백 0ed0da2) · 활성 FX 후보: breach-b313-fx (배너렛 평타 시험 제작, Codex 실제 검증 대기; 공개 금지)
+# BREACH AI 재개 카드 · 공개 B312 · 타이틀 후보 breach-b313-title · FX는 별도 breach-b313-fx · 병합·공개 보류
+
+## 2026-12-13 · 타이틀 복귀와 입력
+
+- 기준 main `5f67d39`(공개 런타임 `d4bbd5c`, 롤백 `0ed0da2`). 이 브랜치에 FX 코드는 넣지 않았다. 승인 수 0/20·3/12·42/70 유지.
+- B311·B312 모두 Chromium 360×840에서 로컬 플레이 → 일시정지 → 타이틀을 눌러도 로비가 남았다. 버튼이 탭을 받지만 running && !finished 조건으로 btShow가 거절했다. 종료 처리 end() → 로비 → 타이틀 → 게임 시작은 두 버전 모두 동작했다. 소유자 폰에서 **타이틀이 이미 뜬 뒤** 버튼이 먹통인 경로와 같은 원인인지는 미확인이다.
+- `9eaeb2aaa12c1e50b07588ca534744132f7b96b7`에서 일시정지한 로컬 경기만 추가로 허용했다. 경기 시계와 재개 버튼을 보존하고 진행 중인 경기, 온라인 방·접속 대기는 계속 막는다. 타이틀에서 Esc로 경기가 재개되지 않게 했다. 첫 [CI 49078755501](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49078755501)은 Vite browser compatibility 실패. 원격 로그 다운로드는 403이었다. 동일 검사에서 설정 키 지정 취소가 막히는 escape capture 오류를 로컬 재현했다.
+- 최종 코드 `74640b29063407ad4cdb9afa11c93b2cecc35140`에서 열려 있는 설정·실험 창의 키 처리를 우선했다. 로컬 full 27/27, Vite typecheck·build·check, 개발·미리보기 제어 및 오프라인·전투 회귀 통과. 로컬 Vite는 시스템 Chromium을 사용했다. [CI 49079502838](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49079502838) release readiness 성공.
+- [browser_b313_title.py](tests/browser_b313_title.py)를 저장소 루트에서 python breach/tests/browser_b313_title.py로 실행했다. 1280×800 마우스와 360×840·656×728 터치 모의에서 일시정지 복귀 2회, 재개, 결과 처리 후 복귀, 다섯 버튼, 재시작을 통과했다. 실제 경기 시간을 기다리는 대신 end()를 호출했다.
+- 다음은 폰에서 모드·복귀 경로·먹통 버튼·설치 여부·새로고침 전후를 기록해 비교한다. 온라인 복귀, 실기기, 장시간 플레이, 기존 PWA 업데이트는 미검증이다. 사용자 확인 전 해결 확정·병합·배포 금지.
 
 ## 인수인계 · B312 공개 후 대기 · 2026-12-12 21:45
 - **상태:** main = 공개 B312(`d4bbd5c`, 롤백 `0ed0da2`). 활성 작업 브랜치 없음. 승인 수 0/20·3/12·42/70 그대로. 소유자 폰에서 B312를 봤고 **어색한 영웅이 있다고 함 — 목록은 아직 못 받음.**
