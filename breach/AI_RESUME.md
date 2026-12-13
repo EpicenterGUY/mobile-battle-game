@@ -1,4 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+
+## 2026-12-13 · B313 전수 진단 후 1차 · 리퍼와 텟센
+
+- 기준 코드 `953735f1`, 진단 `9bfc7346`. 최종 게임 코드 `218cb80dd1809551b392c2adf3822d608b1454c0`, [전후 화면·접촉·회귀](evidence/b313d/README.md) `2045d4d5`. 공개 B312·승인 수 0/20·3/12·42/70 유지. 타이틀 복귀 문제는 별도 브랜치.
+- 리퍼 S 걸어 당기기와 E 올려 베기·절단면 분리, 텟센 S 철선 개폐와 E 닫힌 찌르기·열린 쓸기. 즉발 판정에 맞춰 무기 첫 자세를 바꿨다. [현황표](B313_ROSTER_FX_AUDIT.md) 화면 한정 리퍼 C → B, 텟센 B → A. 다음은 메리디언 31·글레이셔 38의 네 동작과 E/Q 중복 확인.
+- PC·Fold 커버·내부 양방향 양팀 144쌍, 9,024틱 전투 상태 동일. 평타·Q 672프레임 쌍 픽셀 동일. 기본 및 준비 상태 S/E의 t0 실제 날 끝과 효과 시작점 대조, 범위·각도 64건, vshake 8개, 피해·상태 206, contact·dash·B307 paths 및 full 27/27 통과.
+- GitHub [last twelve 49109199303](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49109199303) 성공. [release readiness 49109196781](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49109196781)는 조회 시 진행 중이므로 다음 세션에서 결론 확인. [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/218cb80dd1809551b392c2adf3822d608b1454c0/breach/index.html)는 GitHub HTML blob 일치, Cloud 프록시 CONNECT 403으로 실접속 미확인.
+- 커버 화면 리퍼 E 숫자 겹침과 텟센 닫힌 E의 끝점, 실기기 난전·음향·PWA 갱신·소유자 승인 대기. 모든 변이와 경사까지 정밀 비교하지 않았다. 공개 병합·배포 보류.
 ## 2026-12-13 · B313 70인 전수 화면 진단 · 검수 진행
 
 - 게임 코드 `953735f14a862eac3a1a09e0b20b42e546f85300` 유지, 직전 인계 `3a26d3c4`, [증거와 재개 방법](evidence/b313-roster/README.md) `426109fe`. 공개 B312, 승인 수 0/20·3/12·42/70 유지. 런타임·밸런스 변경 없음. 타이틀 복귀 문제는 별도 브랜치 유지.
