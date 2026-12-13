@@ -32,6 +32,18 @@ function drawB292Effect(ctx,f,ownTeam,low=false){
    const h=15+lift*7,b=7*(1-q);
    poly([[-3,-h],[b,-6],[b*2,0],[b,5],[-3,h],[0,3],[-5,0],[0,-5]],paper,gold,2);
    ctx.restore();
+   // Steep aim can put the cap near the flank of the cone. Shear the plate
+   // from the cap onto the committed axis, then peel it away from the cap.
+   const skew=Math.min(1,Math.max(0,(Math.abs(p.y)-16)/24));
+   if(skew){
+    const dx=(68-p.x)*skew,dy=-p.y*skew,len=Math.hypot(dx,dy);
+    const tail=breakup*len,w=skew*(8+lift*3)*(1-breakup);
+    ctx.save();ctx.rotate(Math.atan2(dy,dx));
+    const mid=tail+(len-tail)*.58;
+    poly([[tail,0],[mid,-w],[mid-3,-w*.37],[len,0],[mid+2,w*.75],[mid,w*.3]],'#874323',gold,1.6);
+    poly([[tail,0],[mid,-w*.7],[len,0],[mid,w*.16]],paper);
+    ctx.restore();ctx.translate(dx,dy);
+   }
    const mirror=Math.cos(f.angle||0)<0?-1:1;
    ctx.scale(1,mirror);
    for(const [i,tilt] of (low?[-.86,-.12,.72]:[-.86,-.12,.72,-1.27,.36]).entries()){

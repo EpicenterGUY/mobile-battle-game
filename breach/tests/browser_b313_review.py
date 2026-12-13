@@ -64,16 +64,69 @@ def kits(browser, width, side, folder):
         assert not errors, errors
 
 
+def airborne(browser, reference, folder):
+    """Both actors start in the air. Compare both bodies and both viewers before picking ally rows."""
+    from PIL import ImageChops
+    from browser_b312g_tecton_basic import PROBE as close
+
+    probe = close
+    for old, new in [
+        ('b256Basic', 'b292BannerHammer'),
+        ('face:a.face', "tip:fx.find(f=>f.style==='b292BannerHammer')?.b313Tip,face:a.face"),
+        ('place(a,W*.45);place(b,a.x+side*(dist||300))', 'place(a,W*.45,610);place(b,a.x+side*48,610+dist)'),
+        ('cy=a.y-42', 'cy=a.y+14'), ('wh=150', 'wh=260'), ('oh=300', 'oh=520'),
+    ]:
+        assert old in probe, old
+        probe = probe.replace(old, new)
+    ticks = [20, 22, 23, 24, 28, 32]
+    rows, baseline = [], {}
+    for root, label in ((reference, 'B312'), (ROOT, 'B313')):
+        with serve(root) as url, browser.new_context(viewport=dict(width=1280, height=800)) as context:
+            page = context.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.add_init_script(FREEZE_LOOP)
+            page.goto(url)
+            select_hero(page, 0)
+            page.evaluate(OBSERVE)
+            page.evaluate('window.qaManualFrames=true;Math.random=()=>.37')
+            for side in (1, -1):
+                for dy in (-57, 70):
+                    key = (side, dy)
+                    frames = page.evaluate(probe, dict(prepare=PREPARE, id=54, cast='B', side=side,
+                                                       low=False, ticks=ticks, attribute=False, dist=dy))['frames']
+                    assert len(frames) == 2 * len(ticks) and not errors, (key, errors)
+                    if label == 'B312':
+                        baseline[key] = frames
+                        continue
+                    for i, (old, new) in enumerate(zip(baseline[key], frames)):
+                        bodies = (load(frame['body']).convert('RGB') for frame in (old, new))
+                        assert not ImageChops.difference(*bodies).getbbox(), (key, i)
+                        a, b = (frame['state'].copy() for frame in (old, new))
+                        a.pop('tip', None)
+                        tip = b.pop('tip', None)
+                        assert a == b, (key, i, a, b)
+                        if ticks[i % len(ticks)] == 23:
+                            assert b['cue'] == 1 and b['dmg'] > 0 and tip and abs(tip['y']) > 16, (key, b, tip)
+                    for build, source in [('B312', baseline[key]), ('B313', frames)]:
+                        rows.append((f'{build} {key}', [(f['label'], load(f['image'])) for f in source[:len(ticks)]]))
+    sheet(folder / 'banneret-air.jpg', 'Banneret airborne - initial offset (side, target Y delta) - PC normal - ally view', rows, .48)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--before', type=Path, nargs='+')
     parser.add_argument('--after', type=Path, nargs='+')
+    parser.add_argument('--air', type=Path, help='B312 checkout for airborne Banneret comparison')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.before and args.after:
         compare(args.before, args.after, args.out / 'shake.json')
     else:
         with sync_playwright() as pw, pw.chromium.launch(executable_path='/usr/bin/chromium') as browser:
-            kits(browser, 1280, 1, args.out)
-            kits(browser, 360, -1, args.out)
+            if args.air:
+                airborne(browser, args.air, args.out)
+            else:
+                kits(browser, 1280, 1, args.out)
+                kits(browser, 360, -1, args.out)
