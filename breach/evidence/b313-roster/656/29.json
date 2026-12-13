@@ -1,0 +1,29 @@
+{
+ "number": 29,
+ "width": 656,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 2,
+   "loss": 26.9
+  },
+  "S": {
+   "ok": true,
+   "hit": 7,
+   "loss": 36.3
+  },
+  "E": {
+   "ok": true,
+   "hit": 8,
+   "loss": 49.1
+  },
+  "Q": {
+   "ok": true,
+   "hit": 7,
+   "loss": 98.3
+  }
+ },
+ "slug": "ricochet",
+ "ko": "리코셰"
+}

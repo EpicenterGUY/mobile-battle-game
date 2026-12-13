@@ -1,0 +1,29 @@
+{
+ "number": 68,
+ "width": 360,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 0,
+   "loss": 25.7
+  },
+  "S": {
+   "ok": true,
+   "hit": 6,
+   "loss": 35.1
+  },
+  "E": {
+   "ok": true,
+   "hit": null,
+   "loss": 0
+  },
+  "Q": {
+   "ok": true,
+   "hit": 12,
+   "loss": 72.5
+  }
+ },
+ "slug": "nox",
+ "ko": "녹스"
+}

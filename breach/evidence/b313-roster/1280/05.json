@@ -1,0 +1,29 @@
+{
+ "number": 5,
+ "width": 1280,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 1,
+   "loss": 31
+  },
+  "S": {
+   "ok": true,
+   "hit": 5,
+   "loss": 38.1
+  },
+  "E": {
+   "ok": true,
+   "hit": 7,
+   "loss": 17
+  },
+  "Q": {
+   "ok": true,
+   "hit": 4,
+   "loss": 62
+  }
+ },
+ "slug": "volt",
+ "ko": "볼트"
+}

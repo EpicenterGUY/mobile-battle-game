@@ -1,0 +1,29 @@
+{
+ "number": 69,
+ "width": 656,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 0,
+   "loss": 26.5
+  },
+  "S": {
+   "ok": true,
+   "hit": null,
+   "loss": 0
+  },
+  "E": {
+   "ok": true,
+   "hit": 4,
+   "loss": 48.6
+  },
+  "Q": {
+   "ok": true,
+   "hit": 6,
+   "loss": 101.5
+  }
+ },
+ "slug": "quiver",
+ "ko": "퀴버"
+}
