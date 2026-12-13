@@ -1,4 +1,11 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-13 · 리퍼 FX A → S 후보 · 다음은 텟센 64
+
+- 공개 B312 main `5f67d39c` 유지. 기준 `96f1e765`·이전 인계 `e52dbaa1`. 후보 게임 `04c72c6678fb0998fd2ad455897e87a21aab451b` · [검수 증거](evidence/b313f/README.md) `e162b23e` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/04c72c6678fb0998fd2ad455897e87a21aab451b/breach/index.html)는 프록시 403으로 접속 미확인.
+- [S 회수](evidence/b313f/return-360.jpg)는 t23 날끝 간격 0.36px 이하, t24 이후 잔류 없음. [세 표적 Q와 템페스트 S](evidence/b313f/canvas-360.jpg)는 t103~111 이름·연결선·표적별 열로 구분. 혼합 숫자 표시 1,624회 유지, 표본 교차 208 → 0. 이전 550프레임·11,412틱 근거 재사용, 추가 6,792틱 쌍 전투 기록과 696프레임 쌍 미변경 동작 픽셀 일치. Z·경직 취소 등 14건, 접점 144·범위 64, 흔들림, full 27/27 통과.
+- [출시 준비 49136720624](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49136720624) 성공, [후반 12인 49136723642](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49136723642) 성공(통합 전환 단계 skipped). 설계 A 유지형. 실제 Fold·음향·장시간 대전·설치 PWA 갱신·사용자 최종 승인 대기. 승인 수 유지. 동일 영웅 완전 중첩과 화면 폭 초과는 별도 확인.
+- [70인 표](B313_ROSTER_FX_AUDIT.md) 임시 S 3, 새 기준 S 후보 1. **다음 텟센 64**의 닫힌 E 끝점, 열린 쓸기와 S 차별성부터 사전 설계 분류·연속 비교한다. 텟센 S 후보 이후 메리디언 → 글레이셔 순이다. 난이도 누락 13명·트라이곤 체형은 별도 대기열. 아래는 이전 작업 이력이다.
+
 ## 2026-12-13 · 현재 작업은 리퍼 19 FX · S 후보 전까지 유지
 
 - 공개 main `5f67d39c` B312 유지. 이전 게임 `218cb80d`, 인계 `9f414974`에서 복구. 게임 `96f1e7653a2926a0afe40de1f6217bf4e630e5ba`, 증거 `49edd425`. [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/96f1e7653a2926a0afe40de1f6217bf4e630e5ba/breach/index.html)는 Cloud CONNECT 403으로 실접속 미확인.
