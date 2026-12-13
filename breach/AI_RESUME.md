@@ -1,5 +1,13 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-13 · B313 FX 2차 · 세 궁극기
+
+- 이전 1차 `0f689437`·인계 `9dd0fcf7`. 최종 코드 `3d5e37b9e495e57d051ca0d6fc5bfd40ea633bf5`, [전후 증거](evidence/b313b/README.md) `f1d91a36`. 위버 Q 장력·방향·명중 반전, 블룸 Q 꽃맥·지면 뿌리·회복 새싹, 미라지 Q 분신별 지연·반사·파쇄와 조준 방향을 수정했다.
+- Chromium PC 일반 및 Fold 커버·내부 저품질, 좌우·양팀, 기본·밀집 배치 72쌍. 피해·상태 206구성 동일, 12시전 흔들림 초과 0, full 27/27·contact·dash 통과. GitHub release readiness 49082320989·last twelve 49082323068 성공. 시각 승인 보류, 승인 수 0/20·3/12·42/70 유지. main 5f67d39 공개 B312 유지.
+- [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/3d5e37b9e495e57d051ca0d6fc5bfd40ea633bf5/breach/index.html). GitHub HTML과 로컬 blob 동일. Cloud 프록시 CONNECT 403으로 RawGitHack 응답 미확인. 도메인 추가 확인이 완료되지 않아 설정 변경 없음.
+- 다음은 실제 폰에서 링크 접속, 위버 가로선과 숫자 겹침, 블룸 밀집 회복, 미라지 완전 중첩을 확인한다. 소리·설치 PWA 갱신·장시간 대전은 미확인이다. 타이틀은 별도 브랜치 유지. 이전 대기열은 아래 1차 기록 참조.
+
+
 ## 2026-12-13 · 배너렛 검증과 후속 6명
 
 - 기준 main `5f67d39`(공개 런타임 `d4bbd5c`, 롤백 `0ed0da2`), 시작 후보 `12c8c8d`, 시험 `cdabad2`. 코드 `3ae21d0eedaf3d4f499b16d199c9045283c5c18b` → 공중 보완 최종 `0f68943705e9eb3ee7fb6fd22dc19ed854bdcb9d`. 버전·캐시·로스터·공개본 유지. 승인 수 0/20·3/12·42/70 유지.
