@@ -1,0 +1,688 @@
+{
+ "(18, 'S', 1)": {
+  "ticks": 56,
+  "labels": 26,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   5.88,
+   6.23,
+   7.21,
+   7.17,
+   6.24,
+   4.72,
+   2.99,
+   1.44,
+   0.36,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   17,
+   27.687316799999962,
+   [
+    "blade",
+    "b213ReapInner",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'S', -1)": {
+  "ticks": 56,
+  "labels": 26,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   5.88,
+   6.23,
+   7.21,
+   7.17,
+   6.24,
+   4.72,
+   2.99,
+   1.44,
+   0.36,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   17,
+   27.687316799999962,
+   [
+    "blade",
+    "b213ReapInner",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'S1', 1)": {
+  "ticks": 56,
+  "labels": 26,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   7.84,
+   3.85,
+   3.69,
+   4.52,
+   4.5,
+   3.65,
+   2.42,
+   1.19,
+   0.3,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   17,
+   27.687316799999962,
+   [
+    "b213ReapInner",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'S1', -1)": {
+  "ticks": 56,
+  "labels": 26,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   7.84,
+   3.85,
+   3.69,
+   4.52,
+   4.5,
+   3.65,
+   2.42,
+   1.19,
+   0.3,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   17,
+   27.687316799999962,
+   [
+    "b213ReapInner",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'QC', 1)": {
+  "ticks": 228,
+  "labels": 210,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [
+   [
+    "BANNERET",
+    2430.016093948418,
+    544
+   ],
+   [
+    "RUPTURE",
+    2513.637805679375,
+    544
+   ],
+   [
+    "RUBER",
+    2582.986568191582,
+    544
+   ]
+  ],
+  "scene": [
+   103,
+   68.1533952000002,
+   [
+    "b66Harvest2"
+   ]
+  ]
+ },
+ "(18, 'QC', -1)": {
+  "ticks": 228,
+  "labels": 210,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [
+   [
+    "RUBER",
+    2277.013431808418,
+    544
+   ],
+   [
+    "RUPTURE",
+    2346.362194320625,
+    544
+   ],
+   [
+    "BANNERET",
+    2429.983906051582,
+    544
+   ]
+  ],
+  "scene": [
+   103,
+   68.1533952000002,
+   [
+    "b66Harvest2"
+   ]
+  ]
+ },
+ "(18, 'QMC', 1)": {
+  "ticks": 228,
+  "labels": 288,
+  "overlaps": [
+   52,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [
+   [
+    "BANNERET",
+    2431.0140065678565,
+    537.8368296252038
+   ],
+   [
+    "RUPTURE",
+    2514.6357182988136,
+    537.8368296252038
+   ],
+   [
+    "RUBER",
+    2583.9844808110206,
+    537.8368296252038
+   ]
+  ],
+  "scene": [
+   103,
+   89.93339520000018,
+   [
+    "blade",
+    "b225TempoGain",
+    "b182SwordRise",
+    "b66Harvest2"
+   ]
+  ]
+ },
+ "(18, 'QMC', -1)": {
+  "ticks": 228,
+  "labels": 288,
+  "overlaps": [
+   52,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [
+   [
+    "RUBER",
+    2276.0155191889794,
+    537.8368296252038
+   ],
+   [
+    "RUPTURE",
+    2345.3642817011864,
+    537.8368296252038
+   ],
+   [
+    "BANNERET",
+    2428.9859934321435,
+    537.8368296252038
+   ]
+  ],
+  "scene": [
+   103,
+   89.93339520000018,
+   [
+    "blade",
+    "b225TempoGain",
+    "b182SwordRise",
+    "b66Harvest2"
+   ]
+  ]
+ },
+ "(18, 'B', 1)": {
+  "ticks": 50,
+  "labels": 6,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   19,
+   36.20649120000007,
+   [
+    "b213ReapTip",
+    "b240SoulGain",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'B', -1)": {
+  "ticks": 50,
+  "labels": 6,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   19,
+   36.20649120000007,
+   [
+    "b213ReapTip",
+    "b240SoulGain",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'E', 1)": {
+  "ticks": 52,
+  "labels": 10,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   12,
+   39.40118159999997,
+   [
+    "blade",
+    "b213ReapTip",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'E', -1)": {
+  "ticks": 52,
+  "labels": 10,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   12,
+   39.40118159999997,
+   [
+    "blade",
+    "b213ReapTip",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'E1', 1)": {
+  "ticks": 52,
+  "labels": 10,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   12,
+   63.893808000000035,
+   [
+    "b213ReapTip",
+    "b213ReapSweep",
+    "b213ReapReturn"
+   ]
+  ]
+ },
+ "(18, 'E1', -1)": {
+  "ticks": 52,
+  "labels": 10,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   12,
+   63.893808000000035,
+   [
+    "b213ReapTip",
+    "b213ReapSweep",
+    "b213ReapReturn"
+   ]
+  ]
+ },
+ "(18, 'E2', 1)": {
+  "ticks": 52,
+  "labels": 10,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   12,
+   47.92035600000008,
+   [
+    "b213ReapTip",
+    "b213ReapSweep",
+    "b213ReapReturn",
+    "b240ReapSpeed",
+    "edge",
+    "edge",
+    "edge"
+   ]
+  ]
+ },
+ "(18, 'E2', -1)": {
+  "ticks": 52,
+  "labels": 10,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   12,
+   47.92035600000008,
+   [
+    "b213ReapTip",
+    "b213ReapSweep",
+    "b213ReapReturn",
+    "b240ReapSpeed",
+    "edge",
+    "edge",
+    "edge"
+   ]
+  ]
+ },
+ "(18, 'S2', 1)": {
+  "ticks": 52,
+  "labels": 10,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   12,
+   43.660768799999914,
+   [
+    "b213ReapTip",
+    "b240SoulGain",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'S2', -1)": {
+  "ticks": 52,
+  "labels": 10,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   12,
+   43.660768799999914,
+   [
+    "b213ReapTip",
+    "b240SoulGain",
+    "b213ReapSweep"
+   ]
+  ]
+ },
+ "(18, 'QT', 1)": {
+  "ticks": 306,
+  "labels": 24,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   103,
+   195.0442559999999,
+   [
+    "b213ReapReturn",
+    "b66Harvest2"
+   ]
+  ]
+ },
+ "(18, 'QT', -1)": {
+  "ticks": 306,
+  "labels": 24,
+  "overlaps": [
+   0,
+   0
+  ],
+  "gap": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tags": [],
+  "scene": [
+   103,
+   195.0442559999999,
+   [
+    "b213ReapReturn",
+    "b66Harvest2"
+   ]
+  ]
+ }
+}

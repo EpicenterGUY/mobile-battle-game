@@ -2,13 +2,13 @@
 
 2026-12-13 · 후보 `breach-b313-fx` · 최초 조사 코드 `953735f14a862eac3a1a09e0b20b42e546f85300` · [촬영 조건과 재개 방법](evidence/b313-roster/README.md) · [버튼별 관측 시점 CSV](evidence/b313-roster/progress.csv)
 
-**70/70명, 280/280동작의 화면 표본을 대조했다.** 화면 한정 임시 등급은 S 2명, A 26명, B 24명, C 15명, D 0명, 미검증 3명이다. [품질 기준](HERO_QUALITY_STANDARD.md#70명-공통-이펙트-비교)의 전체 검수는 진행 중이다. 승인 대기, 기존 승인 수 유지.
+**70/70명, 280/280동작의 화면 표본을 대조했다.** 화면 한정 임시 등급은 S 3명, A 25명, B 24명, C 15명, D 0명, 미검증 3명이다. [품질 기준](HERO_QUALITY_STANDARD.md#70명-공통-이펙트-비교)의 전체 검수는 진행 중이다. 승인 대기, 기존 승인 수 유지.
 
 ## 캐릭터별 S 후보 완성제
 
-[품질 기준과 장기 단계](HERO_QUALITY_STANDARD.md) · [리퍼 검수](evidence/b313e/README.md). **리퍼 19 → 텟센 64 → 메리디언 31 → 글레이셔 38**. 한 명씩 설계를 사전 분류하고 FX가 S 후보에 도달할 때까지 다음 순번을 열지 않는다. 기술 회귀와 실기기·사용자 승인은 별도다.
+[품질 기준과 장기 단계](HERO_QUALITY_STANDARD.md) · [리퍼 S 후보 근거](evidence/b313f/README.md). **리퍼 19 → 텟센 64 → 메리디언 31 → 글레이셔 38**. 한 명씩 설계를 사전 분류하고 FX가 S 후보에 도달할 때까지 다음 순번을 열지 않는다. 기술 회귀와 실기기·사용자 승인은 별도다.
 
-리퍼 B → A, 설계 A 유지형. 밀집 Q의 표적별 숫자 귀속과 S 회수 말단을 재검한다. 텟센 A 유지. 기존 표본 S는 케른·배너렛 2/70이며 새 기준으로 심층 판독한 인원 1/70, S 후보 0/1이다. 모션·설계·종합 S와 역할별 입문 분포는 독립 재집계 전이다.
+리퍼 B → A → **S 후보**, 설계 A 유지형. 낫 끝 회수와 밀집 Q 표적별 숫자를 검증했다. 다음은 **텟센 64**의 닫힌 E 끝점과 열린 쓸기, S/E 차별성부터 확인한다. 텟센은 A 유지다. 기존 표본 S인 케른·배너렛과 리퍼를 합해 임시 S 3/70, 새 기준 심층 판독 1/70·S 후보 1/70이다. 실기기·소유자 최종 승인 대기. 모션·설계·종합 S는 별도다.
 
 ## 진단 후 1차 갱신 이력
 
@@ -61,7 +61,7 @@
 |[16 아크라이트](evidence/b313-roster/1280/16.jpg)|[커버](evidence/b313-roster/360/16.jpg) [내부](evidence/b313-roster/656/16.jpg)|B|69|t41 · t38 활시위 해제와 t41 착점 유지 [PC](evidence/b313-roster/bow/1280/16.jpg) [커버](evidence/b313-roster/bow/360/16.jpg) [내부](evidence/b313-roster/bow/656/16.jpg)|연속 화살 간격 강조|S와 같은 수평 사출, 갈래 구분|수직 줄과 원 고정, 순차 낙하|
 |[17 탈론](evidence/b313-roster/1280/17.jpg)|[커버](evidence/b313-roster/360/17.jpg) [내부](evidence/b313-roster/656/17.jpg)|B|43|90px 미관측 · 55px 창끝 명중 유지 [PC](evidence/b313-roster/close/1280/17.jpg) [커버](evidence/b313-roster/close/360/17.jpg) [내부](evidence/b313-roster/close/656/17.jpg)|돌진과 창날 유지|작은 찌르기 회수 강조|S와 같은 첫 돌파, 귀환 교차 흔적|
 |[18 오로라](evidence/b313-roster/1280/18.jpg)|[커버](evidence/b313-roster/360/18.jpg) [내부](evidence/b313-roster/656/18.jpg)|B| 3|t4 · 짧은 백색 접점 분광|다각면 팽창에 굴절 순서|수평 전류 유지|위버 X와 구별할 광막 접힘|
-|[19 리퍼](evidence/b313e/kit-1280.jpg)|[커버](evidence/b313e/kit-360.jpg) [내부](evidence/b313e/kit-656.jpg)|A|50|t18 교대 얇은 날|t0 걸기·회수 말단 확인|t0 역베기·영혼 회수|수확→견인→교차 절단→초월 잔향, 밀집 귀속 보완|
+|[19 리퍼](evidence/b313f/README.md)|[커버](evidence/b313f/return-360.jpg) [내부](evidence/b313f/return-656.jpg)|S|50|t18 교대 얇은 날 유지|t19~23 실제 날끝에 수렴|t0 역베기·영혼 회수 유지|t103~111 표적명·연결선, 교차 절단과 초월 보존. FX 후보|
 |[20 벡터](evidence/b313-roster/1280/20.jpg)|[커버](evidence/b313-roster/360/20.jpg) [내부](evidence/b313-roster/656/20.jpg)|B|40|t3 · 황색 선에 꺾임 표시|조준 괄호 이동 유지|이동 후 출발점 잔상|화살표 몰림, 경로를 따라 순차 점화|
 |[21 넥서스](evidence/b313-roster/1280/21.jpg)|[커버](evidence/b313-roster/360/21.jpg) [내부](evidence/b313-roster/656/21.jpg)|A|30|t6 · 점탄에 송신 꼬리|착지 드론 보존|육각 전개 유지|연결선과 바닥 광선 보존, 밀집 시 드론 윤곽|
 |[22 배라지](evidence/b313-roster/1280/22.jpg)|[커버](evidence/b313-roster/360/22.jpg) [내부](evidence/b313-roster/656/22.jpg)|A| 1|t4 · 탄착 불꽃 유지|작은 지점 신호에 말뚝 그림자|바닥 솟구침 보존|지점별 예고와 파열 유지, 경계 겹침 점검|
