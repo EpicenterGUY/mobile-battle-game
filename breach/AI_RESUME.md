@@ -1,4 +1,11 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-13 · 현재 작업은 리퍼 19 FX · S 후보 전까지 유지
+
+- 공개 main `5f67d39c` B312 유지. 이전 게임 `218cb80d`, 인계 `9f414974`에서 복구. 게임 `96f1e7653a2926a0afe40de1f6217bf4e630e5ba`, 증거 `49edd425`. [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/96f1e7653a2926a0afe40de1f6217bf4e630e5ba/breach/index.html)는 Cloud CONNECT 403으로 실접속 미확인.
+- [연속 프레임·설계·검사](evidence/b313e/README.md) · [현황](B313_ROSTER_FX_AUDIT.md) · [장기 7단계와 개별 S 기준](HERO_QUALITY_STANDARD.md). 설계 A 유지형, FX B → A. 평타 교대 날, 즉발 S 갈고리와 E 역베기·광역 변질, Q 견인·교차 절단·초월, 피해 숫자 분리. Z·패시브·공중·경직 확인. 피해 숫자 표시 3,456회 유지, 표본 교차 2,524 → 0. 전투 11,412틱 쌍 동일, full 27/27, 70인 규격·206 피해·접촉·각도·대시·B307·흔들림 통과.
+- 이전 CI 49109196781·49109199303 성공. 현재 [release readiness 49135350601](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49135350601) 성공, [last twelve 49135353528](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49135353528) 성공(통합 전환 단계 skipped). 실기기·사람 대전·소리·기설치 PWA·소유자 승인 대기. 승인 수 0/20·3/12·42/70 유지.
+- **다음은 리퍼**. [S t19~25](evidence/b313e/flow-S.jpg) 바닥에 남는 말단을 날끝으로 회수하고 [밀집 Q t103~111](evidence/b313e/viewport-QC.jpg) 동일 수치의 표적별 열과 타 영웅 혼합 가독성을 검증한다. 텟센 A → 메리디언 → 글레이셔 → 기존 감사 순으로 한 명씩 진행한다. 이전 묶음 지시를 대체한다.
+- 후속은 트라이곤 목·체형·하체, 후반 20인 상체, 동일 배율 70인 실루엣, [도감 13명 undefined와 필터 누락](evidence/b313e/codex.json), 난이도·설계 재평가. 신규 캐릭터 보류. 타이틀은 별도 브랜치다.
 
 ## 2026-12-13 · B313 전수 진단 후 1차 · 리퍼와 텟센
 
