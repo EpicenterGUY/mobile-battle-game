@@ -1,4 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-13 · 밴티지 13 FX C → S 후보 · 다음은 캘리버 35
+
+- 기준 게임 `96e45f509`·인계 `66c9b756`. 게임 `d858846043ea97d9816671db17d493c911b33dba` · [검수 증거와 재현](evidence/b313j/README.md) `f71d30ef` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/d858846043ea97d9816671db17d493c911b33dba/breach/index.html) Cloud 프록시 CONNECT 403으로 실접속 미확인. main `5f67d39c` B312 유지. 승인 없는 병합·배포 금지.
+- 설계 **A 유지형**, 권장 난이도 4/5. 밴티지도 도감 누락 13명에 포함된다. 정지 집중을 평타·S·Q가 공유한다. E 후 평타는 표식 유지, S·Q는 소비, E 적중 재입력은 후퇴다. 4단계에서 변질 A 보상과 E 재입력·X·Z 후퇴의 실전 중복 재평가.
+- [총구·양손 복귀](evidence/b313j/rig.jpg) · [명중·약점](evidence/b313j/contact.jpg) · [장거리·초월](evidence/b313j/range.jpg). 620px 평타 t30·S t28·E t39·Q t25. 집중 탄선과 정밀 표시, 표식 조리개, Q의 눈금·개방과 별도 지연 잔향. PC와 Fold 두 화면 82건, 7,702틱 쌍 동일. 화면 내 발사 66건과 충돌 96건 일치. [혼전](evidence/b313j/mixed.jpg) 포함 3,902프레임 쌍, 숫자 3,014회 유지, 교차 522 → 0.
+- 필수 full 27/27, B290 밴티지·vshake 통과. [추가 B305 모로우 실패](evidence/b313j/b305.md)는 변경 전 기준판에서도 재현됐다. B307 잠금과 과거 우선순위 단언의 차이를 별도 조사하며 검사 유지. 이전 49169101473·49169104286 성공. 게임 SHA [출시 준비 49171480608](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49171480608) 성공 15/15 · [후반 12인 49171484406](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49171484406) 성공 9/10, 통합 전환 단계 skipped. 실기기·장시간 대전·음향·동일 영웅 완전 중첩·설치 PWA·사용자 승인 대기. 승인 수 유지.
+- [70인 표](B313_ROSTER_FX_AUDIT.md) 임시 S 7·A 24·B 24·C 12·D 0·미검증 3. 새 기준 FX S 후보 5/70. 다음은 **캘리버 35** 한 명이다. 설계·난이도 평가 후 [기존 화면](evidence/b313-roster/1280/35.jpg)에서 평타 탄착과 약실, S/E 구분, Q 연속 피해의 귀속을 검토한다. 이후 모노리스 60. 트라이곤 체형·목·하체, 후반 관절·파지, 난이도 누락 13명은 별도 대기열. 신규 추가 보류. 아래는 이전 이력이다.
+
 ## 2026-12-13 · 글레이셔 38 FX C → S 후보 · 다음은 밴티지 13
 
 - 기준 게임 `985cd14a`·인계 `ac2d9550`. 게임 `96e45f50902de3910261104004026d929b035a4a` · [검수 증거와 재현](evidence/b313i/README.md) `b987cda9` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/96e45f50902de3910261104004026d929b035a4a/breach/index.html) Cloud 프록시 CONNECT 403으로 접속 미확인. 공개 main `5f67d39c` B312 유지. 승인 없는 병합·배포 금지.

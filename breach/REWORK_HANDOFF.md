@@ -1,6 +1,6 @@
 # METAMORPH : BREACH — 회귀 검수 인수인계
 
-B313의 [리퍼](evidence/b313f/README.md)와 [텟센](evidence/b313g/README.md)은 FX S 후보다. [메리디언 31](evidence/b313h/README.md)도 `985cd14a`에서 FX S 후보로 기록했다. [글레이셔 38](evidence/b313i/README.md)은 `96e45f50`에서 FX C → S 후보, 설계 A 유지형이다. 다음은 밴티지 13이다. 실기기·사용자 승인 미완료. [70인 현황](B313_ROSTER_FX_AUDIT.md)과 [재개 카드](AI_RESUME.md)를 우선한다. B312 공개 유지.
+B313의 [리퍼](evidence/b313f/README.md)와 [텟센](evidence/b313g/README.md)은 FX S 후보다. [메리디언 31](evidence/b313h/README.md)도 `985cd14a`에서 FX S 후보로 기록했다. [글레이셔 38](evidence/b313i/README.md)은 `96e45f50`에서 FX C → S 후보, 설계 A 유지형이다. [밴티지 13](evidence/b313j/README.md)은 `d8588460`에서 FX C → S 후보, 설계 A 유지형이다. 다음은 캘리버 35 → 모노리스 60이다. [B305 모로우 우선순위](evidence/b313j/b305.md)는 기준판 재현, 별도 대기열이다. 실기기·사용자 승인 미완료. [70인 현황](B313_ROSTER_FX_AUDIT.md)과 [재개 카드](AI_RESUME.md)를 우선한다. B312 공개 유지.
 
 최신 main의 breach/index.html, manual.html, sw.js와 함께 읽는다. 대화 기억만으로 완료 여부를 추정하지 않는다.
 
