@@ -1,6 +1,6 @@
 # METAMORPH : BREACH — 회귀 검수 인수인계
 
-B313 후보는 [리퍼 FX S 후보](evidence/b313f/README.md) 검수 후 텟센 대기. 실기기·사용자 승인 미완료. [70인 현황](B313_ROSTER_FX_AUDIT.md)과 [재개 카드](AI_RESUME.md)를 우선한다. B312 공개 유지.
+B313의 [리퍼](evidence/b313f/README.md)와 [텟센](evidence/b313g/README.md)은 FX S 후보다. 후보 코드 `336426b4` 기준 다음은 메리디언 31의 설계와 E/Q 차별성 확인이다. 실기기·사용자 승인 미완료. [70인 현황](B313_ROSTER_FX_AUDIT.md)과 [재개 카드](AI_RESUME.md)를 우선한다. B312 공개 유지.
 
 최신 main의 breach/index.html, manual.html, sw.js와 함께 읽는다. 대화 기억만으로 완료 여부를 추정하지 않는다.
 
