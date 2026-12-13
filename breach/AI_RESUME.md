@@ -1,4 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-13 · 글레이셔 38 FX C → S 후보 · 다음은 밴티지 13
+
+- 기준 게임 `985cd14a`·인계 `ac2d9550`. 게임 `96e45f50902de3910261104004026d929b035a4a` · [검수 증거와 재현](evidence/b313i/README.md) `b987cda9` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/96e45f50902de3910261104004026d929b035a4a/breach/index.html) Cloud 프록시 CONNECT 403으로 접속 미확인. 공개 main `5f67d39c` B312 유지. 승인 없는 병합·배포 금지.
+- 설계 **A 유지형**, 난이도 권장 3/5. 글레이셔는 도감 누락 13명에 포함된다. 둔화 중 평타로 냉각을 얻어 즉발 E와 단계별 Q 중 선택한다. S 기본·A에는 둔화가 없고 B는 추가 관통과 둔화다. E B는 좁은 압축형이다. 4단계에 A 반경 확대의 연계성과 초월 4타의 재진입 억제 가치를 재평가한다.
+- [연속 접점](evidence/b313i/contact-360.jpg)에서 평타 t19, S t17 서리 전파, E t0 얼음 기둥, Q t30·90·150 빙판 결빙·압착·개열. [조건부·초월](evidence/b313i/kit.jpg) 무장 해제 성공 시 표식, 같은 반경의 t204 재결빙. [템페스트와 혼전](evidence/b313i/QM-360.jpg) 포함 3,108프레임 쌍에서 숫자 4,700회 유지, 교차 2,046 → 0. 14,524틱 쌍 전투 기록과 [실제 피격](evidence/b313i/impact.jpg) 별도 1,812틱 쌍 일치. 경직 후 발사·설치분 유지, 탈락 후 후속 중단.
+- full 27/27·vshake 통과. 추가 B305 전체는 기준판 모로우 회복 우선순위에서 중단, 분리한 글레이셔 세 화면 반경·피해 통과. 이전 49140998457·49141001605 성공. 게임 SHA [출시 준비 49169101473](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49169101473) 성공 15/15 · [후반 12인 49169104286](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49169104286) 성공 9/10, 통합 전환 단계 skipped. 실기기·음향·장시간 대전·동일 영웅 완전 중첩·설치 PWA·사용자 승인 대기. 기존 승인 수 유지.
+- [70인 현황](B313_ROSTER_FX_AUDIT.md) 임시 S 6·A 24·B 24·C 13·D 0·미검증 3, 새 기준 FX 후보 4/70. 다음은 기존 감사 3순위 **밴티지 13** 한 명. 설계와 난이도 평가 후 [기존 장면](evidence/b313-roster/1280/13.jpg)에서 장거리 평타와 강화탄의 발사점·접점·반동 복귀를 대조한다. 이후 캘리버 35 → 모노리스 60. 트라이곤 체형·목·하체, 후반 관절·파지, 난이도 누락 13명은 별도 대기열이다. 신규 추가 보류. 아래는 과거 이력이다.
+
 ## 2026-12-13 · 메리디언 31 FX C → S 후보 · 다음 글레이셔 38
 
 - 기준 `336426b4`·인계 `bf6b4250` 이후 원격 게임 `985cd14a97798121a89bfe203c6f833db1e94631` 확인. [증거와 재현](evidence/b313h/README.md) `abf2859f` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/985cd14a97798121a89bfe203c6f833db1e94631/breach/index.html) Cloud 프록시 CONNECT 403으로 접속 미확인. main `5f67d39c` B312 유지, 병합·배포 금지.
