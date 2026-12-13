@@ -20,29 +20,37 @@ function drawB292Effect(ctx,f,ownTeam,low=false){
    if(fixed){line(-11,h,11,h,dark,6);line(-9,h,9,h,gold,3);}
    if(a.fraction!=null){line(-21,-h-7,21,-h-7,dark,4);line(-21,-h-7,-21+42*a.fraction,-h-7,paper,2.5);}
   }else if(k==='b292BannerHammer'){
-   // B313: one expanding pressure front, not a second hammer or a moving range marker.
-   const u=1-Math.pow(1-Math.min(1,progress/.48),3),front=r*(.72+.20*u);
-   const half=low?.25:.18,segments=low?3:5,thickness=r*(.105-.045*u);
-   const polar=(rad,ang)=>[rad*Math.cos(ang),rad*Math.sin(ang)];
-   arc(0,0,r,-1.16,1.16,paper,2.5); // preserve original reach outline
-   for(let i=0;i<segments;i++){
-    const angle=-.82+1.64*i/(segments-1),a0=angle-half,a1=angle+half;
-    const outer=front,inner=front-thickness;
-    const p0=polar(inner,a0),p1=polar(outer,a0),p2=polar(outer,angle),p3=polar(outer,a1),p4=polar(inner,a1),p5=polar(inner,angle);
-    poly([p0,p1,p2,p3,p4,p5],dark,gold,low?2.6:2);
-    line(...p1,...p2,paper,low?2.4:2);line(...p2,...p3,gold,2);
+   // Freeze the contact in cue space. Only the torn brass fins travel, never the range edge.
+   const p=f.b313Tip||{x:60,y:0,ux:1,uy:0},q=progress;
+   ctx.globalAlpha=Math.min(1,(1-q)/.48);
+   const lift=1-Math.pow(1-Math.min(1,q/.64),3),breakup=Math.max(0,(q-.29)/.71);
+   arc(0,0,r,-1.16,1.16,team,low?2.5:1.8);
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r-2,-1.16,1.16);ctx.closePath();ctx.clip();
+   ctx.translate(p.x,p.y);
+   // Impact face follows the steel cap. The split propagates into the aimed cone.
+   ctx.save();ctx.rotate(Math.atan2(p.uy,p.ux));
+   const h=15+lift*7,b=7*(1-q);
+   poly([[-3,-h],[b,-6],[b*2,0],[b,5],[-3,h],[0,3],[-5,0],[0,-5]],paper,gold,2);
+   ctx.restore();
+   const mirror=Math.cos(f.angle||0)<0?-1:1;
+   ctx.scale(1,mirror);
+   for(const [i,tilt] of (low?[-.86,-.12,.72]:[-.86,-.12,.72,-1.27,.36]).entries()){
+    const size=[45,58,33,26,37][i],w=(i<3?7:3.5)*(1-.8*breakup);
+    const end=size*(.34+.66*lift),start=3+(end-5)*breakup;
+    ctx.save();ctx.rotate(tilt);ctx.translate(0,breakup*breakup*12);
+    const mid=start+(end-start)*.64;
+    poly([[start,0],[mid,-w],[end,-w*.56],[end-5,0],[end,3],[mid,w*.62]],'#703e21',gold,1.6);
+    poly([[start,0],[mid,-w],[end,-w*.56],[mid,0]],paper);
+    if(!low)line(mid,0,end-5,0,'#ffac43',1.7);
+    ctx.restore();
    }
-   const v=Math.min(1,progress/.75),spread=1-Math.pow(1-v,2);
-   const count=low?3:5;
-   for(let i=0;i<count;i++){
-    const angle=-.92+1.84*i/(count-1),d=r*(.79+.16*spread),tail=r*(.055+.025*(1-v));
-    const p=polar(d,angle),a=polar(d-tail,angle-.034),b=polar(d-tail*.7,angle+.04);
-    ctx.save();try{ctx.globalAlpha*=1-v;poly([p,a,b],gold,paper,1.2);}finally{ctx.restore();}
+   // Rivet heads split away on different trajectories, with a bright sheared edge.
+   for(let i=0;i<(low?3:6);i++){
+    const t=q*(1+i*.07),x=8+(i%3)*4+t*(26+i*6),y=(i%2?18:-32)*t*(1+i*.28)+t*t*25;
+    ctx.save();ctx.translate(x,y);ctx.rotate(i+t*4);
+    poly([[-4,-2],[1,-4],[5,1],[0,3]],dark,gold,1.6);line(-4,-2,1,-4,paper,2);
+    ctx.restore();
    }
-   if(progress<.22){ctx.save();try{ctx.globalAlpha*=1-progress/.22;
-    const p=polar(r*.87,0),a=polar(r*.67,-.08),b=polar(r*.67,.08);
-    poly([p,a,b],paper,gold,1.8);
-   }finally{ctx.restore();}}
   }else if(k==='b292BannerBlock'){
    const s=r*(.45+.46*progress);
    arc(0,0,s,0,Math.PI*2,dark,7);
