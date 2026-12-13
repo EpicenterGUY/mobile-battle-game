@@ -1,4 +1,13 @@
-# BREACH AI 재개 카드 · 공개본 B312 (main d4bbd5c, 롤백 0ed0da2) · 활성 FX 후보: breach-b313-fx — 공개 금지, Codex 실제 검증 대기
+# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+
+## 2026-12-13 · 배너렛 검증과 후속 6명
+
+- 기준 main `5f67d39`(공개 런타임 `d4bbd5c`, 롤백 `0ed0da2`), 시작 후보 `12c8c8d`, 시험 `cdabad2`. 코드 `3ae21d0eedaf3d4f499b16d199c9045283c5c18b` → 공중 보완 최종 `0f68943705e9eb3ee7fb6fd22dc19ed854bdcb9d`. 버전·캐시·로스터·공개본 유지. 승인 수 0/20·3/12·42/70 유지.
+- [설계 근거·비교표·재현](evidence/b313/README.md) · [배너렛 3판](evidence/b313/banneret-trial.jpg) · [공중](evidence/b313/banneret-air.jpg) · [커버 저품질](evidence/b313/360-low.jpg). 배너렛 B는 망치 끝에서 황동판과 리벳이 갈라진다. 급경사에서는 실제 끝과 조준축 간격을 연결했다. 럽처 S 걸쇠와 파열, 블룸 Q 개화와 회복 싹, 위버 Q 철선 위를 달리는 북, 리벳 E 명중 쇠턱, 텟센 B 주름과 Q 두 자세, 미라지 Q 거울을 적용했다. 네 버튼을 전부 비교했고 변경은 8개 동작이다.
+- 로컬 Chromium 156. B312 대비 206구성 피해·상태 동일, 28시전 흔들림 게이트 초과 0. 배너렛 70px 근접 192개 몸통 프레임 동일, 23틱 큐와 피해 일치. PC·커버·내부 양방향·양팀·일반/저품질 캡처, full 27/27, contact·dash·combat·B291/292/293/300/312e 통과. 오프라인 새로고침 1회 오류 뒤 contact 재실행과 별도 신규 설치 3회 성공. 기존 설치 PWA는 미검증.
+- GitHub Actions는 `3ae21d0e` release readiness 49079022376·last twelve 49079025226 성공. 최종 `0f689437` [release readiness 49079867837](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49079867837)·[last twelve 49079870681](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49079870681) 모두 성공. 증거 커밋 `d61f136e`.
+- 별도 [breach-b313-title](https://github.com/EpicenterGUY/mobile-battle-game/tree/breach-b313-title/breach) 코드 `74640b29`, 인수인계 `7aeb4053`, CI 49079502838 성공. B311·312 모두 일시정지 후 타이틀 복귀가 막혀 수정했다. 경기 종료 뒤 타이틀이 이미 뜬 상태의 소유자 증상은 아직 재현하지 못했다. FX 브랜치와 분리 유지.
+- **다음** 실기기에서 배너렛 급경사 타격, 위버 Q 축소 가독성, 블룸·미라지 Q 다인 겹침을 먼저 본다. 럽처·배너렛 Q 겹원, 텟센 S/E 유사성, 배라지·세라프·업드래프트 E/Q 분리와 밴티지 이후 대기열이 남았다. 음향·장시간 플레이·사람 대전·기존 PWA 갱신·실제 Fold와 소유자 승인은 미확인이다. 아래 시험 제작과 대기 지시는 당시 기록이다.
 
 ## B313 FX 후보 · 배너렛 평타 시험 제작 · 2026-12-13
 - 기준: main `0bb32ef` (B312 공개 런타임 `d4bbd5c`). 브랜치 `breach-b313-fx`. 런타임 후보 `cdabad227525fbf125e6c0845b2c48344d9587e4`. B312 공개판/버전/캐시/판정은 변경하지 않았다.
