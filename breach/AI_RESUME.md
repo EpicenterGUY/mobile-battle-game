@@ -1,4 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-13 · 메리디언 31 FX C → S 후보 · 다음 글레이셔 38
+
+- 기준 `336426b4`·인계 `bf6b4250` 이후 원격 게임 `985cd14a97798121a89bfe203c6f833db1e94631` 확인. [증거와 재현](evidence/b313h/README.md) `abf2859f` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/985cd14a97798121a89bfe203c6f833db1e94631/breach/index.html) Cloud 프록시 CONNECT 403으로 접속 미확인. main `5f67d39c` B312 유지, 병합·배포 금지.
+- 설계 A 유지형, 난이도 3/5가 적합하나 도감은 누락 13명 중 하나. [연속 적중](evidence/b313h/contact.jpg) · S 실제 변위별 측량 장치, E 삼각 착점과 수평 타격, Q 선택 순서별 수직 공명과 마지막 금빛 축. 15,472틱·2,584프레임 쌍, 숫자 교차 1,344 → 0. 별도 [Transit Yard 4층](evidence/b313h/yard.jpg) 668틱·84프레임 쌍, 템페스트 S 혼합 숫자 522회 유지, 교차 306 → 0. 경직 후 설치 유지·탈락 후 중단·엄폐·변질·초월 확인.
+- full 27/27, B291, vshake, 리퍼·텟센 커버 통과. 이전 49138544222·49138548199 성공. 게임 SHA의 [출시 준비 49140998457](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49140998457) 성공 15/15 · [후반 12인 49141001605](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49141001605) 성공 9/10, 통합 전환 단계 skipped. 실기기·음향·장시간 대전·설치 PWA·소유자 승인 대기. 승인 수 유지.
+- [70인 현황](B313_ROSTER_FX_AUDIT.md) 임시 S 5·A 24·B 24·C 14·D 0·미검증 3, 새 기준 후보 3/70. 다음은 **글레이셔 38** 설계 사전 분류 후 [기존 자료](evidence/b313-roster/1280/38.jpg)의 S 겹원·E/Q 눈꽃 중복부터 확인한다. 이후 기존 감사 순. 트라이곤 목·체형·하체, 후반 관절·파지, 난이도 누락은 별도 대기열이다.
+- [장기 원칙](HERO_QUALITY_STANDARD.md) 한 달 이상 걸려도 캐릭터별 완성 우선, 신규 추가 보류. 4단계에서 변질 A 확장·B 대체 280종과 초월 70종 전수 재평가. 아래는 이전 이력이다.
+
 ## 2026-12-13 · 텟센 64 FX A → S 후보 · 다음은 메리디언 31
 
 - 공개 B312 main `5f67d39c` 유지. 이전 게임 `04c72c66`·인계 `d7668b91`. 후보 코드 `336426b4e461fd8767e01608d2beb4aca04f73f3` · [증거와 재현 방법](evidence/b313g/README.md) `cd72255b` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/336426b4e461fd8767e01608d2beb4aca04f73f3/breach/index.html)는 Cloud CONNECT 403으로 실접속 미확인.
