@@ -1,4 +1,7 @@
 # METAMORPH : BREACH — 회귀 검수 인수인계
+
+B313 후보는 [리퍼 심층 검수](evidence/b313e/README.md) 진행 중. [70인 현황](B313_ROSTER_FX_AUDIT.md)과 [재개 카드](AI_RESUME.md)를 우선한다. B312 공개 유지.
+
 최신 main의 breach/index.html, manual.html, sw.js와 함께 읽는다. 대화 기억만으로 완료 여부를 추정하지 않는다.
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.
