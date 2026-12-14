@@ -242,9 +242,14 @@ function drawB293Monolith(ctx,effect,viewer,low){
      line(head-step,u,head,0,core,1.6);
     }
    }
-  }else if(style==='b293SiegeFold'&&art.left!=null){
-   ctx.globalAlpha*=Math.min(1,(1-q)*3);
-   b313Mount(ctx,art,edge,art.phase*(1-q));
+  }else if(style==='b293SiegeFold'||style==='b293SiegeBase'||style==='b293SiegeDeploy'){
+   // The standalone FX lab has no actor. Supply its static support pose
+   // only there. A live fold without a rendered mount has nothing to detach.
+   const fold=style==='b293SiegeFold';
+   if(fold&&art.left==null&&effect.owner!=null)return true;
+   const mount=art.left!=null?art:{left:-23,right:23,dx:28,dy:-30,phase:1,loaded:art.loaded??true};
+   if(fold)ctx.globalAlpha*=Math.min(1,(1-q)*3);
+   b313Mount(ctx,mount,edge,fold?mount.phase*(1-q):style==='b293SiegeDeploy'?q:1);
   }else if(style==='b293SiegeMuzzle'){
    const ult=art.ult,heavy=ult||art.planted;
    const z=r*(.24+.58*Math.sin(Math.PI*Math.min(1,q*2.4))+.17*q),wide=ult?16:heavy?10:5;
