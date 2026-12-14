@@ -1,4 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-14 · 모노리스 60 독립 FX A → A+ · 사용자 확인 대기
+
+- 후보 `breach-b313-fx` · 이전 게임 `3461db58`, 증거 `72673a2`, 인계 `a01fbe0`. 보완 게임 `da9a58a3e287f44b9c91386cac18374f12eec9cd` · [독립 검수 증거](evidence/b313n/README.md) `9b9138672e1218d650e64eb6a07f125f45a0c602` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/da9a58a3e287f44b9c91386cac18374f12eec9cd/breach/index.html). Cloud CONNECT 403 재현, 원격 실행 미확인. B312 main `5f67d39c` 유지. 승인 없는 병합·배포 금지, 신규 추가 보류.
+- [동일 배율 전신](evidence/b313n/body-1280-png.png), [Q 반전](evidence/b313n/peak.png), [4인 거치](evidence/b313n/team-360-png.png), [원배율 안정도·공성탄](evidence/b313n/meter.png), [탄종](evidence/b313n/rounds.png). 접힌 주팔과 자기 상태 표시, 발판·예고·탄체를 국소 보완했다. 제작 측 S 후보와 [70인 표](B313_ROSTER_FX_AUDIT.md) S 9·A 24·B 24·C 10·D 0·미검증 3, 심층 후보 7명 유지. 독립 A+와 실기기·최종 승인은 별개다. [전투 설계 B](COMBAT_IDENTITY.md) 3/5, [Q 중복성](ULTIMATE_IDENTITY.md) 대기. X 약실 재정비 포함 전투 규칙 유지.
+- Chromium 108쌍 13,644틱, 추가 9쌍 1,571틱 동일. [비거치 반전](evidence/b313n/reversal.webp) 11.83, 거치 Fold 11.76·PC 12.19 월드 단위/틱. 필수 full 27/27, 밴티지 8쌍·캘리버 10쌍, 6인 Fold 터치 모사 통과. 게임 SHA의 [출시 준비 49250614533](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49250614533) 성공 15/15 · [후반 12인 49250619864](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49250619864) 성공 9/10, 통합 전환 단계 skipped.
+- [장기 설계](HERO_QUALITY_STANDARD.md) 70인 초월 감사, 변질 33인 132/280종 초안까지다. 다음 채팅 설계는 밴티지·그레이븐·아크라이트다. 구현 진척으로 합산하지 않는다. 모노리스 2차 원문 수령 뒤 감사와 대조한다.
+- **다음은 모노리스 사용자 검토와 우선순위 결정이다. 다음 캐릭터에 착수하지 않는다.** 수직 조준의 팔·견착 겹침, 동시 발사 귀속, 연속 충격 강약, Fold7 실기기 판독·장기 대전·음향·설치 PWA와 최종 승인 대기. [B305 모로우 조사](evidence/b313j/b305.md), [8인 후속 검수](B313_REVIEW_8.md), 공용 판정선 보류, 트라이곤 목·체형·하체, 후반 관절·파지, 난이도 누락 13명을 유지한다. 아래는 이전 이력이다.
+
 ## 2026-12-14 · 모노리스 60 FX C → S 후보 · 사용자 검토 대기
 
 - 활성 `breach-b313-fx` · 기준 게임 `7cc5477d` · 게임 `3461db58005e6d3255558c6d13bccbdaafe23811` · [증거·재현](evidence/b313m/README.md) `72673a21dc36b15974df9b4f7105046612cfb8f8` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/3461db58005e6d3255558c6d13bccbdaafe23811/breach/index.html) Cloud CONNECT 403으로 원격 실행 미확인. 공개 B312 main `5f67d39c` 유지. 승인 없는 병합·배포 금지. 신규 추가 보류.

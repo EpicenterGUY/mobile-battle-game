@@ -20,7 +20,7 @@
 
 [캘리버 35](evidence/b313k/README.md) C → **S 후보** · `32f6e625` · 설계 B 부분 리워크형. [밀폐와 분사](evidence/b313k/chamber.jpg) · [접점](evidence/b313k/contact.jpg). [8인 중간 검수](B313_REVIEW_8.md) 후 추가 FX 제작 보류.
 
-[모노리스 60](evidence/b313m/README.md) C → **S 후보** · `3461db58` · 설계 B 부분 리워크형. [기존 화면](evidence/b313-roster/1280/60.jpg) · [거치](evidence/b313m/mount.jpg) · [관통](evidence/b313m/cover.jpg) · [급반전](evidence/b313m/turn.jpg). 독립 시각·실기기·사용자 최종 승인은 대기다. 아래 최초 우선순위는 참고 이력이다. 다음 인물은 모노리스 검수 결과를 보고 정한다.
+[모노리스 60](evidence/b313m/README.md) C → **S 후보** · `3461db58` · 설계 B 부분 리워크형. [기존 화면](evidence/b313-roster/1280/60.jpg) · [거치](evidence/b313m/mount.jpg) · [관통](evidence/b313m/cover.jpg) · [급반전](evidence/b313m/turn.jpg). [독립 시각 검수](evidence/b313n/README.md) **A → A+** · `da9a58a3`. [동일 배율 팔꿈치·파지](evidence/b313n/body-1280-png.png), [발판·4인 귀속](evidence/b313n/team-360-png.png), [안정도·탄종](evidence/b313n/meter.png) 보완. 수직 조준의 팔 겹침, 동시 발사 귀속, 실기기 판독과 사용자 최종 승인은 남았다. 표의 S는 제작 측 등급이다. 다음 인물은 사용자 검토 후 정한다.
 
 ## 진단 후 1차 갱신 이력
 
@@ -114,7 +114,7 @@
 |[57 에스크로](evidence/b313-roster/1280/57.jpg)|[커버](evidence/b313-roster/360/57.jpg) [내부](evidence/b313-roster/656/57.jpg)|미검증|30|t4 · 보랏빛 구체 유지|원 안 대상 계약 상태 확인|본체 주변 변화 작아 연계 재검|S 같은 원 후 정산 확인|
 |[58 라이멘](evidence/b313-roster/1280/58.jpg)|[커버](evidence/b313-roster/360/58.jpg) [내부](evidence/b313-roster/656/58.jpg)|A|33|t3 · 작은 판 조각 유지|수평 판재 등장 유지|층 분리 강조|문틀 전개 유지, 경계 중첩 확인|
 |[59 시구레](evidence/b313-roster/1280/59.jpg)|[커버](evidence/b313-roster/360/59.jpg) [내부](evidence/b313-roster/656/59.jpg)|B|68|t15 · 청록 베기 유지|평타와 닮아 전진 궤적 보강|뒤늦은 호에 칼집 반사|금색 종결 유지, 앞선 베기 간격 구분|
-|[60 모노리스](evidence/b313m/README.md)|[커버](evidence/b313m/native-360.png) [내부](evidence/b313m/native-656.png)|S|13|총구·양손 반동 복귀|준비탄·벽 접점|지면 고정과 장전·철수|종축 관통·반전·두 번째 벽 차단|
+|[60 모노리스](evidence/b313n/README.md)|[커버](evidence/b313n/native-360.png) [내부](evidence/b313n/native-656.png)|S|13|총구·양손 반동 복귀|준비탄·벽 접점|지면 고정과 장전·철수|종축 관통·반전·두 번째 벽 차단|
 |[61 아르카눔](evidence/b313-roster/1280/61.jpg)|[커버](evidence/b313-roster/360/61.jpg) [내부](evidence/b313-roster/656/61.jpg)|A|70|t5 · 룬 탄착 유지|마름모 변환 유지|빙정의 연쇄 보존|다색 룬 순서 유지, 끝단 겹침 확인|
 |[62 루베르](evidence/b313-roster/1280/62.jpg)|[커버](evidence/b313-roster/360/62.jpg) [내부](evidence/b313-roster/656/62.jpg)|A|66|t0 · 응혈 핵 유지|각진 결정과 분해 보존|혈류 회수 유지|흡수선 보존, S 대비 마지막 응축 대비|
 |[63 아스트레아](evidence/b313-roster/1280/63.jpg)|[커버](evidence/b313-roster/360/63.jpg) [내부](evidence/b313-roster/656/63.jpg)|A|61|t4 · 별탄 유지|별꼭지 변형 유지|두 별의 연결 유지|삼각 성좌 전개 보존, 마지막 별 대비|
