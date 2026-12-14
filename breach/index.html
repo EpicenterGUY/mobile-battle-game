@@ -8165,7 +8165,9 @@ function b307BloomSeedMark(a){
 function drawFollowArt(f){
  // Caliber's cycle is painted once in the weapon layer. Keep event and audio timing.
  if(f.hero===34){
-  if(f.style==='b255Lock'||f.style==='b58Cycle'||f.style==='b255Charge')return;
+  // The generic Q device crest also crosses the face. Its team mark
+  // shares the compact cast tab instead of adding a second origin.
+  if(f.style==='b124kUlt'||f.style==='b255Lock'||f.style==='b58Cycle'||f.style==='b255Charge')return;
   if(f.style==='b255Ammo'){
    // Actual rounds recovered, separate from the persistent pressure row.
    const n=f.art?.n||0;
@@ -17237,7 +17239,10 @@ function b313CaliberCast(f){
   const w=k===2?7:5;
   line(-w,2,w,2,'#1a202a',4);
   line(-w,2,w,2,team,2);
-  if(k===2)poly([[-5,-4],[0,-8],[5,-4],[0,0]],'#694632','#ffe0a1',1.6);
+  if(k===2){
+   teamCueArt.mark(ctx,arcLine,poly,0,-5,f.team!==me?.team,.9,6);
+   line(0,-6,0,-4,'#ffdc97',2.6);
+  }
   else for(let i=0;i<=k;i++)line(i*5-k*2.5,-5,i*5-k*2.5,-1,'#ffda94',2);
   if(v===2)for(const d of [-1,1])line(d*6,-5,d*8,-1,'#fff1ce',1.7);
   if(v===1||v===3)line(-w,6,w,6,'#ffe5a6',1.8);
