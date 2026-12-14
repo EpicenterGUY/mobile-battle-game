@@ -16131,6 +16131,7 @@ for(const d of MODULES)if(d.proc?.action==='ward'||['supportWard','criticalWard'
   if(a.hero===59&&shot?.mass!=null&&!shot.blocked&&age>=0&&age<.33&&a.knock<=0&&a.reload<=0&&a.dash<=0)
    return b313MonolithReturn(a,shot,age);
   if(a.hero===61&&a.b76aRelease&&elapsed-a.b76aRelease.at>=0&&elapsed-a.b76aRelease.at<.20&&!(shot&&age>=0&&age<=.075))return b122cWithAim(a,a.b76aRelease.angle,()=>weaponPose(a,false),a.b76aRelease.face);
+  if(a.hero===28&&a.knock>0)return b122cArtCore(a);
   if(a.hero===28&&shot?.rico!=null&&!shot.blocked&&age>=0&&age<.31&&a.knock<=0&&a.reload<=0&&a.dash<=0&&a.face===shot.poseFace)
    return b313RicoReturn(a,shot,age);
   if((a.hero===12||a.hero===34&&a.knock<=0)&&shot?.b313Kind&&!shot.blocked&&age>=0&&age<shot.b313Recover+.15&&
@@ -18225,6 +18226,8 @@ function b276Beam(f){
 // B313 Vantage. Keep the combat launch fixed. Slide the rendered rig and
 // both grips together, easing into the live cast before the flash ends.
 function b313RicoReturn(a,s,age){
+ // Inputs can dispatch between ticks. Keep the first presented frame at the launch contact.
+ age=Math.max(0,age-STEP);
  const snap=b122cWithAim(a,s.poseAngle??s.angle,()=>weaponPose(a,false),s.poseFace);
  const travel=bladeEase(age/.042)*(1-bladeEase((age-.042)/.17));
  const kick=(s.rico===2?5:s.rico<0?2.6:s.focused?4.5:3.6)*travel*(reduceMotion?.65:1);
