@@ -178,8 +178,15 @@ function b313Mount(ctx,art,edge,phase){
  ctx.translate(hx,hy);
  ctx.fillStyle='#13232d';ctx.fillRect(-9,-4,18,8);
  ctx.fillStyle='#60777c';ctx.fillRect(-8,-3,16,5);
- ctx.fillStyle=loaded?'#ffb958':'#16252b';ctx.fillRect(-6,-2,12,3);
- if(loaded){ctx.fillStyle='#fff4c8';ctx.fillRect(-6,-2,8,1.4);}
+ ctx.fillStyle='#16252b';ctx.fillRect(-6,-2,12,3);
+ if(loaded){
+  // The carrier rises with the foot, then seats into the moving saddle.
+  const feed=Math.min(1,Math.max(0,(q-.52)/.42)),offset=(1-feed)**2;
+  ctx.translate(-Math.sign(dx)*9*offset,6*offset);
+  ctx.fillStyle='#b86e36';ctx.fillRect(-7,-2,14,4);
+  ctx.fillStyle='#ffd182';ctx.fillRect(-6,-2,12,2.5);
+  ctx.fillStyle='#fff4c8';ctx.fillRect(-6,-2,8,1.4);
+ }
  ctx.restore();
 }
 
