@@ -697,6 +697,7 @@ function b49Slash(f){
  return true;
 }
 function b437bqaDrawCast(f){
+ if((f.art?.hero??f.hero)===34){b313CaliberCast(f);return;}
  if((f.art?.hero??f.hero)===12){
   // The world-space flash already owns the discharge. Keep the team
   // and cast marks without a second, body-centred projectile.
@@ -2711,7 +2712,7 @@ function b44Bot(a,b,d){if(a.hero>=38)return b46Bot(a,b,d);
 }
 function b44Armory(a,p,c){if(a.hero>=38)return b46Armory(a,p,c);const [main,d,l]=IDENTITIES[a.hero],t=p.def.tip,edge='#18232e',metal='#9faeb6',q=p.b437c?.e||p.b437d?.e||0;
  const P=(v,col=d,st=edge,w=1)=>poly(v,col,st,w),L=(x,y,X,Y,col=l,w=1.1)=>line(x,y,X,Y,col,w),C=(x,y,r,col=d)=>circle(x,y,r,col,edge,.8);
- if(a.hero===34){P([[-4,-4],[6,-5],[13,-2],[12,4],[0,7],[-4,4]],'#715342');P([[6,-5],[18,-6],[27,-4],[t,-3],[t,3],[25,3],[17,5],[6,4]],d,c,1.2);P([[11,3],[14,4],[12,10],[8,10]],d);L(19,-1,t-2,-1,metal,1.8);L(19,4,36,4,c,1.4);P([[t-4,-4],[t,-4],[t,4],[t-4,4]],'#27353d',c);C(18,-2,2.4,l);P([[18,-5],[23,-5],[24,-2],[20,-2]],'#724e39',c,.8);for(let i=0;i<3;i++)L(19+i*1.4,-4,19+i*1.4,-2.6,i<tenthCharge(a)?l:metal,.65);L(t-7,-2,t-4,-2,metal,.8);b306CaliberLever(a,metal,c);}
+ if(a.hero===34){P([[-4,-4],[6,-5],[13,-2],[12,4],[0,7],[-4,4]],'#715342');P([[6,-5],[18,-6],[27,-4],[t,-3],[t,3],[25,3],[17,5],[6,4]],d,c,1.2);P([[11,3],[14,4],[12,10],[8,10]],d);L(19,-1,t-2,-1,metal,1.8);L(19,4,36,4,c,1.4);P([[t-4,-4],[t,-4],[t,4],[t-4,4]],'#27353d',c);L(t-7,-2,t-4,-2,metal,.8);}
  else if(a.hero===35){b312gSample(a,t);P([[-3,-4],[8,-6],[25,-7],[30,-4],[30,4],[25,7],[8,6],[-3,4]],d,c,1.3);P([[8,0],[12,0],[12,10],[7,10]],'#414d56');P([[17,-8],[29,-8],[29,8],[17,8]],'#4e5356',metal);L(20,-4,30,-4,l,2);L(20,4,30,4,l,2);P([[28,-7],[34,-9],[t,-5],[t,5],[34,9],[28,7]],metal,c,1.4);L(30+q*2,0,t,0,'#f4dfc5',2.3);C(15,0,2.7,c);for(const d of [-1,1]){P([[t-10,d*8],[t-6,d*10],[t,d*7],[t,d*4]],'#555559',metal,.85);L(20,d*5,t-10,d*5,tenthCharge(a)>=3?l:c,1.5);}}
  else if(a.hero===36){P([[2,-4],[11,-5],[19,-4],[24,-2],[24,2],[19,5],[2,4]],d,c,1.2);P([[8,2],[12,2],[11,9],[7,9]],'#37494e');for(const y of [-5,5]){P([[13,y-2],[22,y-2],[22,y+2],[13,y+2]],'#afdbce',c,.8);L(16,y,21,y,l,1.3);}P([[24,-3],[t,-1],[t,1],[24,3]],metal,c);L(15,0,26,0,l,1.6);C(10,-1,2.2,'#e4ffec');P([[15,-5],[22,-5],[24,-3],[17,-3]],'#336355',l,.8);for(let i=0;i<3;i++)L(17+i*1.5,-4.8,17+i*1.5,-3.1,i<tenthCharge(a)?l:c,.8);}
  else{P([[-2,-5],[8,-6],[17,-8],[28,-6],[t-4,-5],[t-4,5],[27,6],[15,8],[8,5],[-2,5]],d,c,1.4);P([[8,3],[13,3],[12,10],[7,10]],'#33485a');for(const y of [-5,5]){P([[17,y-2],[29,y-2],[29,y+2],[17,y+2]],'#547a9e',l,.9);L(19,y,27,y,c,1.6);}P([[t-7,-6],[t,-5],[t,5],[t-7,6]],'#263c52',c,1.2);L(t-2,-3,t-2,3,l,1.3);C(17,0,3.2,l);}
@@ -4759,7 +4760,9 @@ function b234HeatHud(a,head){
  if(rounds>0){for(let i=0;i<3;i++){const x=19+i*5,z=y+1;poly([[x,z-4],[x+2,z-1],[x+2,z+3],[x-2,z+3],[x-2,z-1]],i<rounds?'#ffe0a0':'#342c32','#c38560',.8);}}
  }finally{ctx.restore();}
 }
-function drawSignatureCue(a,head){if(a!==me)return;if(a.hero===10){b234HeatHud(a,head);return;}const c=signatureCue(a);if(!c||a.hero===12)return;const q=clamp(c.q,0,1);ctx.save();ctx.globalAlpha=.9;const y=head-12;line(-14,y,14,y,'#14212c',3);line(-14,y,-14+28*q,y,HERO[a.hero].color,2);ctx.restore();}
+function drawSignatureCue(a,head){
+ if(a.hero===34){b313CaliberMeter(a,head);return;}
+ if(a!==me)return;if(a.hero===10){b234HeatHud(a,head);return;}const c=signatureCue(a);if(!c||a.hero===12)return;const q=clamp(c.q,0,1);ctx.save();ctx.globalAlpha=.9;const y=head-12;line(-14,y,14,y,'#14212c',3);line(-14,y,-14+28*q,y,HERO[a.hero].color,2);ctx.restore();}
 // B39.1: operative wardrobe. Pure visual geometry in the existing skeleton.
 const WARDROBE=[
  // torso, head, back cloth, boot, chest crest, cloth shade
@@ -6518,7 +6521,7 @@ function b473ReloadArt(a,p,c,side=false){
  const {kind,out,off,lock,reach}=r,[,d,l]=IDENTITIES[a.hero];
  const P=(v,f=d)=>poly(v,f,'#16232c',.8),L=(x,y,X,Y,col=l,w=1.2)=>line(x,y,X,Y,col,w);
  if(side){if(kind==='dual'&&off>.01){L(-2,7+off*5,2,7+off*5,c,1.5);L(5,-5,11,-5,l,.8);}return;}
- if(kind==='lever'){const q=out*5;P([[8,5],[15,5],[16,9+q],[10,11+q],[7,8]],'#414d56');L(10,7+q,14,8+q);}
+ if(kind==='lever'&&a.hero!==34){const q=out*5;P([[8,5],[15,5],[16,9+q],[10,11+q],[7,8]],'#414d56');L(10,7+q,14,8+q);}
  else if(kind==='cell'||kind==='bullpup'){const x=r.x,y=r.y+out*r.travel;P([[x-3,y],[x+4,y],[x+3,y+6],[x-3,y+5]],kind==='cell'?'#537a9e':'#34454e');L(x-1,y+1,x-1,y+4,c,1.4);if(out>.12)L(x-3,r.y-1,x+3,r.y-1,l,.8);}
  else if(kind==='core'){arcLine(26,0,6,-1.3,-1.3+reach*2.6,l,1.5);}
  else if(kind==='clock'){arcLine(18,3*out,3.1,-Math.PI/2,-Math.PI/2+r.q*TAU,l,1.3);}
@@ -8160,6 +8163,20 @@ function b307BloomSeedMark(a){
  if(selected)arcLine(0,h,10,-2.6,-.54,edge,2.5);
 }
 function drawFollowArt(f){
+ // Caliber's cycle is painted once in the weapon layer. Keep event and audio timing.
+ if(f.hero===34){
+  if(f.style==='b255Lock'||f.style==='b58Cycle'||f.style==='b255Charge')return;
+  if(f.style==='b255Ammo'){
+   // Actual rounds recovered, separate from the persistent pressure row.
+   const n=f.art?.n||0;
+   for(let i=0;i<n;i++){
+    const x=f.x+(i-(n-1)/2)*6;
+    line(x-1,f.y+31,x+1,f.y+27,'#211d20',4);
+    line(x-1,f.y+31,x+1,f.y+27,'#ffda96',2);
+   }
+   return;
+  }
+ }
  if(f.hero===12&&f.style==='rail')return;
  if(f.hero===37){
   // Paint from the actual explosion (including cover contacts). The
@@ -10185,7 +10202,7 @@ function b66d2bWeapon(a,p){
  case 'barrage':P([[10,-5],[16,-5],[17,-2],[11,-2]],'#4a433e',metal);L(12,-4,15,-4,l);break;
  case 'anchor':for(const s of [-1,1])P([[33,s*5],[39,s*6],[40,s*9],[34,s*8]],'#5b5145',l);break;
  case 'tecton':P([[18,-6],[28,-6],[28,-2],[18,-2]],'#303f46',metal);L(19,-4,27,-4,c,1.4);break;
- case 'caliber':P([[18,-4],[27,-3],[30,-1],[18,-1]],'#6c5142',metal);L(20,-2.7,26,-2.7,l,.9);break;
+ case 'caliber':b306CaliberLever(a,p,metal,c);break;
  case 'glacier':for(const s of [-1,1])P([[18,s*2],[26,s*2],[28,s*4],[18,s*4]],'#284a69',l);break;
  case 'switchback':P([[6,-9],[17,-9],[19,-7],[6,-7]],'#253b48',metal);L(8,-8,16,-8,l);break;
  case 'halberd':P([[38,-12],[48,-11],[45,-8],[40,-7]],'#b7a991',c);break;
@@ -17202,30 +17219,78 @@ function b306LockChamber(a){
  b73Cue(a,'b255Lock',a.x,a.y-48,27,0,.52);
  if(a===me){tone(1630,680,.035,.17,'triangle');tone(480,940,.047,.15,'square',.065);}
 }
-function b306CaliberLever(a,metal,brass){
+// Compact cast cues behind the stance. Flight and vent cues retain world coordinates.
+function b313CaliberCast(f){
+ const k=f.art?.k??f.k??3,v=f.art?.v??0,side=Math.cos(f.angle||0)<0?1:-1;
+ const q=clamp(1-f.life/f.max,0,1),team=f.team===me?.team?'#a6ecff':'#ff978a';
+ ctx.save();
+ ctx.translate(f.x+side*25,f.y+16);
+ ctx.globalAlpha*=1-bladeEase((q-.22)/.78);
+ if(k===3){
+  // Auxiliary refill and speed rise together, away from the pressure meter.
+  for(let i=0;i<2;i++){
+   const y=6-i*6-6*q;
+   line(-5,y,0,y-3,team,2);line(0,y-3,5,y,team,2);
+  }
+ }else{
+  // Carry the team stripe and the cast rank on the same compact tab.
+  const w=k===2?7:5;
+  line(-w,2,w,2,'#1a202a',4);
+  line(-w,2,w,2,team,2);
+  if(k===2)poly([[-5,-4],[0,-8],[5,-4],[0,0]],'#694632','#ffe0a1',1.6);
+  else for(let i=0;i<=k;i++)line(i*5-k*2.5,-5,i*5-k*2.5,-1,'#ffda94',2);
+  if(v===2)for(const d of [-1,1])line(d*6,-5,d*8,-1,'#fff1ce',1.7);
+  if(v===1||v===3)line(-w,6,w,6,'#ffe5a6',1.8);
+ }
+ ctx.restore();
+}
+// Use the existing resource row below HP. Only the owner sees the count.
+// The short end tabs keep the sealed state readable from either team.
+function b313CaliberMeter(a,head){
+ const lock=b306Chamber(a),y=head-14;
+ if(a===me){
+  const n=tenthCharge(a);
+  ctx.fillStyle='#111d27';
+  ctx.fillRect(-18,y,36,6);
+  for(let i=0;i<3;i++){
+   const x=-17+12*i;
+   ctx.fillStyle=i<n?'#ffbf4d':'#495763';
+   ctx.fillRect(x,y+1,10,4);
+   if(i<n){ctx.fillStyle='#fff4bc';ctx.fillRect(x,y+1,10,1.5);}
+  }
+ }
+ if(lock){
+  for(const d of [-1,1]){
+   const x=20*d;
+   line(x,head-18,x,head-10,'#19212b',4);
+   line(x,head-18,x,head-10,'#ffd18a',2);
+  }
+ }
+}
+function b306CaliberLever(a,rig,metal,brass){
  const lock=b306Chamber(a),age=lock?elapsed-lock.at:Infinity;
  const last=a.b122cVisualShot,dt=elapsed-(last?.at??-1);
- const cycle=dt>=0&&dt<.23&&!last.blocked&&!a.knock?Math.sin(Math.PI*dt/.23):0;
- const closed=lock?bladeEase(age/.14):last?.sealed?1-bladeEase(dt/.11):0;
- const travel=(1-closed)*5+cycle*(reduceMotion?1:4);
- const n=tenthCharge(a);
- // Brass windows stay attached to the moving receiver, even in low detail.
- line(10,-3,28,-3,'#231e25',7);
- for(let i=0;i<3;i++){
-  const x=15+i*4;
-  line(x,-5,x,-1,i<n?'#ffba46':'#555565',2.8);
-  if(i<n)line(x,-5,x,-4,'#fff9bf',2);
- }
- for(const d of [-1,1]){
-  const x=19+d*(5+travel);
-  poly([[x,-7],[x+d*4,-6],[x+d*5,1],[x,2]],closed>.8?'#94532d':'#354454',metal,1);
-  line(x,-6,x,0,closed>.8?'#ffe7a1':'#bee4ec',1.5);
- }
- line(13-travel,3,25-travel,3,'#ffcf8c',1.6);
- const swing=age<.30&&!reduceMotion?Math.sin(Math.PI*age/.30)*1.05:reduceMotion?0:cycle*.56;
- ctx.save();ctx.translate(12,6);ctx.rotate(swing);
- arcLine(0,1,6,-.18,Math.PI*1.08,metal,2.4);
- if(lock)line(-4,4,4,4,brass,2.5);
+ const pulse=dt>=0&&dt<.23&&!last.blocked&&a.knock<=0?Math.sin(Math.PI*dt/.23):0;
+ const close=lock?bladeEase(age/.16):last?.sealed?1-bladeEase(dt/.11):0;
+ const lift=rig.b473Reload?.out??(age<.28?Math.sin(Math.PI*age/.28):pulse);
+ const swing=lift*(reduceMotion?.26:.72);
+ // One sliding plate in the same local transform as both grips. Its lower lip
+ // and the lever share the animated joint, including during recoil and turns.
+ const x=16+close*8-Math.sin(swing)*4;
+ poly([[10,-5],[25,-5],[29,-2],[26,2],[10,2]],'#182430','#657581',1);
+ line(13,-3,25,-3,'#a8562c',2.6);
+ line(17,-4,24,-4,'#ffe097',1.4);
+ poly([[x-7,-6],[x,-6],[x+2,-3],[x+1,2],[x-7,2]],'#596672','#16232e',1);
+ line(x-7,-5,x,-5,metal,1.8);
+ line(x,-5,x+1,0,close>.92?'#ffde99':'#9baeb5',1.6);
+ line(x-6,1,x,1,'#303946',1.5);
+ const jx=15+Math.cos(swing)*5,jy=4+Math.sin(swing)*5;
+ line(x-2,1,jx,jy,'#222932',3.5);
+ line(x-2,1,jx,jy,brass,1.5);
+ ctx.save();ctx.translate(15,4);ctx.rotate(swing);
+ arcLine(0,0,5,0,Math.PI,'#17252e',3.6);
+ arcLine(0,0,5,0,Math.PI,metal,1.7);
+ line(-5,0,5,0,'#926340',1.5);
  ctx.restore();
 }
 function b306ShotSound(s){
@@ -17310,17 +17375,44 @@ function b306CaliberContact(s,target){
 }
 function b255Shot(s){
  const k=s.b255Kind??-1,n=s.b255Pressure||0,seal=s.b306Sealed,brake=k===1;
- const length=seal?46:k===2?32:brake?21:k===0?37:18;
- const w=seal?7:brake?5:k===2?3.6:2.5;
+ const length=seal?46:k===2?32:37;
+ const w=seal?7:3.6;
  const rim=s.a.team===me?.team?'#98e4fd':'#ff9187';
- const tip=brake?0:-5,base=seal?-20:brake?-10:-12;
+ if(k<0){
+  // Short copper flash, with a dark underside even on a light map.
+  line(-17,0,-5,0,'#bb6a36',2.2);
+  poly([[-9,-2.5],[-4,-2.5],[0,0],[-4,2.5],[-9,2.5]],'#bd7036','#582e22',1);
+  line(-9,-1,-2,-1,'#ffedbe',2);
+  return;
+ }
+ if(k===0){
+  // Polished sliver with a split wake and a single bright bevel.
+  for(const d of [-1,1])line(-length,d*2.5,-13,d,'#9cc9dba6',1.6);
+  poly([[-23,0],[-13,-3.5],[0,0],[-13,3.5]],'#48647a',rim,1.1);
+  line(-20,0,-2,0,'#f7ffff',1.8);
+  line(-14,-2,-7,-1,'#d3fcff',1.4);
+  return;
+ }
+ if(brake){
+  // Blunt, ribbed iron face. Side flanges separate as pressure is spent.
+  poly([[-16,-4],[-5,-6],[0,-4],[0,4],[-5,6],[-16,4]],'#363e4b','#cc874b',1.6);
+  for(const d of [-1,1]){
+   const y=d*(6+n*2);
+   poly([[-22,y],[-14,y+d*2],[-5,d*5],[-13,d*3]],'#9c4927','#ffbf70',1.2);
+  }
+  line(-11,-4,-11,4,'#f59a4c',2);
+  line(-4,-4,-4,4,rim,2.4);
+  line(-1,-3,-1,3,'#fff0d0',1.8);
+  return;
+ }
+ const tip=-5,base=seal?-20:-12;
  // The contact end is the simulation point. The wake never projects ahead.
  poly([[-length,0],[base,-w*.76],[-4,0],[base,w*.76]],'#d97b3270','#ffc06e',1);
- line(-length*.82,0,-2,0,'#fff5d6',k===0?1.5:2.4);
+ line(-length*.82,0,-2,0,'#fff5d6',2.4);
  poly([[base,-w],[tip,-w],[0,0],[tip,w],[base,w],[base+3,0]],'#503641','#ffda99',1.4);
  line(base+2,-w*.55,-4,-w*.55,'#fff3d0',1.6);
- if(k>=0)line(base,-w,base,w,rim,2);
- if(brake||seal)for(const d of [-1,1]){
+ line(base,-w,base,w,rim,2);
+ if(seal)for(const d of [-1,1]){
   line(-2,d*w,base-5,d*(w+2+n),'#ffb65f',2.2);
   line(base-5,d*(w+2+n),base-9,d*w,'#fff1c9',1.6);
  }

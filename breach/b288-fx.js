@@ -157,15 +157,40 @@ function drawB288Effect(ctx,f,ownTeam,low=false){
   }
   if(k==='b255Hit'){
    ctx.rotate(f.angle||0);
-   const heavy=a.k===1||a.sealed,z=r*(.55+.45*peak);
-   // S leaves a narrow cut. The brake folds out transversely on impact.
+   const z=r*(.55+.45*peak);
+   if(a.k===-1){
+    const x=-z*(.4+.6*q);
+    line(0,0,x,-z*.55,gold,2.3);
+    line(0,0,x*.55,z*.36,'#d77c39',2);
+    line(-3,0,2,0,white,2.4);
+    return true;
+   }
+   if(a.k===0){
+    const cut=z*(1-.68*q);
+    poly([[-cut,1],[-1,-2],[cut*.96,-1],[0,2]],'#eefaff','#87bfd5',1.3);
+    for(const d of [-1,1]){
+     const y=d*z*(.28+.52*q);
+     line(-4,y,1,y*.4,edge,1.8);
+    }
+    return true;
+   }
+   if(a.k===1){
+    const x=z*(.08+.45*q),w=z*(.36+.48*peak);
+    for(const d of [-1,1]){
+     poly([[x,0],[x+3,d*w*.56],[x-6,d*w],[x-4,d*w*.4],[-7,0]],'#6e392b',gold,1.8);
+     line(x,0,x+1,d*w*.54,white,2.4);
+     line(x-6,d*w,x-10,d*(w+2),edge,2);
+    }
+    return true;
+   }
+   const heavy=a.sealed;
    for(const d of [-1,1]){
     const x=heavy?z*(.26+q*.36):-z*.86,y=d*z*(heavy?.85:a.k===2?.58:.32);
     poly([[0,0],[x*.4-4,y*.52],[x,y],[x*.55+2,y*.42]],'#96552c',gold,1.7);
     line(0,0,x*.7,y*.7,white,2);
     if(heavy)line(x-5,y,x+2,y*.78,edge,2.4);
    }
-   line(-z*.45,0,z*(a.k===0?.92:.24),0,white,heavy?4:2);
+   line(-z*.45,0,z*.24,0,white,heavy?4:2);
    return true;
   }
   if(k==='b264Hit'){
