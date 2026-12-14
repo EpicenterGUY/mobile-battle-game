@@ -1,5 +1,9 @@
 # B313 8인 독립 검수 인덱스
 
+## 2026-12-14 · 캘리버 독립 재검수
+
+사용자가 [원배율](evidence/b313l/native-360.png), [약실 확대](evidence/b313l/chamber.jpg), [탄종과 탄착](evidence/b313l/rounds.png)를 확인했다. 게임 `7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59` 기준으로 얼굴 가림 해소, 총기 작동과의 연결 및 탄종 구분을 긍정적으로 평가해 독립 FX **A → A+**. 제작 측 S 후보와 설계 B 부분 리워크형 유지. 실기기 압력 판독과 최종 승인은 별도 대기다. 추가 FX 제작은 보류하고 모노리스로 진행한다. 아래 표는 첫 평가 이력이다.
+
 ## 2026-12-14 · 1차 독립 종합 검수 결과
 
 사용자가 일반 ChatGPT에서 기존 전후 렌더와 이 인덱스를 대조해 전달한 FX 평가다. 독립 평가는 **캘리버 보완 전** 게임 `32f6e625`까지의 자료를 대상으로 한다. 기술 검증과 제작 측 임시 판정은 당시 기록 그대로 남긴다. S 후보도 실물 기기와 사용자 최종 승인 전이다.
@@ -13,9 +17,9 @@
 |[메리디언](evidence/b313h/README.md)|심층 S 후보|A+|미검증|대기|[Q](evidence/b313h/Q-360.jpg) 1동작과 [다층 지도](evidence/b313h/yard.jpg). 마법 결정처럼 보이는 공명축을 측량 장치에서 층별로 신호가 전달되는 모습으로 바꿀지 검토한다.|
 |[글레이셔](evidence/b313i/README.md)|심층 S 후보|S 후보|미검증|대기|[결빙·압착·개열](evidence/b313i/contact-360.jpg) 및 수축 경계 보존.|
 |[밴티지](evidence/b313j/README.md)|심층 S 후보|A+|미검증|대기|[평타·S·Q](evidence/b313j/compare-360.jpg) 3동작, [E 약점](evidence/b313j/contact.jpg) 연계 대조. 황금 직선탄의 중복을 줄이고 정밀 조준과 약점 소비를 탄체와 접촉에서 구분한다.|
-|[캘리버](evidence/b313k/README.md)|심층 S 후보|A|미검증|대기|[얼굴 가림](evidence/b313k/chamber.jpg)과 평타·S·E를 국소 보완했다. [보완 후 증거](evidence/b313l/README.md) 사용자 확인 대기.|
+|[캘리버](evidence/b313k/README.md)|심층 S 후보|A|미검증|대기|[얼굴 가림](evidence/b313k/chamber.jpg)과 평타·S·E를 국소 보완했다. [보완 후 증거](evidence/b313l/README.md) 재검수 A+.|
 
-보완 게임 [`7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59`](https://github.com/EpicenterGUY/mobile-battle-game/commit/7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59) · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59/breach/index.html) · [원배율 커버](evidence/b313l/native-360.png). 결과 재평가 전까지 독립 A를 유지한다. 네 명의 후속 FX 후보는 우선 9동작과 연계·지형 대조로 산정했다. 제작 범위 확정 전이며 이번에 일괄 수정하지 않았다.
+보완 게임 [`7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59`](https://github.com/EpicenterGUY/mobile-battle-game/commit/7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59) · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59/breach/index.html) · [원배율 커버](evidence/b313l/native-360.png). 독립 A 이후의 재검수는 문서 상단에 기록했다. 네 명의 후속 FX 후보는 우선 9동작과 연계·지형 대조로 산정했다. 제작 범위 확정 전이며 이번에 일괄 수정하지 않았다.
 
 ### 별도 대기열
 
