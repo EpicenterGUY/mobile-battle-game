@@ -1,4 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-14 · 캘리버 35 FX C → S 후보 · 8인 독립 검수 대기
+
+- 기준 게임 `d8588460`, 인계 `0e7a357a`. 게임 `32f6e625720de962507b6d09e7e7f3bd2ec67856` · [검수 증거](evidence/b313k/README.md) `fa9528a3` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/32f6e625720de962507b6d09e7e7f3bd2ec67856/breach/index.html) Cloud 403으로 실접속 미확인. main B312 유지. 병합·배포 승인 없음.
+- [8인 검수 인덱스](B313_REVIEW_8.md)에서 케른·배너렛·리퍼·텟센·메리디언·글레이셔·밴티지·캘리버의 기존 자료와 최신 기술 구성을 검토한다. **사용자 중간 종합 검수와 방향 확정 전 모노리스 60 착수 금지.** 신규 추가 보류.
+- 설계 B 부분 리워크형, 권장 3/5(도감 누락). 전투·시각 중복 각각 중간. 정밀탄 후 밀폐 여부와 E 후퇴 선택 보존, S A·두 쌍발 B·초월은 4단계 대기. 모든 리워크 단계에서 [유사 3~5인과 Q 포함 독립 채점](HERO_QUALITY_STANDARD.md#모든-리워크-단계의-중복성-검수) 필수. [70인](B313_ROSTER_FX_AUDIT.md) 임시 S 8·A 24·B 24·C 11·D 0·미검증 3. 심층 FX 후보 6/70, 승인 수 유지.
+- [약실](evidence/b313k/chamber.jpg) · [극각](evidence/b313k/steep.jpg) · [접촉](evidence/b313k/contact.jpg). 세 화면 88쌍 8,424틱, 접촉 120건, 숫자 교차 566→0. 필수 full 27/27, B306 30쌍, 밴티지 8쌍 통과. [출시 준비 49206100804](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49206100804) 성공 15/15 · [후반 12인 49206105025](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49206105025) 성공 9/10, 통합 전환 단계 skipped.
+- 커버 잠금 표시·얼굴 가림, 동일 영웅 중첩, 실기기·장시간 대전·음향·설치 PWA·소유자 승인 대기. [기존 B305 모로우 조사](evidence/b313j/b305.md)와 검사 유지. 트라이곤 체형·목·하체, 후반 관절·파지, 난이도 누락 13명 기존 대기열 유지. 아래는 이전 이력이다.
+
 ## 2026-12-13 · 밴티지 13 FX C → S 후보 · 다음은 캘리버 35
 
 - 기준 게임 `96e45f509`·인계 `66c9b756`. 게임 `d858846043ea97d9816671db17d493c911b33dba` · [검수 증거와 재현](evidence/b313j/README.md) `f71d30ef` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/d858846043ea97d9816671db17d493c911b33dba/breach/index.html) Cloud 프록시 CONNECT 403으로 실접속 미확인. main `5f67d39c` B312 유지. 승인 없는 병합·배포 금지.

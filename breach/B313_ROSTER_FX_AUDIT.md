@@ -2,19 +2,21 @@
 
 2026-12-13 · 후보 `breach-b313-fx` · 최초 조사 코드 `953735f14a862eac3a1a09e0b20b42e546f85300` · [촬영 조건과 재개 방법](evidence/b313-roster/README.md) · [버튼별 관측 시점 CSV](evidence/b313-roster/progress.csv)
 
-**70/70명, 280/280동작의 화면 표본을 대조했다.** 화면 한정 임시 등급은 S 7명, A 24명, B 24명, C 12명, D 0명, 미검증 3명이다. [품질 기준](HERO_QUALITY_STANDARD.md#70명-공통-이펙트-비교)의 전체 검수는 진행 중이다. 승인 대기, 기존 승인 수 유지.
+**70/70명, 280/280동작의 화면 표본을 대조했다.** 화면 한정 임시 등급은 S 8명, A 24명, B 24명, C 11명, D 0명, 미검증 3명이다. [품질 기준](HERO_QUALITY_STANDARD.md#70명-공통-이펙트-비교)의 전체 검수는 진행 중이다. 승인 대기, 기존 승인 수 유지.
 
 ## 캐릭터별 S 후보 완성제
 
 [품질 기준과 장기 단계](HERO_QUALITY_STANDARD.md) · [리퍼 S 후보 근거](evidence/b313f/README.md). **리퍼 19 → 텟센 64 → 메리디언 31 → 글레이셔 38**. 한 명씩 설계를 사전 분류하고 FX가 S 후보에 도달할 때까지 다음 순번을 열지 않는다. 기술 회귀와 실기기·사용자 승인은 별도다.
 
-리퍼 19와 [텟센 64](evidence/b313g/README.md)는 모두 설계 A 유지형, FX **S 후보**다. 텟센은 `336426b4`에서 접힌 평타·E의 직선과 펼친 쓸기, 실제 핀을 축으로 한 개폐, 혼전 끝선과 피해 숫자를 판독했다. [연속 9틱](evidence/b313g/sequence.jpg) · [커버 난전](evidence/b313g/canvas-360.jpg). 케른·배너렛을 포함한 임시 S 7/70, 새 기준 심층 판독 5/70·S 후보 5/70이다. 실기기·소유자 최종 승인 대기. 모션·설계·종합 S는 별도다.
+리퍼 19와 [텟센 64](evidence/b313g/README.md)는 모두 설계 A 유지형, FX **S 후보**다. 텟센은 `336426b4`에서 접힌 평타·E의 직선과 펼친 쓸기, 실제 핀을 축으로 한 개폐, 혼전 끝선과 피해 숫자를 판독했다. [연속 9틱](evidence/b313g/sequence.jpg) · [커버 난전](evidence/b313g/canvas-360.jpg). 케른·배너렛을 포함한 임시 S 8/70, 새 기준 심층 판독 6/70·S 후보 6/70이다. 실기기·소유자 최종 승인 대기. 모션·설계·종합 S는 별도다.
 
 [메리디언 31](evidence/b313h/README.md) C → **S 후보** · `985cd14a` · 설계 A 유지형. [적중](evidence/b313h/contact.jpg)과 [4층 혼전](evidence/b313h/yard.jpg) 확인.
 
 [글레이셔 38](evidence/b313i/README.md) C → **S 후보** · `96e45f50` · 설계 A 유지형. [시차와 접점](evidence/b313i/contact-360.jpg) · [초월과 조건부](evidence/b313i/kit.jpg) · [템페스트 혼전](evidence/b313i/QM-360.jpg).
 
-[밴티지 13](evidence/b313j/README.md) C → **S 후보** · `d8588460` · 설계 A 유지형. [총구와 양손 복귀](evidence/b313j/rig.jpg) · [정밀·표식 소비](evidence/b313j/contact.jpg) · [혼전](evidence/b313j/mixed.jpg). 다음은 **캘리버 35** 한 명이다. 설계 분류 후 탄착과 약실의 연결, S/E와 Q 연속 명중의 구분을 먼저 확인한다. 이후 모노리스 60 순서다. [B305 모로우 검사 실패](evidence/b313j/b305.md)는 기준판에서 재현됐으며 별도 추적한다.
+[밴티지 13](evidence/b313j/README.md) C → **S 후보** · `d8588460` · 설계 A 유지형. [총구와 양손 복귀](evidence/b313j/rig.jpg) · [정밀·표식 소비](evidence/b313j/contact.jpg) · [혼전](evidence/b313j/mixed.jpg). [B305 모로우 검사 실패](evidence/b313j/b305.md)는 기준판에서 재현됐으며 별도 추적한다.
+
+[캘리버 35](evidence/b313k/README.md) C → **S 후보** · `32f6e625` · 설계 B 부분 리워크형. [밀폐와 분사](evidence/b313k/chamber.jpg) · [접점](evidence/b313k/contact.jpg). [8인 중간 검수](B313_REVIEW_8.md) 및 사용자 방향 확정까지 모노리스 60 보류.
 
 ## 진단 후 1차 갱신 이력
 
@@ -83,7 +85,7 @@
 |[32 업드래프트](evidence/b313-roster/1280/32.jpg)|[커버](evidence/b313-roster/360/32.jpg) [내부](evidence/b313-roster/656/32.jpg)|B|18|t4 · 공기 꼬리 유지|상승 점선 아래 기류 연결|얇은 벽 유지, 바닥 바람 방향|E와 비슷한 경계 안 소용돌이 높이차|
 |[33 래티스](evidence/b313-roster/1280/33.jpg)|[커버](evidence/b313-roster/360/33.jpg) [내부](evidence/b313-roster/656/33.jpg)|A|21|t4 · 쌍발 흔적 유지|기둥 조립 보존|가로 격자 확장 유지|아치와 수직 벽 보존, 난전 뒤쪽 기둥 대비|
 |[34 램파트](evidence/b313-roster/1280/34.jpg)|[커버](evidence/b313-roster/360/34.jpg) [내부](evidence/b313-roster/656/34.jpg)|B| 4|t0 · 방패 접촉 유지|전진 방패열 유지|보호 원에 판 잠금|이지스와 유사, 바깥 장갑부터 체결|
-|[35 캘리버](evidence/b313-roster/1280/35.jpg)|[커버](evidence/b313-roster/360/35.jpg) [내부](evidence/b313-roster/656/35.jpg)|C|13|t2 · 짧은 탄선에 약실 동작|직선탄 끝 관통 흔적|S와 비슷해 회전 탄두 구분|연속 숫자만 남아 발사별 압력차|
+|[35 캘리버](evidence/b313k/README.md)|[커버](evidence/b313k/compare-360.jpg) [내부](evidence/b313k/compare-656.jpg)|S|13|620px t47 압력창과 짧은 심|t44 가는 절단면·명중 후 밀폐|162px t7 충격과 조건부 후퇴|620px 열린 t40 산개, 162px 밀폐 t7 분사 및 엄폐 절단. FX 후보|
 |[36 텍톤](evidence/b313-roster/1280/36.jpg)|[커버](evidence/b313-roster/360/36.jpg) [내부](evidence/b313-roster/656/36.jpg)|A|54|t22 · 망치 호와 충격 유지|축 신장 보존|다지 갈래 회수 강조|지면 들림 후 균열 잔류 보강|
 |[37 수처](evidence/b313-roster/1280/37.jpg)|[커버](evidence/b313-roster/360/37.jpg) [내부](evidence/b313-roster/656/37.jpg)|C|49|t5 · 녹색 투사에 실 꼬리|꽃형 문양을 봉합선으로 연결|방어 원 안 매듭 이동|S 확대처럼 보여 교차 봉합과 풀림|
 |[38 글레이셔](evidence/b313i/README.md)|[커버](evidence/b313i/compare-360.jpg) [내부](evidence/b313i/compare-656.jpg)|S|61|215px t19·공중 t23 얼음촉과 파편|t17 캡슐 서리 전파, 대체 관통|t0 양쪽 기둥 성장·파쇄, 대체 압축|t30·90·150 빙판 결빙·압착·개열, 초월 t204 재결빙. FX 후보|
