@@ -146,49 +146,155 @@ function drawB293Shigure(ctx,effect,viewer,low){
  return true;
 }
 
+// One load-bearing assembly. The top follows the rendered support hand,
+// while the pads stay on the original support surface even during kickback.
+function b313Mount(ctx,art,edge,phase){
+ const {left,right,dx,dy,loaded}=art;
+ const q=Math.max(0,Math.min(1,phase)),open=q*(2-q);
+ const hx=dx*open,hy=-4+(dy+4)*q*q*(3-2*q);
+ ctx.save();
+ ctx.lineCap='butt';
+ for(const side of [-1,1]){
+  const end=side<0?left:right,x=end*(.25+.75*open);
+  const foot=Math.min(7,Math.abs(end)*.45);
+  ctx.fillStyle='#121f28';ctx.fillRect(x-foot,-4,foot*2,4);
+  ctx.fillStyle='#89959a';ctx.fillRect(x-foot,-4,foot*2,1.4);
+  const j=hx+side*3*open,k=hy+2;
+  const bar=(t,u,col,w)=>{
+   ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();
+   ctx.moveTo(x+(j-x)*t,-3+(k+3)*t);ctx.lineTo(x+(j-x)*u,-3+(k+3)*u);ctx.stroke();
+  };
+  bar(0,1,'#101e29',7);bar(.04,1,'#9babab',3.3);
+  bar(0,.57,'#495960',6);bar(.05,.5,'#708186',2);
+  const load=(art.drive||0)*.032;
+  bar(.47-load,.58-load,edge,5.5);
+  // The shoe takes the load after the upper support starts travelling.
+  if(load>0){
+   ctx.fillStyle='#c2cdd0';ctx.fillRect(x-foot,-3,foot*2,1.8);
+   ctx.fillStyle='#e8bd82';ctx.fillRect(x-3,-5-load*27,6,2+load*27);
+  }
+  ctx.fillStyle='#df9e55';ctx.fillRect(x-2,-5,4,3);
+ }
+ ctx.translate(hx,hy);
+ ctx.fillStyle='#13232d';ctx.fillRect(-9,-4,18,8);
+ ctx.fillStyle='#60777c';ctx.fillRect(-8,-3,16,5);
+ ctx.fillStyle=loaded?'#ffb958':'#16252b';ctx.fillRect(-6,-2,12,3);
+ if(loaded){ctx.fillStyle='#fff4c8';ctx.fillRect(-6,-2,8,1.4);}
+ ctx.restore();
+}
+
+function b313MassRound(ctx,s){
+ const rail=s.rail,mount=s.b293Siege,heavy=rail||mount;
+ const len=rail?51:mount?35:s.wallPierce===0?31:25,h=rail?6:mount?5:2.8;
+ ctx.save();
+ const metal=ctx.createLinearGradient(0,-h,0,h);
+ for(const [t,c] of [[0,'#5b7384'],[.24,'#ebffff'],[.42,'#91a5ab'],[.53,'#40515a'],[1,'#18262e']])metal.addColorStop(t,c);
+ const wake=ctx.createLinearGradient(-len-31,0,-len,0);
+ wake.addColorStop(0,'#dbf5ff00');wake.addColorStop(1,'#b4e3ec99');
+ ctx.fillStyle=wake;ctx.fillRect(-len-31,-1,32,2);
+ ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-10,-h);ctx.lineTo(-len,-h);
+ ctx.lineTo(-len-3,0);ctx.lineTo(-len,h);ctx.lineTo(-10,h);ctx.closePath();
+ ctx.fillStyle=metal;ctx.fill();ctx.strokeStyle='#162530';ctx.lineWidth=1;ctx.stroke();
+ if(heavy){
+  for(const d of [-1,1]){
+   ctx.beginPath();ctx.moveTo(-len+3,d*2);ctx.lineTo(-len-5,d*(h+2));
+   ctx.lineTo(-len+8,d*h);ctx.lineTo(-len+13,d*2);ctx.closePath();
+   ctx.fillStyle=rail?'#82b5c9':'#bf7441';ctx.fill();
+   ctx.strokeStyle='#e7fbff';ctx.stroke();
+  }
+  if(mount){
+   ctx.fillStyle='#bc572c';ctx.fillRect(-len+5,-h,6,2*h);
+   ctx.fillStyle='#ffd480';ctx.fillRect(-len+5,-h,2,2*h);
+  }
+  if(rail){ctx.fillStyle='#efffff';ctx.fillRect(-len+12,-1,19,2);}
+ }
+ ctx.restore();
+}
+
 function drawB293Monolith(ctx,effect,viewer,low){
  const {style,x,y,r,angle=0,team}=effect,art=effect.art??{};
  const q=effect.max?Math.max(0,Math.min(1,1-effect.life/effect.max)):0;
- const edge=team===viewer?'#a8d8e1':'#ff9d85',copper='#e4a568',core='#fff2ce';
+ const edge=team===viewer?'#8ed4e8':'#ff9481',hot='#ffb366',core='#ecffff';
  const line=(x,y,u,v,color,width)=>{
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
  };
- const flash=(points,color)=>{
-  ctx.beginPath();
-  for(const [i,[px,py]] of points.entries()){if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+ const plane=(points,color)=>{
+  ctx.beginPath();for(const [px,py] of points)ctx.lineTo(px,py);
   ctx.closePath();ctx.fillStyle=color;ctx.fill();
  };
  ctx.save();
  try{
-  ctx.translate(x,y);ctx.rotate(angle);ctx.lineCap='round';
+  ctx.translate(x,y);ctx.rotate(angle);ctx.lineCap='butt';
   if(style==='b293SiegeSight'){
-   ctx.globalAlpha*=.34+q*.51;
-   ctx.setLineDash([12,9]);line(0,0,r,0,art.ult?copper:edge,art.ult?2.7:1.7);ctx.setLineDash([]);
-   if(art.through)line(art.through,-8,art.through,8,copper,2.8);
-  }else if(style==='b293SiegeBase'||style==='b293SiegeDeploy'||style==='b293SiegeFold'){
-   const phase=style==='b293SiegeBase'?1:style==='b293SiegeDeploy'?q:1-q;
-   flash([[-r*.6,0],[r*.6,0],[r*.46,4],[-r*.46,4]],'#28353e');
-   line(-r*.6,0,r*.6,0,edge,2.6);
-   for(const d of [-1,1]){
-    line(d*r*.53,0,d*r*.20,-15*phase,'#273643',5);
-    line(d*r*.53,0,d*r*.20,-15*phase,edge,1.9);
+   // The continuous centre is always the gameplay preview, even at low density.
+   ctx.globalAlpha*=.48+q*.45;
+   line(0,0,r,0,'#172831',art.ult?3.6:2.6);line(0,0,r,0,edge,art.ult?2:1.5);
+   if(art.through){
+    const u=art.through;
+    for(const d of [-1,1])line(u-6,d*9,u,d*2,hot,3);
    }
-   line(-r*.26,-15*phase,r*.26,-15*phase,art.loaded?core:copper,3.3);
+   if(art.ult){
+    // Traverse the actual warning segment and close the two pressure fronts.
+    const head=r*q,step=Math.min(110,head),gap=2+10*(1-q)**2;
+    for(const d of [-1,1]){
+     const u=d*gap;
+     plane([[0,0],[Math.min(r,33),u],[Math.min(154,r),0]],'#aedce854');
+     line(head-step,u,head,0,core,1.6);
+    }
+   }
+  }else if(style==='b293SiegeFold'&&art.left!=null){
+   ctx.globalAlpha*=Math.min(1,(1-q)*3);
+   b313Mount(ctx,art,edge,art.phase*(1-q));
   }else if(style==='b293SiegeMuzzle'){
-   ctx.globalAlpha*=(1-q)**.6;
-   const z=r*(.54+q*.63),wide=art.ult?13:art.planted?9:6;
-   flash([[0,-wide*.28],[z*.28,-wide],[z*.47,-wide*.40],[z,0],[z*.47,wide*.40],[z*.28,wide],[0,wide*.28]],copper);
-   flash([[0,-2],[z*.35,-wide*.43],[z*.84,0],[z*.35,wide*.43],[0,2]],core);
-   if(art.ult||art.planted){
-    for(const d of [-1,1])line(z*.15,d*(wide+q*16),z*.56,d*(wide*.36+q*24),edge,art.ult?4:2.8);
+   const ult=art.ult,heavy=ult||art.planted;
+   const z=r*(.24+.58*Math.sin(Math.PI*Math.min(1,q*2.4))+.17*q),wide=ult?16:heavy?10:5;
+   const alpha=ctx.globalAlpha;
+   ctx.globalAlpha*=Math.max(0,1-q*2.5);
+   plane([[0,-2],[z*.32,-wide*.6],[z,0],[z*.4,wide*.5],[0,2]],art.planted?hot:edge);
+   plane([[0,-2],[z*.32,-wide*.3],[z*.76,0],[z*.23,wide*.32],[0,2]],core);
+   ctx.globalAlpha=alpha*(1-q)**1.45;
+   for(const d of [-1,1]){
+    const v=wide*(.35+q*1.9),u=q*16;
+    plane([[u,d*v*.3],[u+6,d*v],[u+wide,d*v*1.18],[u+wide*.65,d*v*.62]],heavy?hot:'#93b8bf');
+    if(ult){
+     const m=6+58*q;
+     plane([[m,0],[m-14,d*v],[m+4,d*v*.76],[m+22,d*2]],'#b7e2eb8c');
+     line(m+2,d*2,m-9,d*v,core,2.6);
+    }
    }
-  }else{
-   ctx.globalAlpha*=1-q;
-   const pierce=style==='b293SiegePierce';
-   line(-r*.55,0,r*(pierce?1.25:.36),0,core,pierce?4.1:2.8);
-   for(let i=0;i<(low?3:6);i++){
-    const d=i%2?1:-1,u=(i+1)*r*.12;
-    line(-u*.17,d*u*.2,u*(.4+q),d*u*(.54+q*.3),copper,pierce?2.6:1.6);
+  }else if(style==='b293SiegePierce'||style==='b293SiegeImpact'){
+   const through=style==='b293SiegePierce'||art.pass,wall=art.wall,ult=art.ult;
+   const z=r*(.35+.7*Math.sqrt(q)),spread=ult?1:.78;
+   ctx.globalAlpha*=(1-q)**1.2;
+   if(through)plane([[-z*.55,0],[0,-4],[z,0],[2,3]],core);
+   else line(-12,0,0,0,core,3*(1-q));
+   // Stopped impacts shed fragments back toward the source. Breaches
+   // eject a broken slab downrange, with gravity in world coordinates.
+   for(let i=0;i<(low?3:wall||ult?6:4);i++){
+    const d=i%2?1:-1,u=(through?1:-1)*z*(.18+(i*7%5)*.17);
+    const v=d*z*(.22+i*.105)*spread,g=46*q*q;
+    const px=u+Math.sin(angle)*g,py=v+Math.cos(angle)*g;
+    const w=(wall?6:ult?4.8:3)*(1-q*.73),ink=i%2?edge:hot;
+    line(u*.18,v*.09,px,py,ink,1.4*(1-q));
+    ctx.save();ctx.translate(px,py);ctx.rotate(d*(.6+i+q*4));
+    plane([[-w,-w*.3],[w*.54,-w*.6],[w,w*.5],[-w*.6,w*.62]],wall?'#617581':'#b68454');
+    line(-w,-w*.3,w*.54,-w*.6,core,1.4);ctx.restore();
+   }
+   if(ult&&through){
+    // A short, flattened wake breaks into separate strips at the point of impact.
+    const a=ctx.globalAlpha;
+    ctx.globalAlpha*=Math.max(0,1-q*2.4);
+    for(const d of [-1,1]){
+     const v=d*(5+q*24);
+     plane([[-z*1.5,0],[-z*.52,v*.36],[4,v],[z*.44,v*.8],[z,0]],'#9dcada80');
+     line(-z*.56,v*.25,0,v,core,2.2);
+    }
+    ctx.globalAlpha=a;
+   }
+   if(ult||wall)for(const d of [-1,1]){
+    const v=d*z*.62;
+    plane([[0,0],[-5,v*.45],[-2,v],[5,v*.36]],wall?'#ccd7dca8':'#cbeefaae');
+    line(0,d*2,-2,v,core,2*(1-q));
    }
   }
  }finally{ctx.restore();}
