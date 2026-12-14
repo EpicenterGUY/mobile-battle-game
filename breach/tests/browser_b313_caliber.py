@@ -93,7 +93,7 @@ lens.PROBE="""({prepare,cast,side,low,ticks,dist})=>{
 BASE='B BF S E Q QC QCT QM'.split()
 MORE='BH BU BD BW SW QW S1 S2 SP E1 E2 EF QT QK X XR Z BL QL EW'.split()
 def times(c):
-    if c in ('X','XR','ER','E2','Z'):return [0,2,6,10,17,25,34,42]
+    if c in ('X','XR','E2','Z'):return [0,2,6,10,17,25,34,42]
     return list(range(44))+[46]+([47,48,49] if c=='BL' else [])+[50,58,65,66,67,73,81,100]
 def main():
     ap=argparse.ArgumentParser()
@@ -142,12 +142,15 @@ def compare(out,reference,w,cases):
                 p=a['poses'][0][1]
                 delta=[math.dist((x,y),p[:2]),abs(math.remainder(an-p[2],math.tau))]
                 assert not blocked and delta[0]<.001 and delta[1] < (.066 if c in ('S2','E2','QT') else .001),(name,delta)
+            grips=[math.dist(p[3:5],p[5:7]) for t,p in a['poses'] if p and t<18]
+            if grips:
+                assert min(grips)>0 and max(grips)-min(grips)<.001,(name,grips)
             def jump(row):
                 pts=[p[:2] for t,p in row['poses'] if t<=11 and p]
                 return round(max((math.dist(p,q) for p,q in zip(pts,pts[1:])),default=0),3)
             report[name]=dict(ticks=len(a['track']),frames=len(a['frames']),hits=a['hits'],launch=a.get('launch'),
               impact=a['impacts'],delta=delta,labels=[labels(old),labels(a)],maxStep0to11=[jump(old),jump(a)],
-              pressure=a['track'][0][4],contacts=a['contacts'])
+              gripRange=[min(grips),max(grips)] if grips else None,pressure=a['track'][0][4],contacts=a['contacts'])
     (out/f'report-{w}.json').write_text(json.dumps(report,indent=1)+'\n')
 
 def sheets(out,reference,w):
@@ -164,7 +167,15 @@ def sheets(out,reference,w):
             rows.append((tag+' '+c,series(c,[0,t//2,t if t<44 else 46,t+5 if t<39 else 50],folder,d)))
     lens.sheet(out/f'compare-{w}.jpg',f'Caliber / {w} / 120 Hz',rows,.8)
     if w==360:
-        for label,casts,ts in [('rig',['B','BU','BD','E','Q','QC'],[0,3,7,10,15,25]),('kit',['S1','S2','E1','E2','QT','QK','QW','X','Z'],[0,2,6,17,25]),('crowd',['QM'],[12,15,19,22,26])]:
+        for label,casts,ts in [('rig',['B','S','E','Q','QC'],[0,6,7,8,9,10,15,25]),('steep',['BU','BD'],[0,3,7,10,15,25]),('kit',['S1','S2','E1','E2','QT','QK','QW','X','Z'],[0,2,6,17,25]),('contact',['B','S','E','Q','QC','QK','QW','E1'],None),('crowd',['QM'],[12,15,19,22,26])]:
+            if label=='contact':
+                rows=[]
+                for c in casts:
+                    data=json.loads((out/f'{w}-{c}-1.json').read_text())
+                    t=data['contacts'][0][0]
+                    rows.append((c,series(c,range(t-2,t+4))))
+                lens.sheet(out/'contact.jpg','First contact, 120 Hz',rows,1)
+                continue
             lens.sheet(out/f'{label}.jpg',label,[(c,series(c,ts,out,1,label=='crowd')) for c in casts],1)
 
 if __name__=='__main__':main()
