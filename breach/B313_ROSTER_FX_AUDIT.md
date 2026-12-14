@@ -4,6 +4,8 @@
 
 **70/70명, 280/280동작의 화면 표본을 대조했다.** 화면 한정 임시 등급은 S 8명, A 24명, B 24명, C 11명, D 0명, 미검증 3명이다. [품질 기준](HERO_QUALITY_STANDARD.md#70명-공통-이펙트-비교)의 전체 검수는 진행 중이다. 승인 대기, 기존 승인 수 유지.
 
+[1차 독립 시각 평가](B313_REVIEW_8.md)는 S 후보 3명(리퍼·텟센·글레이셔), A+ 2명(메리디언·밴티지), A 3명(케른·배너렛·캘리버)이다. 위 70인 기술·화면 표본 등급, 실기기 평가, 사용자 승인은 각각 별도다. [캘리버 국소 보완](evidence/b313l/README.md)은 독립 A 이후의 변경이며 사용자 확인 전까지 모노리스 착수를 보류한다.
+
 ## 캐릭터별 S 후보 완성제
 
 [품질 기준과 장기 단계](HERO_QUALITY_STANDARD.md) · [리퍼 S 후보 근거](evidence/b313f/README.md). **리퍼 19 → 텟센 64 → 메리디언 31 → 글레이셔 38**. 한 명씩 설계를 사전 분류하고 FX가 S 후보에 도달할 때까지 다음 순번을 열지 않는다. 기술 회귀와 실기기·사용자 승인은 별도다.
@@ -16,7 +18,7 @@
 
 [밴티지 13](evidence/b313j/README.md) C → **S 후보** · `d8588460` · 설계 A 유지형. [총구와 양손 복귀](evidence/b313j/rig.jpg) · [정밀·표식 소비](evidence/b313j/contact.jpg) · [혼전](evidence/b313j/mixed.jpg). [B305 모로우 검사 실패](evidence/b313j/b305.md)는 기준판에서 재현됐으며 별도 추적한다.
 
-[캘리버 35](evidence/b313k/README.md) C → **S 후보** · `32f6e625` · 설계 B 부분 리워크형. [밀폐와 분사](evidence/b313k/chamber.jpg) · [접점](evidence/b313k/contact.jpg). [8인 중간 검수](B313_REVIEW_8.md) 및 사용자 방향 확정까지 모노리스 60 보류.
+[캘리버 35](evidence/b313k/README.md) C → **S 후보** · `32f6e625` · 설계 B 부분 리워크형. [밀폐와 분사](evidence/b313k/chamber.jpg) · [접점](evidence/b313k/contact.jpg). [8인 중간 검수](B313_REVIEW_8.md) 및 캘리버 보완 확인까지 모노리스 60 보류.
 
 ## 진단 후 1차 갱신 이력
 

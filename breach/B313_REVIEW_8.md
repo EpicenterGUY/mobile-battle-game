@@ -1,12 +1,36 @@
 # B313 8인 독립 검수 인덱스
 
-[검수용 게임](https://raw.githack.com/EpicenterGUY/mobile-battle-game/32f6e625720de962507b6d09e7e7f3bd2ec67856/breach/index.html) · [최신 코드 32f6e625720de962507b6d09e7e7f3bd2ec67856](https://github.com/EpicenterGUY/mobile-battle-game/commit/32f6e625720de962507b6d09e7e7f3bd2ec67856) · [70인 현황](B313_ROSTER_FX_AUDIT.md) · [판정 기준](HERO_QUALITY_STANDARD.md) · [도감 누락](evidence/b313e/codex.json)
+## 2026-12-14 · 1차 독립 종합 검수 결과
+
+사용자가 일반 ChatGPT에서 기존 전후 렌더와 이 인덱스를 대조해 전달한 FX 평가다. 독립 평가는 **캘리버 보완 전** 게임 `32f6e625`까지의 자료를 대상으로 한다. 기술 검증과 제작 측 임시 판정은 당시 기록 그대로 남긴다. S 후보도 실물 기기와 사용자 최종 승인 전이다.
+
+|대상과 기존 기술 증거|기존 FX 판정|독립 FX|실기기|최종 승인|후속 시각 검수와 범위|
+|---|---|---|---|---|---|
+|[케른](evidence/b313c/README.md)|임시 S|A|미검증|대기|[평타 t22](evidence/b313c/53-B-360.jpg)와 [Q](evidence/b313c/53-Q-1280.jpg) 2동작. 균일한 암석과 금빛 테두리를 줄이고 불규칙한 절리, 파쇄 시차와 낙하 중량을 비교한다.|
+|[배너렛](evidence/b313c/README.md)|임시 S|A|미검증|대기|[S](evidence/b313c/54-S-360.jpg)·[E](evidence/b313c/54-E-360.jpg)·[Q](evidence/b313c/54-Q-1280.jpg) 3동작. 방벽과 피스톤의 홀로그램 인상을 줄이고 금속 측면 두께, 하중 전달, Q 충격을 보강한다.|
+|[리퍼](evidence/b313f/README.md)|심층 S 후보|S 후보|미검증|대기|[낫 회수](evidence/b313f/return-360.jpg)와 영혼 수확 방향 유지. 공용 변경 시 회귀만 확인한다.|
+|[텟센](evidence/b313g/README.md)|심층 S 후보|S 후보|미검증|대기|[핀과 날 개폐](evidence/b313g/sequence.jpg) 유지. 전환 직후 연계는 설계 단계에서 검토한다.|
+|[메리디언](evidence/b313h/README.md)|심층 S 후보|A+|미검증|대기|[Q](evidence/b313h/Q-360.jpg) 1동작과 [다층 지도](evidence/b313h/yard.jpg). 마법 결정처럼 보이는 공명축을 측량 장치에서 층별로 신호가 전달되는 모습으로 바꿀지 검토한다.|
+|[글레이셔](evidence/b313i/README.md)|심층 S 후보|S 후보|미검증|대기|[결빙·압착·개열](evidence/b313i/contact-360.jpg) 및 수축 경계 보존.|
+|[밴티지](evidence/b313j/README.md)|심층 S 후보|A+|미검증|대기|[평타·S·Q](evidence/b313j/compare-360.jpg) 3동작, [E 약점](evidence/b313j/contact.jpg) 연계 대조. 황금 직선탄의 중복을 줄이고 정밀 조준과 약점 소비를 탄체와 접촉에서 구분한다.|
+|[캘리버](evidence/b313k/README.md)|심층 S 후보|A|미검증|대기|[얼굴 가림](evidence/b313k/chamber.jpg)과 평타·S·E를 국소 보완했다. [보완 후 증거](evidence/b313l/README.md) 사용자 확인 대기.|
+
+보완 게임 [`7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59`](https://github.com/EpicenterGUY/mobile-battle-game/commit/7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59) · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59/breach/index.html) · [원배율 커버](evidence/b313l/native-360.png). 결과 재평가 전까지 독립 A를 유지한다. 네 명의 후속 FX 후보는 우선 9동작과 연계·지형 대조로 산정했다. 제작 범위 확정 전이며 이번에 일괄 수정하지 않았다.
+
+### 별도 대기열
+
+- 2단계 외형·모션에서 8명 전원의 동일 배율 확대본을 준비한다. 대기·보행·공격·공중을 같은 기준선에 맞추고 목·머리·어깨·팔꿈치·손목·골반·무릎, 양손 파지와 견착을 좌우로 대조한다. 전신 축소판과 FX 흔들림만으로 관절이나 인체 비율을 확정하지 않는다.
+- 4단계 [전투 설계](COMBAT_IDENTITY.md)와 [궁극기 비교](ULTIMATE_IDENTITY.md)는 후속 검토다. 1차 검수로 전투 구조 변경이 승인된 캐릭터는 없다.
+
+## 최초 8인 검수 자료
+
+[검수용 게임](https://raw.githack.com/EpicenterGUY/mobile-battle-game/32f6e625720de962507b6d09e7e7f3bd2ec67856/breach/index.html) · [1차 기준 코드 32f6e625720de962507b6d09e7e7f3bd2ec67856](https://github.com/EpicenterGUY/mobile-battle-game/commit/32f6e625720de962507b6d09e7e7f3bd2ec67856) · [70인 현황](B313_ROSTER_FX_AUDIT.md) · [판정 기준](HERO_QUALITY_STANDARD.md) · [도감 누락](evidence/b313e/codex.json)
 
 케른·배너렛은 초기 임시 S, 나머지는 심층 FX 후보로 분리한다. 각 증거는 아래 명시한 검증 시점의 자료다. 8인 전체를 최신 코드로 재촬영하지 않았다. '전신'은 70인 최초 조사 화면이다. 외형·목·상하체 비율은 전신에서, 어깨·팔꿈치·두 손과 도구의 접촉은 연속 화면에서 대조한다. motion.json은 FX 이동 자료이며 관절 적합성 수치가 아니다. 독립 해부 검수와 실기기 승인은 전원 미완료다.
 
 각 인물의 평타·S·E·Q에서 먼저 선입견 없이 발동 주체, 접촉 시점, 대응 가능 공간, 숫자 귀속을 판독하고 아래 기록과 비교한다. 피드백은 화면·기술·틱과 함께 남긴다. 공통 미검증은 Fold 실기기 터치와 발열, 장시간 대전·밸런스, 음향 체감, 설치 PWA, 소유자 승인이다. 중복도는 전투/시각 순이며 앞선 7인의 값은 기존 자료에 근거한 이번 검수용 가설이다. 캘리버의 상세 5인 비교는 개별 기록에 있다.
 
-기술과 변질은 최신 게임의 PASSIVES, B124D_SUMMARY, MUTATIONS, ALT_MUTATIONS, ASCEND에서 읽었다. 표기와 실제 기능 차이도 검수 대상이다. [전투 기록](COMBAT_IDENTITY.md) · [궁극기 기록](ULTIMATE_IDENTITY.md)
+기술과 변질은 1차 기준 게임의 PASSIVES, B124D_SUMMARY, MUTATIONS, ALT_MUTATIONS, ASCEND에서 읽었다. 표기와 실제 기능 차이도 검수 대상이다. [전투 기록](COMBAT_IDENTITY.md) · [궁극기 기록](ULTIMATE_IDENTITY.md)
 
 [캘리버 PC 전후](evidence/b313k/compare-1280.jpg) · [내부 전후](evidence/b313k/compare-656.jpg) · [6틱 접점](evidence/b313k/contact.jpg) · [극각](evidence/b313k/steep.jpg) · [변질](evidence/b313k/kit.jpg). 게임 SHA에서 필수 회귀 27/27과 [출시 준비](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49206100804), [후반 12인](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49206105025) 성공. 통합 브랜치 전용 전환 단계는 제외됐다. 캘리버와 공용 복귀를 쓰는 밴티지는 커버 기본 네 동작 좌우 8쌍을 추가 비교했다.
 

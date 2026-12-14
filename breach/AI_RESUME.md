@@ -1,4 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-14 · 1차 독립 검수 반영 · 캘리버 35 국소 보완 확인 대기
+
+- 기준 게임 `32f6e625`·인계 `93b5d2f5`. 게임 `7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59` · [검증 증거](evidence/b313l/README.md) `26c95c6160a3fbd42d99fe0801eb0497838e8f87` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59/breach/index.html) Cloud HTTP 403으로 원격 실행 미확인. 공개 B312 유지, 신규 추가 보류, 승인 없는 main 병합·배포 금지.
+- **다음은 사용자의 캘리버 보완 결과 확인이다. 그 전에는 모노리스 60에 착수하지 않는다.** [커버 원배율](evidence/b313l/native-360.png) · [약실](evidence/b313l/chamber.jpg) · [탄체·탄착](evidence/b313l/rounds.png). 개폐판과 레버를 총기 움직임에 연결하고 체력바 아래 압력 3칸과 밀폐 탭을 분리했다. 평타·S·E 재질과 접촉 반응을 구분했다. 밀폐 Q 분사, 전투 규칙과 공용 판정선은 유지했다.
+- [독립 FX 8인](B313_REVIEW_8.md) A 케른·배너렛·캘리버, A+ 메리디언·밴티지, S 후보 리퍼·텟센·글레이셔. 캘리버 A는 보완 전 평가다. [70인 제작 측 등급](B313_ROSTER_FX_AUDIT.md)과 [독립·실기기·최종 승인](HERO_QUALITY_STANDARD.md) 각각 유지. 공용 판정선 대안, 나머지 4인 9동작, 8인 동일 배율 관절·체형 검수는 대기다. [전투](COMBAT_IDENTITY.md)와 [궁극기](ULTIMATE_IDENTITY.md) 대기열은 설계 단계에 검토한다.
+- Chromium PC·Fold 커버·내부에서 시전자 효과의 얼굴 중앙 가림 39/42→0/42. [88쌍](evidence/b313l/comparison.json) 8,424틱, 양손·총구 자세 3,960개, 접촉 120건 일치. 필수 27/27, B306 30쌍, 밴티지 8쌍 통과. [출시 준비 49208810755](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49208810755) 성공 15/15 · [후반 12인 49208813485](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49208813485) 성공 9/10, 통합 전환 1단계 skipped.
+- 커버 밀폐 탭과 압력 판독 속도, 완전 중첩 귀속, Fold 실기기·장시간 대전·음향·설치 PWA·사용자 최종 승인 미확인. [B305 모로우 기존 검사와 원인 조사](evidence/b313j/b305.md), 트라이곤 체형·목·하체, 후반 관절·파지, 난이도 누락 13명 대기열 유지. 아래는 이전 이력이다.
+
 ## 2026-12-14 · 캘리버 35 FX C → S 후보 · 8인 독립 검수 대기
 
 - 기준 게임 `d8588460`, 인계 `0e7a357a`. 게임 `32f6e625720de962507b6d09e7e7f3bd2ec67856` · [검수 증거](evidence/b313k/README.md) `fa9528a3` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/32f6e625720de962507b6d09e7e7f3bd2ec67856/breach/index.html) Cloud 403으로 실접속 미확인. main B312 유지. 병합·배포 승인 없음.
