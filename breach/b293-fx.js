@@ -148,7 +148,7 @@ function drawB293Shigure(ctx,effect,viewer,low){
 
 // One load-bearing assembly. The top follows the rendered support hand,
 // while the pads stay on the original support surface even during kickback.
-function b313Mount(ctx,art,edge,phase){
+function b313Mount(ctx,art,edge,phase,hostile){
  const {left,right,dx,dy,loaded}=art;
  const q=Math.max(0,Math.min(1,phase)),open=q*(2-q);
  const hx=dx*open,hy=-4+(dy+4)*q*q*(3-2*q);
@@ -173,7 +173,11 @@ function b313Mount(ctx,art,edge,phase){
    ctx.fillStyle='#c2cdd0';ctx.fillRect(x-foot,-3,foot*2,1.8);
    ctx.fillStyle='#e8bd82';ctx.fillRect(x-3,-5-load*27,6,2+load*27);
   }
-  ctx.fillStyle='#df9e55';ctx.fillRect(x-2,-5,4,3);
+  // Flat ally shoe versus a raised hostile tooth. Both end at the platform.
+  ctx.fillStyle=edge;
+  if(hostile){
+   ctx.beginPath();ctx.moveTo(x-foot,-1);ctx.lineTo(x,-7);ctx.lineTo(x+foot,-1);ctx.fill();
+  }else ctx.fillRect(x-foot,-4,2*foot,3);
  }
  ctx.translate(hx,hy);
  ctx.fillStyle='#13232d';ctx.fillRect(-9,-4,18,8);
@@ -236,6 +240,15 @@ function drawB293Monolith(ctx,effect,viewer,low){
    // The continuous centre is always the gameplay preview, even at low density.
    ctx.globalAlpha*=.48+q*.45;
    line(0,0,r,0,'#172831',art.ult?3.6:2.6);line(0,0,r,0,edge,art.ult?2:1.5);
+   // Attach one S or two Q vanes to the muzzle, even on overlapping sight lines.
+   for(let i=0;i<(art.ult?2:1);i++){
+    const t=6+12*i+5*q;
+    if(t+10>r)break;
+    for(const d of [-1,1]){
+     const h=d*(art.ult?8:6);
+     plane([[t,h],[t+5,h],[t+10,d],[t+5,d]],edge);
+    }
+   }
    if(art.through){
     const u=art.through;
     for(const d of [-1,1])line(u-6,d*9,u,d*2,hot,3);
@@ -256,7 +269,7 @@ function drawB293Monolith(ctx,effect,viewer,low){
    if(fold&&art.left==null&&effect.owner!=null)return true;
    const mount=art.left!=null?art:{left:-23,right:23,dx:28,dy:-30,phase:1,loaded:art.loaded??true};
    if(fold)ctx.globalAlpha*=Math.min(1,(1-q)*3);
-   b313Mount(ctx,mount,edge,fold?mount.phase*(1-q):style==='b293SiegeDeploy'?q:1);
+   b313Mount(ctx,mount,edge,fold?mount.phase*(1-q):style==='b293SiegeDeploy'?q:1,team!==viewer);
   }else if(style==='b293SiegeMuzzle'){
    const ult=art.ult,heavy=ult||art.planted;
    const z=r*(.24+.58*Math.sin(Math.PI*Math.min(1,q*2.4))+.17*q),wide=ult?16:heavy?10:5;
