@@ -1,4 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+## 2026-12-14 · 모노리스 60 FX C → S 후보 · 사용자 검토 대기
+
+- 활성 `breach-b313-fx` · 기준 게임 `7cc5477d` · 게임 `3461db58005e6d3255558c6d13bccbdaafe23811` · [증거·재현](evidence/b313m/README.md) `72673a21dc36b15974df9b4f7105046612cfb8f8` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/3461db58005e6d3255558c6d13bccbdaafe23811/breach/index.html) Cloud CONNECT 403으로 원격 실행 미확인. 공개 B312 main `5f67d39c` 유지. 승인 없는 병합·배포 금지. 신규 추가 보류.
+- [거치·해제](evidence/b313m/mount.jpg), [안정도·공중](evidence/b313m/stance.jpg), [탄착](evidence/b313m/cover.jpg), [Q 반전](evidence/b313m/turn.jpg). 두 발판과 총기 결합, 거치탄 안착과 빈 홈, 무게추 및 상체 반동, 초월·사망·보호 처리의 시각 보완. 전투 규칙 유지. [설계 B](COMBAT_IDENTITY.md), 난이도 3/5 유지. 밴티지 정지 축적과 볼트 [관통 Q](ULTIMATE_IDENTITY.md) 중복을 4단계에 검토한다.
+- PC·Fold7 커버·내부 Chromium 108쌍 13,644틱, 6,060프레임 쌍, 총구 70건·접촉 102건, 피해 숫자 상자 교차 222→0. 필수 full 27/27, 밴티지 8쌍·캘리버 10쌍, B293 자세와 모바일 터치 통과. [출시 준비 49245099334](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49245099334) 성공 15/15 · [후반 12인 49245103698](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49245103698) 성공 9/10, 통합 전환 단계 skipped.
+- [70인](B313_ROSTER_FX_AUDIT.md) 임시 S 9·A 24·B 24·C 10·D 0·미검증 3, 심층 FX 후보 7명. [캘리버 독립 A→A+](B313_REVIEW_8.md), 제작 측 S 후보·설계 B, 실기기 압력 판독 미확인. 기존 8인 후속 9동작·공용 판정선 보류. [채팅 설계 현황](HERO_QUALITY_STANDARD.md) 70인 초월 감사·21인 84변질 초안은 원문·호환 검증 전이다. 구현으로 집계하지 않는다.
+- **다음은 모노리스 사용자 검토다. 다음 캐릭터로 자동 진행하지 않는다.** 커버 장전과 안정도 식별, 다중 거치 귀속, 공용 표식 뒤 탄체, 실기기·장기 대전·음향·설치 PWA·독립 평가·최종 승인 미확인. [B305 모로우 원인 조사](evidence/b313j/b305.md)와 검사, 트라이곤 목·체형·하체, 후반 관절·파지, 난이도 누락 13명 유지. 아래는 이전 이력이다.
+
 ## 2026-12-14 · 1차 독립 검수 반영 · 캘리버 35 국소 보완 확인 대기
 
 - 기준 게임 `32f6e625`·인계 `93b5d2f5`. 게임 `7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59` · [검증 증거](evidence/b313l/README.md) `26c95c6160a3fbd42d99fe0801eb0497838e8f87` · [모바일 후보](https://raw.githack.com/EpicenterGUY/mobile-battle-game/7cc5477dfaaeb9fe10a7269e8ab655ae1adf1e59/breach/index.html) Cloud HTTP 403으로 원격 실행 미확인. 공개 B312 유지, 신규 추가 보류, 승인 없는 main 병합·배포 금지.
