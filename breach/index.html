@@ -17384,30 +17384,32 @@ function b255Shot(s){
  const w=seal?7:3.6;
  const rim=s.a.team===me?.team?'#98e4fd':'#ff9187';
  if(k<0){
-  // Short copper flash, with a dark underside even on a light map.
-  line(-17,0,-5,0,'#bb6a36',2.2);
-  poly([[-9,-2.5],[-4,-2.5],[0,0],[-4,2.5],[-9,2.5]],'#bd7036','#582e22',1);
-  line(-9,-1,-2,-1,'#ffedbe',2);
+  // Leave the shared 18-unit contact cue intact. Put the copper jacket
+  // behind its dark core, inside the existing launch-distance clip.
+  poly([[-29,-2],[-25,-3.6],[-14,-3],[-8,0],[-16,3],[-27,2.5]],'#bb602e','#5e3227',1.1);
+  line(-27,-1.8,-16,-2.2,'#ffe7b1',1.7);
+  line(-26,1,-19,1,'#e9944a',1.3);
   return;
  }
  if(k===0){
-  // Polished sliver with a split wake and a single bright bevel.
-  for(const d of [-1,1])line(-length,d*2.5,-13,d,'#9cc9dba6',1.6);
-  poly([[-23,0],[-13,-3.5],[0,0],[-13,3.5]],'#48647a',rim,1.1);
-  line(-20,0,-2,0,'#f7ffff',1.8);
-  line(-14,-2,-7,-1,'#d3fcff',1.4);
+  // Two polished facets meet at the centre seam.
+  poly([[-length,0],[-23,-5],[-7,-3],[-3,0],[-21,4]],'#405c75','#badfed',1.3);
+  poly([[-length,0],[-23,-5],[-10,-3],[-22,0]],'#9fb9c8');
+  line(-35,0,-18,-1,'#f5ffff',2);
+  line(-24,3,-16,2,rim,1.6);
   return;
  }
  if(brake){
-  // Blunt, ribbed iron face. Side flanges separate as pressure is spent.
-  poly([[-16,-4],[-5,-6],[0,-4],[0,4],[-5,6],[-16,4]],'#363e4b','#cc874b',1.6);
+  // Two iron cheeks fold away from the heated, ribbed centre.
+  poly([[-25,-5],[-6,-6],[0,0],[-6,6],[-25,5]],'#303d4b','#a2653f',1.4);
   for(const d of [-1,1]){
    const y=d*(6+n*2);
-   poly([[-22,y],[-14,y+d*2],[-5,d*5],[-13,d*3]],'#9c4927','#ffbf70',1.2);
+   poly([[-26,y],[-17,y+d*2],[-5,d*5],[-17,d*4]],'#8f3a25','#ffb358',1.5);
+   line(-22,y,-16,y,'#ffdfab',1.5);
   }
-  line(-11,-4,-11,4,'#f59a4c',2);
-  line(-4,-4,-4,4,rim,2.4);
-  line(-1,-3,-1,3,'#fff0d0',1.8);
+  line(-24,-4,-24,4,'#ff8c39',2.4);
+  line(-20,-4,-20,4,'#ffe8ad',1.6);
+  line(-4,-5,-4,5,rim,2.4);
   return;
  }
  const tip=-5,base=seal?-20:-12;
