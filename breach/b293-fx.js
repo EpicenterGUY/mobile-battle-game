@@ -219,6 +219,26 @@ function b313MassRound(ctx,s){
   }
   if(rail){ctx.fillStyle='#efffff';ctx.fillRect(-len+12,-1,19,2);}
  }
+ // B313q attribution by shape (shared rule with Ricochet): own rounds carry a white
+ // rear fletch, a same-team Monolith's rounds an open driving band, enemy rounds a
+ // filled red band. With several mounts firing together the owner reads by silhouette.
+ const viewer=typeof me!=='undefined'?me:null;
+ if(viewer){
+  const own=s.a===viewer,mate=!own&&s.a.team===viewer.team,x=-12-(heavy?6:0),bh=h+1.6;
+  ctx.lineWidth=1.4;
+  if(own){
+   for(const d of [-1,1]){
+    ctx.beginPath();ctx.moveTo(-len-2,0);ctx.lineTo(-len-11,d*(h+5));
+    ctx.strokeStyle='#0d1820';ctx.lineWidth=3.6;ctx.stroke();
+    ctx.strokeStyle='#f4ffff';ctx.lineWidth=1.7;ctx.stroke();
+   }
+  }else if(mate){
+   ctx.strokeStyle='#8ed4e8';ctx.strokeRect(x-1.5,-bh,3,bh*2);
+  }else{
+   ctx.fillStyle='#ff9481';ctx.fillRect(x-1.5,-bh,3,bh*2);
+   ctx.strokeStyle='#3a1610';ctx.strokeRect(x-1.5,-bh,3,bh*2);
+  }
+ }
  ctx.restore();
 }
 
@@ -291,7 +311,20 @@ function drawB293Monolith(ctx,effect,viewer,low){
    const through=style==='b293SiegePierce'||art.pass,wall=art.wall,ult=art.ult;
    const z=r*(.35+.7*Math.sqrt(q)),spread=ult?1:.78;
    ctx.globalAlpha*=(1-q)**1.2;
-   if(through)plane([[-z*.55,0],[0,-4],[z,0],[2,3]],core);
+   // B313q: a body hit after a wall breach is the second, weaker beat (the round lost
+   // 20% in the wall). No bright core: the slug lands dark and pressed, wall grit rides
+   // in with it, and a flat compression arc follows a moment later.
+   const after=art.after&&!wall;
+   if(after){
+    const k=Math.min(1,q/.16);
+    plane([[-z*.7,0],[-2,-3.4*k],[z*.42,-1.6],[z*.42,1.6],[-2,3.4*k]],'#2a3540');
+    line(-z*.7,0,z*.42,0,edge,1.6*(1-q));
+    if(q>.12){
+     const m=Math.min(1,(q-.12)/.3),rx=3+z*.28*m,ry=5+z*.55*m;
+     ctx.beginPath();ctx.ellipse(z*.12,0,rx,ry,0,-1.25,1.25);
+     ctx.strokeStyle=hot;ctx.lineWidth=2.2*(1-m*.7);ctx.stroke();
+    }
+   }else if(through)plane([[-z*.55,0],[0,-4],[z,0],[2,3]],core);
    else line(-12,0,0,0,core,3*(1-q));
    // Stopped impacts shed fragments back toward the source. Breaches
    // eject a broken slab downrange, with gravity in world coordinates.
@@ -302,10 +335,10 @@ function drawB293Monolith(ctx,effect,viewer,low){
     const w=(wall?6:ult?4.8:3)*(1-q*.73),ink=i%2?edge:hot;
     line(u*.18,v*.09,px,py,ink,1.4*(1-q));
     ctx.save();ctx.translate(px,py);ctx.rotate(d*(.6+i+q*4));
-    plane([[-w,-w*.3],[w*.54,-w*.6],[w,w*.5],[-w*.6,w*.62]],wall?'#617581':'#b68454');
+    plane([[-w,-w*.3],[w*.54,-w*.6],[w,w*.5],[-w*.6,w*.62]],wall||after&&i%2?'#617581':'#b68454');
     line(-w,-w*.3,w*.54,-w*.6,core,1.4);ctx.restore();
    }
-   if(ult&&through){
+   if(ult&&through&&!after){
     // A short, flattened wake breaks into separate strips at the point of impact.
     const a=ctx.globalAlpha;
     ctx.globalAlpha*=Math.max(0,1-q*2.4);
@@ -316,7 +349,7 @@ function drawB293Monolith(ctx,effect,viewer,low){
     }
     ctx.globalAlpha=a;
    }
-   if(ult||wall)for(const d of [-1,1]){
+   if((ult||wall)&&!after)for(const d of [-1,1]){
     const v=d*z*.62;
     plane([[0,0],[-5,v*.45],[-2,v],[5,v*.36]],wall?'#ccd7dca8':'#cbeefaae');
     line(0,d*2,-2,v,core,2*(1-q));

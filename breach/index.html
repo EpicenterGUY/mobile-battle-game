@@ -2792,7 +2792,7 @@ function tenthBounce(s,target){if(!(s.bounce>0)||s.life<=0)return false;const im
  const o=s.b250Origin,back=o?Math.hypot(impact.x-o.x,impact.y-o.y):0;
  s.b250Origin={x:s.x,y:s.y};s.px=s.x;s.py=s.y;
  const segment=s.b313Segment={x:impact.x,y:impact.y,travel:0};
- b73Cue(s.a,'b250Bounce',impact.x,impact.y,22,Math.atan2(s.vy,s.vx),.22,{incoming:impact.angle,left:s.bounce,back,segment});
+ b73Cue(s.a,'b250Bounce',impact.x,impact.y,22,Math.atan2(s.vy,s.vx),.22,{incoming:impact.angle,left:s.bounce,back,segment,k:s.b250Kind});
 }else ring(s.x,s.y,16,s.color);return true;}
 function tenthSkill(a,k){if(a.hero>=30)return eleventhSkill(a,k);const h=a.hero,c=HERO[h].color,o={x:a.x,y:a.y-28},v=k===2?Number(a.transcend):a.mutations[k],alt=v===2;
  if(h===27){if(k===0){const p=anchorPoint(a);if(p)anchorPlant(a,p,v===1?120:95,alt?5:8);else{area(a,105,19,{cone:true});slash(a,105,c);}if(alt&&p){anchorPull(a,p,115,10,true);a.stake.until=elapsed+5;a.stake.b249Total=5;}}
@@ -3237,7 +3237,7 @@ function simulateShots(dt){for(let i=shots.length-1;i>=0;i--){let s=shots[i];if(
  if(s.b313Impact)s.b313Impact.head=precision>0;
  const quiverHit=s.a.hero===68&&!s.reflected&&!s.b123aBlocked&&(s.bQRecover||s.bQReturnPhase!==undefined||s.bQVolleyStage!==undefined),quiverHP=quiverHit?target.hp:0;const parallaxHP=s.b307Parallax?target.hp:0,railHP=s.b66h2Rail?target.hp:0,caliberHP=s.a.hero===34?target.hp:0,replyHP=s.b307Reply?target.hp:0;const quiverSound=quiverHit?(s.bQReturnPhase===1?'return':s.bQReturnPhase===0?'outbound':s.bQRecover?'precision':'volley'):null;hit(s.a,target,s.n+precision+b66h1RangeBonus(s)+b308TriBonus(s,target)+b308ParallaxBonus(s,target)+b66h2RailBonus(s,target)+b73RailBonus(s)+weak+bonus+arrowBonus+(s.conditional==='slowBonus'?0:wireBonus),Math.sign(s.vx)*(s.b66h1cImpact||0),0,{x:target.x-s.vx,y:target.y-s.vy,b58Token:s.b58Token,b76cBreachPellet:s.b76cBreachPellet,b289Round:s.b289Round,b289ImpactAngle:Math.atan2(s.vy,s.vx),b291Projectile:!s.explosive,explosive:s.explosive,b123aBlocked:s.b123aBlocked,b78Bank:s.b78Bank,b94Ult:s.b94Ult,reflected:s.reflected,vx:s.vx,vy:s.vy,b120Head:precision>0,voltBasic:s.voltBasic,b88Basic:s.b88Basic,b187VoltStamp:s.b187VoltStamp,launchX:s.launchX,launchY:s.launchY,bQSound:quiverSound,bQSoundStage:s.bQVolleyStage,b306Sound:s.a.hero===34&&!s.b123aBlocked?b306ShotSound(s):null});
  if(s.a.hero===28&&target.hp<ricoHP)b73Cue(s.a,'b250Hit',s.x,s.y,s.reflected?22:14,Math.atan2(s.vy,s.vx),.20,{reflected:!!s.reflected,k:s.b250Kind,pierce:s.pierce>0});
- if(s.mlRound&&target.hp<siegeHP)b73Cue(s.a,'b293SiegeImpact',s.x,s.y,s.rail?44:27,Math.atan2(s.vy,s.vx),s.rail?.44:.28,{ult:s.rail,pass:s.pierce>0,planted:s.b293Siege});
+ if(s.mlRound&&target.hp<siegeHP)b73Cue(s.a,'b293SiegeImpact',s.x,s.y,s.rail?44:27,Math.atan2(s.vy,s.vx),s.rail?.44:.28,{ult:s.rail,pass:s.pierce>0,planted:s.b293Siege,after:!!s.seen&&[...s.seen].some(k=>typeof k==='string'&&k[0]==='w')});
  if(s.a.hero===34&&target.hp<caliberHP)b306CaliberContact(s,target);if(s.b307Reply&&target.hp<replyHP)b307FulcrumContact(s,target);if(quiverHit&&target.hp<quiverHP){const type=s.bQReturnPhase===1?'quiverReturnHit':s.bQReturnPhase===0?'quiverOutboundHit':s.bQRecover?'quiverPrecisionHit':'quiverVolleyHit';b134FX(s.a,type,s.x,s.y,s.bQReturnPhase!==undefined?38:s.bQRecover?30:22,Math.atan2(s.vy,s.vx),false,undefined,s.bQVolleyStage);}if(s.bQRecover&&!s.bQRecovered&&target.hp<quiverHP&&b47Live(s.a)&&s.a.hero===68&&!s.reflected){s.bQRecovered=true;const max=b111Ammo(s.a);if(s.a.ammo<max){s.a.ammo++;b134FX(s.a,'quiverRecover',s.a.x,s.a.y-28,30,s.a.angle,false);bQFeedback(s.a,'recover');}}if(s.b66h1cImpact)ring(s.x,s.y,24,s.color);if(s.b66h2Rail)b66h2RailContact(s,target,target.hp<railHP);if(s.b307Parallax&&target.hp<parallaxHP)b307ParallaxContact(s,target);if(weak){delete target.b199VantageMarks[s.a.id];ring(target.x,target.y-28,35,s.color);followArt(s.a,'b199VantageBreak',target.x,target.y-28,35,0);}ninthBasicContact(s);tenthContact(s);eleventhContact(s,target);if(s.cantorBasic&&s.a.hp>0&&s.a.dead<=0)gainBeat(s.a);if(s.vectorHand!==undefined&&!s.vectorFinisher)vectorContact(s,target);if(s.nexusBasic&&s.a.hp>0&&s.a.dead<=0)droneBasic(s.a,target);if(s.arcChain&&arrowBonus)arcChain(s,target,arrowBonus/12);if(s.auroraBasic&&s.a.hp>0&&s.a.dead<=0)prismBasic(s.a,target);if(s.heatGain&&s.a.hp>0&&s.a.dead<=0&&!s.heatGained){s.heatGained=true;addHeat(s.a,s.heatGain);}if(s.mirageBasic&&s.a.hp>0&&s.a.dead<=0){s.a.mirageTargetId=target.id;s.a.mirageTargetUntil=elapsed+2;}if(s.timeMark)markTime(s.a,target,s.timeWide);if(s.forgeBasic&&s.a.hp>0&&s.a.dead<=0){s.a.forgeTargetId=target.id;s.a.forgeTargetUntil=elapsed+3;if(s.a.turret)s.a.turret.charge=Math.min(3,(s.a.turret.charge||0)+1);}if(s.conditional==='igniteSpread'){followArt(s.a,'fire',s.x,s.y,95,0,s.evolution);ring(s.x,s.y,95,s.color);for(const other of nearbyAt(s.a,s.x,s.y,95))if(other!==target){hit(s.a,other,8);if(other.hp>0)applyBurn(s.a,other,2);}}if(target.hp>0&&target.dead<=0&&target.protect<=0){if(s.arrowRefresh&&arrowStacks(s.a,target)>0&&s.a.hp>0&&s.a.dead<=0)target.arrowMarks[s.a.id].until=elapsed+5;if(s.arrowMark)markArrow(s.a,target);if(s.wireMark)markWire(s.a,target);if(s.vantageMark)b199Mark(s.a,target,s.vantageMark);if(s.slow)target.slow=Math.max(target.slow,s.slow);if(s.burn)applyBurn(s.a,target,s.burn);if(s.pull){impulse(target,clamp((s.a.x-target.x)*4-target.vx,-480,480),0);}}if(s.mag&&target.hp>0&&!target.dead&&target.protect<=0){target.magOwner=s.a.id;target.magSign=s.mag;target.magMark=4;}if(s.pierce>0){s.pierce--;s.seen.add(target.id);s.n*=s.b66h2Rail?.95:.83;continue;}}else if(kind==='wall'){
  wallDamage(target,s.n*(s.b293Siege?1.15:.7)+(s.b291Round===1?s.wallBonus:0));
  if(s.mlRound)b73Cue(s.a,s.wallPierce>0?'b293SiegePierce':'b293SiegeImpact',s.x,s.y,s.wallPierce>0?38:24,Math.atan2(s.vy,s.vx),.31,{wall:true,ult:s.rail,planted:s.b293Siege});
@@ -6841,7 +6841,19 @@ function b144GunLimb(a,rig,ax,ay,hand,c,w,support=false){
    const drop=Math.sqrt(Math.max(0,12**2-(elbow.x-ax)**2));
    elbow.y=lerp(elbow.y,Math.max(elbow.y,ay+Math.min(8.5,drop)),lift);
   }
-  b162PaintArm(a,ax,ay,hand,elbow,c,w,'b231');return true;
+  b162PaintArm(a,ax,ay,hand,elbow,c,w,'b231');
+  if(a.hero===59){
+   // B313q: at the vertical crossing the trigger arm points at the camera, so its
+   // drawn length shrinks to ~4 of 12 and it vanished behind the edge-on rifle.
+   // Keep that depth geometry (no side flip) and show the elbow end-on instead.
+   const cross=1-bladeEase(Math.abs(f)/.45);
+   if(cross>.05){
+    const r=(w*.55+1.8)*cross;
+    circle(elbow.x,elbow.y,r,'#1c2938','#0b141e',1.3);
+    arcLine(elbow.x,elbow.y,r*.7,Math.PI*1.05,Math.PI*1.8,c,1.4*cross);
+   }
+  }
+  return true;
  }
  const kind=b151GunProfile(a.hero),kick=reduceMotion?0:clamp(a.flash/.075,0,1),brace=kind==='precision'?1.4:kind==='heavy'?2.0:kind==='carbine'?.7:0;
  const bend=support?(kind==='precision'?.52:.48):kind==='sidearm'?.43:.35;
@@ -7951,6 +7963,12 @@ function b313RicoRifle(a,p){
   line(u,gap*d,t-3,(gap-2)*d,kick>.35?c:rim,1.4);
  }
  line(30,0,t-1,0,active?c:'#6bb1c4',1.5);
+ // B313q beat 2 of the ultimate: after the gate opens at launch, a crossbar slams
+ // across the reflector mouth. Drawn on the rifle so the FX list stays unchanged.
+ if(ult&&age>.1){
+  const v=bladeEase((age-.1)/.06)*(1-bladeEase((age-.2)/.07)),h=4+6*v;
+  if(v>.02){line(t+3,-h,t+3,h,dark,3.6);line(t+3,-h,t+3,h,c,1.8);for(const d of [-1,1])line(t+3,d*h,t+7,d*(h-2),'#ffce86',1.5);}
+ }
 }
 function b250Shot(s){
  const f=s.b313Facet,k=s.b250Kind,turn=s.reflected,ult=k===2,split=k===1&&!f?.pierce;
@@ -7958,6 +7976,9 @@ function b250Shot(s){
  const L=ult?29:split?14:k===0?24:17,H=turn?4:2.6;
  const lane=f?.lane||0,tail=L+(ult?72:split?19:turn?42:23);
  const ink=turn?'#ffdb97':edge;
+ // B313q attribution by silhouette, not hue alone: own shots carry a rear fletch,
+ // same-team shots from another Ricochet keep a hollow head. Enemy shots unchanged.
+ const own=!!me&&s.a===me,mate=!own&&!!me&&s.a.team===me.team;
  ctx.save();
  const wake=ctx.createLinearGradient(-tail,0,-L,0);
  wake.addColorStop(0,edge+'00');wake.addColorStop(1,edge+(ult?'b0':'88'));
@@ -7968,9 +7989,16 @@ function b250Shot(s){
   line(u-9,0,u,0,edge,2.1);
   if(lane)line(u-6,0,u-2,Math.sign(lane)*3,edge,1.5);
  }
- poly([[-L-3,0],[-L+3,-H],[-6,-H],[0,0],[-6,H],[-L+3,H]],dark,edge,1);
- poly([[-L,0],[-L+5,-H*.72],[-4,0],[-L+5,H*.72]],ink);
- line(-L+5,-.6,-5,-.6,white,1.2);
+ poly([[-L-3,0],[-L+3,-H],[-6,-H],[0,0],[-6,H],[-L+3,H]],dark,edge,mate?1.6:1);
+ if(!mate){
+  poly([[-L,0],[-L+5,-H*.72],[-4,0],[-L+5,H*.72]],ink);
+  line(-L+5,-.6,-5,-.6,white,1.2);
+ }else line(-L+4,0,-6,0,edge,1);
+ if(own)for(const d of [-1,1]){
+  const x=-L-7;
+  line(x,0,x-8,d*5.5,dark,3.4);
+  line(x,0,x-8,d*5.5,white,1.6);
+ }
  if(turn||f?.pierce||ult)for(const d of [-1,1]){
   const v=f?.pierce?3.5:turn?6:4;
   poly([[-L-4,d*v],[-L+5,d*1.5],[-8,d*2],[-L+2,d*(v+.5)]],turn?ink:edge,dark,.7);
@@ -8004,11 +8032,27 @@ function b250Art(f){
    }
    const nx=ux-dx,ny=uy-dy;
    ctx.rotate(Math.atan2(ny,nx));
-   const width=5+8*q;
-   for(const d of [-1,1]){
-    poly([[0,0],[1,d*width],[5,d*width*.6],[8*(1-q),d*2]],c,ink,.8);
-    line(1,d,2,d*width,w,1.5);
-    line(3+8*q,d*(6+6*q),5+9*q,d*(8+8*q),gold,1.7);
+   if(a.k===2){
+    // B313q: the ultimate stamps the surface instead of fanning out. Beat 1 cuts a
+    // groove along the wall; beat 2 drives two clamps into it. x is the wall normal.
+    const cut=bladeEase(Math.min(1,q/.3)),clamp2=q>.42?bladeEase(Math.min(1,(q-.42)/.2)):0,g=11*cut;
+    poly([[-2,-g],[1,-g-2],[2,0],[1,g+2],[-2,g]],ink,c,1.2);
+    line(0,-g,0,g,w,1.6);
+    for(const d of [-1,1]){
+     line(1,d*g,5,d*(g+3),gold,1.8);
+     if(clamp2){
+      const y=d*(5+3*clamp2);
+      poly([[1,y-2*d],[2+7*clamp2,y],[1,y+2*d]],gold,ink,.8);
+     }
+    }
+    if(clamp2)poly([[2,0],[5+5*clamp2,-2],[8+6*clamp2,0],[5+5*clamp2,2]],w,c,.8);
+   }else{
+    const width=5+8*q;
+    for(const d of [-1,1]){
+     poly([[0,0],[1,d*width],[5,d*width*.6],[8*(1-q),d*2]],c,ink,.8);
+     line(1,d,2,d*width,w,1.5);
+     line(3+8*q,d*(6+6*q),5+9*q,d*(8+8*q),gold,1.7);
+    }
    }
   }else{
    ctx.rotate(f.angle);
@@ -8017,7 +8061,22 @@ function b250Art(f){
     if(a.blocked)return true;
     const width=a.k===2?3.6:a.k===1?2:3;
     poly([[0,0],[l*.26,-width],[l,0],[l*.26,width]],w,c,1);
-    if(a.center)for(const d of [-1,1]){
+    if(a.center&&a.k===2){
+     // B313q: the ultimate opens a reflector gate (beat 1) and slams its crossbar shut
+     // (beat 2). The volley itself is unchanged; only its muzzle silhouette differs from E.
+     const open=bladeEase(Math.min(1,q/.28)),shut=q>.45?bladeEase(Math.min(1,(q-.45)/.18)):0;
+     for(const d of [-1,1]){
+      const y0=d*3,y1=d*(7+9*open);
+      poly([[3,y0],[9,y1],[17+5*open,y1*.82],[13,y0]],a.spent?gold:'#2a5068',c,1.2);
+      line(9,y1,17+5*open,y1*.82,w,1.4);
+     }
+     if(shut){
+      const x=21+5*shut,h=7+8*open;
+      line(x,-h,x,h,c,3.2*(1-q*.4));
+      line(x,-h,x,h,w,1.3);
+      for(const d of [-1,0,1])poly([[x+1,d*5-1.5],[x+5,d*5],[x+1,d*5+1.5]],gold,ink,.6);
+     }
+    }else if(a.center)for(const d of [-1,1]){
      const y=d*(width+3+q*6);
      poly([[0,d*2],[4,y],[l*.62,y*.7],[7,d*2]],a.spent?gold:c,ink,.7);
     }
