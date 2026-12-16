@@ -1,4 +1,107 @@
-# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+
+## 2026-12-16 · C-FX 텍톤 파일럿 완료 + Codex 인수인계 · `breach-b313-c-batch` 게임 `d74f842`
+> **새 AI(Codex 포함)는 이 절만 먼저 읽는다.** 게임 코드 SHA는 `d74f84222cdb4314ef74cc289c81e3a9edb9b26f`(`breach/index.html` sha256 `020dc27dd75d24b5b000598b9346106b2a481b7ceef404f4b6ede38c73c27bee`). 이 카드를 갱신하는 커밋은 게임 코드 검증 SHA와 다르다(문서 커밋은 게임 파일을 바꾸지 않는다). 공개판은 **B312(main `5f67d39c`) 그대로**이고 main 병합·공개 배포는 소유자 승인 전 금지다.
+
+### 1. 상태 한눈에
+| 항목 | 값 |
+|---|---|
+| 활성 브랜치 | `breach-b313-c-batch` (원격 = 로컬, 코드 `d74f842`) |
+| 병렬 후보 | `breach-b313-fx` d77111b · `breach-b313-difficulty-p6` 94062f0d(2축 난이도, 푸시됨) · `breach-b313-title` b724fe2. 통합은 [INTEGRATION_PLAN.md](INTEGRATION_PLAN.md), 아직 병합하지 않았다 |
+| 필수 full | **27/27 PASS, dirty false, head `d74f842`**(`dev.py verify --profile full`) |
+| 전투 판정 보존 | 공개 B312 대비 피해 **206/206 same**, 텍톤 이동 사격 차이 0(텍톤은 투사체가 없어 발사 0건: 위치·HP만 비교됨), 장면 피해 평타 25.8/20.5·S 22.5·E 31.4·Q 44.4 전후 동일 |
+| B290 | 통과(트라이곤 대기 발목 17.60·무릎 8.80) |
+| CI | **미확인**(gh 토큰 무효, 자동 실행 없음). 성공으로 가정하지 않는다 |
+| 실기기·Fold7·청취·장시간 | **미확인** |
+| 비공개 플레이 후보 | https://claude.ai/artifact/KirioH9hxVPDjvbuNcEvVY · 버전 `1797458560-dbf0` · 배지 "후보 breach-b313-c-batch · 게임 d74f842 · C-FX 텍톤 · 공개판 아님". 뷰어 모사에서 타이틀→배치→전투 진입 확인(서비스워커 403만 정상 오류) |
+| 승인 3분리 | **제작 판단: 텍톤 C-FX = A 후보(제작 S 후보 아님)** · **독립 검수: 미실시** · **사용자 최종 승인: 0(육안 검수 대기)** |
+
+### 2. C-FX 텍톤 파일럿 (이번 회차의 실제 변경, 표현 전용)
+- **수정 파일:** `breach/index.html`(+123줄), `breach/HERO_QUALITY_STANDARD.md`("선(stroke) 품질 기준" 절 추가), `breach/evidence/cfx-tecton/`. 피해·범위·콘·타이밍·자원·이동·입력은 건드리지 않았다.
+- **주요 함수**(모두 `// C-FX Tecton pilot` 주석부터, "Colossus B (충격 건틀릿)" 주석 앞):
+  - 공용 어휘(텍톤 전용으로만 사용): `B314T`(팔레트), `b314Rib`(가변 두께 리본, `w1=0`이면 날카로운 끝, `swell`이면 양끝 뾰족한 부풂), `b314Hot`(그림자·외곽 잔광·본체·흰 심부 4층, 저품질은 잔광 생략), `b314Shard`(비행 방향을 향한 쐐기 파편), `b314Block`(윗면 베벨이 있는 강판), `b314Dust`, `b314Shake`(Q 최초 시전에 국소 진동 3.4, 저품질·동작 감소는 0), `b314Sub`.
+  - 기술별: `b312gStrike`(평타, 기존 함수에 층 추가), `b312dPile`(S, 램 몸통 삭제·유압 분사로 교체), `b314TectonCrush`(E), `b314TectonUlt`(Q, 초월 여진 stage 2는 가볍게 진동 없음).
+  - 디스패치: `b312dArt(f)`에 `h===35` 분기 3줄(`b256Basic`/`b256Crush`/`b256Ult`; `b256Drive`는 기존 연결).
+- **기술별 요약**
+  - 평타: 실제 망치 끝(무기 그림에서 표본 추출) 접점 유지, 2프레임 백열 충격, 타격축으로 열리는 압력 초승달 한 쌍, 비행 방향 금속 파편, 배기 연기. 위계 최하.
+  - S(SHIFT): 가짜 램 막대 삭제. 망치→머리로 넓어지는 반투명 유압 분사(흰 심부+본체+외곽 3층), 압축 고리, 양끝 뾰족한 충격판, 후방 반동 증기.
+  - E: 바닥 기준. 강판 2~3장이 바닥에서 차례로 솟아 마지막이 실제 사거리에 선다(3충전이면 금테). 바닥 압력파, 흉터+식어 가는 열의 테이퍼 균열.
+  - Q: 위는 좁고 바닥은 흰 빛기둥, 바닥 섬광, 분기하는 테이퍼 균열, 압력 전선을 따라 솟는 강판, 방향성 파편, 충전 각인.
+- **판정 경계 구분:** 콘 가장자리(±1.16)·Q 반경선·말뚝은 팀 색의 일정한 선을 유지한다. 장식 선만 테이퍼로 바꿨다(일괄로 얇게 만들지 않음). 소멸은 "가까운 것부터, 판정 경계는 마지막"(E의 경계는 알파 √fade).
+- **FX 흔들림 게이트(vshake, 기준 = 공개 B311/B312 + 0.15):** 평타 0.54→0.56, S 0.23→0.23, E 0→0.10, Q 0.13→0.13 전부 통과.
+- **시각 확인:** 2배 확대 전후 비교(PC), Fold 커버 크기(915×412, dpr 2.625), 저품질 모드. 테이퍼한 선이 가늘거나 흐려지지 않는다. 평타 적중 틱에서 충격 중심이 그려진 망치 끝에 있고 양손은 손잡이에 붙어 있다.
+- **비교 자료:** [`breach/evidence/cfx-tecton/`](evidence/cfx-tecton/README.md) — `basic|s-drive|e-crush3|q-ult3-before-after.png`(기존 위·개선 아래, 같은 틱), `*-low.png`(저품질), `fold-e-q-before-after.png`. **4배 슬로 GIF(기존|개선, 연속 틱)는 저장소 용량(약 5 MB) 때문에 저장소에 넣지 않고 소유자에게 직접 전달했다.** 같은 GIF는 아래 "자료 재현" 명령으로 다시 만든다.
+- **이번에 새로 기록한 결함(미해결, 대기열):** Q의 실제 판정은 시전 틱(t1)이고 몸이 내려찍는 동작은 t11~56이다. 새 FX는 판정 시점에 정직하게 맞췄으므로 망치가 아직 머리 위인데 바닥 충격이 먼저 보인다. 판정·주기 불변 조건 때문에 FX로는 못 고친다. 고치려면 시전 자세 선행 같은 **애니메이션 쪽** 조정이 필요하다(소유자 승인 필요).
+- **제작 판단의 한계(A 후보 사유):** E의 썸네일 존재감이 예전 굵은 부채보다 조용하다. Q는 판정 틱과 몸 동작이 어긋난다. 소유자 육안 검수 전에는 S 후보로 부르지 않는다.
+
+### 3. 신규 FX 공통 품질 기준 (보존 위치: [HERO_QUALITY_STANDARD.md](HERO_QUALITY_STANDARD.md) "C-FX 위엄·중량감·타격감 기준" + "선(stroke) 품질 기준")
+- 5단계(예고·발동·전달·적중·잔향), 위계 평타 < 우클릭 ≤ 일반 스킬 < Q < 초월, 무기별 정체성(중장·공성은 디딤 무게·기계 압력·금속 충격·엄폐 파괴와 직접 피해의 구분).
+- **선 기준(소유자 2026-12-16):** 균일하게 굵은 stroke 지양, 두께 변화·테이퍼·날카로운 끝, 내부 심부와 외곽 잔광 분리, 명암·투명도·재질·깊이, 원과 부채꼴 반복 지양, 방향성 파편과 자연스러운 소멸, 질량감은 선 굵기가 아닌 움직임·충격·리듬, 모바일에서 너무 가늘거나 흐려지지 않는지 검증. **판정 경계와 장식 FX를 구분**하고 모든 선을 일괄로 얇게 하지 않는다.
+- 금지: 파티클 수만 늘리기·일괄 확대·색상만 변경, 모든 Q에 같은 원형 폭발, 모든 영웅에 같은 화면 진동, 지속 과발광, 가짜·중복 무기, 피해 범위 과장, 캐릭터·표적 완전 가림, 무제한 생성.
+- 파일럿 순서 텍톤 → 캘리버 → 리퍼 → 글레이셔, 루베르·세라프는 비교 기준. **70인 일괄 적용은 소유자의 텍톤 육안 승인 뒤에만.** `b314*` 도구는 텍톤 전용이며 다른 영웅은 새 파일럿에서 필요한 만큼만 일반화한다.
+
+### 4. C 배치 전체 결과 (관절·보행·시선, 증거는 아래 링크)
+- **70인 관절 전수(1280 px, 양방향 140구성):** 튐 **56→10**, 뒤집힘 **42→6**(오류 0, 팔 누락 0, 직전 대비 악화 0). 마지막 측정 = 게임 `1563157`([evidence/c3j](evidence/c3j/README.md) `joints70-1563157.json`). **텍톤 C-FX는 관절·애니메이션을 바꾸지 않았으므로 이 수치는 `d74f842`에서도 유지되는 것으로 본다. 재측정하지 않았다.**
+- 주요 변경: C1/C1b 트라이곤·스위치백 심층, C2 목 28인 검토, C3a 보행 시계 분리(`a.walk` 판정용 / `a.walkVis` 표현용, `drawActor` 안에서 교체, 이동 사격 판정 차이 0), C3e 중장 8인 보행(`c3HeavySole`, 디디고 끄는 걸음), C3g 대기 진입 팔꿈치 연결(`b170Elbow` neutral 분기, 0.1초 혼합), C3k/l 접힘·재안착(`B308_FOLD_IDS`, `C3_RESEAT`, `C3_FREE_TUCK`), 셰이드 A안 평타 잔향(`b287-fx.js`의 `b275ShadeBasic`).
+- 증거: [c1](evidence/c1/README.md)·[c1b](evidence/c1b/README.md)·[c3](evidence/c3/README.md)·[c3b](evidence/c3b/README.md)·[c3c](evidence/c3c/README.md)·[c3d](evidence/c3d/README.md)·[c3g](evidence/c3g/README.md)·[c3h](evidence/c3h/README.md)·[c3j](evidence/c3j/README.md)·[cfx-tecton](evidence/cfx-tecton/README.md).
+- **내가 만든 회귀 2건을 직접 찾아 고쳤다**(할버드 Q 팔 0.1px 붕괴, 오닉스 튐 2). 앞으로도 70인 전수 재측정으로 신규 결함을 확인한 뒤에만 완료로 처리한다.
+
+### 5. 실패했거나 되돌린 방식 (반복 금지)
+- 관절: 6/38/33/35 전역 reseat, 형태 변경에 걸친 팔꿈치 캐시 승계, 그레이븐·텍톤(군)·셰이드의 fold 경로, 밸러스트 soft fold 가중, 축 프레임 혼합+검토 반사 생략, 미라지·폴라리스 S의 free tuck, 시전 동작에 중립 브리지 적용, 6 px arc 트리거(오닉스 튐 2 유발 → 3 px로 낮춤).
+- 보행: 전역 `C3_CADENCE`로 `a.walk`를 직접 바꾸면 총구 원점이 1.4 px 이동 → 시계 분리로 해결. 중장 보행의 무접지·무릎 순서 위반은 평발·접지 ≥ 0.53·스텝 리프트 상한 4.4로 해결.
+- FX 흔들림 게이트(텍톤 파일럿에서 실패한 안):
+  - E 판이 잔향에서 가라앉는 안(vshake 0.37 실패): 먼 판이 먼저 줄어 중심이 되돌아왔다. → 가까운 것부터 소멸.
+  - 판정 경계를 일찍 지우는 안(0.49 실패). → 경계는 √fade로 가장 늦게.
+  - 일반 도구로 판정 경계까지 테이퍼 처리하는 안은 쓰지 않는다(경계는 일정한 팀 색 선).
+- 셰이드 X자 절삭은 "취소"로 읽혀 칼날 모양 절삭으로 교체. 평타에 되돌림(retract) 움직임 금지(vshake 반전).
+- 도구 실수: `git -C <worktree> checkout HEAD`는 그 worktree 자신의 HEAD를 가리킨다. 명시적 SHA로 이동한다.
+
+### 6. 잔여 결함 대기열 (삭제·완료 처리 금지)
+- **밸러스트: 튐 2·뒤집힘 2**(평타·S, 손이 어깨를 가로지를 때 IK 쪽이 바뀜), **그레이븐: S 튐 2·뒤집힘 1**, **펜듈럼: S 튐 1**(접힘 뒤 신규), **미라지: 최소 분절 1.3(짧은 팔)**, **포포 Q: 최소 분절 0(미확인, 분절 붕괴 의심)**, **브레이크노트 E: 측정 0이나 화면상 정상 추정(측정값과 실제 자세 대조 필요)**, **폴라리스·릴레이아·라이멘: 접힘 자세 재검수**(빈손 붕괴형 대기, 이전 시도는 위 목록 참고), **중장 6인 걷기 심층 육안**("디디고 끄는" 느낌), **리퍼·텍톤·케른 장전·피격·공격 취소 모션**, 텍톤 Q 판정/동작 어긋남(위 2절), 모로우 구조 실패 표시까지 약 4초 공백(후속 UI 후보, 리워크 없음 소유자 지시), CI, 실기기·Fold7.
+- 제외: 돌진 중복 참격(재현 안 됨), 아크라이트 24.4 px 파지(측정 정의 오류, 자세 정상).
+
+### 7. 후속 로드맵 (Codex가 이 순서로 이어감 — 실제 다음 작업은 8절)
+- C-FX 02 캘리버 → 03 리퍼 → 04 글레이셔 → 05 루베르·세라프 비교와 품질 기준 확정 → **C-RETURN**(잔여 관절·보행·파지) → **D0** 우클릭 공통 엔진 → **D1~D5** 우클릭 채택 30인과 시험 7인 → **E1** 70인 기본 공격·패시브·일반 스킬·궁극기 개선(재미·정체성이 부족한 스킬은 **완전 교체 허용**) → **E2** 변질 280종 → **E3** 초월 70인 → **F** AI·밸런스·성능·모바일·실기기·최종 출시 검증.
+- 유지 방침: 롤보다 낮은 진입 난이도, 모바일 접근성, 인간형 체형, 캐릭터별 개성, 신규 캐릭터 추가 금지(품질 작업이 끝날 때까지).
+- 병합은 INTEGRATION_PLAN의 통합 후보 브랜치에서 4개 브랜치를 합쳐 검증한 뒤 소유자 승인으로만 한다.
+
+### 8. 다음 작업의 정확한 시작점
+1. **소유자 육안 검수 결과를 기다리거나 받는다.** 후보 링크와 `evidence/cfx-tecton/`의 비교로 위엄·타격감·중량감·선 두께·궁극기를 본다. 소유자가 텍톤 승인/수정을 주면 반영한다(승인 전 다른 영웅 FX 착수 금지).
+2. 승인 뒤 **C-FX 02 캘리버**: 캘리버의 런타임 인덱스·표시번호를 `standards/roster-order.json`에서 확인(`tools/cfx/capture_frames.py`는 JS 안의 `id:'tecton'`과 더미 배치가 텍톤 전용이므로 영웅 id와 표적 거리를 인자 수준으로 바꿔 쓴다. `select_hero(pg,39)`의 39는 시작 영웅 선택일 뿐이다) → 평타·S·E·Q의 기존 FX를 5단계로 진단 → `tools/cfx/capture_frames.py`로 기존 대비 같은 조건 비교 → 위 "선 품질 기준"을 만족하는 새 안 → 흔들림 게이트(`browser_b312_motion_survey.py --only <표시번호> --full`)와 피해 206/206·full 27/27.
+3. 텍톤 Q 판정/동작 어긋남을 고칠지 소유자에게 묻는다(애니메이션 변경이 필요).
+
+### 9. 명령 (저장소 루트, Python 3.10+, Chromium/Playwright 필요 — 이 컨테이너는 `/opt/pw-browsers/chromium`)
+```sh
+python3 breach/tools/dev.py verify --profile full --out /tmp/breach-full        # 필수 27단계, summary.json의 head·dirty·passed·index_sha256 확인
+python3 breach/tests/browser_b290.py --hero trigon --screenshots /tmp/b290
+cd breach && python3 tests/browser_b309_lens_compare.py --set b313 --damage --reference <공개 main worktree> --out /tmp/dmg   # 206행 모두 same
+python3 breach/tools/cfx/move_fire_check.py tecton,caliber --ref <공개 main worktree>
+python3 breach/tests/browser_b312_motion_survey.py --root <root> --out /tmp/ms --only 36 --full   # 표시번호 36=텍톤. vshake <= 공개 + 0.15
+python3 breach/tests/browser_b308_late20_audit.py --width 1280 --ids <런타임 인덱스,...> --out /tmp/joints   # 관절(--strip id:phase:a-b, --root 지원)
+```
+공개 main worktree: `git worktree add /tmp/pub origin/main`(커밋 `5f67d39c`). 비교 기준 worktree 이동은 `git -C <wt> checkout -q --detach <SHA>`.
+
+### 10. 비교 자료 / 후보 재현 (Claude 전용 아티팩트를 Codex가 못 갱신할 때)
+- **런타임 파일 목록 / 스테이징:** `python3 breach/tools/cfx/stage_candidate.py --out /tmp/stage --label "C-FX 텍톤"`(25개 파일: `index.html`, `manifest.webmanifest`, `icon-192.svg`, `audio/tone-scheduler.js`, `effects/{contact-cues,follow-art-dispatch,team-cues}.js`, `input/rules.js`, `settings/storage.js`, `ui/{control-view,hud-combat-view,hud-match-view,release-notes}.js`, `b284~b294-fx.js`, `b289-switchback.js`). **`sw.js`는 넣지 않는다**(호스트가 서비스워커를 막아 403, 이 한 건이 유일하게 정상인 콘솔 오류). 외부 요청은 호스트 허용 목록에 막힌다(폰트·CDN 의존 금지).
+- **후보 배지:** 스크립트가 `</body>` 앞에 `후보 <브랜치> · 게임 <짧은 SHA> · <라벨> · 공개판 아님`을 넣는다. `--artifact-meta`는 claude:search 메타(Claude 아티팩트 전용).
+- **브라우저 전투 진입 검증:** `/usr/bin/python3 -I /mnt/skills/examples/artifact-emulator/scripts/auto_look.py see --source /tmp/stage --click '#btEnter' --click '#toDeployment' --click '[data-mode=practice]' --click '#start'` (이 컨테이너 전용 스킬). 다른 환경에서는 `python3 -m http.server -d /tmp/stage`로 열어 타이틀 `#btEnter` → 배치 `#toDeployment` → 연습 `[data-mode=practice]` → `#start` 순서로 눌러 전투 화면과 배지를 확인한다.
+- **Claude 아티팩트 갱신:** `list_files` → `publish_files`(slug `979ca1c3-9fdc-48fa-9804-419912fc8543`, 변경 파일만, `base_version` = 직전 버전). 비공개(소유자 전용).
+- **비교 이미지·GIF:** `python3 breach/tools/cfx/capture_frames.py <root> <tag> [low] <틱 목록> <스킬 목록> --out <dir>`을 기존 커밋 worktree와 현재에 각각 실행(같은 조건), 결과 `.pkl`의 프레임(base64 PNG)을 Pillow로 나란히 붙여 PNG/GIF를 만든다. Fold 커버는 `VW=915 VH=412 DPR=2.625`. GIF는 저장소에 넣지 말고 4배 슬로(틱당 67 ms)로 소유자에게 전달한다.
+- **모바일 플레이용 대체 배포:** 확인된 대체 링크는 **없다.** 정적 호스팅(예: 별도 비공개 Pages)이 필요하면 소유자 승인 뒤 만든다. 만들지 않았고 만들었다고 주장하지 않는다.
+
+### 11. 설계 백업 인수인계 (공개 저장소에 원본 업로드 금지)
+- 식별 정보와 SHA-256은 [DESIGN_BACKUP_MANIFEST.md](DESIGN_BACKUP_MANIFEST.md)에 있다. **원본은 소유자의 비공개 저장소 `EpicenterGUY/breach-design-archive`에만** 두었다(접근·비공개·SHA-256 검증은 이전 회차에서 확인, 내용은 세션 스크래치패드에서만 읽음). 파일: `HANDOFF.md`(12/14 중간 백업, 70인·280 변질 명칭·8~24차 상세 196, 1~7차 84는 명칭만), `design.json`(Batch24 설계 원장 `c28a1b7f`), `audit.json`=`phase2_audit.json`(바이트 동일, 1단계 감사 원본은 미확보), `transcendence.json`(초월 심층 70/70 후보, 구현 0·승인 0), `inventory.csv`(초월 요약 70행), `BREACH_MASTER_HANDOFF_2026-12-16_PHASE6_ADDENDUM.zip`(6-05-01~04, ROSTER JSON, README, MANIFEST). 우클릭 설계 원장·기본 전투 재미 감사·변질 280종 감사·AI 전투 체계 감사·Phase 7 감사는 위 파일과 Phase 6 Addendum에 들어 있다(원문은 비공개 저장소 기준).
+- **초기 변질 84종(1~7차 21인 × 4) 상세 원문은 여전히 미확보.** 복구 방법은 매니페스트의 "대조 결과" 절(현행 코드의 `a.mutations` 분기와 설명을 추출 → 백업 명칭·단편과 대조 → 불일치는 미확보로 두고 지어내지 않음).
+- **Codex가 별도로 제공받아야 하는 파일:** 비공개 저장소 `EpicenterGUY/breach-design-archive`의 위 7개 파일(소유자가 Codex 환경에 접근을 연결하거나 직접 전달). 필요 시 `BREACH_MASTER_HANDOFF_...PHASE6_ADDENDUM.zip` 안의 Phase 7 REVISED 지시서. 저장소에는 해시만 있다.
+
+### 12. 공식 명칭·ID (등록 순서와 내부 ID는 바꾸지 않는다)
+기준 `breach/standards/roster-order.json`(70개, 런타임 인덱스 = 표시번호 − 1): **30 릴레이아 `relaya`(인덱스 29) · 58 라이멘 `limen`(57) · 62 루베르 `sanguis`(61) · 67 레반트 `vark`(66)**, 36 텍톤 `tecton`(35). 렌더·문서에서는 공식 한글 명칭을 쓰고 내부 ID를 공식 이름에 맞춘다는 이유로 바꾸지 않는다(렐라야·리멘 같은 오표기 금지).
+
+### 13. Phase 7 REVISED 요구사항 보존 체크
+- 사용자 승인 없는 main 병합·공개 배포 금지, 강제 푸시·저장소 초기화·브랜치 삭제 금지, 비공개 원본 공개 업로드 금지, 신규 캐릭터 추가 금지, 실행하지 않은 검사를 통과로 처리 금지(CI 미확인은 미확인), 실패해 되돌린 방식 반복 금지, 전체 수치 개선으로 개별 신규 결함 누락 금지.
+- 모델 분담: 설계·FX·IK·공통 엔진은 고성능 모델, 국소 수정·문서는 경량 모델. 푸시 실패 시 새 작업 전에 `git bundle`/바이너리 패치로 미푸시 커밋을 보존한다(이전 백업: `/home/user/mobile-battle-game-backup/`, 컨테이너 임시 경로라 영구 보관이 아님).
+- 보고 형식: 현재 작업 / 실제 변경 / 전투·시각적 개선 / 검증 / 육안 검수(최신 후보 링크·SHA·비교 자료·사용자가 볼 것) / 품질 평가(제작·독립·사용자 승인 분리) / 다음 작업.
+- C-FX 기준과 파일럿 순서는 3절. 기준 문서가 사라지지 않았는지 `grep "선(stroke) 품질 기준" breach/HERO_QUALITY_STANDARD.md`로 확인한다.
 
 ## 2026-12-16 · C 배치 인수인계 체크포인트 (C-FX 진입 전) · `breach-b313-c-batch` `1563157`
 - **게임 `1563157`**, 필수 full 27/27(dirty false), B290 통과, 공개 B312 대비 피해 206/206·이동 사격 12인 판정 불변. 증거: [C3j](evidence/c3j/README.md), 이전 [C3h/i](evidence/c3h/README.md)·[C3g](evidence/c3g/README.md)·[C3f](evidence/c3d/README.md)·[C3e](evidence/c3c/README.md)·[C3](evidence/c3b/README.md)·[C1b](evidence/c1b/README.md).
