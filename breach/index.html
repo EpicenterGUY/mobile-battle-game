@@ -7022,7 +7022,23 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
  const cached=B170_ELBOW.get(a),valid=!frame?.preview&&cached&&cached.life===a.lifeStart&&cached.hero===a.hero&&cached.form===frame?.form&&cached.kind===frame?.kind&&cached.neutral===frame?.neutral&&elapsed>=cached.at&&elapsed-cached.at<=.35;
  const state=valid?cached:{life:a.lifeStart,hero:a.hero,form:frame?.form,kind:frame?.kind,neutral:frame?.neutral,at:elapsed,arms:{}},old=state.arms[key];
  const save=(j,fold=false)=>{if(!frame?.preview){state.at=elapsed;state.arms[key]={x:j.x-ax,y:j.y-ay,dx,dy,face,sign:Math.sign(dx*(j.y-ay)-dy*(j.x-ax))||old?.sign||face,fold};B170_ELBOW.set(a,state);}return j;};
- if(frame?.neutral)return save(b180NeutralJoint(ax,ay,hand,yaw));
+ if(frame?.neutral){
+  // C3: entering the neutral pose used to swap the elbow to the fixed neutral side in one frame (Shade after SHIFT,
+  // both arms 15 px). Remember the last action elbow (shoulder-relative) and ease into the neutral joint over .1 s.
+  // Paint only; any new action leaves neutral at once and the blend is dropped.
+  const n=b180NeutralJoint(ax,ay,hand,yaw);
+  if(!frame.preview){
+   state.blend=state.blend||{};
+   // Both arms share one cache: snapshot every action elbow when the neutral state is created, so the second arm
+   // painted in that same frame still finds its prior pose.
+   if(!state.prev){state.prev=cached&&cached!==state&&cached.life===a.lifeStart&&cached.hero===a.hero&&!cached.neutral&&elapsed-cached.at<=.1?{...cached.arms}:{};}
+   const prior=state.prev[key];
+   if(prior){delete state.prev[key];if(Math.hypot(ax+prior.x-n.x,ay+prior.y-n.y)>3)state.blend[key]={x:prior.x,y:prior.y,at:elapsed};}
+   const b=state.blend[key];
+   if(b){const k=bladeEase(clamp((elapsed-b.at)/.1,0,1));if(k>=1)delete state.blend[key];else return save({x:lerp(ax+b.x,n.x,k),y:lerp(ay+b.y,n.y,k)});}
+  }
+  return save(n);
+ }
  if(d<1e-7)return save(b162Joint(ax,ay,hand,old&&old.face===face?{x:ax+old.x,y:ay+old.y}:preferred));
  const nx=-dy/d,ny=dx/d;
  // Use a down/back pole when the old drawing requests an ambiguous or upward gun elbow.
