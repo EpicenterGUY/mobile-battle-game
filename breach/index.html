@@ -7034,11 +7034,11 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
    if(!state.prev){state.prev=cached&&cached!==state&&cached.life===a.lifeStart&&cached.hero===a.hero&&!cached.neutral&&elapsed-cached.at<=.1?{...cached.arms}:{};}
    const prior=state.prev[key];
    if(prior){delete state.prev[key];if(Math.hypot(ax+prior.x-n.x,ay+prior.y-n.y)>3){
-    // Decide once per blend: if the straight path between the two elbows would pass within 6 px of the shoulder or hand
+    // Decide once per blend: if the straight path between the two elbows would pass within 3 px of the shoulder or hand
     // (opposite-side elbows: Halberd after Q collapsed to 0.1 px), turn around the shoulder for the whole blend (no mid-blend switch).
     const px=ax+prior.x,py=ay+prior.y,ex=n.x-px,ey=n.y-py,L2=Math.max(1e-6,ex*ex+ey*ey);
     const segD=(qx,qy)=>{const t=clamp(((qx-px)*ex+(qy-py)*ey)/L2,0,1);return Math.hypot(px+ex*t-qx,py+ey*t-qy);};
-    state.blend[key]={x:prior.x,y:prior.y,at:elapsed,arc:Math.min(segD(ax,ay),segD(hand.x,hand.y))<6};}}
+    state.blend[key]={x:prior.x,y:prior.y,at:elapsed,arc:Math.min(segD(ax,ay),segD(hand.x,hand.y))<3};}}
    const b=state.blend[key];
    if(b){const k=bladeEase(clamp((elapsed-b.at)/.1,0,1));if(k>=1)delete state.blend[key];else{
     // Straight blend between the two elbows, or (b.arc) a turn around the shoulder with a segment clearance.
