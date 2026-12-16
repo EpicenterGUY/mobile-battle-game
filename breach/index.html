@@ -7054,7 +7054,7 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
  // down/back fold side, so a raised overhead elbow is not carried into the follow-through.
  // The seat holds until the limb leaves the projected fold again (b308HammerFold).
  // (Re-seating on the authored flexion side instead re-opened 1-2 pops per swing.)
- const refold=b308HammerFolded(a,d)||!!old?.fold&&B308_FOLD_IDS.has(a.hero)&&d<B308_FOLD_OUT;
+ const refold=b308HammerFolded(a,d)||!!old?.fold&&c3FoldOn(a)&&d<B308_FOLD_OUT;
  let sign=wanted;
  if(old){
   const prior=old.sign,keep=prior===1?plus:minus,other=prior===1?minus:plus;
@@ -7068,7 +7068,7 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
   const clearTurn=old.face!==face&&Math.abs(yaw)>.65&&turn<0;
   // C3 (B308 P5): hammer folders re-pick the side only where the two branches truly coincide (2.5 px);
   // at 6.5 px Cairn's Q wind-up visibly hopped 7.9 px across the arm axis at full extension.
-  const reseat=B308_FOLD_IDS.has(a.hero)?2.5:6.5;
+  const reseat=c3FoldOn(a)?2.5:6.5;
   sign=gunReady?wanted:gap<=reseat||clearTurn?wanted:turn<.5&&cost(other)+2<cost(keep)?-prior:prior;
  }
  if(refold)sign=b308FoldPole(yaw).x*nx+b308FoldPole(yaw).y*ny<0?-1:1;
@@ -7091,12 +7091,14 @@ function b1833Joint(ax,ay,h,yaw,support=false){
 // C3: Ballast swings the same two-hand flail/hammer through the shoulder as Cairn/Banneret (pop 6->2, flip 4->2).
 // Graven (new basic pop) and Tecton (no gain) were measured and left out; they need their own hinge work.
 // C3: Inertia added after tracing its greatsword hand crossing 1.5 px from the shoulder (same cause as Cairn).
-const B308_FOLD_IDS=new Set([53,54,45,38,33]),B308_FOLD_IN=6.5,B308_FOLD_OUT=10;
-function b308HammerFolded(a,d){return !!a&&B308_FOLD_IDS.has(a.hero)&&d<=4.5;}
-function b308FoldSeated(a,key){return !!a&&B308_FOLD_IDS.has(a.hero)&&!!B170_ELBOW.get(a)?.arms?.[key]?.fold;}
+const B308_FOLD_IDS=new Set([53,54,45,38,33,49]),B308_FOLD_IN=6.5,B308_FOLD_OUT=10;
+// C3: Rampart's E (guard) cast gained a pop under the fold path, so the fold is off for that one cast; its basic and S use it.
+function c3FoldOn(a){return !!a&&B308_FOLD_IDS.has(a.hero)&&!(a.hero===33&&a.castTime>0&&a.castKind===1);}
+function b308HammerFolded(a,d){return !!a&&c3FoldOn(a)&&d<=4.5;}
+function b308FoldSeated(a,key){return !!a&&c3FoldOn(a)&&!!B170_ELBOW.get(a)?.arms?.[key]?.fold;}
 function b308FoldPole(yaw){return {x:-clamp(yaw,-1,1)*3.8,y:6.6};}
 function b308HammerFold(a,ax,ay,hand,j,key){
- if(!a||!B308_FOLD_IDS.has(a.hero))return j;
+ if(!a||!c3FoldOn(a))return j;
  // Hysteresis: a hand that only nears the shoulder (idle, guard) keeps the full-length arm
  // beyond 6.5 px; after it has crossed (seated) the fold releases gradually out to 10 px.
  const dx=hand.x-ax,dy=hand.y-ay,d=Math.hypot(dx,dy),out=b308FoldSeated(a,key)?B308_FOLD_OUT:B308_FOLD_IN;
@@ -7141,7 +7143,7 @@ function b162PaintArm(a,ax,ay,hand,preferred,c,w,b212Authored=false){
  // shoulder-hand midpoint and both segments shrank to ~0.7 px, so the arm vanished. Draw the folded arm with the
  // elbow tucked down instead. Paint-only: hand, grip, muzzle and hits are unchanged; normal frames are untouched.
  const shortSeg=Math.min(Math.hypot(finalJoint.x-ax,finalJoint.y-ay),Math.hypot(finalJoint.x-hand.x,finalJoint.y-hand.y));
- if(a?.hero===68&&shortSeg<6){const tuck=b307FoldClearance(ax,ay,hand,{x:(ax+hand.x)*.5,y:(ay+hand.y)*.5+1},w>=4?5:4),k=bladeEase(clamp((6-shortSeg)/4,0,1));
+ if((a?.hero===68||w<4&&C3_FREE_TUCK.get(a?.hero)?.has(a.castKind)&&a.castTime>0)&&shortSeg<6){const tuck=b307FoldClearance(ax,ay,hand,{x:(ax+hand.x)*.5-(a.face||1)*1.2,y:(ay+hand.y)*.5+3.2},w>=4?5:5.2),k=bladeEase(clamp((6-shortSeg)/3.2,0,1));
   finalJoint={x:lerp(finalJoint.x,tuck.x,k),y:lerp(finalJoint.y,tuck.y,k)};}
  if(a){const frames=B169_WRISTS.get(a);if(frames)frames.push({x:hand.x,y:hand.y,ex:finalJoint.x,ey:finalJoint.y,support:w<4});}
  ctx.save();try{ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(finalJoint.x,finalJoint.y);ctx.lineTo(hand.x,hand.y);ctx.strokeStyle='#0b141e';ctx.lineWidth=b66FxWidth(w+2.6);ctx.stroke();ctx.strokeStyle=b124iWeaponEdge(c,false,w);ctx.lineWidth=b66FxWidth(w);ctx.stroke();}finally{ctx.restore();}drawWardrobeArm(a,ax,ay,finalJoint,hand.x,hand.y,w);
@@ -9464,6 +9466,10 @@ for(const h of HERO)h.speed=Math.round(h.speed*.90);
 const B66M1_WALK=.85;
 // C3: shared gait clock rate (distance -> walk phase). 1 = pre-C3 cadence (planted feet slid 60-75% of body travel); 1.75 halves it.
 let C3_CADENCE=1.75;
+// C3: casting free/support hands pulled onto the chest (Polaris 6, Relaya 30, Limen 58 by registration number; Mirage 10 tested, not applied)
+// collapse the arm to a dot like Quiver P4. Cast frames only; tucked elbow is held out of the shoulder-hand axis so both segments stay >= 4 px.
+// Measured per skill: Polaris S and Mirage got worse with the tuck, so they are left out (cast kinds: 0 S, 1 E, 2 Q).
+const C3_FREE_TUCK=new Map([[5,new Set([1,2])],[29,new Set([0,1,2])],[57,new Set([2])]]);
 // C3: the braced heavy-tank shuffle (Rampart, Graven, Anchor, Tecton, Ballast, Cairn, Banneret, Baryon share one
 // GAIT/LOCOMOTION profile) keeps the lead foot forward, so its planted foot skated 73-82%. A per-style clock only.
 const C3_STYLE_CADENCE=new Map([33,13,27,35,45,53,54,65].map(i=>[i,1]));
