@@ -18927,11 +18927,15 @@ function b291PrismLeg(a,rig,i){
  const rise=a.ground?0:clamp(-a.vy/760,0,1),fall=a.ground?0:clamp(a.vy/760,0,1);
  const lead=(1+side*lerp(facing,travel,Math.abs(travel)))*.5;
  const x=a.ground?side*(8.8+land*1.2-crouch):rig.body.hipX+side*(7.9+fall*1.8)+travel*1.8;
- const y=a.ground?-1:-1-rise*lerp(8,4.5,lead)-(1-lead)*(1-fall)*2.8;
+ const apex=a.ground?0:clamp(1-Math.abs(a.vy||0)/320,0,1);
+ // C3: rise tucks, the apex folds the trailing leg further, the fall reaches the lead foot down for landing.
+ const y=a.ground?-1:-1-rise*lerp(8,4.5,lead)-(1-lead)*(1-fall)*2.8-apex*lerp(5,2,lead)+fall*lead*1.5;
  const foot=lerp(facing,Math.sign(travel),stride*.33),toe=foot*lerp(2.4,4,lead);
  const stance={x,y,toe,bend:-facing};
  // C1: with full-length legs the common 10 px swing lift read as a marching kick; keep Trigon's glide lower (~7.6 px).
  const lifted=b294GaitSole(a,gait,i,stance,land),sole=a.ground&&lifted.y<-1?{...lifted,y:-1+(lifted.y+1)*.76}:lifted;
+ // C3: narrower travel stride (+-31 -> ~+-27, close to the common rig) without touching the standing stance.
+ if(a.ground&&gait)sole.x=lerp(sole.x,sole.x*.87,stride);
  const flex=clamp(stride*.35+land*.19+crouch*.44+rise*.38+fall*.16,0,.70);
  return b291PelvisLeg(a,rig.body,sole,i,.9,flex);
 }

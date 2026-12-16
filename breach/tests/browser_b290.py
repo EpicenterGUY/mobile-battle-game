@@ -174,7 +174,9 @@ def trigon_pose(page,url,directory,label):
     knee_gap=abs(idle[0]["j"]["x"]-idle[1]["j"]["x"])
     print(f"{label} Trigon idle: ankles {gap(idle):.2f}, knees {knee_gap:.2f}, hip sockets {abs(idle[0]['ax']-idle[1]['ax']):.2f}",flush=True)
     if label=="after":
-        assert 19<=gap(idle)<=23 and knee_gap>=12
+        # B291 superseded the B290 idle stance on purpose: Trigon legs start under the shared projected pelvis
+        # (REWORK_HANDOFF B291: ankles 17.6 vs reference heroes 17.5, knees 8.8 vs ~8.7). Contract = reference +-1.
+        assert 16.5<=gap(idle)<=18.5 and 7.7<=knee_gap<=9.7, (gap(idle), knee_gap)
         assert idle[0]["p"]["boot"]["f"]==idle[1]["p"]["boot"]["f"]==1
     page.mouse.move(*elevated_point(page,1))
     page.wait_for_function("Math.sin(me.angle)<-.6")
@@ -210,7 +212,10 @@ def trigon_pose(page,url,directory,label):
     page.wait_for_function("legs.some(f=>!f.ground&&f.vy>180) && me.ground && legs.some(f=>f.land>0)")
     poses=page.evaluate("legs")
     if label=="after":
-        assert min(gap(f["measure"]) for f in poses)>4.0
+        # B294 made ground travel a crossing gait (feet pass each other; crossings >= 4 is that contract), so the
+        # B290 "never closer than 4 px" rule now applies to the airborne and landing frames it was written for.
+        airborne=[f for f in poses if not f["ground"] or f["land"]>0]
+        assert airborne and min(gap(f["measure"]) for f in airborne)>4.0, min(gap(f["measure"]) for f in airborne)
         assert all(max(l["p"]["boot"]["soleY"] for l in f["measure"])<=.001 for f in poses if f["ground"])
         assert any(f["measure"][0]["p"]["boot"]["f"]==f["measure"][1]["p"]["boot"]["f"]==-1 for f in poses)
     trigon(page)
