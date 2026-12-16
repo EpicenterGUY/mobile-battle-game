@@ -3245,7 +3245,7 @@ function simulateShots(dt){for(let i=shots.length-1;i>=0;i--){let s=shots[i];if(
 function b72aBackpedal(a,m){if(!(m*a.face<0&&a.shot>0))return 1;if(a.hero===4)return .75;if(mode==='survival'){if(BOT_MELEE.includes(a.hero))return 1;if(B441_LONG.includes(a.hero)||a.hero===59)return .76;if(B476_ROLES[a.hero]==='marksman')return .82;if(BOT_STYLE[a.hero].fire>=350)return .88;return 1;}if(mode!=='ascension'||BOT_MELEE.includes(a.hero)||!a.b71Growth)return 1;if(B441_LONG.includes(a.hero)||a.hero===59)return .72;if(B476_ROLES[a.hero]==='marksman')return .80;if(b111Ammo(a)>0&&BOT_STYLE[a.hero].fire>=350)return .90;return 1;}
 function physics(a,dt,m,jump,drop){if(a.hero===46&&a.b52Leap&&Number.isFinite(a.b52Leap.targetX)&&a.b52Leap.until>=elapsed&&!a.ground&&a.knock<=0){a.dash=Math.max(a.dash,dt*2);a.vx=b66nLeapVX(a.x,a.b52Leap.targetX,dt);jump=false;drop=false;}if(b292HandShield(a))m*=.85;if(a.hero===54&&a.nChargeDir&&a.dash>0&&m*a.nChargeDir<0){a.dash=0;a.dashStrike=null;a.vx=0;a.nChargeDir=0;}if(b66s2Left(a,'root')>0){m=0;jump=false;drop=false;if(a.dash<=0&&a.knock<=0)a.vx=0;}let h=HERO[a.hero],oldX=a.x,oldY=a.y,oldVX=a.vx,wasGround=a.ground,impact=0,ht=a.crouch?40:57,rigMode=b651Motion(a);if(drop&&a.ground&&a.y<745){a.drop=.22;a.ground=false;a.y+=3;}if(jump&&a.ground){burst(a.x,a.y-2,'#809aa3',3);a.vy=-760*rigMode.jump*b77bJump(a);a.ground=false;}if(a.dash>0&&Math.hypot(a.vx,a.vy)>330&&Math.floor(elapsed*30)!==Math.floor((elapsed-dt)*30))b246DashEmit(a,false);if(a.dash<=0&&a.knock<=0)a.vx=lerp(a.vx,m*b66m1Speed(h,rigMode)*rigMode.speed*(1+a.speedBonus +auxSpeed(a))*b72aBackpedal(a,m)*(a.slow>0?.68:1)*(a.crouch?.55:1),Math.min(1,dt*(a.ground?15:6)*rigMode.accel));a.vy=Math.min(970,a.vy+gravity*dt);a.x=clamp(a.x+a.vx*dt*b54DashScale(a),15,W-15);for(const w of walls)if(w.hp>0&&a.y>w.y&&a.y-ht<w.y+w.h){if(oldX+13<=w.x&&a.x+13>w.x){a.x=w.x-13;a.vx=0;}else if(oldX-13>=w.x+w.w&&a.x-13<w.x+w.w){a.x=w.x+w.w+13;a.vx=0;}}a.y+=a.vy*dt;a.ground=false;let landing=Infinity;if(a.vy>=0){for(const p of [...platforms,...b66nPlatforms()])if(a.x>p.x-8&&a.x<p.x+p.w+8&&oldY<=p.y+.1&&a.y>=p.y&&(a.drop<=0||p.y===750))landing=Math.min(landing,p.y);for(const w of walls)if(w.hp>0&&a.x+10>w.x&&a.x-10<w.x+w.w&&oldY<=w.y+.1&&a.y>=w.y)landing=Math.min(landing,w.y);}else for(const w of walls)if(w.hp>0&&a.x+10>w.x&&a.x-10<w.x+w.w&&oldY-ht>=w.y+w.h&&a.y-ht<w.y+w.h){a.y=w.y+w.h+ht;a.vy=0;}
 if(landing<Infinity){impact=a.vy;a.y=landing;if(!wasGround)b168LandCue(a);if(a.landingBlast){a.landingBlast=false;area(a,115,20,{knock:100});ring(a.x,landing-20,115,HERO[a.hero].color);followArt(a,'landing',a.x,landing-20,115,a.angle,a.followLanding);a.followLanding=null;}if(a.vy>410){a.landPose=.16;burst(a.x,landing-2,'#809aa3',5);}a.y=landing;a.vy=0;a.ground=true;}if(a.y<AIR_TOP){a.y=AIR_TOP;a.vy=Math.max(0,a.vy);}if(a.y>H){a.y=750;a.vy=0;a.ground=true;}if(Math.abs(a.vx)>18)a.moveFace=Math.sign(a.vx);a.gait=lerp(a.gait,clamp(Math.abs(a.vx)/220,0,1),1-Math.exp(-dt*18));if(Math.abs(a.vx)<8&&m===0){a.vx=0;}const ready=a.attack>0||a.flash>0||a.castTime>0||a.reload>0||b165GunCycle(a)||(a.shot>0&&a.vx*a.face< -18)||(a===me&&(firing||fireQueued||mouse.active&&keys.has('control')));a.readyPose=lerp(a.readyPose,ready?1:0,1-Math.exp(-dt*(ready?24:8)));
-const retreat=retreatIntent(a),oldRetreat=a.retreatPose||0;a.retreatPose=lerp(oldRetreat,retreat,1-Math.exp(-dt*(retreat>oldRetreat?19:10)));const braking=a.ground&&oldRetreat>.35&&m*a.face>=0&&Math.abs(a.vx)>8?1:0;a.retreatBrake=lerp(a.retreatBrake||0,braking,1-Math.exp(-dt*16));a.walk=(a.walk+b66m1Stride(a,oldX,dt,wasGround)*.035*C3_CADENCE*GAIT[a.hero][5]*lerp(1,1.18,a.retreatPose))%TAU;a.poseLean=lerp(a.poseLean,clamp(a.vx/55,-6.5,6.5),1-Math.exp(-dt*13));updateLocomotion(a,dt,m,wasGround,oldVX,impact);dashStrikeTick(a);b52Physics(a,oldX,oldY,wasGround,impact);}
+const retreat=retreatIntent(a),oldRetreat=a.retreatPose||0;a.retreatPose=lerp(oldRetreat,retreat,1-Math.exp(-dt*(retreat>oldRetreat?19:10)));const braking=a.ground&&oldRetreat>.35&&m*a.face>=0&&Math.abs(a.vx)>8?1:0;a.retreatBrake=lerp(a.retreatBrake||0,braking,1-Math.exp(-dt*16));{const c3d=b66m1Stride(a,oldX,dt,wasGround)*.035*GAIT[a.hero][5]*lerp(1,1.18,a.retreatPose);a.walk=(a.walk+c3d)%TAU;a.walkVis=((a.walkVis??a.walk)+c3d*C3_CADENCE*(C3_STYLE_CADENCE.get(a.hero)||1))%TAU;};a.poseLean=lerp(a.poseLean,clamp(a.vx/55,-6.5,6.5),1-Math.exp(-dt*13));updateLocomotion(a,dt,m,wasGround,oldVX,impact);dashStrikeTick(a);b52Physics(a,oldX,oldY,wasGround,impact);}
 let gadgets=[],supplies=[],zones=[],cores=[1000,1000],visibleIds=new Set(),visionNext=0;
 function resetTactics(){B651_STATE=new WeakMap();frontlineOrders.clear();frontlineOrderAt=-1;b72Orders.clear();b72Next=-1;heroFields=[];brLoot=[];brLastPhase=-1;gadgets=[];supplies=expandedSupplies();zones=expandedZones();cores=[1000,1000];resetArenaSystems();b71Reset();visibleIds=new Set();visionNext=0;}
 function segDistance(x,y,x2,y2,cx,cy){const dx=x2-x,dy=y2-y,t=clamp(((cx-x)*dx+(cy-y)*dy)/Math.max(1,dx*dx+dy*dy),0,1);return Math.hypot(x+dx*t-cx,y+dy*t-cy);}
@@ -7066,7 +7066,9 @@ function b1833Joint(ax,ay,h,yaw,support=false){
 // the continuity rule carried a raised overhead elbow into the Q follow-through until the arm
 // path changed. Fold the olecranon down and back in depth (the b307ProjectedElbow fold) while
 // the hand is near the shoulder, and re-seat the full-length branch on that side.
-const B308_FOLD_IDS=new Set([53,54]),B308_FOLD_IN=6.5,B308_FOLD_OUT=10;
+// C3: Ballast swings the same two-hand flail/hammer through the shoulder as Cairn/Banneret (pop 6->2, flip 4->2).
+// Graven (new basic pop) and Tecton (no gain) were measured and left out; they need their own hinge work.
+const B308_FOLD_IDS=new Set([53,54,45]),B308_FOLD_IN=6.5,B308_FOLD_OUT=10;
 function b308HammerFolded(a,d){return !!a&&B308_FOLD_IDS.has(a.hero)&&d<=4.5;}
 function b308FoldSeated(a,key){return !!a&&B308_FOLD_IDS.has(a.hero)&&!!B170_ELBOW.get(a)?.arms?.[key]?.fold;}
 function b308FoldPole(yaw){return {x:-clamp(yaw,-1,1)*3.8,y:6.6};}
@@ -7111,7 +7113,13 @@ function b306ReviewElbow(a,ax,ay,h,j,w){
 }
 function b162PaintArm(a,ax,ay,hand,preferred,c,w,b212Authored=false){
  const seraph=(a?.hero===0||a?.hero===39)&&a.reload<=0&&a.knock<=0&&a.dash<=0&&a.castTime<=0||a?.hero===2||a?.hero===3||a?.hero===4||a?.hero===5||a?.hero===10||a?.hero===14||b197MirageQuiet(a)&&w>=4||b217SingleGun(a)&&w>=4&&a.knock<=0&&a.dash<=0,mirage=(a?.hero===9||a?.hero===11)&&w<4&&a.reload<=0&&a.knock<=0,frame=seraph||mirage?B170_FRAME.get(a):null,j=b212Authored==='b231'?preferred:b212Authored?b162Joint(ax,ay,hand,preferred):seraph?b1833Joint(ax,ay,hand,frame?.yaw??a.face,w<4):mirage?b193MirageElbow(ax,ay,hand,frame?.yaw??a.face):b170Elbow(a,ax,ay,hand,preferred,w);
- const finalJoint=b212Authored?j:b308HammerFold(a,ax,ay,hand,b306ReviewElbow(a,ax,ay,hand,j,w),w>=4?'main':'support');
+ let finalJoint=b212Authored?j:b308HammerFold(a,ax,ay,hand,b306ReviewElbow(a,ax,ay,hand,j,w),w>=4?'main':'support');
+ // C3 (B308 P4, Quiver only): when the hand sits on the shoulder (Quiver's steep-down launcher grip) the elbow landed on the
+ // shoulder-hand midpoint and both segments shrank to ~0.7 px, so the arm vanished. Draw the folded arm with the
+ // elbow tucked down instead. Paint-only: hand, grip, muzzle and hits are unchanged; normal frames are untouched.
+ const shortSeg=Math.min(Math.hypot(finalJoint.x-ax,finalJoint.y-ay),Math.hypot(finalJoint.x-hand.x,finalJoint.y-hand.y));
+ if(a?.hero===68&&shortSeg<6){const tuck=b307FoldClearance(ax,ay,hand,{x:(ax+hand.x)*.5,y:(ay+hand.y)*.5+1},w>=4?5:4),k=bladeEase(clamp((6-shortSeg)/4,0,1));
+  finalJoint={x:lerp(finalJoint.x,tuck.x,k),y:lerp(finalJoint.y,tuck.y,k)};}
  if(a){const frames=B169_WRISTS.get(a);if(frames)frames.push({x:hand.x,y:hand.y,ex:finalJoint.x,ey:finalJoint.y,support:w<4});}
  ctx.save();try{ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(finalJoint.x,finalJoint.y);ctx.lineTo(hand.x,hand.y);ctx.strokeStyle='#0b141e';ctx.lineWidth=b66FxWidth(w+2.6);ctx.stroke();ctx.strokeStyle=b124iWeaponEdge(c,false,w);ctx.lineWidth=b66FxWidth(w);ctx.stroke();}finally{ctx.restore();}drawWardrobeArm(a,ax,ay,finalJoint,hand.x,hand.y,w);
 }
@@ -7485,7 +7493,13 @@ function b1833Shoulder(a,rig,arms,support=false){
  if(a.hero!==2&&a.hero!==3&&a.hero!==4&&a.hero!==5&&a.hero!==10&&a.hero!==12&&a.hero!==14&&a.hero!==21&&!b217SingleGun(a,rig))return;const b=rig.body,yaw=rig.b437r?.yaw??rig.flip,ax=support?arms.ax:b.lean+yaw*1.5,ay=support?arms.ay:b.sh,hand=support?arms.front:arms.rear,j=b1833Joint(ax,ay,hand,yaw,support),dx=j.x-ax,dy=j.y-ay,d=Math.hypot(dx,dy),ux=d>.001?dx/d:0,uy=d>.001?dy/d:1,nx=-uy,ny=ux,reach=Math.min(4.8,d*.55),cx=ax+ux*reach,cy=ay+uy*reach,base={x:b.lean,y:b.sh+2.1},cloth=a.hit>0?'#e8d8ce':WARDROBE[a.hero][5],edge='#192b33';
  ctx.save();try{const hp=b124hProfile(a.hero),bottom=b.head+hp.chin*hp.sy;ctx.beginPath();ctx.rect(-300,Math.max(b.sh-1.4,bottom+.4),600,600);ctx.clip();ctx.lineCap='round';ctx.lineJoin='round';line(base.x,base.y,ax,ay,edge,7.1);line(base.x,base.y,ax,ay,cloth,5.9);line(ax,ay,cx,cy,cloth,5.6);line(ax+nx*1.7,ay+ny*1.7,cx+nx*1.3,cy+ny*1.3,IDENTITIES[a.hero][2],.75);}finally{ctx.restore();}
 }
+// C3: the faster gait clock is presentation-only. Gameplay (muzzle, weaponPose, bodyPose for hits) keeps a.walk at
+// the pre-C3 rate; drawing swaps in a.walkVis and restores it, so shots and hits stay identical.
 function drawActor(a,alpha,presentation=null,previewRig=null){
+ if(a&&a.walkVis!=null&&!a.c3VisClock){const game=a.walk;a.walk=a.walkVis;a.c3VisClock=true;try{return b3cDrawActor(a,alpha,presentation,previewRig);}finally{a.walkVis=a.walk;a.walk=game;a.c3VisClock=false;}}
+ return b3cDrawActor(a,alpha,presentation,previewRig);
+}
+function b3cDrawActor(a,alpha,presentation=null,previewRig=null){
  if(a.dead>0||a.hp<=0)return;if(a.b71Neutral){b71aDraw(a);return;}B169_WRISTS.set(a,[]);
  const h=HERO[a.hero],x=lerp(a.px,a.x,alpha),y=lerp(a.py,a.y,alpha),team=a.team?'#f39690':'#90c9fc',ink=a.hit>0?'#fff3df':h.color,far=a.hit>0?'#ddd6cc':IDENTITIES[a.hero][1],bike=!presentation&&!previewRig&&b652Mounted(a),baseRig=a.hero===39?previewRig?.b289?previewRig:b289LiveRig(a):b473ReloadRig(a,previewRig||b437rPose(a,b435ActorPose(a,presentation?combatArtPose(a):b77cPose(a,combatArtPose(a)),presentation),presentation)),rig=bike?b652rSeatRig(a,baseRig):b141RenderRig(a,baseRig),forge=!presentation&&!previewRig&&b653Frame(a);
  b170BeginArms(a,rig,!!presentation||!!previewRig);rig.b123dBend=b123dBend(a,rig,!!presentation||!!previewRig);if(a.hero===50)rig.b650Chains=(!presentation&&!previewRig)?b643wGeometry(a,rig,x,y):[];
@@ -9427,6 +9441,9 @@ for(const h of HERO)h.speed=Math.round(h.speed*.90);
 const B66M1_WALK=.85;
 // C3: shared gait clock rate (distance -> walk phase). 1 = pre-C3 cadence (planted feet slid 60-75% of body travel); 1.75 halves it.
 let C3_CADENCE=1.75;
+// C3: the braced heavy-tank shuffle (Rampart, Graven, Anchor, Tecton, Ballast, Cairn, Banneret, Baryon share one
+// GAIT/LOCOMOTION profile) keeps the lead foot forward, so its planted foot skated 73-82%. A per-style clock only.
+const C3_STYLE_CADENCE=new Map([33,13,27,35,45,53,54,65].map(i=>[i,1.35]));
 function b66m1Speed(h,rig){return rig.kind==='mount'?h.b66m1OldSpeed:h.speed;}
 function b66m1GapReach(h,rig){return Math.max(0,b66m1Speed(h,rig)*rig.speed*(2*760*rig.jump/1580-.20/rig.accel));}
 function b66m1GapAllowed(a,e){if(e.kind!=='gap')return true;const rig=b651Motion(a);return Math.abs(e.land-e.lo)-9<=b66m1GapReach(HERO[a.hero],rig);}
@@ -11649,7 +11666,9 @@ function b66dBack(a,p){
   poly([[-13,-4],[-5,-6],[-3,13],[-13,15]],'#243748','#8eacc5',1.2);line(-11,-4,-12,-13,'#b5d4e5',1.3);line(-9,-7,-9,-16,'#b5d4e5',1.2);
   for(let j=0;j<3;j++)line(-11,2+j*4,-6,2+j*4,j===0?c:'#80a7c5',1.5);
  }else if(a.hero===41){
-  for(let i=0;i<2;i++){const x=-10-i*5-e*3,y=2+i*8; b462Shard(x,y,4.5,-Math.PI/2);}
+  // C3: the two back shards sat over the (now broader) torso edge. Fan them out behind the shoulder blade
+  // instead of deleting them: further back, slightly smaller, tipped backwards like folded wings.
+  for(let i=0;i<2;i++){const x=-12.5-i*5.5-e*3,y=1+i*7.5; b462Shard(x,y,4.1,-Math.PI/2-.32-i*.22);}
  }else{
   poly([[-11,2],[-4,3],[-4,15],[-12,15]],'#718f80','#e3f0df',1.2);line(-8,6,-8,11,l,1.6);line(-10.5,8.5,-5.5,8.5,l,1.6);
   for(const y of [4,12])line(-12,y,-5,y,'#b6d4bd',.9);
