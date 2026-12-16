@@ -5088,7 +5088,7 @@ function b124sNeckGeometry(a,rig){
  if(len<.001||!Number.isFinite(len))return null;
  const headW=hp.w*2*hp.sx,sil=SILHOUETTES[a.hero],[wt]=WARDROBE[a.hero],shoulder=(wt==='plate'?6.9:wt==='rig'?6.3:wt==='robe'?5.5:5.8)*sil[2]*2;
  // C1: a head much wider than the shoulders needs a proportionally sturdier neck (visual only; no hit or rig data change).
- const bulk=clamp((headW/Math.max(shoulder,1)-1.4)*5,0,1),w=clamp(hp.w*hp.sx*.24,1.8,2.65)+bulk,nx=dy/len,ny=-dx/len;
+ const bulk=Math.max(a.hero===41?.8:0,clamp((headW/Math.max(shoulder,1)-1.4)*5,0,1)),w=clamp(hp.w*hp.sx*.24,1.8,2.65)+bulk,nx=dy/len,ny=-dx/len;
  return {top,base,w,nx,ny};
 }
 function b124sNeck(a,rig,ink){
