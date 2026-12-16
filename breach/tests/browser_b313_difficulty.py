@@ -24,27 +24,45 @@ def check(browser, url, width, height):
         byid = dict(zip(data['ids'], data['values']))
         assert all(byid[h] for h in RESTORED)
         rows = page.evaluate("()=>[...document.querySelectorAll('#codexList [data-codex-hero] small')].map(s=>s.textContent)")
-        assert len(rows) == 70 and all(r.endswith('/5') and 'undefined' not in r and 'null' not in r for r in rows), rows
-        total = 0
-        levels = page.evaluate("()=>[...document.querySelectorAll('#codexDifficulty option')].map(o=>o.value).filter(v=>v!=='all')")
-        assert all(int(l) in range(1, 6) for l in levels) and set(data['values']) <= {int(l) for l in levels}, (levels, set(data['values']))
-        for level in levels:
-            page.select_option('#codexDifficulty', level)
-            n = page.evaluate("()=>document.querySelectorAll('#codexList [data-codex-hero]').length")
-            assert n == sum(v == int(level) for v in data['values']), (level, n)
-            total += n
-        assert total == 70, total
-        page.select_option('#codexDifficulty', 'all')
+        assert len(rows) == 70 and all('undefined' not in r and 'null' not in r for r in rows), rows
+        # Phase 6 two axes: entry 1-3, mastery 2-5, every hero has both, legacy grade untouched.
+        axes = page.evaluate("""()=>({p6:HERO.map((h,i)=>[heroEntryDifficulty(i),heroMasteryDifficulty(i)]),
+          frozen:Object.isFrozen(HERO_DIFFICULTY_P6),keys:Object.keys(HERO_DIFFICULTY_P6)})""")
+        assert axes['frozen'] and sorted(axes['keys']) == sorted(data['ids']), axes['keys']
+        entry = [e for e, _ in axes['p6']]; mastery = [m for _, m in axes['p6']]
+        assert all(isinstance(v, int) and 1 <= v <= 5 for v in entry + mastery), axes['p6']
+        from collections import Counter
+        assert sorted(Counter(entry).items()) == [(1, 14), (2, 38), (3, 18)], Counter(entry)
+        assert sorted(Counter(mastery).items()) == [(2, 4), (3, 20), (4, 36), (5, 10)], Counter(mastery)
+        by2 = dict(zip(data['ids'], axes['p6']))
+        assert by2['ricochet'] == [2, 4] and by2['vantage'] == [2, 4], (by2['ricochet'], by2['vantage'])
+        assert rows and all(('입문 ' in r and '숙련 ' in r) for r in rows), rows[:3]
+        for sel, vals, idx in (('#codexEntry', (1, 2, 3), 0), ('#codexMastery', (2, 3, 4, 5), 1)):
+            options = page.evaluate(f"()=>[...document.querySelectorAll('{sel} option')].map(o=>o.value).filter(v=>v!=='all')")
+            assert [int(o) for o in options] == list(vals), (sel, options)
+            total = 0
+            for v in vals:
+                page.select_option(sel, str(v))
+                n = page.evaluate("()=>document.querySelectorAll('#codexList [data-codex-hero]').length")
+                assert n == sum(p[idx] == v for p in axes['p6']), (sel, v, n)
+                total += n
+            assert total == 70, (sel, total)
+            page.select_option(sel, 'all')
+        page.select_option('#codexEntry', '1'); page.select_option('#codexMastery', '4')
+        n = page.evaluate("()=>document.querySelectorAll('#codexList [data-codex-hero]').length")
+        assert n == sum(p == [1, 4] for p in axes['p6']), n
+        page.select_option('#codexEntry', 'all'); page.select_option('#codexMastery', 'all')
         for hid in RESTORED:
             i = data['ids'].index(hid)
             page.locator(f'#codexList [data-codex-hero="{i}"]').click()
             text = page.locator('.codexDifficulty').inner_text()
-            assert f"{byid[hid]}/5" in text and 'undefined' not in text, (hid, text)
+            e2, m2 = by2[hid]
+            assert f"입문 {'●'*e2}" in text and f"숙련 {'●'*m2}" in text and f"기존 도감 등급 {byid[hid]}/5" in text and 'undefined' not in text and 'null' not in text, (hid, text)
         # A later description rewrite must not touch difficulty.
         after = page.evaluate("()=>{B124D_SUMMARY[28]=['a','b','c'];B124D_SUMMARY[0]=HERO[0].desc?.slice?.()||['x'];return [heroDifficulty(28),heroDifficulty(0)]}")
         assert after == [byid['ricochet'], byid[data['ids'][0]]], after
         assert not errors, errors
-        print(width, height, 'difficulty 70/70 codex list, filter, detail and rewrite OK', flush=True)
+        print(width, height, 'two-axis difficulty 70/70 list, entry/mastery/combined filters, detail, legacy and rewrite OK', flush=True)
 
 
 if __name__ == '__main__':
