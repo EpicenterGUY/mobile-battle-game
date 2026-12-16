@@ -1,5 +1,10 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
 
+## 설계 원본 참조 (모든 세션 공통)
+- **설계 원본은 비공개 저장소 `EpicenterGUY/breach-design-archive`에만 있다.** 새 세션은 `add_repo`로 이 저장소를 붙이고(소유자가 접근 권한 부여함) 아래 파일을 읽는다. 게임 개발은 `mobile-battle-game`에서 하고, **원본을 공개 저장소에 복사·커밋하지 않는다**(요약·해시·파일명 인용만 허용, 읽기는 스크래치패드에서).
+- 2026-12-16 확인: 저장소 `visibility: private`, 푸시 가능, 커밋 `55480b0`. 파일 7개 SHA-256이 [DESIGN_BACKUP_MANIFEST.md](DESIGN_BACKUP_MANIFEST.md)와 전부 일치. 파일명 주의: ZIP은 `BREACH_MASTER_HANDOFF_2026-12-16_PHASE6_ADDENDUM (1).zip`로 올라가 있다(내용 동일).
+- 파일: HANDOFF.md, design.json, audit.json(=phase2_audit.json 바이트 동일, 별도 진척 아님), phase2_audit.json, transcendence.json, inventory.csv, Phase 6 ZIP(지시서·70인 ROSTER JSON·README·MANIFEST).
+
 ## 2026-12-16 · C 배치 시작 (`breach-b313-c-batch`) · 후보, 병합·공개 금지
 
 - 게임 `9813c67`(기준 fx `d77111b`). C1: 큰 머리/좁은 어깨 목 굵기 보정(공통 렌더, 28인, 시각만). 필수 full 27/27(HEAD, dirty false). [증거·한계](evidence/c1/README.md). **트라이곤 목·체형·하체는 미완**: 몸통·하체 미착수, 나머지 후속(후반 관절·파지, 모로우, 공용 판정선) 미착수.
