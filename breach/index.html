@@ -6996,7 +6996,13 @@ const B170_ELBOW=new WeakMap(),B170_FRAME=new WeakMap();
 function b166MeleeKind(a){const k=B147_EQUIPMENT[a?.hero];return k==='blade'||k==='hammer'||k==='pole'?k:null;}
 function b170BeginArms(a,rig,preview){
  const yaw=rig.b437r?.yaw??rig.flip??a.face??1;
- B170_FRAME.set(a,{yaw,preview,kind:b172Kind(a,true),form:b172Form(a,true),neutral:!b435Active(a)&&!b165GunCycle(a)&&!(a.knock>0)&&!b652Mounted(a)&&!b653Frame(a)});
+ // C3: the 1-3 tick gap between chained swings (attack 0 before the next one starts) used to count as neutral, which
+ // re-seated the elbow on the fixed neutral side and snapped it back on the next swing (Shade basic, 10-18 px).
+ // A pose is neutral only after .06 s without a basic swing. Presentation only (B170_FRAME is read by arm painting).
+ // Only the basic-attack chain is bridged; casts and other actions keep their own transitions.
+ const busy=b435Active(a);if(!preview&&a.attack>0)a.c3BasicAt=elapsed;
+ const recent=!busy&&!preview&&a.castTime<=0&&a.c3BasicAt!=null&&elapsed>=a.c3BasicAt&&elapsed-a.c3BasicAt<.06;
+ B170_FRAME.set(a,{yaw,preview,kind:b172Kind(a,true),form:b172Form(a,true),neutral:!busy&&!recent&&!b165GunCycle(a)&&!(a.knock>0)&&!b652Mounted(a)&&!b653Frame(a)});
 }
 // B180: neutral elbows use a fresh mirrored anatomical pole. In a 2.5D turn
 // the projected bend can shorten continuously instead of jumping between planar IK branches.
@@ -7068,7 +7074,8 @@ function b1833Joint(ax,ay,h,yaw,support=false){
 // the hand is near the shoulder, and re-seat the full-length branch on that side.
 // C3: Ballast swings the same two-hand flail/hammer through the shoulder as Cairn/Banneret (pop 6->2, flip 4->2).
 // Graven (new basic pop) and Tecton (no gain) were measured and left out; they need their own hinge work.
-const B308_FOLD_IDS=new Set([53,54,45]),B308_FOLD_IN=6.5,B308_FOLD_OUT=10;
+// C3: Inertia added after tracing its greatsword hand crossing 1.5 px from the shoulder (same cause as Cairn).
+const B308_FOLD_IDS=new Set([53,54,45,38]),B308_FOLD_IN=6.5,B308_FOLD_OUT=10;
 function b308HammerFolded(a,d){return !!a&&B308_FOLD_IDS.has(a.hero)&&d<=4.5;}
 function b308FoldSeated(a,key){return !!a&&B308_FOLD_IDS.has(a.hero)&&!!B170_ELBOW.get(a)?.arms?.[key]?.fold;}
 function b308FoldPole(yaw){return {x:-clamp(yaw,-1,1)*3.8,y:6.6};}

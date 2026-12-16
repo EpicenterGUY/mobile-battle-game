@@ -79,6 +79,10 @@ PROBE = """({prepare,id,side,low,allyS1,strips})=>{
  };
  const track=(name,a)=>{const z={ticks:0,missing:[0,0],painted0:0,elbowStep:[0,0],elbowStepAt:[null,null],handAtPeak:[0,0],over6:[0,0],pop:[0,0],popAt:[null,null],flip:[0,0],flipAt:[null,null],upper:[1e9,0],lower:[1e9,0],grip:0,nonFinite:0,noArms:0,last:null,peak:null};out.phases[name]=z;let want=null;
   return t=>{const s=sample(a);z.ticks++;if(!s){z.noArms++;return;}if(s.noArms){z.noArms++;return;}if(!s.finite)z.nonFinite++;if(!s.painted)z.painted0++;
+   const st=()=>({attack:+(a.attack||0).toFixed(3),cast:a.castTime>0?a.castKind:-1,castQ:a.castTime>0&&a.castDur>0?+(1-a.castTime/a.castDur).toFixed(3):null,reload:+(a.reload||0).toFixed(3),ground:!!a.ground,vx:Math.round(a.vx||0),face:a.face,knock:+(a.knock||0).toFixed(3)});
+   // C3: record when and in what state the shortest segment happens, and a per-tick joint trace inside strip windows.
+   s.elbows.forEach((e,j)=>{if(!e)return;const m=Math.min(e.upper,e.lower);if(!z.minSeg||m<z.minSeg.seg)z.minSeg={seg:+m.toFixed(2),t,arm:j,upper:+e.upper.toFixed(2),lower:+e.lower.toFixed(2),sh:[+s.sh[j].x.toFixed(2),+s.sh[j].y.toFixed(2)],el:[+e.x.toFixed(2),+e.y.toFixed(2)],hand:[+s.hands[j].x.toFixed(2),+s.hands[j].y.toFixed(2)],state:st()};});
+   {const win=strips&&strips[name];if(win&&t>=win[0]&&t<=win[1])(out.trace=out.trace||[]).push({phase:name,t,state:st(),arms:s.elbows.map((e,j)=>e&&{sh:[+s.sh[j].x.toFixed(2),+s.sh[j].y.toFixed(2)],el:[+e.x.toFixed(2),+e.y.toFixed(2)],hand:[+s.hands[j].x.toFixed(2),+s.hands[j].y.toFixed(2)],upper:+e.upper.toFixed(2),lower:+e.lower.toFixed(2)})});}
    s.elbows.forEach((e,j)=>{if(!e){if(s.hands[j]&&s.painted)z.missing[j]++;return;}z.upper[0]=Math.min(z.upper[0],e.upper);z.upper[1]=Math.max(z.upper[1],e.upper);z.lower[0]=Math.min(z.lower[0],e.lower);z.lower[1]=Math.max(z.lower[1],e.lower);
     const p=z.last?.elbows?.[j],ph=z.last?.hands?.[j],h=s.hands[j],sh=s.sh[j],psh=z.last?.sh?.[j];
     if(p&&ph&&h){const d=Math.hypot(e.x-p.x,e.y-p.y),hd=Math.hypot(h.x-ph.x,h.y-ph.y);if(d>6)z.over6[j]++;if(d>8&&d>2.5*hd+3){z.pop[j]++;z.popAt[j]=t;}
