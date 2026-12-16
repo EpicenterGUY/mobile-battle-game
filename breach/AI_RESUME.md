@@ -1,4 +1,13 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-fx · 실기기·소유자 검토 전 병합·공개 금지
+
+## 2026-12-16 · C 배치 시작 (`breach-b313-c-batch`) · 후보, 병합·공개 금지
+
+- 게임 `9813c67`(기준 fx `d77111b`). C1: 큰 머리/좁은 어깨 목 굵기 보정(공통 렌더, 28인, 시각만). 필수 full 27/27(HEAD, dirty false). [증거·한계](evidence/c1/README.md). **트라이곤 목·체형·하체는 미완**: 몸통·하체 미착수, 나머지 후속(후반 관절·파지, 모로우, 공용 판정선) 미착수.
+- 모노리스·리코셰 FX 보완은 소유자 지시로 **잠정 마감**. 최종 S·실기기 보류, 전투 설계 B는 [종합 리워크 대기열](COMBAT_IDENTITY.md) 유지.
+- [통합 후보 검증 계획](INTEGRATION_PLAN.md) 작성(main 병합·배포 제외).
+- 변질 현행 구현 280개 추출 [`mutations_current.json`](evidence/c1/mutations_current.json). 초기 84종 원문 대조는 백업 파일 부재로 **시작 못 함**.
+- **차단(소유자 필요):** ① Phase 6 ZIP(ROSTER JSON)과 설계 백업 원본이 이 세션에 없다. 두 축(기본 운용·숙련) 난이도 값을 지어내지 않으므로 난이도 개편은 파일 수령 전 미착수. 리코셰·밴티지는 JSON 기준에 통합할 예정(별도 변경 없음). ② 비공개 저장소 `breach-design-archive` 생성은 소유자 본인 로그인 필요.
+- **다음:** 트라이곤 체형·하체(개별), 후반 관절·파지 묶음, 모로우, 공용 판정선 → 통합 후보 검증 → D0 우클릭. 포지·신규 캐릭터·병합·배포 금지.
 ## 2026-12-16 · B313q 리코셰·모노리스 FX·모션 국소 보완 · 사용자·실기기 확인 대기
 
 - 게임 `0665f8ffb8be68dd44f5342cda7d54663adfe7c9` (기준 `ccfd37d`) · [증거](evidence/b313q/README.md). 판정·피해·자원·주기·탄도 불변: 리코셰 144쌍, 모노리스 108쌍 전후 동일, 흔들림 vshake 0, 필수 full 27/27(커밋 HEAD, dirty false). 게임 SHA [출시 준비 49788734496](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49788734496) 성공 · [후반 12인 49788739293](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/49788739293) 성공. 공개 B312 main 5f67d39c 유지.
