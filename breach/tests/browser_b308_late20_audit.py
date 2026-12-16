@@ -72,10 +72,13 @@ PROBE = """({prepare,id,side,low,allyS1,strips})=>{
   const hands=[arms.rear,arms.front];
   const elbows=hands.map((h,j)=>{if(!h)return null;const p=painted.find(q=>q.support===(j===1)&&Math.hypot(q.x-h.x,q.y-h.y)<.01);if(!p)return null;const s=shoulders[j];return {x:p.ex,y:p.ey,upper:Math.hypot(p.ex-s.x,p.ey-s.y),lower:Math.hypot(p.ex-h.x,p.ey-h.y),reach:Math.hypot(h.x-s.x,h.y-s.y)};});
   const grip=(name,h)=>rig.def&&rig.def[name]&&h?Math.hypot(rig.point(...rig.def[name]).x-h.x,rig.point(...rig.def[name]).y-h.y):null;
+  // C3: a bow's draw hand follows the nock along the bow axis, not the fixed rear grip; measure bow hands against
+  // the bow grip (point 19) and the live nock (rig.bowNock) instead of def.rear/def.front.
+  const bowGrip=rig.b205Bow?[arms.rear?Math.hypot(rig.point(rig.bowNock).x-arms.rear.x,rig.point(rig.bowNock).y-arms.rear.y):null,arms.front?Math.hypot(rig.point(19).x-arms.front.x,rig.point(19).y-arms.front.y):null]:null;
   const finite=[...hands.flatMap(h=>h?[h.x,h.y]:[]),...elbows.flatMap(e=>e?[e.x,e.y,e.upper,e.lower]:[])].every(Number.isFinite);
   rc.joints={sh:shoulders,hands:hands.map(h=>h&&{x:h.x,y:h.y}),elbows:elbows.map(e=>e&&{x:e.x,y:e.y})};
   return {sh:shoulders,free:!!arms.free,hands:hands.map(h=>h?{x:h.x,y:h.y}:null),elbows,finite,painted:painted.length,
-   grip:arms.free||a.reload>0?[null,null]:[grip('rear',hands[0]),grip('front',hands[1])]};
+   grip:bowGrip||(arms.free||a.reload>0?[null,null]:[grip('rear',hands[0]),grip('front',hands[1])])};
  };
  const track=(name,a)=>{const z={ticks:0,missing:[0,0],painted0:0,elbowStep:[0,0],elbowStepAt:[null,null],handAtPeak:[0,0],over6:[0,0],pop:[0,0],popAt:[null,null],flip:[0,0],flipAt:[null,null],upper:[1e9,0],lower:[1e9,0],grip:0,nonFinite:0,noArms:0,last:null,peak:null};out.phases[name]=z;let want=null;
   return t=>{const s=sample(a);z.ticks++;if(!s){z.noArms++;return;}if(s.noArms){z.noArms++;return;}if(!s.finite)z.nonFinite++;if(!s.painted)z.painted0++;
