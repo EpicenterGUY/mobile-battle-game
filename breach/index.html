@@ -7044,7 +7044,10 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
   // On a clearly horizontal firearm pose the down/back solution is authoritative.
   // For other weapons keep continuity, but discard the stale pole after a full facing reversal.
   const clearTurn=old.face!==face&&Math.abs(yaw)>.65&&turn<0;
-  sign=gunReady?wanted:gap<=6.5||clearTurn?wanted:turn<.5&&cost(other)+2<cost(keep)?-prior:prior;
+  // C3 (B308 P5): hammer folders re-pick the side only where the two branches truly coincide (2.5 px);
+  // at 6.5 px Cairn's Q wind-up visibly hopped 7.9 px across the arm axis at full extension.
+  const reseat=B308_FOLD_IDS.has(a.hero)?2.5:6.5;
+  sign=gunReady?wanted:gap<=reseat||clearTurn?wanted:turn<.5&&cost(other)+2<cost(keep)?-prior:prior;
  }
  if(refold)sign=b308FoldPole(yaw).x*nx+b308FoldPole(yaw).y*ny<0?-1:1;
  return save(sign===1?plus:minus,refold);
@@ -18936,6 +18939,8 @@ function b291PrismLeg(a,rig,i){
  const lifted=b294GaitSole(a,gait,i,stance,land),sole=a.ground&&lifted.y<-1?{...lifted,y:-1+(lifted.y+1)*.76}:lifted;
  // C3: narrower travel stride (+-31 -> ~+-27, close to the common rig) without touching the standing stance.
  if(a.ground&&gait)sole.x=lerp(sole.x,sole.x*.87,stride);
+ // C3: while a landing settles, plant the feet apart (the faster gait clock could cross them inside the land window).
+ if(a.ground&&land>0)sole.x=lerp(sole.x,stance.x,clamp(land*5,0,1));
  const flex=clamp(stride*.35+land*.19+crouch*.44+rise*.38+fall*.16,0,.70);
  return b291PelvisLeg(a,rig.body,sole,i,.9,flex);
 }
