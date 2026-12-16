@@ -5075,8 +5075,8 @@ function b123bClothDetail(a,w,u,hem,type,drift){
 function b93bApplyTailoring(){
  if(HERO.length!==64||WARDROBE.length!==64||SILHOUETTES.length!==64)throw Error('B93b roster mismatch');
  for(let i=0;i<HERO.length;i++)SILHOUETTES[i]=b93bTailor(WARDROBE[i][0],SILHOUETTES[i]);
- // distinct tailoring for the new six and the four spell specialists.
- const fit={54:[1.08,1.04,1,1.07,1.03],55:[1.03,1.01,1,1,1],56:[.98,.96,1.06,1,1],57:[1.025,1,1,1.025,1],58:[.94,.92,1.035,.94,.98],59:[.96,.96,1.05,.97,1],60:[.99,.94,1.07,.98,1],61:[.98,.93,1.04,.97,1],62:[.96,.95,1.08,.98,1],63:[1.02,.97,1.04,1,1]};
+ // distinct tailoring for the new six and the four spell specialists. C1: Trigon gets broader shoulders (10.8 -> 12.3, roster median 13.75) so the hood no longer sits on a pin-narrow torso.
+ const fit={41:[1.14,1.05,1,1,1],54:[1.08,1.04,1,1.07,1.03],55:[1.03,1.01,1,1,1],56:[.98,.96,1.06,1,1],57:[1.025,1,1,1.025,1],58:[.94,.92,1.035,.94,.98],59:[.96,.96,1.05,.97,1],60:[.99,.94,1.07,.98,1],61:[.98,.93,1.04,.97,1],62:[.96,.95,1.08,.98,1],63:[1.02,.97,1.04,1,1]};
  for(const [id,m] of Object.entries(fit)){const v=SILHOUETTES[id];SILHOUETTES[id]=v.map((x,i)=>i>=2&&i<=6?x*m[i-2]:x);}
 }
 
@@ -18900,7 +18900,13 @@ function b291PelvisLeg(a,body,sole,i,standingBend,flex){
  const shallow=b66d1Knee(ax,hip,p,len,stretch,standingBend);
  if(flex===0)return {ax,hip,p,j:shallow};
  const bent=joint(ax,hip,p.x,p.y,len*stretch,len*stretch,p.bend);
- const j={x:lerp(shallow.x,bent.x,flex),y:lerp(shallow.y,bent.y,flex)};
+ // C1: blend the knee offset along the bend axis, but never let the thigh/shin shrink below 94% of their length
+ // (a plain position lerp shortened Trigon's swing leg to ~60%). Standing (flex 0) and full IK (flex 1) are unchanged.
+ const mx=(ax+p.x)*.5,my=(hip+p.y)*.5,hx=bent.x-mx,hy=bent.y-my,hb=Math.hypot(hx,hy);
+ if(hb<.001)return {ax,hip,p,j:bent};
+ const hs=Math.hypot(shallow.x-mx,shallow.y-my),half=Math.hypot(p.x-ax,p.y-hip)*.5,seg=len*stretch;
+ const floor=Math.sqrt(Math.max(0,(seg*.94)**2-half*half)),h=Math.min(hb,Math.max(lerp(hs,hb,flex),floor));
+ const j={x:mx+hx/hb*h,y:my+hy/hb*h};
  return {ax,hip,p,j};
 }
 // Keep the lower-body timing tied to locomotion when the upper rig follows recoil or the aim bridge.
@@ -18922,7 +18928,8 @@ function b291PrismLeg(a,rig,i){
  const y=a.ground?-1:-1-rise*lerp(8,4.5,lead)-(1-lead)*(1-fall)*2.8;
  const foot=lerp(facing,Math.sign(travel),stride*.33),toe=foot*lerp(2.4,4,lead);
  const stance={x,y,toe,bend:-facing};
- const sole=b294GaitSole(a,gait,i,stance,land);
+ // C1: with full-length legs the common 10 px swing lift read as a marching kick; keep Trigon's glide lower (~7.6 px).
+ const lifted=b294GaitSole(a,gait,i,stance,land),sole=a.ground&&lifted.y<-1?{...lifted,y:-1+(lifted.y+1)*.76}:lifted;
  const flex=clamp(stride*.35+land*.19+crouch*.44+rise*.38+fall*.16,0,.70);
  return b291PelvisLeg(a,rig.body,sole,i,.9,flex);
 }
