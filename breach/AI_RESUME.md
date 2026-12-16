@@ -1,4 +1,8 @@
 # BREACH AI 재개 카드 · 공개본 B312 (main d4bbd5c, 롤백 0ed0da2) · 활성 FX 후보: breach-b313-fx (배너렛 평타 시험 제작, Codex 실제 검증 대기; 공개 금지)
+
+## 2026-12-16 · 난이도 P6 두 축 (`breach-b313-difficulty-p6`) · 병합 대기
+- 게임 `ed9683e`. 입문·숙련 두 축 데이터·도감 표시·필터 구현, 70인 회귀 3화면 통과, full 27/27. [증거](evidence/b313d6/README.md). 복원 커밋 `78604420`은 보존, 이 브랜치가 그 위 별도 커밋. 값은 설계 제안(플레이테스트 전).
+- 설계 원본은 비공개 저장소 `EpicenterGUY/breach-design-archive`(확인: private, 해시 7/7 일치). 공개 저장소에 복사 금지.
 ## 2026-12-16 · 도감 난이도 누락 13인 수정 (`breach-b313-difficulty`) · 병합 대기
 
 - 공개 B312 main `5f67d39c`에서 분기. 코드 `78604420366c5976b841ddf7b8f41a9e2bb4ab4f`. 난이도를 설명문 배열에서 분리해 영웅 ID 키 동결 메타데이터 `HERO_DIFFICULTY`·`heroDifficulty(i)`로 옮기고, 지워진 13명의 원래 값을 되살렸다. [증거](evidence/b313d/README.md). 필수 full 27/27, `browser_b313_difficulty.py` 3화면 통과.
