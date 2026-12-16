@@ -15231,7 +15231,10 @@ function b122cDelayedCore(a){
  z.pending=false;
  b76a2Aim(a,z,()=>{const h=z.hero,c=HERO[h].color;
  if(h===1){const seen=new Set(),r=z.wide?145:100,arc=z.wide?1.6:1.16;slash(a,r,c,false,arc);area(a,r,z.wide?32:25,{knock:z.wide?95:75,wall:18,cone:true,arc,seen});if(!z.wide&&actors.some(b=>b.team!==a.team&&seen.has(b.id)))gainTempo(a);}
- else if(h===6){bladeCut(a,95,22);slash(a,95,c,false,Math.acos(.25),z.angle);const f=fx.at(-1);if(f?.kind==='slash')f.shadeStep=z.b230ShadeStep;}
+ else if(h===6){bladeCut(a,95,22);slash(a,95,c,false,Math.acos(.25),z.angle);const f=fx.at(-1);if(f?.kind==='slash'){f.shadeStep=z.b230ShadeStep;
+  // C3 (owner option A): remember where this swing really connected, so the art can cut at every contact, also outside the
+  // bright main cut. Same predicate as bladeCut's hit test; presentation only.
+  f.hits=[];for(const b of actors){if(b.team===a.team||!b47Live(b)||b.protect>0||!bodyContact(a.x,a.y-28,b,95,z.angle,Math.acos(.25)))continue;const dx=b.x-a.x,dy=(b.y-(b.crouch?20:28))-(a.y-28);f.hits.push({a:((Math.atan2(dy,dx)-z.angle+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI,d:Math.min(95,Math.hypot(dx,dy))});}}}
  else if(h===13){area(a,115,30,{knock:65,wall:24,cone:true});b88ContactCue(a,a.x,a.y-28,115,z.angle);b73Cue(a,z.b203GravenStep?'b235GravenSecond':'b235GravenFirst',a.x,a.y-28,115,z.angle,.31);if(a===me){if(z.b203GravenStep){tone(165,75,.085,.22,'triangle');tone(470,160,.05,.11,'square');}else{tone(78,32,.13,.34,'triangle');tone(300,70,.045,.12,'square');}}}
  else if(h===18)reapCut(a,125,24,10);
  else if(h===16){z.b241Step=2;b208TalonStrike(a,z.angle,z.boosted?19:14,1,0,z.boosted,2);}
