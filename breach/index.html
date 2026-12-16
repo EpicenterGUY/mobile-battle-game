@@ -7033,9 +7033,20 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
    // painted in that same frame still finds its prior pose.
    if(!state.prev){state.prev=cached&&cached!==state&&cached.life===a.lifeStart&&cached.hero===a.hero&&!cached.neutral&&elapsed-cached.at<=.1?{...cached.arms}:{};}
    const prior=state.prev[key];
-   if(prior){delete state.prev[key];if(Math.hypot(ax+prior.x-n.x,ay+prior.y-n.y)>3)state.blend[key]={x:prior.x,y:prior.y,at:elapsed};}
+   if(prior){delete state.prev[key];if(Math.hypot(ax+prior.x-n.x,ay+prior.y-n.y)>3){
+    // Decide once per blend: if the straight path between the two elbows would pass within 6 px of the shoulder or hand
+    // (opposite-side elbows: Halberd after Q collapsed to 0.1 px), turn around the shoulder for the whole blend (no mid-blend switch).
+    const px=ax+prior.x,py=ay+prior.y,ex=n.x-px,ey=n.y-py,L2=Math.max(1e-6,ex*ex+ey*ey);
+    const segD=(qx,qy)=>{const t=clamp(((qx-px)*ex+(qy-py)*ey)/L2,0,1);return Math.hypot(px+ex*t-qx,py+ey*t-qy);};
+    state.blend[key]={x:prior.x,y:prior.y,at:elapsed,arc:Math.min(segD(ax,ay),segD(hand.x,hand.y))<6};}}
    const b=state.blend[key];
-   if(b){const k=bladeEase(clamp((elapsed-b.at)/.1,0,1));if(k>=1)delete state.blend[key];else return save({x:lerp(ax+b.x,n.x,k),y:lerp(ay+b.y,n.y,k)});}
+   if(b){const k=bladeEase(clamp((elapsed-b.at)/.1,0,1));if(k>=1)delete state.blend[key];else{
+    // Straight blend between the two elbows, or (b.arc) a turn around the shoulder with a segment clearance.
+    if(!b.arc)return save({x:lerp(ax+b.x,n.x,k),y:lerp(ay+b.y,n.y,k)});
+    const r0=Math.hypot(b.x,b.y),nx=n.x-ax,ny=n.y-ay,r1=Math.hypot(nx,ny),a0=Math.atan2(b.y,b.x),a1=Math.atan2(ny,nx);
+    let da=a1-a0;da=((da+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+    const ang=a0+da*k,rad=lerp(r0,r1,k);
+    return save(b307FoldClearance(ax,ay,hand,{x:ax+Math.cos(ang)*rad,y:ay+Math.sin(ang)*rad},5));}}
   }
   return save(n);
  }
@@ -7068,7 +7079,7 @@ function b170Elbow(a,ax,ay,hand,preferred,w){
   const clearTurn=old.face!==face&&Math.abs(yaw)>.65&&turn<0;
   // C3 (B308 P5): hammer folders re-pick the side only where the two branches truly coincide (2.5 px);
   // at 6.5 px Cairn's Q wind-up visibly hopped 7.9 px across the arm axis at full extension.
-  const reseat=c3FoldOn(a)?2.5:6.5;
+  const reseat=c3FoldOn(a)||C3_RESEAT.has(a.hero)?2.5:6.5; // C3: Shade only (measured: Q 1->0, others unchanged); the group-wide trial made Rampart worse.
   sign=gunReady?wanted:gap<=reseat||clearTurn?wanted:turn<.5&&cost(other)+2<cost(keep)?-prior:prior;
  }
  if(refold)sign=b308FoldPole(yaw).x*nx+b308FoldPole(yaw).y*ny<0?-1:1;
@@ -7093,6 +7104,8 @@ function b1833Joint(ax,ay,h,yaw,support=false){
 // C3: Inertia added after tracing its greatsword hand crossing 1.5 px from the shoulder (same cause as Cairn).
 const B308_FOLD_IDS=new Set([53,54,45,38,33,49]),B308_FOLD_IN=6.5,B308_FOLD_OUT=10;
 // C3: Rampart's E (guard) cast gained a pop under the fold path, so the fold is off for that one cast; its basic and S use it.
+// C3: heroes whose melee swing re-picked the elbow side near full extension; measured one by one (Shade 6, Tecton 35 improved).
+let C3_RESEAT=new Set([6,35]);
 function c3FoldOn(a){return !!a&&B308_FOLD_IDS.has(a.hero)&&!(a.hero===33&&a.castTime>0&&a.castKind===1);}
 function b308HammerFolded(a,d){return !!a&&c3FoldOn(a)&&d<=4.5;}
 function b308FoldSeated(a,key){return !!a&&c3FoldOn(a)&&!!B170_ELBOW.get(a)?.arms?.[key]?.fold;}
