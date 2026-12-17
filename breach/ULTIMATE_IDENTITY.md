@@ -1,5 +1,7 @@
 # 브리치 궁극기 정체성 · B294
 
+[35 캘리버 C-FX 02 · 게임 cfa4e47b](evidence/cfx-caliber/README.md) · 열린 Q의 실제 산개와 밀폐 Q의 적중 후 분사를 구분했다. 제작 A 후보, 독립 검수·사용자 승인 대기.
+
 이 표는 실제 Q의 실행·피해·지원·시각·음향 경로를 기준으로 한다. 일반기, 자원과 전체 스킬 구조는 [COMBAT_IDENTITY.md](./COMBAT_IDENTITY.md)에, 검증 진척은 [REWORK_HANDOFF.md](./REWORK_HANDOFF.md)에 기록한다. 비교 재생은 [궁극기 연구소](./ultimate-lab.html)에서 제공한다.
 
 ## C-FX 01 텍톤 36 · 단층 파쇄

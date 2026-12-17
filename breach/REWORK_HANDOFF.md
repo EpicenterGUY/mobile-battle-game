@@ -1,5 +1,9 @@
 # METAMORPH : BREACH — 회귀 검수 인수인계
 
+36 텍톤 65b9fd93은 독립 정지 화면 A+ 후보, C-FX 진행 승인. 캐릭터 전체 S 승인은 보류한다. 높은 조준 Q 접점은 E1, 적군 판정선 모바일 가독성과 후방 상태 밀집은 공통 UI 검수 대기.
+
+[35 캘리버 C-FX 02 · 게임 cfa4e47b](evidence/cfx-caliber/README.md) · 열린 Q의 실제 산개와 밀폐 Q의 적중 후 분사를 구분했다. 제작 A 후보, 독립 검수·사용자 승인 대기.
+
 [텍톤 가독성 비교 · 게임 `65b9fd93`](evidence/cfx-tecton/readability/README.md) · 네 공격과 텍톤 전용 경계·상태·피해 표시 보완. 높은 조준 Q는 E1 대기. 제작 A 후보, 사용자 승인 대기.
 
 [C-FX 01 텍톤 재검수](evidence/cfx-tecton/instant/README.md) · 게임 `89b7e701`. 낮은 자세 Q 접점과 E 강판 보완. 높게 든 해머의 즉시 접점은 미해결. A 후보, 사용자 승인 전 다음 영웅 보류.
