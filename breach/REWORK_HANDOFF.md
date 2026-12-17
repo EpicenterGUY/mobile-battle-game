@@ -1,5 +1,9 @@
 # METAMORPH : BREACH — 회귀 검수 인수인계
 
+[38 글레이셔 1c994bde](evidence/cfx-glacier/README.md) · 제작 A, 독립 검수·실전 재미·사용자 진행 및 최종 승인 대기. 리퍼 ca1850a9는 독립 A+ 및 진행 승인. 다음 캐릭터는 대기한다. 공통 보행은 [C-RETURN 첫 과제](evidence/c-return-walk/README.md)로 등록했다.
+
+### 이전 리퍼 후보 제출
+
 [19 리퍼 재검수 · ca1850a9](evidence/cfx-reaper/refine/README.md) · 직전 a1f8058a 독립 이미지 6종 평가 A 후보. 낫 끝과 외부 참격 연결, 지면 감쇠, 월식 교차 절단과 모바일 가독성을 보완했다. 현 후보 제작 A, 독립 재검수·실전 재미·사용자 진행 및 최종 승인 대기. B290 발 간격의 동시 실행 실패는 이전 게임에서 재현되어 미해결로 유지한다.
 
 ### 이전 리퍼 검수

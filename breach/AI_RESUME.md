@@ -1,5 +1,14 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-17 · C-FX 04 글레이셔 · 1c994bde 검수 대기
+
+- 활성 `breach-b313-c-batch`의 실제 게임 `1c994bde570e0c4f01e395b19d4a4a3f884c4710`. index.html SHA-256 `eef21882f022624abc7f7388ec691f945a587554b27026a97bc2e1397020b030`, b285-fx.js `e5f248cadd50199d22eb4811a2f2af9be7bfa90182c6ed5f29b75c50533fd01b`. 캡처 도구 d0d8c93d, [검사 도구·전후 비교](evidence/cfx-glacier/README.md) c8726beed39d475bde53f9e338a6d986fea44005. 최신 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. c8726bee push workflow 0건. 공개 B312 5f67d39c·병렬 3개 유지.
+- 리퍼 ca1850a9 독립 정지 6종 A+ 및 진행 승인. 텍톤·캘리버·리퍼의 진행 승인과 최종 S는 구분한다. 글레이셔 제작 A, 독립 평가·실전 재미·사용자 진행 및 최종 승인 대기.
+- 복구한 6636f2fd의 빙정 탄축, 캡슐 파열, E 결정 단면·균열, Q 단계별 수축과 중앙 시야, 저품질·적아 표시를 유지했다. b66h2bImpact에서 추가 피해 조건만 쓰면 전량 흡수 때도 파편이 나와 3타 + 추가분 + 실제 HP 감소로 제한했다. 무장 해제 성공 표시와 분리하고 기존 FX 슬롯도 보존했다. 전투·보행 변경 없음.
+- 최종 clean 게임 full 27/27, 공개판 피해 206/206 동일. ca1850a9 대비 72조건 14,524틱 일치, 3,108 프레임 쌍 숫자 겹침 0. 7조건 효과 분리, 발사·직격 각 6방향 표본 최대 각도 오차 π→0. vshake 기본 4틱 모두 0, 2틱 E 0→0.13 이외 0. B290 단독 통과, 과거 동시 실행 실패 원인 미확정. 조건 보강 전 8인 48장 일치·이동 사격·피격 후속타 검증은 [증거](evidence/cfx-glacier/README.md)에 분리했다. 70인 관절 재측정 없음.
+- 소유자 전용 breach-private v5 배포 성공·활성, 사이트 소스 1c9b18b69fe65b2ebe2d3fe7d1adb38fd7c115d5. 동일 URL은 Sites의 current_live_url에서 확인한다. 25개 런타임 대조, 로컬 배지·일반 시작·복귀·글레이셔 기본·리퍼·캘리버·텍톤 즉시 연습 20회, 저장 쓰기 0, 접힘·펼침 이동+E와 Q 3타 확인. 원격 인증 플레이·실기기·청취·장시간·원격 CI 성공 미확인. /workspace/round7에 단일 HTML·게임 ZIP·영상 2개와 검수 ZIP 보관.
+- **다음 한 가지** 소유자가 글레이셔의 모바일 Q 3타 파편·무장 해제와 E 표적 가독성을 직접 검수한다. 피드백과 진행 승인 전 C-FX 05 미착수. 이후 루베르·세라프 비교 → C-RETURN [조급한 공통 보행 우선](evidence/c-return-walk/README.md) 및 잔여 관절·파지·동작 → D 우클릭 → E1 기본 전투·일반 스킬 → E2 변질 280 → E3 초월 70 → F 종합 검증. 보행은 일괄 감속 없이 보폭·주기·접지를 함께 검토한다.
+
 ## 2026-12-17 · C-FX 03 리퍼 재검수 · 진행 승인 대기
 
 - `breach-b313-c-batch` 게임 `ca1850a99e8c7dbf7112e9951073587fb2f72c7b`, index SHA-256 `d403b63b567ca65e67be7f4c636901c1ebafc4459125577243f1de0648be1b6f`. 검사 도구 7bc26558, [비교 이미지와 측정 기록](evidence/cfx-reaper/refine/README.md) f80e48cf. 이후 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. f80e48cf push workflow 0건, CI ID·성공 결론 없음. 공개 B312와 병렬 브랜치 보존.
