@@ -697,6 +697,19 @@ function b49Slash(f){
  return true;
 }
 function b437bqaDrawCast(f){
+ if((f.art?.hero??f.hero)===37&&f.kind!=='auxArt'){
+  // Compact team/variant facets behind the caster leave the staff clear.
+  const k=f.art?.k??f.k,v=f.art?.v||0,d=Math.cos(f.angle||0)<0?-1:1;
+  ctx.save();try{
+   ctx.translate(f.x-27*d,f.y-8);ctx.globalAlpha*=f.life/f.max;
+   for(let j=0;j<=Math.min(k,2);j++){
+    const x=-j*d*6;
+    poly([[x-3,0],[x,-6],[x+3,0],[x,4]],'#164967',b311Team(f),1.25);
+   }
+   if(v)line(-5,7,6,7,v===2?'#96f2e4':'#ffd487',1.5);
+  }finally{ctx.restore();}
+  return;
+ }
  if((f.art?.hero??f.hero)===18&&f.kind!=='auxArt'){
   // The rear notch carries the cast and variant, away from the grip.
   const d=Math.cos(f.angle||0)<0?-1:1,k=f.art?.k??f.k,v=f.art?.v||0;
@@ -765,7 +778,7 @@ function liveAllyOwner(id,a){return actors.find(t=>t.id===id&&t.team===a.team&&t
 function damageLabel(a,b,effective,raw,precision=false){
  const heavy=impactTier(raw)===2,own=a===me,received=b===me;
  const lanes=[0,-18,18,-34,34],recent=fx.slice(-32).filter(f=>f.damageTarget===b.id&&f.life>.38).length,offset=lanes[recent%lanes.length];
- return {kind:'text',damageTarget:b.id,...(a.hero===35||a.hero===34||a.hero===18?{compactHit:true}:{}),b313Lift:a.hero===18?b313ReapLift(a,b):a.hero===63?b313FanLift(a):a.hero===30?82:a.hero===37?b313IceLift(a):a.hero===12?121:a.hero===34?94:a.hero===59?108:a.hero===28?90:0,x:b.x,y:b.y-29,life:.76,max:.76,color:received?'#ffada7':precision?'#ffda83':own?(heavy?'#ffe4a6':'#fff1cf'):'#c8d3dc',size:received||own?(heavy?21:17):12,text:(precision&&(own||received)?(precision==='crit'?'CRIT · ':'HEAD · '):'')+(received?'−':'')+(effective<1&&effective>0?'<1':String(Math.round(effective))),vx:0,vy:0,labelOffset:offset,labelRow:Math.floor(recent/lanes.length)%3,priority:own||received,heavy};
+ return {kind:'text',damageTarget:b.id,...(a.hero===35||a.hero===34||a.hero===18||a.hero===37?{compactHit:true}:{}),b313Lift:a.hero===18?b313ReapLift(a,b):a.hero===63?b313FanLift(a):a.hero===30?82:a.hero===37?b313IceLift(a):a.hero===12?121:a.hero===34?94:a.hero===59?108:a.hero===28?90:0,x:b.x,y:b.y-29,life:.76,max:.76,color:received?'#ffada7':precision?'#ffda83':own?(heavy?'#ffe4a6':'#fff1cf'):'#c8d3dc',size:received||own?(heavy?21:17):12,text:(precision&&(own||received)?(precision==='crit'?'CRIT · ':'HEAD · '):'')+(received?'−':'')+(effective<1&&effective>0?'<1':String(Math.round(effective))),vx:0,vy:0,labelOffset:offset,labelRow:Math.floor(recent/lanes.length)%3,priority:own||received,heavy};
 }
 // Clear the upper rim at the victim's horizontal offset. Capture it once
 // at damage time so the text cannot chase a retreating caster.
@@ -8602,6 +8615,20 @@ function drawFollowArt(f){
  }
  if(f.hero===12&&f.style==='rail')return;
  if(f.hero===37){
+  // Ice condenses toward the rear shoulder, leaving both hands visible.
+  // The radius and stage of the cast itself belong to the world-space art.
+  if(f.style==='b124kUlt')return;
+  if(f.style==='b75aRune'){
+   const t=1-f.life/f.max,d=Math.cos(f.angle||0)<0?-1:1;
+   ctx.save();try{
+    ctx.translate(f.x-22*d,f.y+13);ctx.scale(d,1);ctx.globalAlpha*=1-t;
+    for(const n of [-1,1]){
+     const x=-4-(b311Low()?5:(1-t)**2*14),y=n*(4+3*t);
+     poly([[x-6,y+n*4],[0,0],[x,y-n*2]],'#76d4ff85','#cffaff',1);
+    }
+   }finally{ctx.restore();}
+   return;
+  }
   // Paint from the actual explosion (including cover contacts). The
   // projectile contact itself is not a second explosion.
   if(f.style==='b66h2Ice'||f.style==='b258Hit'&&f.art?.shell)return;
@@ -8968,7 +8995,9 @@ else{poly([[t-1,-2],[t+sz*.5,-sz*.27],[t+sz,0],[t+sz*.5,sz*.27],[t-1,2]],c);line
 function render(alpha,dt){for(const a of actors)b437rUpdate(a,running&&!paused?dt:0);if(finished&&resultKind)resultAge=Math.min(20,resultAge+dt);renderVision=new Map();visualDensity=frameDensity(fx.length+shots.length);const budget=fxDrawBudget(visualDensity),labels=[],fanTips=[];ctx.setTransform(dpr,0,0,dpr,0,0);if(me){let tx=clamp(lerp(me.px,me.x,alpha)-vw/scale*.5,0,Math.max(0,W-vw/scale)),ty=verticalCamera(lerp(me.py,me.y,alpha));camX=lerp(camX,tx,1-Math.exp(-dt*10));camY=lerp(camY,ty,1-Math.exp(-dt*10));}background();ctx.save();ctx.scale(scale,scale);ctx.translate(-camX+(shake&&!reduceMotion?Math.sin(elapsed*143)*shake:0),-camY+(shake&&!reduceMotion?Math.cos(elapsed*119)*shake*.6:0));drawMap();if(me){refreshVision();drawTactics();b1832Scope('field',drawHeroFields);drawFallen();}for(const a of actors)if(a.field&&onScreen(a.field.x,a.field.y,180)&&(mode==='practice'||a.team===me?.team||visibleInFrame(a.field.x,a.field.y))){const f=a.field;if(a.hero===5){b1832Scope('field',()=>b186PolField(a,f));continue;}ctx.save();ctx.globalAlpha=.06;circle(f.x,f.y,180,a.team===me?.team?'#8dd8ed':'#ff968d');ctx.globalAlpha=1;ctx.translate(f.x,f.y);b1832Scope('field',()=>fieldBoundary(180,a.team!==me?.team));ctx.translate(-f.x,-f.y);ctx.globalAlpha=visualDensity===2?.60:.84;for(let i=0;i<(visualDensity===2?1:3);i++){ctx.strokeStyle='#8ce2d8';ctx.lineWidth=b1832Stroke(1.8,scale,'field');ctx.beginPath();ctx.arc(f.x,f.y,40+((elapsed*80+i*55)%140),0,TAU);ctx.stroke();}if(f.evolution&&visualDensity<2)drawEvolutionMotif(f.evolution,f.x,f.y,0,44,1-clamp(f.t/2.9,0,1),'#8ce2d8');ctx.restore();}for(const a of actors)if(onScreen(a.x,a.y-30,90)&&(mode==='practice'||a.team===me?.team||visibleIds.has(a.id)))drawActor(a,alpha);if(me)b442Draw(me);for(const s of shots){let x=lerp(s.px,s.x,alpha),y=lerp(s.py,s.y,alpha);if(!onScreen(x,y,60))continue;if(s.a.team!==me?.team&&!visibleInFrame(s.x,s.y))continue;b1832Scope('shot',()=>{drawProjectile(s,x,y);if(s.a.hero!==47&&(s.b66h2Rail||s.b66h2Cluster))b66h2bProjectile(s,x,y);b88ProjectileCue(s,x,y);});}for(const f of fx){if(!onScreen(f.x,f.y,f.r||65)||!visibleInFrame(f.x,f.y)||!allowVisualFx(f,budget))continue;if(f.b313Ice)continue;if(f.kind==='b214TalonRange'){ctx.globalAlpha=Math.pow(clamp(f.life/Math.max(.001,f.max),0,1),1.55);b1832Scope('combat',()=>b278TalonRange(f));continue;}const style=b1832Kind(f);ctx.globalAlpha=B289_EFFECTS.has(f.style)||B288_EFFECTS.has(f.style)||f.b66PrismRadius?1:b1832Fade(f.life,f.max,style);b1832Scope(style,()=>{if(f.kind==='b88Trace'){b88DrawTrace(f);}else if(f.kind==='b88Contact'){b88Boundary(f);}else if(f.kind==='tank437'){b437EventDraw(f);}else if(f.kind==='blastWave'){drawBlastB423(f);}else if(f.kind==='followArt'){
  drawFollowArt(f);
  if(f.hero===63&&(f.style==='b75cFanDrive'&&f.b313Open===false||f.style==='b307FanCounterSweep'))fanTips.push(f);
-}else if(['auxArt','evolutionArt','castFX'].includes(f.kind)){const b312p=f.kind==='castFX'&&b312MPlan(f);if(b312p)b312MDraw(f,b312p,()=>b437bqaDrawCast(f));else b437bqaDrawCast(f);}else if(f.kind==='support437'){labels.push(f);}else if(f.kind==='beam'){if(f.team!==undefined)b270BeamEdge(f);if(f.b216DroneBeam)b279DroneBeam(f);else if(f.b248VesperBeam)b281VesperBeam(f);else if(f.b212PrismBeam)b278PrismBeam(f);else if(f.b209LanceEcho)b209EchoBeam(f);else if(f.b194MirageSwap||f.b276TimeLink)b276Beam(f);else if(f.b192Forge)b192DrawForgeTrace(f);else if(f.b193Mirage)b276Beam(f);else if(f.b66PrismRadius)b66PrismBand(f);else line(f.x,f.y,f.x2,f.y2,f.color,3);}else if(f.kind==='evolve'){const q=1-f.life/f.max;for(let i=0;i<6;i++){let an=i*TAU/6+q*1.6,rr=14+q*32;line(f.x+Math.cos(an)*rr,f.y+Math.sin(an)*rr,f.x+Math.cos(an+.27)*(rr+8),f.y+Math.sin(an+.27)*(rr+8),f.color,2);} }else if(f.kind==='dashTrail'){([30,31,32].includes(f.hero)?b283Dash:[27,28,29].includes(f.hero)?b282Dash:[24,25,26].includes(f.hero)?b281Dash:b246DashDraw)(f);}else if(f.kind==='spark')line(f.x,f.y,f.x-f.vx*.035,f.y-f.vy*.035,f.color,2);else if(f.kind==='impact'){drawContactB423(f);}else if(f.kind==='ring'){ctx.strokeStyle=f.color;ctx.lineWidth=b66FxWidth(3);ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1-f.life/f.max*.65),0,TAU);ctx.stroke();arcLine(f.x,f.y,f.r,0,TAU,f.color,.85);}else if(f.kind==='b134'){const b312p=b312MPlan(f);if(b312p)b312MDraw(f,b312p,()=>b134DrawFX(f));else b134DrawFX(f);b135UltLayer(f);}else if(f.kind==='slash'){drawSlashEffect(f);}else if(f.damageTarget!==undefined){labels.push(f);}else{ctx.fillStyle=f.color;ctx.font='bold '+(f.size||14)+'px system-ui';ctx.fillText(f.text,f.x,f.y);}});}const visibleLabels=labels.sort((a,b)=>Number(!!a.priority)-Number(!!b.priority)).filter(f=>b437bqaLabelBudget(f,budget));
+}else if(['auxArt','evolutionArt','castFX'].includes(f.kind)){const b312p=f.kind==='castFX'&&b312MPlan(f);if(b312p)b312MDraw(f,b312p,()=>b437bqaDrawCast(f));else b437bqaDrawCast(f);}else if(f.kind==='support437'){labels.push(f);}else if(f.kind==='beam'){if(f.team!==undefined)b270BeamEdge(f);if(f.b216DroneBeam)b279DroneBeam(f);else if(f.b248VesperBeam)b281VesperBeam(f);else if(f.b212PrismBeam)b278PrismBeam(f);else if(f.b209LanceEcho)b209EchoBeam(f);else if(f.b194MirageSwap||f.b276TimeLink)b276Beam(f);else if(f.b192Forge)b192DrawForgeTrace(f);else if(f.b193Mirage)b276Beam(f);else if(f.b66PrismRadius)b66PrismBand(f);else line(f.x,f.y,f.x2,f.y2,f.color,3);}else if(f.kind==='evolve'){const q=1-f.life/f.max;for(let i=0;i<6;i++){let an=i*TAU/6+q*1.6,rr=14+q*32;line(f.x+Math.cos(an)*rr,f.y+Math.sin(an)*rr,f.x+Math.cos(an+.27)*(rr+8),f.y+Math.sin(an+.27)*(rr+8),f.color,2);} }else if(f.kind==='dashTrail'){([30,31,32].includes(f.hero)?b283Dash:[27,28,29].includes(f.hero)?b282Dash:[24,25,26].includes(f.hero)?b281Dash:b246DashDraw)(f);}else if(f.kind==='spark')line(f.x,f.y,f.x-f.vx*.035,f.y-f.vy*.035,f.color,2);else if(f.kind==='impact'){drawContactB423(f);}else if(f.b319Fracture){
+ drawB285Effect(ctx,{...f,style:'b258Fracture'},me?.team,b311Low());
+}else if(f.kind==='ring'){ctx.strokeStyle=f.color;ctx.lineWidth=b66FxWidth(3);ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1-f.life/f.max*.65),0,TAU);ctx.stroke();arcLine(f.x,f.y,f.r,0,TAU,f.color,.85);}else if(f.kind==='b134'){const b312p=b312MPlan(f);if(b312p)b312MDraw(f,b312p,()=>b134DrawFX(f));else b134DrawFX(f);b135UltLayer(f);}else if(f.kind==='slash'){drawSlashEffect(f);}else if(f.damageTarget!==undefined){labels.push(f);}else{ctx.fillStyle=f.color;ctx.font='bold '+(f.size||14)+'px system-ui';ctx.fillText(f.text,f.x,f.y);}});}const visibleLabels=labels.sort((a,b)=>Number(!!a.priority)-Number(!!b.priority)).filter(f=>b437bqaLabelBudget(f,budget));
 // Paint only the leading notch above overlapping cuts, below damage text.
 for(const f of fanTips)b313FanNotch(f);
 const damageBoxes=[],columns=visibleLabels.some(f=>f.b313Lift)?b313DamageColumns(visibleLabels):null;
@@ -11575,7 +11604,10 @@ function b66h2bImpact(f){
  coreArea(a,f.x,f.y,f.r,f.n);b654AreaDamage(a,f.x,f.y,f.r,f.n);
  for(const b of nearbyAt(a,f.x,f.y,f.r)){
   const chilled=b.slow>0,extra=chilled?(f.frostBonus||0):0;hit(a,b,f.n+extra,f.type==='b66h2Cluster'?Math.sign(b.x-f.x)*100:0,0,f);
-  if(b47Live(b)){b.slow=Math.max(b.slow,f.slow);if(f.type==='b66h2Ice'&&chilled&&b66s2Apply(a,b,'disarm',.65))locks.push([b.x-f.x,b.y-28-f.y]);}if(extra)ring(b.x,b.y-28,25,c);
+  if(b47Live(b)){b.slow=Math.max(b.slow,f.slow);if(f.type==='b66h2Ice'&&chilled&&b66s2Apply(a,b,'disarm',.65))locks.push([b.x-f.x,b.y-28-f.y]);}if(extra){
+   ring(b.x,b.y-28,25,c);
+   if(f.type==='b66h2Ice')fx.at(-1).b319Fracture=true;
+  }
  }
  if(a.hero===51&&f.type==='b66h2Cluster'){b73Cue(a,'b307ParallaxEcho',f.x,f.y,f.r,0,.46);return;}
  if(a.hero===47&&f.type==='b66h2Cluster'){b73Cue(a,'b268Echo',f.x,f.y,f.r,0,.46,{stage:f.b268Stage||1});return;}
@@ -18537,11 +18569,21 @@ B124L_TACTICS[36]=['실제 치료를 통해 확보한 원격 환자 중심 의�
   const w=h===37?.42+.58*e:e,off=b162ClampHand(anchor,{x:lerp(rest.x,target.x,w),y:lerp(rest.y,target.y,w)},22);
   return {...g,hand,off,focus,releaseWeight:e,b258Staff:true};
  }
- function b258IceShot(s){const c='#9bd8ff',w='#effcff',shell=!!s.explosive,skill=shell||s.b259IceKind==='pierce'||s.pierce>0,r=shell?8:skill?6:4,len=shell?27:skill?24:19;
-  line(-len,0,-r,0,'#395c80',shell?7:4);line(-len,0,-r,0,c,shell?3.2:2.4);
-  poly([[r+3,0],[r*.15,-r],[-r,-r*.46],[-r,r*.46],[r*.15,r]],'#6099c9',w,1.4);
-  poly([[r+3,0],[r*.15,-r],[-r,0]],'#e1f7ff',c,.9);line(-r,0,r+2,0,w,1.2);
-  if(shell){for(const d of [-1,1])line(-r-5,d*4,-2,d*9,c,2);}else if(skill){line(-r-5,-4,0,-7,w,1.3);line(-r-5,4,0,7,w,1.3);}
+ function b258IceShot(s){
+  // drawProjectile rotates by velocity and clips the wake to the launch point.
+  const shell=!!s.explosive,pierce=!shell&&(s.b259IceKind==='pierce'||s.pierce>0);
+  const r=shell?8:pierce?5:4,len=shell?30:pierce?28:20,nose=shell?10:pierce?11:7;
+  const tip=[nose,0],heel=[-r,0],peak=[shell?2:-2,-r],low=b311Low();
+  poly([[-len,0],[-r*.6,-r*.64],heel,[-r*.6,r*.64]],'#77ddff89');
+  poly([[-len*.87,0],[-r,-1],[-r,1]],'#e9ffff');
+  poly([tip,peak,[-r,-r*.5],[-r,r*.5],[peak[0],r]],'#224779','#adfaff',1.05);
+  poly([tip,peak,heel],'#f3ffff');
+  poly([tip,heel,[peak[0],r]],'#5298ce');
+  if(shell){
+   poly([peak,[6,-1],[2,r],[-4,0]],'#9be9ffc9');
+   for(const d of [-1,1])poly([[-15,d*5],[-4,d*8],[1,d*6],[-8,d*4]],'#437caa','#d2ffff',1);
+  }else if(pierce)for(const d of [-1,1])poly([[-18,d*4],[0,d*3],[-7,d*6]],'#a4f7ff');
+  if(!low)poly([[-4,-1],tip,[1,2]],'#efffff');
  }
  function b258IceWarning(f,progress,next){
   drawB285Effect(ctx,{style:'b258Warning',x:0,y:0,r:f.r,team:f.owner.team,life:1-progress,max:1,
@@ -18827,6 +18869,9 @@ function b271PreviousRelaxed(a,p,ax,ay){const old=b270OldRelaxed(a,p,ax,ay),gun=
 function b270CanSettle(a,p,ar){return !!(ar.free&&ar.assist<.2&&!p.def.front&&!p.gauntlet&&!p.b473Reload&&!ar.b66Brace&&!b66d1dPaired(a)&&!b75aMagic(a.hero)&&![14,17,20,23,25,26,31,36,41,63,64,65,68,69].includes(a.hero)&&!p.b652r&&!b653Frame(a)&&!b652Mounted(a)&&a.castTime<=0&&a.reload<=0&&a.knock<=0&&a.guard<=0&&a.dash<=0&&!p.b61Free&&!p.b437bFree&&!p.b463Gesture&&!a.basicArt&&a.attack<=0&&(b217SingleGun(a,p)||b231FreeHeld(a,p,ar)));}
 function b270Settle(a,p,sh,front){const rest=b231Relaxed(a,p,sh.x,sh.y);return b162ClampHand(sh,{x:lerp(front.x,rest.x,.65),y:lerp(front.y,rest.y,.65)},21.8);}
 function b270TeamCue(f){
+ // These have a team-coded perimeter or a paired cast mark. A second
+ // marker in the centre would cover the victim or the staff hand.
+ if(f.hero===37&&['b258Ult','b258Shatter','b258Condense','b258Break','b258Launch','b258Charge','b258Vent'].includes(f.style))return;
  // The sweep/harvest and the cast notch already own the team cue.
  if(f.hero===18&&['b240SoulGain','b240SoulSpend','b213ReapReturn','b124kUlt'].includes(f.style))return;
  if(f.hero===18&&(f.style==='b213ReapSweep'||/^b66Harvest[0-3]$/.test(f.style))){

@@ -7,7 +7,7 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
  const [, family, kind] = match;
  const medical = family === 'b257', ice = family === 'b258', blade = family === 'b259';
  const styles = medical ? ['Heal','Ward','Critical','Charge','Hit','Mark','Aid','Mixed','Toxin','Ult','Launch','Remote']
-  : ice ? ['Launch','Hit','Charge','Shatter','Condense','Break','Vent','Ult','Warning']
+  : ice ? ['Launch','Hit','Charge','Shatter','Condense','Break','Fracture','Vent','Ult','Warning']
   : blade ? ['Basic','Wide','Drive','DriveHit','Reverse','Escape','Zero','Echo','Brake','Mount','Dismount','Boost','Charge','Warning']
   : ['Sanctum','SanctumFirst'];
  if (!styles.includes(kind)) return false;
@@ -125,38 +125,78 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
    const sat=t=>Math.max(0,Math.min(1,t)),ease=t=>1-(1-sat(t))**3;
    const sea='#174579',deep='#0e2b51',glow='#89edff',foam='#e9ffff';
    const stroke=(u,v,c=white,w=2)=>line(...u,...v,c,w);
-   // Layered blue ice. The pale ridge is the broken snow cap, with
-   // a dark vein running through the thickness below it.
+   // Glacier: a clear cut face over a dark fault. Keep opaque ice on the
+   // thin sunward edges, not across the silhouette behind the field.
+   const face=(pts,c)=>shape(pts,c,'transparent',1);
+   const vein=(u,v,w,c)=>{
+    const x=v[0]-u[0],y=v[1]-u[1],k=w/Math.max(1,Math.hypot(x,y));
+    face([[u[0]-y*k,u[1]+x*k],v,[u[0]+y*k,u[1]-x*k]],c);
+   };
+   const glass=(u,v)=>{
+    if(low)return '#438ec697';
+    const g=ctx.createLinearGradient(...u,...v);
+    g.addColorStop(0,'#b9faffda');g.addColorStop(.24,'#439cb885');
+    g.addColorStop(.54,'#254d9670');g.addColorStop(.76,'#6bbdda90');
+    g.addColorStop(1,'#123764cf');return g;
+   };
    const slab=(x,y,w,h,lean,i,split=0)=>{
     const pt=(u,v)=>[x+w*u+lean*v,y-h*v];
-    const l=pt(-.50,.79),a=pt(-.24,1),b=pt(.31,.91),d=pt(.52,.66);
-    shape([pt(-.4,0),l,a,b,d,pt(.34,0)],i%2?'#357cadde':'#2e679de3',deep,2);
-    shape([l,a,pt(.04,.7),pt(-.14,.05),pt(-.4,0)],'#6ddcf5bc',sea,1);
-    shape([l,a,b,d,pt(.04,.7)],i%2?'#abebff':foam,color,1.3);
-    stroke(l,a,white,2.8);stroke(a,b,white,2);
-    stroke(d,pt(.34,.08),glow,1.6);
+    const l=pt(-.5,.77),a=pt(i===1?.04:-.18,1),b=pt(.28,.89),d=pt(.49,.66);
+    const base=pt(-.36,0),heel=pt(.32,.02),ridge=pt(.025,.68);
+    shape([base,l,a,b,d,heel],glass(l,heel),'#12294fca',1.35);
+    face([l,a,ridge,pt(-.14,.05),base],'#7ceaff60');
+    face([ridge,d,heel,pt(.22,.34)],'#202e7599');
+    face([l,a,b,d,ridge],i%2?'#a7f9fcde':'#dcfbffe6');
+    face([ridge,b,d],'#61b1decc');
+    vein(l,a,2,foam);vein(a,b,1.65,white);vein(d,heel,1.3,glow);
+    vein(ridge,pt(-.12,.11),1.5,'#dbfbffdb');
     if(!low){
-     stroke(pt(-.41,.58),pt(.13,.48),color,1.4);
-     stroke(pt(.06,.43),pt(.4,.37),sea,2);
+     // Refracted strips change direction across the cleavage plane.
+     const t=.32+.21*ease(q*2.4);
+     face([pt(-.42,t),pt(.01,t+.13),pt(.41,t+.09),pt(.03,t+.05)],'#c1fffc96');
+     vein(pt(-.32,.25),pt(-.08,.52),.75,glow);
+     vein(pt(.16,.63),pt(.38,.58),1.1,deep);
     }
     if(split>0){
      const cut=[pt(.18,.94),pt(-.09,.72),pt(.13,.63),pt(-.16,.63-.52*split)];
      for(let j=1;j<cut.length;j++){
-      stroke(cut[j-1],cut[j],deep,3);stroke(cut[j-1],cut[j],foam,1);
+      vein(cut[j-1],cut[j],2.4,deep);vein(cut[j-1],cut[j],.98,foam);
      }
+     if(!low)vein(cut[2],pt(.41,.58-.2*split),1,glow);
     }
    };
    const chip=(x,y,w,d)=>{
-    shape([[x,y],[x+d*w,y-1.3*w],[x+d*w*1.4,y-.4*w],[x+d*w*.4,y+w*.4]],color,sea,1);
-    line(x,y,x+d*w,y-1.3*w,white,1.6);
+    const tip=[x+d*w,y-1.3*w],heel=[x+d*w*.4,y+w*.4];
+    shape([[x,y],tip,[x+d*w*1.4,y-.4*w],heel],'#5acde2c9',sea,1);
+    face([[x,y],tip,heel],foam);
    };
    if(kind==='Launch'||(kind==='Hit'&&!a.shell)){
+    // The shot already supplies world-space velocity direction.
     ctx.rotate(angle);
-    ctx.rotate(angle);
-    const tip=kind==='Launch'?z:r*(.58+.42*ease(q*3));
-    shape([[0,-3],[tip*.53,-8],[tip,0],[tip*.53,8],[0,3]],ink,color,2);
-    line(tip*.23,0,tip*.84,0,white,2.7);
-    if(kind==='Hit')for(const d of [-1,1])chip(tip*.34,d*tip*.49,4,d);
+    if(kind==='Launch'){
+     const pulse=1-ease(q/.84),span=r*(.55+.36*pulse);
+     for(const d of [-1,1]){
+      const root=[-span*.28,d*span*.46],tip=[span*.9,0];
+      face([root,[span*.22,d*span*.18],tip,[0,d*2]],'#74ddfead');
+      vein(root,tip,1.45,foam);
+     }
+     vein([0,0],[span,0],2.5,white);
+    }else{
+     const t=ease(q/.62);
+     for(const d of [-1,1]){
+      const tip=[r*(.38+.52*t),d*r*(.35+.57*t)];
+      vein([0,0],tip,3,glow);vein([0,0],tip,1.3,white);
+      chip(-r*(.18+.44*t),d*r*(.27+.48*t),4,-1);
+     }
+    }
+   }else if(kind==='Fracture'){
+    // Stage-three damage bonus on chilled targets. Outward slivers,
+    // independent of whether a disarm was applied on this tick.
+    for(const d of [-1,1]){
+     const u=d*r*(.60+.28*ease(q)),y=low?-5:-5-9*ease(q)+14*q*q;
+     chip(u,y,4,d);
+     vein([u,y],[d*r*.42,1],1.4,glow);
+    }
    }else if(kind==='Break'){
     // Only a previously slowed victim produces the paired broken jaws.
     for(const d of [-1,1]){
@@ -171,14 +211,19 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
     if(a.nextRadius&&a.nextRadius<r){
      ctx.setLineDash([3,7]);arc(a.nextRadius,0,tau,edge,1.6);ctx.setLineDash([]);
     }
-    arc(r-5,-Math.PI/2,-Math.PI/2+tau*q,white,3);
+    arc(r-5,-Math.PI/2,-Math.PI/2+tau*q,'#f0ffffd9',2);
+    // Frost buds point toward the next test. The outer edge and dotted
+    // next-radius cue still come from the live pending field.
+    const focus=low?.62:ease(q);
     for(const d of [-1,1]){
      const x=d*r*(.94-.31*q);
      for(let i=0;i<3;i++){
       const y=(i-1)*r*.29;
       const k=x-d*r*.08*(i%2);
-      line(k+d*9,y-8,k,y,ink,5);line(k,y,k+d*9,y+8,ink,5);
-      line(k+d*9,y-8,k,y,foam,2);line(k,y,k+d*9,y+8,edge,2);
+      const nose=[k-d*4*focus,y],tail=[k+d*10,y];
+      face([[k+d*9,y-8],nose,[k+d*9,y+8],[k+d*5,y]],deep);
+      vein(nose,[k+d*9,y-8],2.1,foam);vein(nose,[k+d*9,y+8],1.9,edge);
+      if(!low)vein(tail,[k+d*15,y],1.45,glow);
      }
     }
     label('빙점 '+stage+'/'+(a.count||3)+(a.sameRadius?' · 재결빙':''),0,-Math.max(94,r*.69),a.sameRadius?112:70);
@@ -191,13 +236,15 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
      ctx.save();ctx.rotate(tau*i/n+.19*Math.sin(7*i));
      const d=i%2?1:-1,len=r*(.32+.65*grow)*(.96-.19*(i%3)/2);
      const joint=[len*.54,d*len*.11],end=[len,d*len*.03];
-     const base=[len*.58*melt,0];
-     shape([base,[joint[0],joint[1]-6],end,[joint[0],joint[1]+6]],'#60b9e699',sea,1.4);
-     stroke(base,joint,foam,3);stroke(joint,end,glow,2.6);
-     for(let j=0;j<(low?2:4);j++){
-      const t=.39+.12*j,h=(j%2?1:-1)*len*(.24-j*.035)*grow;
-      const u=[len*t,d*len*.08],v=[len*t+Math.abs(h)*.69,u[1]+h];
-      stroke(u,v,sea,4);stroke(u,v,white,1.9);
+     // Forked crystals grow outward; the centre clears as the shell melts.
+     const neck=[len*(.16+.53*melt),d*len*.03];
+     face([neck,[joint[0],joint[1]-5],end,[joint[0],joint[1]+5]],'#56c5ed73');
+     vein(neck,joint,1.3,foam);vein(joint,end,2.5,glow);
+     for(let j=0;j<(low?2:3);j++){
+      const t=.43+.14*j,h=(j%2?1:-1)*len*(.25-j*.044)*grow;
+      const u=[len*t,d*len*.08],v=[len*t+Math.abs(h)*.78,u[1]+h];
+      vein(u,v,3.1,sea);vein(u,v,1.65,white);
+      if(!low)vein([u[0]+3,u[1]+h*.34],[v[0]+3,u[1]+h*.4],1.1,glow);
      }
      ctx.restore();
     }
@@ -210,12 +257,20 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
      // Pressure ridges rise from a shared seam. The compact variant
      // sweeps in from the perimeter and crushes the seam.
      const foot=r*.26;
-     stroke([0,foot],[d*span,foot-9],glow,3.5);
+     const start=[d*9,foot-3],end=[d*span,foot-9];
+     vein(start,end,4,sea);vein(start,end,1.7,glow);
+     if(!low)vein([d*span*.6,foot-5],[d*span*.83,foot+5],1.4,foam);
      for(let i=2;i>=0;i--){
       const t=(i+.7)/3.5,x=d*(span*t+fall*r*.12+(inwards?13:0));
-      const h=r*(.54+.44*rise)*[.92,.68,.43][i]*(1-.78*fall*fall);
+      const lift=ease((q-.045*(inwards?2-i:i))/.27);
+      const h=r*(.36+.62*lift)*[.90,.67,.49][i]*(1-.82*fall*fall);
       const lean=d*r*(inwards?-.10+.22*fracture:.1+.1*rise+.1*fracture);
-      slab(x,foot-i*4+fall*9,r*(inwards?.18:.205),h,lean,i,fracture);
+      const y=foot-i*4+fall*7;
+      slab(x,y,r*(inwards?.18:.21)*(1-.3*fall),h,lean,i,fracture);
+      if(!low&&fracture>0&&i<2){
+       const seam=[x+lean*.62,y-h*.56];
+       vein(seam,[x+lean+d*12*fracture,y-h*.87],1.5,foam);
+      }
       if(fracture>0)chip(x+lean,foot-h-r*.17*fracture+fall*fall*r*.36,5+i,d);
      }
     }
@@ -235,23 +290,35 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
     // The fourth pulse closes the fault at the same 75 px radius.
     const seal=stage===4,peak=stage===3;
     const surge=ease(q/.32),open=ease((q-.18)/.54),sink=sat((q-.51)/.49);
-    const foot=r*.34;
+    const foot=Math.min(32,r*.34);
+    // A recessed, staggered shelf behind the active ridge. The open
+    // channel in the middle frames the victim and real disarm markers.
+    if(!low){
+     ctx.save();ctx.globalAlpha*=.48*(1-sink);
+     for(const d of [-1,1])for(let j=0;j<2;j++){
+      const x=d*r*(.49+j*.22),h=r*(peak?.97:seal?.59:stage===2?.49:.18);
+      slab(x,foot-r*.28,r*.24,h*(1-j*.36)*(.6+.4*surge),d*r*.12,j,open);
+     }
+     ctx.restore();
+    }
     ctx.save();ctx.globalAlpha*=1-ease(q/.48);boundary();ctx.restore();
     for(const d of [-1,1]){
      const gap=r*(seal?.19+.14*(1-surge):peak?.20+.17*open:stage===2?.115+.10*open:.03+.11*open);
      const at=(x,y)=>[d*(gap+x*(r-gap)),foot+y*r];
      const bank=[at(.02,-.30),at(.32,-.46),at(.68,-.41),at(.92,-.22),at(.76,.02),at(.31,.13),at(0,.08)];
-     shape(bank,stage===1?'#64c8f283':'#346ba6bd',glow,2);
-     for(let j=3;j<6;j++)stroke(bank[j],bank[j+1],white,3);
+     const front=bank.slice(3).map(([x,y])=>[x,y+r*(.055+.05*surge)*(1-sink)]);
+     face([...bank.slice(3),...front.reverse()],'#112951c9');
+     shape(bank,stage===1?'#6fdaf447':'#3976ba73','#96eeffb0',1.35);
+     for(let j=3;j<6;j++)vein(bank[j],bank[j+1],2.4,white);
      const split=[at(0,.07),at(.24,-.17),at(.37,-.13),at(.55+.24*surge,-.32)];
      for(let j=1;j<4;j++){
-      stroke(split[j-1],split[j],deep,5);stroke(split[j-1],split[j],foam,1.7);
+      vein(split[j-1],split[j],3,deep);vein(split[j-1],split[j],1.45,foam);
      }
      for(let i=2;i>=0;i--){
-      const t=(i+.65)*.27;
+      const t=(i+.65)*(peak?.24:.27);
       const x=d*(gap+(r-gap)*t),top=[0,.27,.65,1.18,.78][stage];
       const h=r*top*(1-.22*i)*(.69+.31*surge)*(1-.85*sink*sink);
-      const lean=d*r*(stage===2?-.09*(1-t):peak?.05+.16*open:seal?-.06:.05);
+      const lean=d*r*(stage===2?-.09*(1-t):peak?(.06+.18*open)*(1-i*.38):seal?-.06:.05);
       slab(x,foot-r*(.14+.035*i),r*(.27-.08*open),h,lean,i,open);
       if(peak||seal)chip(x+lean,foot-h-r*(.1+.21*open)+sink*sink*r*.38,6,d);
      }
@@ -259,15 +326,23 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
     if(peak||seal){
      const h=r*(peak?1.22:.87)*(.73+.27*surge)*(1-.93*sink);
      // Leave the target visible through the cleft at maximum compression.
-     ctx.save();ctx.globalAlpha*=.20*(1-open);
+     ctx.save();ctx.globalAlpha*=.09*(1-open);
      slab(0,foot-5,r*.30,h,0,0,open);ctx.restore();
-     for(const d of [-1,1])stroke([d*r*.14,foot-10],[d*r*(.19+.09*open),foot-h*.91],white,2.3);
+     for(const d of [-1,1]){
+      const root=[d*r*.21,foot-9],tip=[d*r*(.26+.13*open),foot-h*.93];
+      vein(root,tip,2,foam);
+      if(peak&&!low){
+       const lip=[d*r*(.42+.08*open),foot-h*.68];
+       face([tip,lip,root],'#79fff83d');
+       vein(lip,[d*r*.24,foot-h*.51],1.7,glow);
+      }
+     }
     }
     // Rime cuffs only at contacts where disarm actually succeeded.
     for(const [x,y] of a.locks||[])for(const d of [-1,1]){
-     const u=x+d*(18-6*surge+13*sink);
-     line(u,y-10,u,y+9,ink,7);line(u,y-10,u,y+9,white,3.5);
-     line(u,y+9,u-d*6,y+6,glow,3);
+     const u=x+d*(21-3*surge+10*sink);
+     shape([[u,y-12],[u+d*4,y-5],[u+d*2,y+9],[u-d*6,y+6],[u-d*1.5,y+3]],'#27578b',glow,1.3);
+     vein([u,y-9],[u,y+8],1.8,foam);
     }
    }
   } else if (blade) {
