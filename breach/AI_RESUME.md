@@ -1,5 +1,13 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-17 · D-02 GitHub Actions 정상화 · 작업 종료
+
+- `breach-b313-c-batch` 시작 513c9563, 게임 `cdfe2beb1b683bbe87b420399c17ac237b23f5b1` 유지, 기존 시각 증거 a853d6bc. 클라이언트 55개 변경 0, SHA-256 `6a2beb4166f127b330c9d1718b26079b144f49ca2968ec5de286f1105ee16f7b`. main B312 및 병렬 후보 유지. 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다.
+- [D-02 보고서](evidence/d02/README.md) · 도구 be75a33c [50106881385](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/50106881385) 성공 26/26, gh 2.46 수집기 호환 f8e1f65a [50107444008](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/50107444008) 성공 26/26. 두 실행의 ZIP·대상 SHA·공개 요약 검증. 증거 e86952b1 push 0건. 문서와 증거만 바꾸면 경량 실행을 제외한다. 최초 --slurp 오류를 페이지별 JSON으로 해결했다. 로컬 합성 실패 exit 17 전파, 이후 1개 미실행. 원격 실패·취소 유도는 미실시.
+- 기존 main 등록 dev-helper에서 후보를 지정한 사용자 승인 수동 full만 허용한다. 이번에는 실행하지 않았다. main 변경·자동 병합·공개 및 비공개 배포 없음. D-02에서 B290 미실시, 간헐 실패 원인 미확정 유지. 실기기·청취·장시간 미확인.
+- Dot v6 전달 사항과 D-01 1차 조사 완료를 [관리대장](HERO_STANDARD_AUDIT.md)에 반영했다. 글레이셔 제작 A 유지, E 가림과 Q 중앙 위험 면 개선 확인, 일반 FX 사용자 육안 확인. 360px 난전은 사용자 검수 미완료. 평타·SHIFT 보존, Q 2→3타 전환과 밀집 무장 해제 귀속, SPACE 냉각 배출 발동 모션·방출·범위·둔화는 별도 후속 검수. C-RETURN 02는 급반전 관절과 저속 접지부터 검토하고 교대 주기는 그 뒤에 다룬다.
+- **정지 지점** 사용자와 Dot의 D-02 결과 검토 대기. D-03·C-FX 04S·C-RETURN 02·C-FX 05 자동 착수 금지. 글레이셔 최종 승인과 공개 배포는 사용자 결정 사항이다.
+
 ## 2026-12-17 · Dot v4 후속 · 글레이셔 04R + C-RETURN 01
 
 - 활성 `breach-b313-c-batch`. 기준 문서 acc13061, 게임 1c994bde. 새 실제 게임 `cdfe2beb1b683bbe87b420399c17ac237b23f5b1`. index SHA-256 `3f1901184aa05e6cfa82ac974d5656d991fd129ac2b3092386b45e15ffd70ffc`, b285-fx.js `2c768328abee0d99a4dd338d8b9c029e15e76f1b7cc204eccc1e4f9da93761eb`. 도구·[Dot 검수 기록](evidence/cfx-glacier/refine/README.md) a853d6bc77bf30445175c7c7ed4746b6277df9f9. 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`. a853d6bc push workflow 0건, CI 실행 ID와 성공 결론 없음. 공개 B312 및 병렬 후보 보존.

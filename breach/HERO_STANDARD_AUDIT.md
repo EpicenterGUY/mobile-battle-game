@@ -7,9 +7,11 @@
 |[36 텍톤](evidence/cfx-tecton/README.md) 65b9fd93|A 후보|정지 A+ 후보|승인|E1 높은 조준 Q 접점, 공통 UI 적군 경계·후방 표시|
 |[35 캘리버](evidence/cfx-caliber/q-review/README.md) 10d9ddb3|A 후보|정지·연속 A+ 후보|승인|C-RETURN 높은 조준 견착·반동, 공통 UI 총구와 상태 겹침|
 |[19 리퍼](evidence/cfx-reaper/refine/README.md) ca1850a9|A 후보|정지 6종 A+ 후보|승인|낫과 참격 연결·월식·모바일 표시 개선 인정, 실전 재미 별도|
-|[38 글레이셔 04R](evidence/cfx-glacier/refine/README.md) cdfe2beb|A 후보 유지|Dot 1c994bde 가림·위험 면 지적 반영, 재검수 대기|대기|360px E, 적 시점 Q 중앙·아이콘, 실전 재미|
+|[38 글레이셔 04R](evidence/cfx-glacier/refine/README.md) cdfe2beb|A 후보 유지|Dot E 가림·Q 중앙 개선 확인, 일반 FX 사용자 육안 확인|대기|360px 난전 미완료, Q 전환·귀속, SPACE 후속|
 
 리퍼 [직전 a1f8058a](evidence/cfx-reaper/README.md)의 독립 정지 검수 A 이력을 유지한다. 네 캐릭터 모두 최종 S 승인 대기. B290 트라이곤 동시 실행 발 간격 실패는 원인 미확정으로 검증 안정성 대기열에 둔다.
+
+**Dot 마스터 관리대장 v6 인수** · 04R 독립 재검수와 D-01 1차 조사 완료. 글레이셔 평타·SHIFT 기존 개선 보존. 360px 난전 사용자 검수는 미완료이며 Q 2→3타 위험 범위 전환과 밀집 표적의 무장 해제 귀속 가독성을 후속 확인한다. SPACE 냉각 배출은 발동 모션·방출·범위·둔화 신호를 별도 검수한다. C-RETURN 02는 교대 주기 변경에 앞서 급반전 관절 불연속과 저속 접지를 우선한다. D-02에서는 게임 수정이나 등급 확정이 없었다.
 
 **Dot v4 후속 기록** · [직전 글레이셔 1c994bde](evidence/cfx-glacier/README.md)의 3타 파편·무장 해제 조건은 유지한다. 04R에서 인물 뒤로 옮긴 결정과 중앙 위험 면을 검수한다. 템페스트 동시 공격과 이름표의 잔여 가림은 미해결이다.
 

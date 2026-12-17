@@ -11,6 +11,12 @@
 - 매 배치 종료 시 재개 카드의 다음 작업·기준 커밋·검증 링크·미검증 사항을 갱신한다. 카드 자체를 갱신하는 커밋은 게임 코드 검증 SHA와 구분한다.
 - 검수 명령과 품질 기준은 줄이지 않는다. 자동 검증 성공과 실제 시각/실기기 승인을 구분한다. 이 절차는 채팅 읽기 전용 전환 방지나 사용량 절감을 보장하지 않는다.
 
+## D-02 · 활성 후보 자동 검사
+
+`breach-b313-c-batch`에 게임·검수 도구·워크플로 변경을 push하면 [후보 검사](../.github/workflows/breach-candidate.yml)가 경량 회귀를 한 번 실행한다. 로컬 대응 명령은 `python3 breach/tools/dev.py verify --profile syntax --engine --out /tmp/breach-candidate`다. 일반 syntax는 24단계, 경량 후보는 26단계, full은 27단계다. 후보 경량 통과 후에도 기존 출시 조건을 모두 유지한다.
+
+사용자가 승인한 수동 full은 Actions의 [Breach development helper candidate](https://github.com/EpicenterGUY/mobile-battle-game/actions/workflows/breach-dev-helper.yml)에서 대상 브랜치 `breach-b313-c-batch`를 지정한다. 수동 full과 자동 push는 서로 취소하지 않는다. [원격 검증 기록과 한계](evidence/d02/README.md)를 참고한다.
+
 ## CI 조회 비용 관리 (후보)
 
 GitHub CLI 인증 환경에서 `python breach/tools/ci_status.py --run <run-id> --head <full-sha>`로 특정 실행의 상태를 한 번 조회한다. 같은 실행이 진행 중이면 대화에서 연속 조회하지 말고 독립 작업을 진행하거나 필요시 `--wait 600`을 사용한다. 이 옵션은 최대 600초 동안 gh CLI가 60초 간격으로 확인하고 마지막 상태를 한 번 요약한다. 실행 환경의 시간 제한이 더 짧다면 단발 조회만 사용한다.
