@@ -1,0 +1,26 @@
+{
+  "task": "D-02",
+  "branch": "breach-b313-c-batch",
+  "baseline": "513c95632a67ea70a3cb0a7422eaa91aa7354770",
+  "game": "cdfe2beb1b683bbe87b420399c17ac237b23f5b1",
+  "workflow_id": 458209838,
+  "event": "push",
+  "runs": [
+    {"id":50106881385, "attempt":1, "created_at":"2026-12-17T16:54:35Z", "updated_at":"2026-12-17T16:55:10Z", "job_seconds":30, "checkout_seconds":18, "check_step_seconds":5, "zip_digest_verified":true},
+    {"id":50107444008, "attempt":1, "created_at":"2026-12-17T16:57:17Z", "updated_at":"2026-12-17T16:57:47Z", "job_seconds":26, "checkout_seconds":16, "check_step_seconds":3, "zip_digest_verified":true}
+  ],
+  "public_files_per_artifact":["summary.json"],
+  "client_files_compared":55,
+  "client_files_changed":0,
+  "local_checks":{
+    "actionlint":"1.7.9 pass",
+    "path_fixtures":"14/14",
+    "synthetic_check_exit":17,
+    "remaining_check":"b652r-rider not run",
+    "raw_test_output_in_artifact":false,
+    "full_plan_steps":27,
+    "candidate_dispatch_registered_on_main":445156207,
+    "full_dispatched":false,
+    "cancelled_run":"synthetic fixture only"
+  }
+}
