@@ -62,7 +62,7 @@ PROBE = """prepare=>{
 }"""
 
 
-def run(browser, root):
+def run(browser, root, probe=PROBE):
     with serve(root) as url:
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         errors = []
@@ -72,7 +72,7 @@ def run(browser, root):
         select_hero(page, 35)
         page.evaluate(OBSERVE)
         page.evaluate("window.qaManualFrames=true")
-        data = page.evaluate(PROBE, PREPARE)
+        data = page.evaluate(probe, PREPARE)
         page.close()
         assert not errors, errors
         return data
