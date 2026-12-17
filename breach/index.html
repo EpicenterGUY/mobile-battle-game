@@ -11603,10 +11603,16 @@ function b66h2bImpact(f){
  const a=f.owner,c=HERO[a.hero].color,locks=[];
  coreArea(a,f.x,f.y,f.r,f.n);b654AreaDamage(a,f.x,f.y,f.r,f.n);
  for(const b of nearbyAt(a,f.x,f.y,f.r)){
-  const chilled=b.slow>0,extra=chilled?(f.frostBonus||0):0;hit(a,b,f.n+extra,f.type==='b66h2Cluster'?Math.sign(b.x-f.x)*100:0,0,f);
+  const chilled=b.slow>0,extra=chilled?(f.frostBonus||0):0,hpBefore=b.hp;
+  hit(a,b,f.n+extra,f.type==='b66h2Cluster'?Math.sign(b.x-f.x)*100:0,0,f);
   if(b47Live(b)){b.slow=Math.max(b.slow,f.slow);if(f.type==='b66h2Ice'&&chilled&&b66s2Apply(a,b,'disarm',.65))locks.push([b.x-f.x,b.y-28-f.y]);}if(extra){
    ring(b.x,b.y-28,25,c);
-   if(f.type==='b66h2Ice')fx.at(-1).b319Fracture=true;
+   if(f.type==='b66h2Ice'){
+    // Preserve the original FX slot even when protection or a shield
+    // absorbs the entire hit. Disarm cuffs have their own success gate.
+    if(f.b258Stage===3&&extra>0&&b.hp<hpBefore)fx.at(-1).b319Fracture=true;
+    else fx.at(-1).b313Ice=true;
+   }
   }
  }
  if(a.hero===51&&f.type==='b66h2Cluster'){b73Cue(a,'b307ParallaxEcho',f.x,f.y,f.r,0,.46);return;}
