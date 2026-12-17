@@ -1,0 +1,72 @@
+name: Breach candidate checks
+on:
+  push:
+    branches: [breach-b313-c-batch]
+    paths:
+      - 'breach/**'
+      - '!breach/**/*.md'
+      - '!breach/docs/**'
+      - '!breach/evidence/**'
+      - '.github/workflows/**'
+  # Manual entry point is breach-dev-helper.yml, already registered on main.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'EpicenterGUY/mobile-battle-game' &&
+      github.ref == 'refs/heads/breach-b313-c-batch' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'push' && 6 || 20 }}
+    concurrency:
+      group: breach-candidate-${{ github.ref }}-${{ github.event_name }}
+      cancel-in-progress: ${{ github.event_name == 'push' }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PROFILE: ${{ github.event_name == 'push' && 'syntax' || 'full' }}
+    steps:
+      - name: Start clock
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser for approved manual full only
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python -m pip install playwright==1.56.0 pillow==11.3.0 jsonschema==4.25.1
+          python -m playwright install --with-deps chromium
+          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$browser" /usr/bin/chromium; fi
+      - name: Run candidate checks
+        id: checks
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          args=()
+          if [[ "$PROFILE" == syntax ]]; then args+=(--engine); fi
+          python breach/tools/dev.py verify --profile "$PROFILE" "${args[@]}" --out "$RUNNER_TEMP/raw" > "$RUNNER_TEMP/checks.log" 2>&1
+      - name: Record sanitized evidence
+        if: always()
+        env:
+          OUTCOME: ${{ job.status == 'cancelled' && 'cancelled' || steps.checks.outcome }}
+        run: |
+          python3 breach/tools/ci_status.py --candidate-summary "$RUNNER_TEMP/raw/summary.json" --out "$RUNNER_TEMP/public/summary.json"
+      - name: Upload summary only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: breach-${{ env.PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public/summary.json
+          if-no-files-found: error
+          retention-days: 7

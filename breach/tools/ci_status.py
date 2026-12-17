@@ -4,9 +4,13 @@ Uses an authenticated gh CLI. Optional bounded watch keeps repeated polling
 out of the AI conversation, not out of GitHub's API. Never approves a release.
 """
 import argparse
+import hashlib
 import json
+import os
 import re
 import subprocess
+import time
+from pathlib import Path
 
 
 def summarize(data, expected):
@@ -44,6 +48,97 @@ def summarize(data, expected):
             "limits":"One named run only. Not full release, visual, device, or gameplay approval."}
 
 
+def runtime_identity():
+    """Bind the shipped client, offline worker and labs, independent of review files."""
+    from dev import BREACH, git
+
+    digest = hashlib.sha256()
+    count = 0
+    for name in git("ls-files", "-z", "--", "breach").split("\0"):
+        if not name:
+            continue
+        rel = Path(name).relative_to("breach")
+        if rel.parts[0] in {"tools", "tests", "evidence", "standards", "docs", "server", "vite-lab"}:
+            continue
+        if rel.suffix.lower() == ".md":
+            continue
+        digest.update(name.encode() + b"\0" + hashlib.sha256((BREACH / rel).read_bytes()).digest())
+        count += 1
+    return digest.hexdigest(), count
+
+
+def candidate_record(raw, env, head, dirty, index_hash):
+    """Project dev.py output onto public fields. Never copy logs or exception text."""
+    from dev_plan import report_summary
+
+    profile = env["PROFILE"]
+    run = int(env["GITHUB_RUN_ID"])
+    attempt = int(env["GITHUB_RUN_ATTEMPT"])
+    event = env["GITHUB_EVENT_NAME"]
+    branch = env["GITHUB_REF"]
+    if (branch != "refs/heads/breach-b313-c-batch" or
+            {"push": "syntax", "workflow_dispatch": "full"}.get(event) != profile):
+        raise ValueError("unexpected candidate context")
+    expected_sha = env["GITHUB_SHA"]
+    if not re.fullmatch("[0-9a-f]{40}", expected_sha):
+        raise ValueError("invalid candidate SHA")
+    expected = raw.get("expected_steps", [])
+    if not all(re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", name) for name in expected):
+        raise ValueError("unsafe check name")
+    steps = []
+    for s in raw.get("steps", []):
+        if len(steps) >= len(expected) or s["name"] != expected[len(steps)]:
+            raise ValueError("unexpected step order")
+        steps.append({"name": s["name"], "exit": int(s["exit"]), "seconds": float(s["seconds"])})
+    outcome = env["OUTCOME"]
+    failure = next((s for s in steps if s["exit"]), None)
+    reason = None
+    if outcome == "cancelled":
+        state = "cancelled"
+    elif outcome == "skipped":
+        state, reason = "not_run", "setup failed before checks"
+    elif not raw or "setup_error" in raw:
+        state, reason = "failure", "verification setup or missing summary"
+    elif (expected_sha != head or raw.get("head") != head or raw.get("profile") != profile
+          or raw.get("index_sha256") != index_hash or dirty or raw.get("dirty") is not False):
+        state, reason = "failure", "checkout, runtime, profile or clean-tree mismatch"
+    elif failure:
+        state, reason = "failure", f"{failure['name']} exited {failure['exit']}"
+    elif (outcome != "success" or report_summary(raw)[0] != "PROFILE PASSED (recorded)"
+          or (profile == "syntax" and expected[-2:] != ["b66h2b", "b652r-rider"])):
+        state, reason = "failure", "incomplete verification"
+    else:
+        state = "success"
+    artifact = f"breach-{profile}-{run}-{attempt}"
+    return {
+        "task": "D-02", "branch": branch.removeprefix("refs/heads/"), "event": event,
+        "run_id": run, "attempt": attempt, "head": head, "expected_head": expected_sha,
+        "index_sha256": index_hash, "dirty": dirty, "profile": profile,
+        "state": state, "passed": state == "success", "first_failure": reason,
+        "expected_steps": expected, "steps": steps, "not_run": expected[len(steps):],
+        "evidence": artifact + "/summary.json", "B290": "intermittent, unresolved; not run",
+        "unverified": (["full"] if profile == "syntax" else []) +
+                      ["visual review", "physical Fold7", "audio", "endurance", "release"],
+    }
+
+
+def publish_candidate(source, dest):
+    from dev import BREACH, git
+
+    raw = json.loads(source.read_text()) if source.is_file() else {}
+    record = candidate_record(raw, os.environ, git("rev-parse", "HEAD"),
+                              bool(git("status", "--porcelain")),
+                              hashlib.sha256((BREACH / "index.html").read_bytes()).hexdigest())
+    record["runtime_sha256"], record["runtime_files"] = runtime_identity()
+    record["seconds_before_upload"] = max(0, int(time.time()) - int(os.environ["STARTED"]))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")
+    print("D-02", record["profile"], record["head"], record["state"],
+          record["first_failure"] or "", record["evidence"])
+    if os.environ["OUTCOME"] == "success" and not record["passed"]:
+        raise SystemExit(1)
+
+
 def self_test():
     sha = "a"*40
     good = {"headSha":sha,"status":"completed","conclusion":"success","jobs":[
@@ -66,6 +161,26 @@ def self_test():
     assert summarize({**good,"jobs":[skipped]},sha)["state"]=="RUN_SUCCESS_RECORDED"
     print("PASS CI summary: exact commit, pending, failed, cancelled, missing jobs and contradictory evidence")
 
+    env = dict(PROFILE="syntax", OUTCOME="success", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1",
+               GITHUB_SHA=sha, GITHUB_EVENT_NAME="push", GITHUB_REF="refs/heads/breach-b313-c-batch")
+    names = ["inline-0", "b66h2b", "b652r-rider"]
+    raw = dict(profile="syntax", head=sha, dirty=False, index_sha256="f"*64, passed=True,
+               expected_steps=names, steps=[dict(name=n, exit=0, seconds=.2, log="PRIVATE") for n in names])
+
+    def fixture(data, outcome="success", head=sha):
+        return candidate_record(data, dict(env, OUTCOME=outcome), head, False, "f"*64)
+
+    assert fixture(raw)["state"] == "success" and "PRIVATE" not in json.dumps(fixture(raw))
+    assert not fixture(raw, head="b"*40)["passed"]
+    assert not fixture(dict(raw, steps=raw["steps"][:-1]))["passed"]
+    assert fixture({}, "cancelled")["state"] == "cancelled"
+    assert fixture({}, "skipped")["state"] == "not_run"
+    assert "PRIVATE" not in json.dumps(fixture({"setup_error":"PRIVATE"}, "failure"))
+    bad = fixture(dict(raw, passed=False, steps=[dict(raw["steps"][0], exit=17)]), "failure")
+    assert bad["state"] == "failure" and bad["not_run"] == names[1:]
+    assert bad["first_failure"] == "inline-0 exited 17"
+    print("PASS sanitized candidate states, SHA, incomplete checks and failure propagation")
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -74,7 +189,14 @@ def main():
     p.add_argument("--head")
     p.add_argument("--wait",type=int,default=0,help="maximum watch seconds (0: single view)")
     p.add_argument("--self-test",action="store_true")
+    p.add_argument("--candidate-summary",type=Path)
+    p.add_argument("--out",type=Path)
     a=p.parse_args()
+    if a.candidate_summary:
+        if not a.out:
+            p.error("candidate summary requires --out")
+        publish_candidate(a.candidate_summary,a.out)
+        return
     if a.self_test:
         self_test()
         return
