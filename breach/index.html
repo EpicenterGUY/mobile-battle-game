@@ -15347,7 +15347,9 @@ function b313ReapBlade(f,q,low){
     const x=d*gap,len=r*(wide?.38:.5)*(1-.78*split);
     const a=[x,-len],b=[x,len];
     const shoulder=[x+d*14,-d*len*.24],heel=[x+d*4,d*len*.32];
-    b310Alpha(1-.74*split,()=>{
+    // Let the separated faces dissolve before the rising edge exits.
+    // A stationary bright pair underneath would pull the eye back down.
+    b310Alpha(1-split,()=>{
      poly([a,shoulder,b,heel],d>0?'#692997cc':'#bb75e1cc','#eac4ff',1);
      poly([a,shoulder,heel],d>0?'#d4a0ec':'#fff2ff');
      b314Rib([a,[x,0],b],4,0,white,true);
