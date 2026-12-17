@@ -1,5 +1,15 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-17 · C-FX 02 캘리버 Q 재검수 · 제작 A 후보 유지
+
+- 활성 `breach-b313-c-batch` 게임 `10d9ddb384e343340e61bd401b9bf48c5bdccdc2`, index SHA-256 `9295f43d6e8637bcf4b81105baad8a4950d5ec2487edc322c29c27df526abb98`. 검수 도구·품질 기준 `fbfcc272`, 추가 실측 도구와 [비교 이미지·검증 기록](evidence/cfx-caliber/q-review/README.md) `fdabd1ac`. 그 뒤 이 절을 추가한 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. 게임·증거 푸시 후 GitHub push workflow 조회 0건, CI 실행 ID와 성공 결론 없음. 공개 B312 및 병렬 후보 유지.
+- 소유자는 직전 게임 `cfa4e47b` 정지 화면을 A 후보로 평가했다. 이번 제작 평가도 A 후보. 독립 육안·전투 재미·최종 승인 대기. 캘리버의 b316CaliberFX에서 실제 열린 Q 발사 방향에 한 번의 압력 방출을 더하고 밀폐 Q 심부·외곽을 시간차로 감쇠했다. b313RangedPose는 일반 모션의 열린 Q 반동과 복귀 곡선만 조정했다. b313CaliberMeter와 currentStatus는 황동색 압력 0~3칸과 민트색 잠금·시간 막대, 개방/밀폐 초와 압력 숫자를 구분한다.
+- 깨끗한 게임 커밋에서 full 27/27, B290, 공개 B312 피해 206/206 일치. 직전판 대비 88건 8,424틱 전투 기록 일치, 총구 78건 위치 오차 0, 약실·엄폐 등 30건과 이동 발사 5/5 일치. 캘리버 vshake 네 공격 모두 0. 70인 좌우 140구성 튐 10·뒤집힘 6·오류 및 팔 누락 0, 캘리버 튐·뒤집힘·파지 오차 0. 텍톤 E/Q 48건과 타 캐릭터 24장 동일.
+- 높은 조준 약 76도 좌우 t0 및 t84 복귀 일치. 열린 Q의 개머리판과 어깨 기준점 거리 표본 최대 13.60 → 14.14. 반동 정점의 실제 밀착감과 총구·머리 위 표시 겹침은 추가 검수 대상이다. 정지 화면용 running=false에서 드문 시점만 뽑으면 자세 전환이 멎는다. 복귀 판정은 매 틱 렌더하는 caliber_review.py와 caliber_frames.py movie로 한다. 밀폐 Q 주변 RGB 변화량 감소는 신체 가림 비율을 의미하지 않는다.
+- 비공개 Sites 기존 소유자 전용 프로젝트 v2 배포 성공. 사이트 소스 `d133c49ce0d161d2b0fe261ccaee338f454a2262`. 실주소는 `/workspace/sites/breach-private/.openai/hosting.json`의 project_id로 Sites get_site의 current_live_url을 조회한다. URL은 공개 저장소에 기록하지 않는다. 이번과 후속 동일 주소 갱신은 승인됨. `stage_candidate.py --review caliber,tecton`의 첫 ID가 현재 대상이며 나머지는 이전 대상이다. 개인 설정 읽기 허용, 변경은 메모리에만 두고 새로고침 시 폐기한다. 검수용 즉시 연습·SHA 배지·저장 분리는 스테이징 전용이다.
+- 배포 아카이브 25개 파일과 동일한 로컬 후보에서 일반 시작·타이틀 복귀·두 영웅 즉시 연습, 게임 배지, 저장 쓰기 0, 접힘·펼침 터치 검사. 발사광만 기다리는 방식은 엄폐 차단 시 시간 초과가 나서 실제 발사와 차단 기록을 확인했다. 펼침 이동 중 엄폐 차단, 정지 E와 열린 Q 발사·적중 확인. 실제 URL 로그인 후 플레이, Fold7 실기기, 청취, 장시간 검증은 미확인. HTML·런타임 ZIP·정상 및 4배 슬로모션·검수 ZIP은 `/workspace/round4`.
+- **다음 한 가지** 소유자가 새 후보의 열린 Q 반동과 밀폐 Q 표적 가독성, 작은 화면의 약실 표시를 직접 검수한 뒤 피드백을 반영한다. 진행 승인 전 리퍼 착수 금지. 텍톤 높은 조준 Q는 E1, 모바일 적 판정선·후방 표시 밀집은 공통 UI, 나머지 관절은 C-RETURN 유지. 기존 설계 백업과 이후 로드맵 유지.
+
 ## 2026-12-17 · C-FX 02 캘리버 · 제작 A 후보 · 소유자 검수 대기
 
 - 활성 `breach-b313-c-batch` 게임 `cfa4e47bbbffc78a7ea68fe9e7940f5d25950c18`, index SHA-256 `778aa514c5b28117129b745811c51f25f2f12d30a8cdc3bc136883c518bb7400`. 도구 `e4462dbd`, [검수 화면·검증 기록·재현](evidence/cfx-caliber/README.md) `657336e7`, 다음 커밋은 이 카드다. main B312와 병렬 후보 변경 없음.
