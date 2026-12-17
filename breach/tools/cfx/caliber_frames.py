@@ -10,6 +10,10 @@ def probe():
     # Keep the original setup, combat calls, hit/pose recorders and cleanup.
     js=lens.PROBE
     for old,new in [
+        # Movies render each tick. Advance the pose bridge clock as in live play.
+        # Sparse screenshots retain the original B313 setup for paired stills.
+        ('me=view;running=false;', 'const pausedBefore=paused;me=view;running=movie;if(movie)paused=false;'),
+        ('running=run;me=keep;', 'running=run;me=keep;paused=pausedBefore;'),
         ("if(cast.startsWith('QC'))", "if(cast==='SC'||cast==='QC')"),
         ('out.lock=!!skill(a,0);', "if(cast==='QC'){out.lock=!!skill(a,0);"),
         ('target();\n }\n if(cast=', 'target();}\n }\n if(cast='),
