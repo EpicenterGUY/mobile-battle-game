@@ -1,5 +1,14 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-17 · Dot v4 후속 · 글레이셔 04R + C-RETURN 01
+
+- 활성 `breach-b313-c-batch`. 기준 문서 acc13061, 게임 1c994bde. 새 실제 게임 `cdfe2beb1b683bbe87b420399c17ac237b23f5b1`. index SHA-256 `3f1901184aa05e6cfa82ac974d5656d991fd129ac2b3092386b45e15ffd70ffc`, b285-fx.js `2c768328abee0d99a4dd338d8b9c029e15e76f1b7cc204eccc1e4f9da93761eb`. 도구·[Dot 검수 기록](evidence/cfx-glacier/refine/README.md) a853d6bc77bf30445175c7c7ed4746b6277df9f9. 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`. a853d6bc push workflow 0건, CI 실행 ID와 성공 결론 없음. 공개 B312 및 병렬 후보 보존.
+- b320IceBehind와 drawB285Effect가 E·Q 장식을 인물 뒤에 그리고 위험 경계와 무장 해제 표식을 앞에 남긴다. Q 예고와 타격은 실제 반경 안의 중앙까지 연결한다. 피해·시간·상태·입력·이동·보행 코드 불변. 평타·SHIFT 전체 JPEG는 일부 차이가 있어 단독 레이어 64쌍을 따로 검증해 일치했다. 360px 난전의 다른 공격과 이름표 일부 가림은 남는다.
+- clean full 27/27, B312 피해 206/206, 72조건 14,524틱, 3,108 프레임 쌍, 추가 피해·무장 해제 7/7, 기존 8인 좌우 48쌍 일치. 4틱 vshake 모두 0, 2틱 E 0.13 외 0. B290 단독 통과, 동시 실행 간헐 실패 미해결. 원격 인증 플레이·실제 Fold7·청취·장시간 실전 미확인.
+- [C-RETURN 01](evidence/c-return-walk/01/README.md) 70인 설정 재확인. 3인 전후 2,250쌍, 중장 8인 디딤 785쌍. 70인 전체 실측은 미실시. f241→242 급반전 무릎 이동과 텍톤 저속 접지, 리퍼 무릎 상승이 남았다. 02 수치는 제안이다. 주기만 감속하지 않는다.
+- 소유자 전용 breach-private v6 배포 성공·활성. 동일 주소는 Sites current_live_url 참조. 사이트 소스 723fb4c78aebe2f73dbc999a59cbfb4bad162050, 런타임 25개 일치. 글레이셔 기본과 리퍼·캘리버·텍톤 즉시 연습 20회, 일반 진입·복귀, 모사 멀티터치, 저장 쓰기 0 확인. /workspace/round8에 단일 HTML, ZIP, 양쪽 과제별 영상 2종, Dot-review.zip 보관.
+- **다음 한 가지** 사용자와 Dot이 360px E와 적 시점 Q 중앙·아이콘, 급반전 연속 장면을 검수한다. 글레이셔 제작 A 유지, 독립 재검수·실전 재미·진행 및 최종 승인 대기. 텍톤·캘리버·리퍼의 A+ 진행 승인 유지. C-FX 05·보행 02는 승인 대기. 이후 잔여 관절·파지·취소, D → E1 → E2 → E3 → F 유지.
+
 ## 2026-12-17 · C-FX 04 글레이셔 · 1c994bde 검수 대기
 
 - 활성 `breach-b313-c-batch`의 실제 게임 `1c994bde570e0c4f01e395b19d4a4a3f884c4710`. index.html SHA-256 `eef21882f022624abc7f7388ec691f945a587554b27026a97bc2e1397020b030`, b285-fx.js `e5f248cadd50199d22eb4811a2f2af9be7bfa90182c6ed5f29b75c50533fd01b`. 캡처 도구 d0d8c93d, [검사 도구·전후 비교](evidence/cfx-glacier/README.md) c8726beed39d475bde53f9e338a6d986fea44005. 최신 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. c8726bee push workflow 0건. 공개 B312 5f67d39c·병렬 3개 유지.

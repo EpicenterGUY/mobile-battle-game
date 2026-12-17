@@ -1,5 +1,9 @@
 # METAMORPH : BREACH — 회귀 검수 인수인계
 
+[Dot C-FX 04R 검수 요청](evidence/cfx-glacier/refine/README.md) · cdfe2beb 글레이셔 제작 A 유지, 재검수·진행 및 최종 승인 대기. [C-RETURN 01](evidence/c-return-walk/01/README.md)은 실제 보행 진단 단계다. 02 구현 및 C-FX 05는 시작하지 않았다.
+
+### 직전 글레이셔 제출
+
 [38 글레이셔 1c994bde](evidence/cfx-glacier/README.md) · 제작 A, 독립 검수·실전 재미·사용자 진행 및 최종 승인 대기. 리퍼 ca1850a9는 독립 A+ 및 진행 승인. 다음 캐릭터는 대기한다. 공통 보행은 [C-RETURN 첫 과제](evidence/c-return-walk/README.md)로 등록했다.
 
 ### 이전 리퍼 후보 제출
