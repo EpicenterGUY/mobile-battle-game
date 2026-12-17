@@ -6,7 +6,9 @@
 |---|---|---|---|---|
 |[36 텍톤](evidence/cfx-tecton/README.md) 65b9fd93|A 후보|정지 A+ 후보|승인|E1 높은 조준 Q 접점, 공통 UI 적군 경계·후방 표시|
 |[35 캘리버](evidence/cfx-caliber/q-review/README.md) 10d9ddb3|A 후보|정지·연속 A+ 후보|승인|C-RETURN 높은 조준 견착·반동, 공통 UI 총구와 상태 겹침|
-|[19 리퍼](evidence/cfx-reaper/README.md) a1f8058a|A 후보|대기|대기|회수의 중량감, 적군 월식 예고와 표적 가독성, 실전 재미|
+|[19 리퍼](evidence/cfx-reaper/refine/README.md) ca1850a9|A 후보|새 후보 대기|대기|낫과 참격 연결, 지면 감쇠, 적군 월식과 숫자 가독성, 실전 재미|
+
+리퍼 [직전 a1f8058a](evidence/cfx-reaper/README.md)는 독립 정지 이미지 6종 검수에서 A 후보로 평가됐다. 새 후보의 자동 회귀 결과는 별도 증거로 기록한다.
 
 세 캐릭터 모두 최종 S 승인 대기. 이전 개별 FX 표본과 아래 B295 기준 통계는 별도 보존한다.
 

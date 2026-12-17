@@ -1,5 +1,15 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-17 · C-FX 03 리퍼 재검수 · 진행 승인 대기
+
+- `breach-b313-c-batch` 게임 `ca1850a99e8c7dbf7112e9951073587fb2f72c7b`, index SHA-256 `d403b63b567ca65e67be7f4c636901c1ebafc4459125577243f1de0648be1b6f`. 검사 도구 7bc26558, [비교 이미지와 측정 기록](evidence/cfx-reaper/refine/README.md) f80e48cf. 이후 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. f80e48cf push workflow 0건, CI ID·성공 결론 없음. 공개 B312와 병렬 브랜치 보존.
+- 직전 a1f8058a는 독립 GitHub 이미지 6종 검수 A 후보. 새 후보는 제작 A 유지, 독립 육안·실전 재미·사용자 진행 및 최종 S 승인 대기. 텍톤·캘리버 진행 승인과 C-RETURN·공통 UI·E1 대기열은 아래 이력대로 보존한다.
+- 리퍼의 b313ReapBlade에서 낫 끝 연결, 짧은 교대 베기, 회수 갈고리, E 상승 날과 먼저 사라지는 절단면을 구분했다. b318GroundInk는 조준 공간에서 발밑 플랫폼 아래 장식만 감쇠한다. b279Art·b313HarvestFinish의 두 날 → 수렴 → 교차 절단에서 보조 원호를 줄였다. 영혼·회복·팀·시전 표시를 뒤로 옮기고 리퍼 피해 숫자만 기존 compactHit 경로에 추가했다. 공통 관절·판정·입력 변경 없음.
+- full 27/27, 공개 피해 206/206, 168건 11,412틱·접점 72건 동일. 파지 1,100점 누락 0, t10 취소·t22 피격 시 t18 피해 유지. 텍톤 E·Q 48건과 기타 렌더 24쌍 동일, 캘리버 이동 사격 5/5 동일. 지면 감쇠 첫 시안에서 평타·E vshake 0.60·0.32 실패. 회수와 소멸 순서를 바꾼 뒤 표준·60Hz 모두 네 공격 0. reaper_hierarchy.py 독립 렌더 72표본에서 실제 경계와 95 점선 유지. 접힘 CRIT · 44 환산 폭 106.62 → 69.97 CSS px. 70인 전수 재측정 없음.
+- B290 트라이곤 동시 실행을 두 프로세스씩 세 쌍 시험했다. 수정 전 a1f8058a에서 1/6회 공중·착지 발 간격 0.8834로 기준 >4 실패 재현. 후보 동시 6/6, 단독 1/1 통과. 원인은 미확정이다. 트라이곤 코드와 검사 기준을 유지했으며 해결로 분류하지 않는다.
+- 소유자 전용 Sites breach-private v4 배포 성공·활성, 사이트 소스 85317225. 주소는 같은 사이트의 current_live_url에서 확인한다. 기존 배지·일반 시작·리퍼 기본·캘리버·텍톤 재선택 유지. 검증한 런타임 25개만 배포. 로컬에서 즉시 연습 15회, 접힘·펼침 멀티터치 이동+E와 Q 세 타격, 저장 쓰기 0 확인. 원격 인증 후 접속·실제 Fold7·청취·장시간 플레이 미확인. /workspace/round6에 HTML·게임 ZIP·비교 MP4·검수 ZIP 보관.
+- **다음 한 가지** 소유자가 ca1850a9의 접힘 평타와 SHIFT·E 연결, 적군 월식 수렴과 교차 절단을 재검수한다. 피드백과 진행 승인 전 글레이셔 보류.
+
 ## 2026-12-17 · C-FX 03 리퍼 · 소유자 검수 대기
 
 - `breach-b313-c-batch` 게임 `a1f8058a828745fd72d912f95ca0ab0af016c7ee`, index SHA-256 `2bb33e50663aedcdfe5edce033c6321fe246b1d7604510cf060a5ca9398c6756`. 게임 구현 9411fc3f + E 감쇠 a1f8058a. 캡처 98de45c9, 피격 검사 및 [GitHub 비교·실측](evidence/cfx-reaper/README.md) 0864b969. 이 카드 포함 최신 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. 게임과 자료 푸시 후 0864b969 push workflow 조회 0건, CI ID와 결론 없음. 공개 B312와 병렬 후보 유지.
