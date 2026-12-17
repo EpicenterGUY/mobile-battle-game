@@ -1,5 +1,14 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-17 · C-FX 03 리퍼 · 소유자 검수 대기
+
+- `breach-b313-c-batch` 게임 `a1f8058a828745fd72d912f95ca0ab0af016c7ee`, index SHA-256 `2bb33e50663aedcdfe5edce033c6321fe246b1d7604510cf060a5ca9398c6756`. 게임 구현 9411fc3f + E 감쇠 a1f8058a. 캡처 98de45c9, 피격 검사 및 [GitHub 비교·실측](evidence/cfx-reaper/README.md) 0864b969. 이 카드 포함 최신 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. 게임과 자료 푸시 후 0864b969 push workflow 조회 0건, CI ID와 결론 없음. 공개 B312와 병렬 후보 유지.
+- 캘리버 10d9ddb3은 소유자 독립 정지·연속 검수 A+ 후보, C-FX 진행 승인. 높은 조준 견착·반동 밀착은 C-RETURN, 총구와 머리 위 상태 겹침은 공통 UI 대기. 텍톤 65b9fd93의 높은 조준 Q 접점은 E1, 적군 경계선·후방 표시 밀집은 공통 UI 대기. 두 캐릭터 모두 최종 S 승인 전이다.
+- 19 리퍼(reaper, 인덱스 18)만 변경. b317ScytheWake는 양손 자세의 실제 끝점을 사용한다. 별도 이력 잔상은 궤적이 겹쳐 폐기했다. b213ReapWeapon·b313ScytheSteel은 낫날의 명암과 반사를, b313ReapBlade·b213ReapArt는 평타 교대, SHIFT 회수, E 역베기와 영혼 적중을 구분한다. b66h2eHarvestWarning·b313HarvestFinish·b279Art는 월식의 타격별 위험 경계와 마지막 교차 절단을 분리한다. 평타 t18/79, SHIFT·E t0, Q t21/62/103 유지. 금속 끝을 넘는 기존 판정 구역은 날에서 이어진 효과로 표시한다.
+- full 27/27, 공개 B312 대비 피해 206/206 동일. 10d9ddb3 대비 168건 11,412틱 일치. 접점 72건, 공중·피격 10건 양손 1,100점 누락 0. 리퍼·캘리버·텍톤 좌우 관절 측정 이전과 동일, 70인 최신 전수 측정 없음. 텍톤 E/Q 48건·타 캐릭터 렌더 24쌍 동일. 이동 비교 3인 동일, 실제 발사 비교는 캘리버 5/5. B290 첫 동시 실행 공중 발 간격 3.261 실패, 기준판·후보 개별 재실행 통과. 원인 미확정. E 절단면이 남던 중간판 vshake 0.50을 감쇠 수정으로 0까지 낮췄다. 표준 네 공격 모두 0, 추가 60Hz에서 SHIFT만 0.09.
+- 소유자 전용 Sites breach-private v3 활성, 소스 2e92bb7f. 고정 주소는 Sites의 현재 배포 URL로 확인한다. 공개 저장소에 비공개 URL·설계 원본을 넣지 않는다. `python3 breach/tools/cfx/stage_candidate.py --out /tmp/reap-play --standalone /tmp/reap.html --review reaper,caliber,tecton --label 'C-FX 리퍼'`로 게임 커밋에서 재현. 런타임 25개 동일, 리퍼 기본·캘리버·텍톤 즉시 연습, 기존 시작·복귀, 저장 쓰기 0, 접힘·펼침 이동+E·Q 3단을 로컬에서 확인했다. 원격 인증 후 플레이, Fold7 실기기, 청취, 장시간 검증은 미확인. 영상과 패키지는 클라우드 /workspace/round5에 있다.
+- **다음 한 가지** 소유자가 리퍼의 SHIFT 회수와 Q 두 번째 예고→마무리를 모바일에서 직접 검수한다. 제작 A 후보, 독립 육안·전투 재미·진행 승인·최종 S 대기. 피드백을 먼저 반영하고 진행 승인 전 글레이셔 착수 금지. 이후 C-FX 04·05 → C-RETURN → D → E1~3 → F 순서 및 미해결 대기열 유지.
+
 ## 2026-12-17 · C-FX 02 캘리버 Q 재검수 · 제작 A 후보 유지
 
 - 활성 `breach-b313-c-batch` 게임 `10d9ddb384e343340e61bd401b9bf48c5bdccdc2`, index SHA-256 `9295f43d6e8637bcf4b81105baad8a4950d5ec2487edc322c29c27df526abb98`. 검수 도구·품질 기준 `fbfcc272`, 추가 실측 도구와 [비교 이미지·검증 기록](evidence/cfx-caliber/q-review/README.md) `fdabd1ac`. 그 뒤 이 절을 추가한 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. 게임·증거 푸시 후 GitHub push workflow 조회 0건, CI 실행 ID와 성공 결론 없음. 공개 B312 및 병렬 후보 유지.
