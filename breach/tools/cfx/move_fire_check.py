@@ -3,7 +3,7 @@
 usage: python3 breach/tools/cfx/move_fire_check.py <hero ids e.g. tecton,caliber> --ref <ref checkout root> [--cur <root>]
 Prints SAME / DIFF per hero. Used to prove FX-only changes do not touch gameplay.
 """
-import sys,json,os
+import sys,json,os,shutil
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','tests'))
 from playwright.sync_api import sync_playwright
 from browser_b293 import FREEZE_LOOP
@@ -32,7 +32,7 @@ ids=A.ids.split(',')
 out={}
 for lab,root in (('ref',A.ref),('cur',A.cur)):
     with sync_playwright() as p, serve(root) as url:
-        b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--no-sandbox'])
+        b=p.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium') or '/opt/pw-browsers/chromium',args=['--no-sandbox'])
         pg=b.new_page(viewport={'width':1280,'height':800}); pg.add_init_script(FREEZE_LOOP); pg.goto(url); select_hero(pg,39); pg.evaluate(OBSERVE); pg.evaluate("window.qaManualFrames=true")
         for h in ids:
             try: out[(lab,h)]=pg.evaluate(JS,{'prepare':PREPARE,'id':h})
