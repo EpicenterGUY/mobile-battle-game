@@ -1,5 +1,13 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-17 · C-FX 01 텍톤 가독성 재검수 · 제작 A 후보 유지
+
+- `breach-b313-c-batch` 게임 `65b9fd93cda86a9c4bf71c03b6f482d9c7fe6ca1`, index SHA-256 `84fdc7224d7a06e85949abfd420b2c3b17c96a3322c42f87eb4c728d1422a23e`. 도구 `3ba91885`, [비교 이미지·검증 기록·재현 명령](evidence/cfx-tecton/readability/README.md) `30a0d6a5`. 그 다음 커밋은 이 카드 갱신이다. 공개 B312와 병렬 브랜치는 유지한다.
+- 89b7e701 정지 화면 6종 독립 검수에서 S 미달. 텍톤만 판정선 중복 제거, 방패·팀·압축 표시 후방 배치, 피해 숫자 축소 및 분리. Q 압축 표시가 이름에 닿던 첫 시안 수정. 평타 해머 배기, SHIFT 증기, E 금속 강판, Q 수직 분출과 지반 단면 보완. 전투 시점·범위·모션·파지 로직은 유지했다.
+- 게임 클린 full 27/27, B290, B312 피해 206/206 일치, 이동 위치·HP 차이 0(발사 0). 전후 E·Q 48장면과 네 공격 672시점의 표본값 동일. vshake 0/0/0/0.07 통과. 텍톤 좌우 튐·뒤집힘·누락·파지 오차 0. 다른 세 영웅 18개 렌더 영역 동일. 70인 10/6은 89b7e701 측정치다. 저품질 p95 중앙값 2.10→2.60ms, 실제 기기에서 재확인 필요.
+- 채팅 전달물 `index.html`, `Tecton-65b9fd93.zip`, `Review-65b9fd93.zip`, 1배·0.25배 영상. 단일 HTML을 로컬 HTTP로 두 터치 크기에서 열어 배지·타이틀 복귀·텍톤 연습·이동+E·Q 탭 확인. 외부 배포 없음, Claude 링크는 구판이다. 게임 SHA push Actions 실행 0건으로 CI 결과와 ID 없음. 실기기·청취·장시간·실전 재미·이번 독립 시각 평가·사용자 최종 승인 미확인.
+- **남은 문제와 다음 한 가지** 높은 조준의 즉시 Q 접점 35.90px는 E1 승인 대기. 후방 표식 밀집, 경계선 가독성, E와 Q의 중량감을 사용자가 검수한 뒤 텍톤 피드백만 반영한다. 승인 전 캘리버와 70인 공통 적용 금지.
+
 ## 2026-12-17 · Codex C-FX 01 텍톤 재검수 · 제작 A 후보 · 사용자 검수 대기
 
 - `breach-b313-c-batch` 게임 `89b7e7011a746316098fd3e5eb9dd4f4302d8060` (일반 push 완료), `breach/index.html` SHA-256 `a4082f5657518f38476c9cae2dcdb0fb023014186c5fed55a44abd7daaf10266`. 도구 `2a235fdf`, 문서·증거 `99867183`. 이 카드만 추가한 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인. 원격 시작점 `68b7673f`, 이전 게임 `d74f8422`. main B312 `5f67d39c` 및 병렬 후보 불변. 작업 트리 /workspace/tecton. 원래 work(B283)의 미추적 breach/server/node_modules는 보존.
