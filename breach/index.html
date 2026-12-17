@@ -697,6 +697,7 @@ function b49Slash(f){
  return true;
 }
 function b437bqaDrawCast(f){
+ if((f.art?.hero??f.hero)===35&&f.kind!=='auxArt')return b315CastTab(f);
  if((f.art?.hero??f.hero)===28&&(f.art?.k??f.k??3)<3){
   // Leave the actual fan to the projectiles. Keep a team and variant cue on the rear side.
   const k=f.art?.k??f.k,v=f.art?.v||0,q=clamp(1-f.life/f.max,0,1),dir=Math.cos(f.angle)<0?-1:1;
@@ -753,7 +754,7 @@ function liveAllyOwner(id,a){return actors.find(t=>t.id===id&&t.team===a.team&&t
 function damageLabel(a,b,effective,raw,precision=false){
  const heavy=impactTier(raw)===2,own=a===me,received=b===me;
  const lanes=[0,-18,18,-34,34],recent=fx.slice(-32).filter(f=>f.damageTarget===b.id&&f.life>.38).length,offset=lanes[recent%lanes.length];
- return {kind:'text',damageTarget:b.id,b313Lift:a.hero===18?b313ReapLift(a,b):a.hero===63?b313FanLift(a):a.hero===30?82:a.hero===37?b313IceLift(a):a.hero===12?121:a.hero===34?94:a.hero===59?108:a.hero===28?90:0,x:b.x,y:b.y-29,life:.76,max:.76,color:received?'#ffada7':precision?'#ffda83':own?(heavy?'#ffe4a6':'#fff1cf'):'#c8d3dc',size:received||own?(heavy?21:17):12,text:(precision&&(own||received)?(precision==='crit'?'CRIT · ':'HEAD · '):'')+(received?'−':'')+(effective<1&&effective>0?'<1':String(Math.round(effective))),vx:0,vy:0,labelOffset:offset,labelRow:Math.floor(recent/lanes.length)%3,priority:own||received,heavy};
+ return {kind:'text',damageTarget:b.id,...(a.hero===35?{b315Tecton:true}:{}),b313Lift:a.hero===18?b313ReapLift(a,b):a.hero===63?b313FanLift(a):a.hero===30?82:a.hero===37?b313IceLift(a):a.hero===12?121:a.hero===34?94:a.hero===59?108:a.hero===28?90:0,x:b.x,y:b.y-29,life:.76,max:.76,color:received?'#ffada7':precision?'#ffda83':own?(heavy?'#ffe4a6':'#fff1cf'):'#c8d3dc',size:received||own?(heavy?21:17):12,text:(precision&&(own||received)?(precision==='crit'?'CRIT · ':'HEAD · '):'')+(received?'−':'')+(effective<1&&effective>0?'<1':String(Math.round(effective))),vx:0,vy:0,labelOffset:offset,labelRow:Math.floor(recent/lanes.length)%3,priority:own||received,heavy};
 }
 // Clear the upper rim at the victim's horizontal offset. Capture it once
 // at damage time so the text cannot chase a retreating caster.
@@ -881,6 +882,19 @@ function b313DamageColumns(labels){
  return positions;
 }
 function drawDamageLabel(f,boxes,columns){
+ if(f.b315Tecton){
+  // Keep the target, value, priority, lifetime and mixed-fight column assignment.
+  // Use a separate lift so one Tecton hit never enlists neighbouring heroes in a new column.
+  const size=f.priority?clamp((f.heavy?16:14)/Math.max(scale,.6),f.heavy?14:13,f.size):f.size;
+  ctx.save();try{
+   ctx.font='bold '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+   const [x,y]=columns?.get(f)??b313LiftedLabel({...f,size,b313Lift:73},boxes);
+   ctx.globalAlpha*=f.priority?1:visualDensity===2?.64:.84;
+   ctx.lineJoin='round';ctx.lineWidth=2.5;ctx.strokeStyle='#101925';ctx.fillStyle=f.color;
+   ctx.strokeText(f.text,x,y);ctx.fillText(f.text,x,y);
+  }finally{ctx.restore();}
+  return;
+ }
  const q=clamp(1-f.life/f.max,0,1),motion=reduceMotion?0:Math.min(1,q*1.4),x=f.x+f.labelOffset,y=f.y-19-f.labelRow*12-motion*26;
  ctx.save();ctx.globalAlpha*=f.priority?1:visualDensity===2?.64:.84;ctx.font='bold '+(f.size+(f.heavy&&!reduceMotion?2*Math.max(0,1-q*5):0))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=f.priority?4:3;ctx.strokeStyle='#111923';const [tx,ty]=columns?.get(f)??(f.b313Lift?b313LiftedLabel(f,boxes):[x,y]);
  ctx.strokeText(f.text,tx,ty);ctx.fillStyle=f.color;ctx.fillText(f.text,tx,ty);ctx.restore();
@@ -7664,7 +7678,7 @@ function b88ProjectileCue(s,x,y){if(s.a.hero===47||b191ShotKind(s)||s.a.hero===1
  }
  contactCueArt.projectile(ctx,line,poly,x,y,an,c,r,s.mlRound?Math.min(len,7):len,s.mlRound?c:s.color);}
 function b88ContactCue(a,x,y,r,angle,arc=1.16){if(fx.slice(-12).some(f=>f.kind==='b88Contact'&&f.owner===a.id&&Math.abs(f.x-x)<.01&&Math.abs(f.y-y)<.01&&Math.abs(f.r-r)<.01&&Math.abs(f.arc-arc)<.01&&Math.abs(f.angle-angle)<.01&&f.life===f.max))return;fx.push({kind:'b88Contact',owner:a.id,hero:a.hero,team:a.team,x,y,r,angle,arc,color:HERO[a.hero].color,life:.24,max:.24,vx:0,vy:0});}
-function b88Boundary(f){const a=f.arc??1.16,lo=f.angle-a,hi=f.angle+a,r=f.r,c=f.team===undefined?f.color:f.team===me?.team?'#b9f4ff':'#ffb0a0',w=clamp(1.35/Math.max(scale,.35),1.35,2.7);contactCueArt.boundary(ctx,arcLine,line,f.x,f.y,r,a,lo,hi,c,w,f.team!==undefined&&me&&f.team!==me.team);}
+function b88Boundary(f){if(f.hero===35)return b315Boundary(f,f.arc??1.16);const a=f.arc??1.16,lo=f.angle-a,hi=f.angle+a,r=f.r,c=f.team===undefined?f.color:f.team===me?.team?'#b9f4ff':'#ffb0a0',w=clamp(1.35/Math.max(scale,.35),1.35,2.7);contactCueArt.boundary(ctx,arcLine,line,f.x,f.y,r,a,lo,hi,c,w,f.team!==undefined&&me&&f.team!==me.team);}
 function b201VantageTrace(s){const k=s.b199Vantage;if(s.a.hero!==12||!['ult','pierce'].includes(k)||s.reflected)return;const d=Math.hypot(s.x-s.px,s.y-s.py);if(d<.01)return;const life=k==='ult'?.20:.12;fx.push({kind:'b88Trace',b201Vantage:k,x:s.x,y:s.y,x2:s.px,y2:s.py,color:s.color,team:s.a.team,life,max:life,vx:0,vy:0});}
 function b313RicoTravel(s){
  const z=s.b313Segment;
@@ -8479,6 +8493,7 @@ function b307BloomSeedMark(a){
  if(selected)arcLine(0,h,10,-2.6,-.54,edge,2.5);
 }
 function drawFollowArt(f){
+ if(f.hero===35&&b315Status(f))return;
  if(f.hero===28){
   if(f.style==='b124kUlt'||f.style==='rail'||f.style==='b73dRicochet')return;
   if(b250Art(f))return;
@@ -9805,7 +9820,11 @@ function b63Skill(a,k){if(a.hero>=54)return b66nSkill(a,k);const h=a.hero,c=HERO
 function b63Aux(a){if(a.hero>=54)return b66nAux(a);const o={x:a.x,y:a.y-28},c=HERO[a.hero].color;if(a.hero===50){giveAuxSpeed(a,.18,2);b73Cue(a,'b271RivetSpeed',o.x,o.y,34,a.angle,.36);return;}else if(a.hero===51){a.ammo=Math.min(b111Ammo(a),a.ammo+2);if(a.ammo===b111Ammo(a))a.reload=0;}else if(a.hero===52){tenthWard(a,o,105,1.5);if(mode==='survival')giveAuxSpeed(a,.20,2);}else{a.auxArmorT=Math.max(a.auxArmorT,2);if(mode==='survival')giveAuxSpeed(a,.22,2.5);}ring(o.x,o.y,a.hero===52?105:35,c);}
 function b63Patient(a,w){return (w.supportToken?.healed||[]).filter(q=>q.actor.lifeStart===q.life&&actors.includes(q.actor)&&q.actor.team===a.team&&b47Live(q.actor)&&b66s2Ailment(q.actor)>0&&bodyContact(a.x,a.y-28,q.actor,340)).map(q=>q.actor).sort((u,v)=>b66s2Ailment(v)-b66s2Ailment(u)||u.hp/maxHP(u)-v.hp/maxHP(v))[0];}
 function b63Ready(a,w){if(b493Wait(a)>0||a.dash>0)return false;if(w.kind==='rivetRecall')return !!w.origin&&Math.hypot(a.x-w.origin.x,a.y-28-w.origin.y)>28&&clearLine(a.x,a.y-28,w.origin.x,w.origin.y);if(w.kind==='parallaxSecond')return !!w.gunToken?.hit&&a.ammo>0&&a.reload<=0;if(w.kind==='morrowClear')return !!b63Patient(a,w);return !!w.device&&w.device===a.stake&&a.stake.until>elapsed;}
-function b73Cue(a,style,x,y,r,angle=0,life=.42,art=null){b311Cue(a,style,x,y,r,angle,life,art);b312Cue(a,style,x,y,r,angle,life,art);fx.push({kind:'followArt',style,art,hero:a.hero,team:a.team,owner:a.id,x,y,r,angle,life,max:life,color:HERO[a.hero].color,vx:0,vy:0});}
+function b73Cue(a,style,x,y,r,angle=0,life=.42,art=null){b311Cue(a,style,x,y,r,angle,life,art);b312Cue(a,style,x,y,r,angle,life,art);
+ const cue={kind:'followArt',style,art,hero:a.hero,team:a.team,owner:a.id,x,y,r,angle,life,max:life,color:HERO[a.hero].color,vx:0,vy:0};
+ if(a.hero===35)cue.b315Face=a.face;
+ fx.push(cue);
+}
 function b73RailBonus(s){return s.b73Rail&&Math.hypot(s.x-s.launchX,s.y-s.launchY)>=400?8:0;}
 function b73Break(a,p){const r=120,n=17;coreArea(a,p.x,p.y,r,n);b654AreaDamage(a,p.x,p.y,r,n);for(const b of nearbyAt(a,p.x,p.y,r)){const dx=b.x-p.x,dy=b.y-28-p.y,d=Math.hypot(dx,dy),outer=d>=65;hit(a,b,n,outer?Math.sign(dx||a.face)*135:0,0,p);if(b47Live(b))b.slow=Math.max(b.slow,outer?.8:1.3);}b73Cue(a,'b73Cairn',p.x,p.y,r,0,.55);}
 function b73Art(f){if(!['b73Rivet','b73Rail','b73Morrow','b73Cairn'].includes(f.style))return false;const q=clamp(1-f.life/f.max,0,1),r=f.r,c=f.color,L='#f7f0db';ctx.save();try{ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.globalAlpha*=1-q;if(f.style==='b73Rivet'){for(const d of [-1,1]){line(0,d*8,-r*(.45+q*.55),d*(7+q*13),c,3);for(let i=0;i<3;i++){const x=-r*(i+.5)/3;poly([[x-5,d*10],[x,d*5],[x+5,d*10],[x,d*15]],undefined,L,1.2);}}}else if(f.style==='b73Rail'){for(const d of [-1,1]){poly([[0,d*4],[r*.3,d*2],[r*(.9+q*.1),d*7],[r*.24,d*6]],c,L,.8);line(r*.1,d*8,r*.7,d*(8+q*10),L,1.6);}}else if(f.style==='b73Morrow'){for(let i=0;i<6;i++){ctx.rotate(TAU/6);poly([[r*.63,-5],[r*.96,-8],[r*1.06,0],[r*.96,8],[r*.63,5]],undefined,c,2);line(r*.75,-3,r*.75,3,L,2);}line(-9,0,9,0,L,2.7);line(0,-9,0,9,L,2.7);}else{arcLine(0,0,65,0,TAU,c,2.2);arcLine(0,0,r*(.8+.2*q),0,TAU,L,2.4);for(let i=0;i<8;i++){ctx.rotate(TAU/8);poly([[r*.55,-4],[r*.76,-10],[r*.92+q*5,0],[r*.76,10]],c,L,.9);line(r*.15,0,r*.47,0,L,1.8);}}}finally{ctx.restore();}return true;}
@@ -14369,66 +14388,135 @@ function b312gTip(a){
  const inv=ctx.getTransform().inverse(),p=inv.transformPoint(w.m.transformPoint({x:w.tip,y:0})),r=inv.transformPoint(w.m.transformPoint({x:w.tip-12,y:0})),d=Math.hypot(p.x-r.x,p.y-r.y)||1;
  return {x:p.x,y:p.y,ux:(p.x-r.x)/d,uy:(p.y-r.y)/d};
 }
-// Tecton S (유압 파일드라이버): the hydraulic ram punches out once along the aim and stops; S splits the strata at the tip
-// (three layered rock slabs pushed forward once) and draws the true cone edge (reach, +-1.16) as a jagged fault line; rock
-// chips fall to the real floor in the after-beat. The ram and fault line only fade in the after-beat (no sink: sinking into
-// the floor clip made the line jitter). (B has no ram of its own since B312g: it strikes with the real hammer, see b312gStrike.)
-function b312dPile(f){
- const t=b312dT(f),low=b311Low(),w=low?1.35:1,alt=!!f.art?.alt,r=f.r,ink='#ffae84',wh='#fff4d6',rock='#9a7a5a',rockL='#d8b48a',team=b311Team(f),
-  T1=.09,e=b312MOut(t/T1),sink=b312dFall(f,.2),head=lerp(16,r*.8,e),gy=f.b309Gy??(f.b309Gy=b309Ground({x:f.x,y:f.y,r:r+60}));
- const [ox,oy]=b312dFollow(f);ctx.save();try{ctx.globalAlpha=1;ctx.translate(f.x+ox,f.y+oy);
-  ctx.save();try{if(gy>0){ctx.beginPath();ctx.rect(-r-80,-r-80,2*r+160,gy+r+80);ctx.clip();}b312dAim(f);
-   b310Alpha(1-sink,()=>{
-    const g=b312MOut(t/T1);
-    b310Alpha(.35+.65*g,()=>{const span=1.16,n=14,P=[];for(let i=0;i<=n;i++){const a=-span+2*span*i/n,rr=r+(i%2?-2.5:2);P.push([Math.cos(a)*rr,Math.sin(a)*rr]);}
-     b312dLine(P,team,2.4*w);if(alt)b312dLine(P.map(([x,y])=>[x*.86,y*.86]),ink,1.4*w);
-     for(const s of [-1,1])b312dLine([[Math.cos(s*span)*(r-10),Math.sin(s*span)*(r-10)],[Math.cos(s*span)*(r+4),Math.sin(s*span)*(r+4)]],team,2*w);});
-    // C-FX: no drawn ram body (the real hammer is the weapon). A translucent hydraulic jet runs from the hammer to the pressure
-    // head, narrow at the hammer and widest behind the head, with a white core; compression rings run base->head while it drives;
-    // at full extension a shock plate (tapered both ends) and tapered speed streaks lead the head. One direction only.
-    const LP=[[18,0],[(18+head)/2,0],[head-9,0]];
-    b310Alpha(.2,()=>b314Rib(LP,5*w,26*w,B314T.hot));b310Alpha(.55,()=>b314Rib(LP,2.4*w,13*w,'#d9d2c8'));b310Alpha(.95,()=>b314Rib(LP,.8*w,4*w,B314T.white));
-    const H=13;poly([[head-10,-H],[head+2,-H],[head+8,-H+4],[head+8,H-4],[head+2,H],[head-10,H]],'#5c4038',B312D_DK,1.1*w);
-    poly([[head-10,-H],[head+2,-H],[head+8,-H+4],[head+6,-H+6.5],[head+1,-H+3],[head-9,-H+3]],B314T.steelL,null);
-    b314Rib([[head+5,-H+4],[head+5,H-4]],2.8*w,0,wh,true);
-    if(t<T1+.06)for(let i=0;i<(low?1:2);i++){const u=clamp((t/(T1+.06))*1.4-i*.35,0,1);if(u>0&&u<1){const x=lerp(22,head-10,u),hw=lerp(1.6,7,(x-18)/Math.max(1,head-27))+2;b310Alpha(1-u,()=>b314Rib([[x,-hw],[x,hw]],2.6*w,0,B314T.white,true));}}
-    if(e>.5){const s=clamp((t-T1*.6)/.12,0,1);if(s<1)b310Alpha(1-s,()=>{b314Hot([[head+12+s*10,-H-4],[head+12+s*10,H+4]],3.4*w,0,1,{swell:true});if(!low)for(const y of [-H*.55,H*.55])b314Rib([[head+16+s*14,y],[head+32+s*22,y]],0,2*w,'#ffe7a8');});}
-    if(t<.26)for(let i=0;i<(low?1:2);i++){const q=t/.26;b314Dust(-4-30*b312MOut(q)*(1+i*.3),(i?-8:6)-10*q,5+8*q,.55*(1-q));}
-    if(e>.5){const s=b312MOut((t-T1*.7)/.12);for(let i=0;i<3;i++){const y=(i-1)*12,x=head+10+s*(14+6*(1-Math.abs(i-1)));
-     poly([[x,y-5],[x+16,y-4],[x+20,y+1],[x+15,y+5],[x+1,y+4]],i===1?rockL:rock,'#3a2a20',.9*w);b314Rib([[x+1,y-4.2],[x+16,y-3.4],[x+19.5,y+.6]],1.8*w,0,'rgba(255,236,200,.75)');}}
-   });}finally{ctx.restore();}
-  if(t>T1){const an=f.angle||0,tx=Math.cos(an)*(head+18),ty=Math.sin(an)*(head+18),fl=gy>0?gy:ty+160,s=t-T1;
-   b310Alpha(1-b312dFall(f,T1+.12),()=>{for(let i=0;i<(low?3:5);i++){const x=tx+(b311Hash(i,61)-.5)*26+Math.cos(an)*s*40*b311Hash(i,62),y=Math.min(fl-3,ty+(b311Hash(i,63)-.5)*30+300*s*s);
-    poly([[x-3,y-2],[x+2,y-3],[x+3,y+2],[x-2,y+3]],i%2?rock:rockL,'#3a2a20',w);}});}
+// C-FX 01, Tecton only. Ground range and team information stay readable independently of the hot FX.
+function b315Boundary(f,span){
+ const enemy=f.team!==me?.team,z=Math.max(.55,scale),r=f.r,lo=(f.angle||0)-span,hi=lo+2*span;
+ const width=clamp((enemy?1.55:1.2)/z,1,2.2),ink=b311Team(f);
+ ctx.save();try{
+  ctx.translate(f.x,f.y);ctx.lineCap='round';
+  if(enemy)ctx.setLineDash([7,4]);
+  ctx.beginPath();ctx.arc(0,0,r,lo,hi);
+  const a=ctx.globalAlpha;
+  ctx.globalAlpha=a*.52;ctx.strokeStyle='#081321';ctx.lineWidth=width+1.25;ctx.stroke();
+  ctx.globalAlpha=a*(enemy?.9:.69);ctx.strokeStyle=ink;ctx.lineWidth=width;ctx.stroke();
+  ctx.setLineDash([]);ctx.globalAlpha=a*.95;
+  if(span<Math.PI-.01)for(const h of [lo,hi]){
+   const x=Math.cos(h),y=Math.sin(h);
+   ctx.beginPath();ctx.moveTo(x*(r-10),y*(r-10));ctx.lineTo(x*r,y*r);ctx.lineWidth=width*1.5;ctx.stroke();
+  }
  }finally{ctx.restore();}
 }
-// Tecton B (B312g): the cue is born on the hit tick, when the real hammer is at the end of its swing. It draws NO weapon of its
-// own (the B312d ram duplicated the hammer and trailed the body strike): the strike lands where the drawn hammer's tip actually
-// is (sampled from the weapon art, so both directions and every swing pose are exact), as one star burst with a few rays and rock
-// chips thrown along the swing (they only move away/down, never back), while the true cone edge (reach, +-1.16) is the jagged
-// fault line. Everything holds, then fades together in the after-beat: a separate early fade of the burst moved the effect's
-// centroid back and forth (vshake 0.17 > the public B311 + 0.15 gate); no sink translation.
+function b315Team(f){
+ if(!me||f.team===undefined||f.life/f.max<.18)return;
+ const d=f.b315Face||1;
+ teamCueArt.mark(ctx,arcLine,poly,f.x-d*23,f.y+19,f.team!==me.team,.85,6);
+}
+function b315CastTab(f){
+ const k=f.art?.k??f.k,v=f.art?.v||0,d=Math.cos(f.angle||0)<0?-1:1;
+ // Short cast and variant marks behind the shoulder. The pressure FX own the attack silhouette.
+ ctx.save();try{
+  ctx.translate(f.x-24*d,f.y-15);ctx.scale(d,1);
+  const ink=b311Team(f);
+  if(k===2)poly([[-6,0],[0,-7],[6,0],[0,7]],'#1a2b36',v===3?'#ffda88':ink,1.1);
+  else for(let i=0;i<=k;i++)b314Rib([[-4+i*5,4],[-1+i*5,-4]],3.6,1,ink);
+  if(v)line(-5,7,5,7,v===2?'#96f2e4':'#ffd487',1.4);
+ }finally{ctx.restore();}
+}
+function b315Status(f){
+ const k=f.style;
+ if(k==='b124kUlt')return true; // replaced by Q's cast tab and charge marks
+ if(k!=='b256Armor'&&k!=='b256Charge'&&k!=='b256Speed')return false;
+ const d=f.b315Face||1,ink=b311Team(f);
+ ctx.save();try{
+  ctx.translate(f.x-24*d,f.y);ctx.scale(d,1);
+  if(k==='b256Armor'){
+   poly([[-7,-6],[0,-8],[7,-6],[6,3],[0,9],[-6,3]],'#1c2f3c',ink,1.1);
+   poly([[-4,-4],[4,-4],[3,2],[0,5],[-3,2]],'#de9955',null);
+  }else if(k==='b256Charge'){
+   const n=clamp(f.art?.n||0,0,3);
+   for(let i=0;i<n;i++){const x=5*i-6;poly([[x,-5],[x+3,-5],[x+3,1],[x,2]],n===3?'#ffcc72':ink,'#152432',.65);}
+  }else for(const x of [-5,1])poly([[x,4],[x+5,8],[x,12],[x+2,8]],ink,null);
+ }finally{ctx.restore();}
+ return true;
+}
+// SHIFT: compression, expanding steam lobes, a shearing pressure front, then bleed-off.
+// The cone itself belongs to b88Contact. No second weapon travels down the jet.
+function b312dPile(f){
+ const t=b312dT(f),low=b311Low(),w=low?1.24:1,r=f.r,alt=!!f.art?.alt;
+ const gy=f.b309Gy??(f.b309Gy=b309Ground({x:f.x,y:f.y,r:r+60}));
+ const drive=b312MOut(t/.102),head=lerp(28,r-10,drive),vent=clamp((t-.05)/.23,0,1);
+ const ink=alt?'#8ae0ec':B314T.hot,fade=1-b312dFall(f,.18);
+ ctx.save();try{
+  ctx.translate(f.x,f.y);
+  if(gy>0){ctx.beginPath();ctx.rect(-r,-r,2*r,r+gy);ctx.clip();}
+  b312dAim(f);
+  ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r-1,-1.16,1.16);ctx.closePath();ctx.clip();
+  const pressure=1-vent*vent,root=18+vent*16,len=head-root;
+  const h=7+drive*8+vent*5,steel='#5b7c8a';
+  for(const side of [-1,1]){
+   const y=side*h;
+   // The compressed pair opens away from the axis. Only the leading edge stays hot.
+   if(pressure>0){
+    const roll=[[root,side*3],[root+.26*len,y*.64],[root+.5*len,y*.46],[head-len*.18,y*.94],[head,y*.58]];
+    b310Alpha(.29*pressure,()=>b314Rib(roll,12*w,2,steel,true));
+    b310Alpha(.74*pressure,()=>{
+     b314Rib(roll,6*w,0,'#cee8e8',true);
+     b314Rib([[root,side*3],[root+.26*len,y*.64],[root+.5*len,y*.46]],2.4*w,0,B314T.white);
+    });
+    // Curling, translucent exhaust. Each lobe disperses where pressure was released.
+    for(let i=0;i<(low?1:3);i++){
+     const u=(i+1)/4,px=root+len*u,py=y*(.48+u*.4+vent*.56),size=(3+u*5+vent*6);
+     b310Alpha(pressure*(.45-.07*i),()=>{
+      ctx.fillStyle=i===1?'#daf3f4':'#9fc9d7';
+      ctx.beginPath();ctx.ellipse(px,py,size*1.54,size,side*.34,0,TAU);ctx.fill();
+      b314Rib([[px-size,py],[px,py-size*side],[px+size,py+side]],2.6*w,0,'#effbff',true);
+     });
+    }
+   }
+   const bow=[[head-13,y*1.37],[head-2,y*.84],[head+4,y*.36],[head+5,0]];
+   b314Hot(bow,5.5*w,0,fade,{swell:true,body:ink,hot:pressure});
+   b310Alpha(fade,()=>b314Rib([[head-10,y*.91],[head-5,y*.4],[head-4,0]],5*w,1,'#496070'));
+   if(drive>.45)b310Alpha(fade,()=>b314Shard(head-2,y*(1.12+vent*.43),side*.85,5,3,ink,B314T.dk));
+  }
+  // Oblique pressure collars open in sequence, breaking the white centre into short pulses.
+  for(let i=0;i<2;i++){
+   const u=clamp(t/.115-i*.31,0,1),x=lerp(root,head-7,u),dy=(4+u*10)*pressure;
+   if(u<1)b314Hot([[x-5,-dy],[x,0],[x-5,dy]],4*w,0,1-u,{swell:true});
+  }
+ }finally{ctx.restore();}
+}
+// B: sample the real hammer tip on contact. The basic owns its arc (no b88Contact).
+// Keep the impact separate from the fixed range indicator as the attacker recovers.
 function b312gStrike(f){
- const t=b312dT(f),low=b311Low(),w=low?1.35:1,r=f.r,ink='#ffae84',wh='#fff4d6',rock='#9a7a5a',rockL='#d8b48a',team=b311Team(f),
+ b315Boundary(f,1.16);
+ const t=b312dT(f),low=b311Low(),w=low?1.35:1,r=f.r,rock='#9a7a5a',rockL='#d8b48a',
   sink=b312dFall(f,.16),gy=f.b309Gy??(f.b309Gy=b309Ground({x:f.x,y:f.y,r:r+60})),an=f.angle||0;
  const [ox,oy]=b312dFollow(f);ctx.save();try{ctx.globalAlpha=1;ctx.translate(f.x+ox,f.y+oy);
   if(!f.b312gC){const p=b312gTip(b312Owner(f));f.b312gC=p?{x:p.x,y:p.y}:{x:Math.cos(an)*60,y:Math.sin(an)*60-7};}
   const C=f.b312gC,fl=gy>0?gy:C.y+160;
   ctx.save();try{if(gy>0){ctx.beginPath();ctx.rect(-r-80,-r-80,2*r+160,gy+r+80);ctx.clip();}
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,an-1.16,an+1.16);ctx.closePath();ctx.clip();
    b310Alpha(1-sink,()=>{
-    ctx.save();try{b312dAim(f);
-     b310Alpha(.35+.65*b312MOut(t/.07),()=>{const span=1.16,n=8,P=[];for(let i=0;i<=n;i++){const a=-span+2*span*i/n,rr=r+(i%2?-1.5:1.2);P.push([Math.cos(a)*rr,Math.sin(a)*rr]);}
-      b312dLine(P,team,1.5*w);
-      for(const s of [-1,1])b312dLine([[Math.cos(s*span)*(r-10),Math.sin(s*span)*(r-10)],[Math.cos(s*span)*(r+4),Math.sin(s*span)*(r+4)]],team,2*w);});
+    const q=clamp(t/.145,0,1),release=reduceMotion?.35:b312MOut(q);
+    ctx.save();try{ctx.translate(C.x,C.y);ctx.rotate(an);
+     // Opposing pressure shoes close at the real tip, then vent up and down.
+     const a=1-q;
+     if(a>0)for(const side of [-1,1]){
+      const y=side*(5+11*release);
+      b310Alpha(a,()=>{
+       poly([[-12,y],[-7,y-side*4],[2,y-side*3],[5,y],[-4,y+side*3]],'#536b79','#d6e0dd',.75);
+       b314Hot([[-10,y],[1,y-side*2],[9,y+side*6]],4*w,0,a,{swell:true});
+       b314Rib([[-5,y],[-13,y+side*5],[-23,y+side*6]],4*w,0,'#cbe1e3');
+      });
+     }
+     b314Hot([[-8,0],[2,0],[10+14*release,0]],(6-3*q)*w,0,1-q,{swell:true});
     }finally{ctx.restore();}
-    b310Alpha(1,()=>{const k=b312MOut(t/.05);poly(b310Jag(C.x,C.y,6+k*13,7,.42,.3),ink,team,1.4*w);poly(b310Jag(C.x,C.y,3+k*6,6,.3,.8),wh,null);
-     for(let i=0;i<(low?2:3);i++){const a=an+(i-1)*.62,r0=8+k*10;b314Rib([[C.x+Math.cos(a)*r0,C.y+Math.sin(a)*r0],[C.x+Math.cos(a)*(r0+12),C.y+Math.sin(a)*(r0+12)]],3*w,0,wh);}});
     // C-FX Tecton: impact frame (white-hot, ~2 frames, no outline), a pressure wake of two crescents opening along the strike
     // axis (tapered at both ends, expanding and thinning outward), metal sparks as shards that lead along their flight, and two
     // vent puffs from the hammer body (hydraulic recoil). Small on purpose: the basic repeats.
     if(t<.035)b310Alpha(1-t/.035,()=>{poly(b310Jag(C.x,C.y,15,8,.45,.9),B314T.white,null);});
     {const q=clamp(t/.15,0,1);if(q<1){const rr=7+16*b312MOut(q);for(const sd of [-1,1]){const P=[];for(let i=0;i<=8;i++){const a=an+sd*(.2+1.05*i/8);P.push([C.x+Math.cos(a)*rr,C.y+Math.sin(a)*rr]);}b314Hot(P,3.6*w*(1-q*.6),0,1-q,{swell:true,hot:.8});}}}
-    if(!low)for(let i=0;i<3;i++){const a=an+(i-1)*.5+(b311Hash(i,75)-.5)*.3,d0=10+70*b312MOut(t/.18),L=7*(1-t/.22);if(L>.8)b314Shard(C.x+Math.cos(a)*d0,C.y+Math.sin(a)*d0,a,L,2.2*w,'#ffe7a8',null);}
+    if(!low)for(let i=0;i<3;i++){const a=an+(i-1)*.5+(b311Hash(i,75)-.5)*.3,d0=8+31*b312MOut(t/.15),L=7*(1-t/.22);if(L>.8)b314Shard(C.x+Math.cos(a)*d0,C.y+Math.sin(a)*d0,a,L,2.2*w,'#ffe7a8',null);}
     for(let i=0;i<(low?1:2);i++){const bx=C.x-Math.cos(an)*(26+i*6),by=C.y-Math.sin(an)*(26+i*6)-4-26*b312MOut(t/.27)*(1+i*.4);b314Dust(bx,by,4+7*b312MOut(t/.27),.55*(1-t/.27));}
     for(let i=0;i<(low?2:4);i++){const a=an+(b311Hash(i,71)-.5)*1.3,v=44+30*b311Hash(i,72),x=C.x+Math.cos(a)*v*t,y=Math.min(fl-3,C.y+Math.abs(Math.sin(a))*v*t*.4+420*t*t*b311Hash(i,73));
      poly([[x-2.4,y-1.6],[x+1.8,y-2.4],[x+2.4,y+1.6],[x-1.6,y+2.4]],i%2?rock:rockL,'#3a2a20',w);}
@@ -14464,7 +14552,32 @@ function b314Block(x,y,wd,ht,tilt,face,edge,rim,w){if(ht<.5)return;ctx.save();tr
  b314Rib([[-wd/2+2,T+.4],[wd/2-2,T-1]],2*w,0,rim,true);}finally{ctx.restore();}}
 function b314Dust(x,y,r,a){if(a<=0.01)return;ctx.save();try{ctx.globalAlpha*=a;ctx.fillStyle=B314T.dust+'.55)';ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,Math.PI*2);ctx.fill();}finally{ctx.restore();}}
 function b314Shake(f,v){if(f.b314Shook||reduceMotion)return;f.b314Shook=true;shake=Math.max(shake,v);}
-// Q · 지각 파쇄: the pile slams the floor at the cast tick (the real hit), two pressure fronts run along the floor to the true
+// Offset cap, machined steel face and recessed side. The foot is fixed in world space.
+function b315PressPlate(x,G,d,width,h,rim,heat,low){
+ if(h<1)return;
+ ctx.save();try{
+  ctx.translate(x,G);ctx.scale(d,1);
+  const l=-width*.5,r=width*.5,y=-h,z=Math.min(h*.3,5),a=r-6;
+  poly([[l-3,1],[l+2,-4],[r,-5],[r+3,0],[0,3]],'#111d27',null);
+  const face=ctx.createLinearGradient(l,0,a,0);
+  face.addColorStop(0,'#394f63');face.addColorStop(.22,'#90afbd');face.addColorStop(.32,'#557386');face.addColorStop(1,'#263847');
+  poly([[l,0],[l+3,y+z],[a,y+z-2],[a-2,0]],face,'#101e2a',.8);
+  poly([[a-2,0],[a,y+z-2],[r,y-1],[r-1,-3]],'#142536','#608398',.7);
+  poly([[l+3,y+z],[l+8,y],[r,y-1],[a,y+z-2]],'#c4dbe2','#395467',.8);
+  if(h>10){
+   // Slotted leading lip with a recessed piston and a narrow, hot seal.
+   poly([[l+5,-1],[l+6,y+z+2],[a-2,y+z],[a-4,-1]],'#152837',null);
+   b314Rib([[a-5,-1],[a-4,y+z+1]],3,1.6,rim);
+   if(!low)for(let j=0;j<2;j++){
+    const k=y+z+3+j*4;if(k>-4)break;
+    b314Rib([[l+6,k+2],[a-4,k]],2,1,'#82a1af');
+   }
+  }
+  b314Rib([[a,y+z],[a-2,0]],2.2,.5,'#b7d9e4');
+  b314Hot([[l+1,y+z],[a,y+z-2],[r,y-1]],low?4:3,0,.48+.52*heat,{swell:true,body:rim});
+ }finally{ctx.restore();}
+}
+// Q · 단층 파쇄: the pile slams the floor at the cast tick (the real hit), two pressure fronts run along the floor to the true
 // radius, floor slabs heave as a front passes and settle, debris arcs out and falls, the cracks glow and cool. Charges add
 // slabs and pressure marks; the transcend echo (stage 2) is a lower aftershock, not a second copy.
 function b314TectonUlt(f){
@@ -14473,13 +14586,39 @@ function b314TectonUlt(f){
  if(!echo)b314Shake(f,low?0:3.4);
  ctx.save();try{ctx.translate(f.x,f.y);
   const run=b312MOut(t/.2),front=run*R,slabs=(low?4:6)+n*2;
-  // true radius (judgement boundary): constant team-colour ground line and two stakes
-  b310Alpha(.55*fade,()=>{b312dLine([[-R,G],[R,G]],team,1.2*w);});
-  for(const s of [-1,1])b310Alpha(fade,()=>{b312dLine([[s*R,G+2],[s*R,G-14-(echo?0:6)]],team,2.2*w);});
-  // impact frame (~3 frames): a light shaft narrow at the top and white at the floor, and a floor flash tapered at both ends
-  if(!echo&&t<.05){const k=1-t/.05;b310Alpha(k,()=>{const g=ctx.createLinearGradient(0,-74,0,G);g.addColorStop(0,'rgba(255,244,214,0)');g.addColorStop(.55,'rgba(255,200,130,.5)');g.addColorStop(1,'rgba(255,250,236,1)');
-    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-2,-74);ctx.lineTo(2,-74);ctx.lineTo(14,G);ctx.lineTo(-14,G);ctx.closePath();ctx.fill();});
-   b314Hot([[-(55+29*(1-k)),G-1],[55+29*(1-k),G-1]],8*w,0,k,{swell:true});}
+  // Project the radial boundary onto the ground. The circular arc is owned by b88Contact.
+  const foot=Math.sqrt(Math.max(0,R*R-G*G));
+  ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.clip();
+  for(const s of [-1,1])b310Alpha(.85*fade,()=>b314Rib([[s*foot,G],[s*foot,G-(echo?12:20)]],2*w,1,team));
+  // A fractured bed opens below the pressure front, with a dark near lip and a hot back face.
+  const lift=echo?.42:reduceMotion?.66:1;
+  for(const s of [-1,1]){
+   const x=s*Math.min(foot,front);
+   b310Alpha(fade,()=>{
+    poly([[0,G],[x*.29,G-3],[x*.48,G+1],[x*.75,G-4],[x,G],[x*.66,G+6],[x*.48,G+4],[x*.35,G+9],[0,G+3]],'#111721',null);
+    b314Rib([[s*5,G+4],[x*.33,G+8],[x*.5,G+3],[x*.67,G+5],[x,G]],3.5*w,0,'#677486');
+   });
+   // Two staggered vents per side. Keep the caster and primary hammer contact unobstructed.
+   for(let i=0;i<2;i++){
+    const u=clamp((t-.048*i)/(echo?.18:.29),0,1);
+    if(u<=0||u>=1)continue;
+    const jet=b312MOut(u/.28),heat=(1-u)**1.45;
+    const bx=s*(i?.59:.27)*R,base=G-1,h=lift*(i?43+4*n:66+6*n)*jet;
+    const dx=s*(i?17:10)*(1+u);
+    const P=[[bx,base],[bx+dx*.55,base-h*.32],[bx+dx*.28,base-h*.49],[bx+dx,base-h]];
+    b310Alpha(.38*heat,()=>b314Rib(P,(i?22:29)*w,0,'#ed893b'));
+    b314Hot(P,(i?8:11)*w,0,.94*heat,{body:'#ffb651',hot:1-u});
+    if(!low){
+     b314Hot([[bx+s*5,base],[bx+s*15,base-h*.44],[bx+s*26,base-h*.72]],4,0,heat);
+     b310Alpha(heat,()=>b314Shard(bx+dx+s*7,base-h*.88,-Math.PI/2+s*.25,6,4,'#9baebe',B314T.dk));
+    }
+   }
+  }
+  if(!echo&&t<.055){
+   const k=1-t/.055;
+   b314Hot([[-(55+28*(1-k)),G-1],[55+28*(1-k),G-1]],9*w,0,k,{swell:true});
+   b310Alpha(.48*k,()=>b314Rib([[0,G],[0,G-27],[0,-61]],21,0,B314T.white));
+  }
   // cracks: a dark scar that stays, the heat on top tapers from the impact to a sharp tip and cools; forks on the full cast
   const cool=clamp((t-.1)/.32,0,1),ca=fade*(echo?.6:1),reach=Math.min(front,R);
   for(const s of [-1,1]){const P=[[s*4,G]];for(let i=1;i<=7;i++)P.push([s*(4+(reach-4)*i/7),G+(i%2?-1.6:1.1)*(1+b311Hash(i,s+5))]);
@@ -14488,8 +14627,8 @@ function b314TectonUlt(f){
     b310Alpha(ca,()=>b314Rib(F,2.6*w,0,B314T.scar));b314Hot(F,2*w,0,ca*(1-cool)*.85,{hot:.6});}}
   // heaving slabs (steel with depth; rim in the team colour)
   for(let i=0;i<slabs;i++){const s=i%2?-1:1,x=s*R*(.18+.78*(Math.floor(i/2)+.5)/Math.ceil(slabs/2)),pass=clamp((front-Math.abs(x))/22,0,1);if(pass<=0)continue;
-   const rise=Math.sin(Math.PI*Math.min(1,pass))*(1-b312dFall(f,.18)),h=(echo?5:8+n*1.5)*(.6+.4*b311Hash(i,81)),tilt=s*(.15+.25*rise)*(echo?.5:1);
-   b310Alpha(fade,()=>b314Block(x,G+1-rise*4,14+4*b311Hash(i,82),h*(.4+.6*rise),tilt,B314T.steel,B314T.dk,B314T.hot,1.1*w));}
+   const rise=Math.sin(Math.PI*Math.min(1,pass))*(1-b312dFall(f,.18)),h=(echo?5:12+n*1.9)*(.6+.4*b311Hash(i,81)),tilt=s*(.15+.25*rise)*(echo?.5:1);
+   b310Alpha(fade,()=>b314Block(x,G+1-rise*5,15+4*b311Hash(i,82),h*(.47+.53*rise),tilt,echo?B314T.steel:'#384957',B314T.dk,B314T.hot,1.1*w));}
   // pressure fronts: a dust wall with a spray of tapered sparks leaning outward
   if(run<1||t<.26)for(const s of [-1,1]){const x=s*front,a=(1-run*.6)*fade;b314Dust(x-s*8,G-6,(echo?10:16)*(.6+.4*run),a*.9);if(!low)b314Dust(x-s*22,G-10,12,a*.6);
    for(let i=0;i<(low?1:3);i++){const ang=-Math.PI/2+s*(.3+.32*i),L=(echo?7:13)*(1-.22*i),bx=x-s*4*i;b310Alpha(a,()=>b314Rib([[bx,G-1],[bx+Math.cos(ang)*L,G-1+Math.sin(ang)*L]],(echo?2:3.2)*w,0,i?B314T.ember:B314T.white));}}
@@ -14497,30 +14636,23 @@ function b314TectonUlt(f){
   if(!echo)for(let i=0;i<(low?4:8)+n;i++){const s=i%2?-1:1,x0=s*R*(.2+.7*b311Hash(i,91)),t0=Math.abs(x0)/R*.2,u=t-t0;if(u<=0)continue;
    const vx=s*(30+40*b311Hash(i,92)),vy=-(110+90*b311Hash(i,93)),y1=G-6+vy*u+520*u*u,x=x0+vx*u,y=Math.min(G-2,y1),sz=2+2*b311Hash(i,94),ang=y1>=G-2?(s>0?0:Math.PI):Math.atan2(vy+1040*u,vx);
    b310Alpha(fade,()=>b314Shard(x,y,ang,sz*1.7,sz*1.2,i%3?B314T.steelL:B314T.rust,B314T.dk));}
-  // charge pressure marks: stamped arrowheads over the impact point
-  if(!echo&&n>0)b310Alpha(fade,()=>{for(let i=0;i<n;i++){const y=-58-i*7;poly([[-8,y+5],[0,y-1],[8,y+5],[0,y+2]],i===n-1&&n===3?'#ffd27a':B314T.hot,B314T.dk,.8*w);}});
+  // charge pressure marks: stack clear of the name and health bar, above the rear cast tab
+  if(!echo&&n>0)b310Alpha(fade,()=>{for(let i=0;i<n;i++){const y=-25,x=-24*(f.b315Face||1)+(i-(n-1)/2)*8;poly([[x-4,y],[x,y-4],[x+4,y],[x,y-1]],i===n-1&&n===3?'#ffd27a':B314T.hot,B314T.dk,.8*w);}});
   // settling dust curtain in the after-beat
   if(t>.16&&!low)for(let i=0;i<5;i++){const x=(b311Hash(i,97)-.5)*R*1.6,a=fade*.5*(1-clamp((t-.16)/.26,0,1));b314Dust(x,G-4,14+6*b311Hash(i,98),a);}
  }finally{ctx.restore();}
 }
-// E · 압쇄 (b256Crush): two or three steel pressure plates punch up out of the FLOOR one after another along the facing side,
+// E · 지층 압착 (b256Crush): two or three steel pressure plates punch up out of the FLOOR one after another along the facing side,
 // the last at the true reach, each throwing a few shards forward; a crack tapers along the floor ahead of them (scar + heat that
-// cools); the true cone edge (+-1.16) stays the constant team-colour fault line. Floor-anchored so the plates never stand in front
+// cools); b88Contact draws the true cone edge (+-1.16). Floor-anchored so the plates never stand in front
 // of the targets' bodies. Three charges (full) add a third plate with a gold rim. The after-beat retires near to far (the crack
 // recedes toward the reach, the near plates go first) so the cue only moves outward (FX shake gate).
 function b314TectonCrush(f){
- const t=b312dT(f),low=b311Low(),w=low?1.35:1,r=f.r,team=b311Team(f),n=f.art?.n??0,full=!!f.art?.full,sink=b312dFall(f,.2),fade=1-sink,
+ const t=b312dT(f),low=b311Low(),w=low?1.35:1,r=f.r,n=f.art?.n??0,full=!!f.art?.full,sink=b312dFall(f,.2),fade=1-sink,
   gy=f.b309Gy??(f.b309Gy=b309Ground({x:f.x,y:f.y,r:r+60})),G=gy>0?gy:28,an=f.angle||0,d=Math.cos(an)<0?-1:1;
  // Lock the fault to the cast position, even when the caster jumps or is knocked back.
  const span=1.16;
  ctx.save();try{ctx.translate(f.x,f.y);
-  ctx.save();try{b312dAim(f);
-   const P=[];for(let i=0;i<=32;i++){const a=span*(i/16-1);P.push([Math.cos(a)*r,Math.sin(a)*r]);}
-   b310Alpha((.35+.65*b312MOut(t/.07))*Math.sqrt(fade),()=>{
-    b312dLine(P,team,1.4*w);
-    for(const sd of [-1,1])b312dLine([[Math.cos(sd*span)*(r-12),Math.sin(sd*span)*(r-12)],[Math.cos(sd*span)*r,Math.sin(sd*span)*r]],team,2*w);
-   });
-  }finally{ctx.restore();}
   // Decorations use the same radius and half-angle as bodyContact. A steep upward cast
   // can vent along the aim but cannot raise a row of plates outside the cone.
   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r-2,an-span,an+span);ctx.closePath();ctx.clip();
@@ -14545,21 +14677,14 @@ function b314TectonCrush(f){
   }
   const plates=full||n>=2?3:2;
   for(let j=0;j<plates;j++){
-   const depth=j/(plates-1),width=13+depth*5,stop=lerp(reach*(plates===2?.54:.39),reach-width/2,depth);
+   const depth=j/(plates-1),width=18+depth*9,stop=lerp(reach*(plates===2?.50:.34),reach-width/2,depth);
    const hit=.096*(1-Math.sqrt(clamp((reach-stop)/(reach-14),0,1))),age=t-hit;
    if(age<=0)continue;
    const rise=b312MOut(age/(.052+.018*depth)),heat=1-clamp(age/.115,0,1),gold=full&&j===plates-1;
-   const h=(16+depth*11+(gold?5:0))*rise,x=d*stop,rim=gold?'#ffe29b':B314T.hot;
+   const h=(18+depth*12+(gold?4:0))*rise,x=d*stop,rim=gold?'#ffe29b':B314T.hot;
    b310Alpha(clamp(1.5*fade-.5*(1-depth),0,1),()=>{
     b314Rib([[x-d*width,G+1],[x+d*width*.5,G+1]],6,0,B314T.dk,true);
-    b314Block(x,G+1,width,h,-d*.09,gold?'#86552e':B314T.steel,B314T.dk,rim,1.2*w);
-    if(h>7){
-     const y=G-h+2;
-     b314Rib([[x-d*3,G],[x-d*4,y]],width*.44,2,B314T.scar);
-     // Short backlit bevel as the piston locks. Its trail decays before the plate does.
-     b314Hot([[x-d*(width*.5+7*heat),y+5],[x-d*3,y-2],[x+d*width*.38,y-3]],4.6*w,0,heat,{body:rim});
-     b314Hot([[x-d*2,G],[x-d*2,y],[x+d*4,y-1]],3.3*w,0,.24+.76*heat,{body:rim,hot:heat});
-    }
+    b315PressPlate(x,G,d,width,h,rim,heat,low);
     if(heat<=0)return;
     b314Hot([[x-d*15,G],[x,G-1],[x+d*10,G]],7*w,0,heat*heat,{swell:true});
     if(!low)b314Dust(x-d*9,G-4,6+6*rise,.65*heat);
@@ -15311,7 +15436,7 @@ const B312M_PLAN={
  58:{b293DrawSlash:'sweep ghost settle'},
  39:{b289Morph:'unfold spin',b289Intercept:'fly ghost settle',b289PrecisionHit:'unfold settle',b289ScatterHit:'unfold settle'},
  19:{cast:'unfold spin'},
- 35:{b256Armor:'settle',cast:'spin'}, // E/Q own the ground transform and fade. Never scale their hit bounds.
+ // Tecton's rear cast tab and shield stay fixed relative to the cast origin.
  52:{b307MorrowLaunch:'fly ghost',b307MorrowFizzle:'unfold settle',b307MorrowGuide:'fly ghost'},
  43:{b291CounterReady:'spin'},
  40:{b261Armor:'settle',b261Ult:'settle',b288FistHit:'settle'},
@@ -18400,7 +18525,9 @@ function b269Art(f){const k=f.style,keys=['b269Bind','b269Triage','b269WardZone'
 function b271PreviousRelaxed(a,p,ax,ay){const old=b270OldRelaxed(a,p,ax,ay),gun=b217SingleGun(a,p),f=clamp(p.b437r?.yaw??p.flip??a.face??1,-1,1),speed=clamp(Math.abs(a.vx||0)/260,0,1),walk=reduceMotion?0:Math.sin((a.walk||0)+Math.PI)*speed,air=a.ground?0:clamp(Math.abs(a.vy||0)/650,.15,1),ready=gun?Math.max(clamp(a.readyPose||0,0,1),b177GunHold(a),b165GunCycle(a)?1:0):clamp(p.ready||0,0,1),profile=b248IdleProfile(a.hero,gun);let x=-4.6+profile[0]*.55+walk*(gun?2.4:4)*(1-ready*.75),y=18+profile[1]*.55-Math.abs(walk)*1.1;if(gun){x=lerp(x,-5.7,ready);y=lerp(y,15.7,ready);}if(!a.ground){x=lerp(x,a.vy<0?-8:0,air*.7);y=lerp(y,a.vy<0?13:15,air*.7);}if(a.crouch)y-=2.5;const target={x:ax+f*x,y:Math.min(a.ground?-3:Infinity,ay+y)};return b162ClampHand({x:ax,y:ay},{x:lerp(old.x,target.x,.75),y:lerp(old.y,target.y,.75)},21.8);}
 function b270CanSettle(a,p,ar){return !!(ar.free&&ar.assist<.2&&!p.def.front&&!p.gauntlet&&!p.b473Reload&&!ar.b66Brace&&!b66d1dPaired(a)&&!b75aMagic(a.hero)&&![14,17,20,23,25,26,31,36,41,63,64,65,68,69].includes(a.hero)&&!p.b652r&&!b653Frame(a)&&!b652Mounted(a)&&a.castTime<=0&&a.reload<=0&&a.knock<=0&&a.guard<=0&&a.dash<=0&&!p.b61Free&&!p.b437bFree&&!p.b463Gesture&&!a.basicArt&&a.attack<=0&&(b217SingleGun(a,p)||b231FreeHeld(a,p,ar)));}
 function b270Settle(a,p,sh,front){const rest=b231Relaxed(a,p,sh.x,sh.y);return b162ClampHand(sh,{x:lerp(front.x,rest.x,.65),y:lerp(front.y,rest.y,.65)},21.8);}
-function b270TeamCue(f){if(!me||f.team===undefined||!Number.isFinite(f.x+f.y+f.r)||f.r<24)return;const q=clamp(f.life/Math.max(.001,f.max),0,1);if(q<.18)return;teamCueArt.mark(ctx,arcLine,poly,f.x,f.y,f.team!==me.team,.72,Math.min(13,Math.max(6,f.r*.10)));}
+function b270TeamCue(f){
+ if(f.hero===35&&['b256Basic','b256Drive','b256Crush','b256Ult'].includes(f.style))return b315Team(f);
+ if(!me||f.team===undefined||!Number.isFinite(f.x+f.y+f.r)||f.r<24)return;const q=clamp(f.life/Math.max(.001,f.max),0,1);if(q<.18)return;teamCueArt.mark(ctx,arcLine,poly,f.x,f.y,f.team!==me.team,.72,Math.min(13,Math.max(6,f.r*.10)));}
 function b270BeamEdge(f){
  if(!me||!Number.isFinite(f.x+f.y+f.x2+f.y2))return;
  teamCueArt.beamEdge(ctx,line,f.x,f.y,f.x2,f.y2,f.team!==me.team);
