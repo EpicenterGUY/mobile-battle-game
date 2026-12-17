@@ -1,0 +1,578 @@
+{
+ "reaper-SR-1": {
+  "loss": 40.466078400000015,
+  "cool": 6.3,
+  "slow": 0.5,
+  "vx": -75,
+  "r": 145,
+  "angle": 0,
+  "d": 155
+ },
+ "reaper-SR--1": {
+  "loss": 40.466078400000015,
+  "cool": 6.3,
+  "slow": 0.5,
+  "vx": 75,
+  "r": 145,
+  "angle": 0,
+  "d": 155
+ },
+ "reaper-SRP-1": {
+  "loss": 40.466078400000015,
+  "cool": 6.3,
+  "slow": 0.5,
+  "vx": -75,
+  "r": 145,
+  "angle": 0,
+  "d": 155
+ },
+ "reaper-SRP--1": {
+  "loss": 40.466078400000015,
+  "cool": 6.3,
+  "slow": 0.5,
+  "vx": 75,
+  "r": 145,
+  "angle": 0,
+  "d": 155
+ },
+ "reaper-SRM-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 145,
+  "angle": 0,
+  "d": 157
+ },
+ "reaper-SRM--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 145,
+  "angle": 0,
+  "d": 157
+ },
+ "reaper-SRMP-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 145,
+  "angle": 0,
+  "d": 157
+ },
+ "reaper-SRMP--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 145,
+  "angle": 0,
+  "d": 157
+ },
+ "reaper-SA-1": {
+  "loss": 27.687316799999962,
+  "cool": 6.3,
+  "slow": 0.5,
+  "vx": -75,
+  "r": 145,
+  "angle": 1.14,
+  "d": 85
+ },
+ "reaper-SA--1": {
+  "loss": 27.687316799999962,
+  "cool": 6.3,
+  "slow": 0.5,
+  "vx": 75,
+  "r": 145,
+  "angle": 1.14,
+  "d": 85
+ },
+ "reaper-SAP-1": {
+  "loss": 27.687316799999962,
+  "cool": 6.3,
+  "slow": 0.5,
+  "vx": -75,
+  "r": 145,
+  "angle": 1.14,
+  "d": 85
+ },
+ "reaper-SAP--1": {
+  "loss": 27.687316799999962,
+  "cool": 6.3,
+  "slow": 0.5,
+  "vx": 75,
+  "r": 145,
+  "angle": 1.14,
+  "d": 85
+ },
+ "reaper-SAM-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 145,
+  "angle": 1.18,
+  "d": 85
+ },
+ "reaper-SAM--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 145,
+  "angle": 1.18,
+  "d": 85
+ },
+ "reaper-SAMP-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 145,
+  "angle": 1.18,
+  "d": 85
+ },
+ "reaper-SAMP--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 145,
+  "angle": 1.18,
+  "d": 85
+ },
+ "reaper-ER-1": {
+  "loss": 39.40118159999997,
+  "cool": 5.8,
+  "slow": 0.8,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 165
+ },
+ "reaper-ER--1": {
+  "loss": 39.40118159999997,
+  "cool": 5.8,
+  "slow": 0.8,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 165
+ },
+ "reaper-ERP-1": {
+  "loss": 55.374633599999925,
+  "cool": 5.8,
+  "slow": 0.8,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 165
+ },
+ "reaper-ERP--1": {
+  "loss": 55.374633599999925,
+  "cool": 5.8,
+  "slow": 0.8,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 165
+ },
+ "reaper-ERM-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 167
+ },
+ "reaper-ERM--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 167
+ },
+ "reaper-ERMP-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 167
+ },
+ "reaper-ERMP--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 167
+ },
+ "reaper-EA-1": {
+  "loss": 26.62241999999992,
+  "cool": 6.3,
+  "slow": 0.8,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.14,
+  "d": 85
+ },
+ "reaper-EA--1": {
+  "loss": 26.62241999999992,
+  "cool": 6.3,
+  "slow": 0.8,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.14,
+  "d": 85
+ },
+ "reaper-EAP-1": {
+  "loss": 42.5958720000001,
+  "cool": 6.3,
+  "slow": 0.8,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.14,
+  "d": 85
+ },
+ "reaper-EAP--1": {
+  "loss": 42.5958720000001,
+  "cool": 6.3,
+  "slow": 0.8,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.14,
+  "d": 85
+ },
+ "reaper-EAM-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.18,
+  "d": 85
+ },
+ "reaper-EAM--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.18,
+  "d": 85
+ },
+ "reaper-EAMP-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.18,
+  "d": 85
+ },
+ "reaper-EAMP--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.18,
+  "d": 85
+ },
+ "tessen-SR-1": {
+  "loss": 32.75247360000003,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 25,
+  "r": 135,
+  "angle": 0,
+  "d": 145
+ },
+ "tessen-SR--1": {
+  "loss": 32.75247360000003,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": -25,
+  "r": 135,
+  "angle": 0,
+  "d": 145
+ },
+ "tessen-SRP-1": {
+  "loss": 32.75247360000003,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 125,
+  "r": 100,
+  "angle": 0,
+  "d": 110
+ },
+ "tessen-SRP--1": {
+  "loss": 32.75247360000003,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": -125,
+  "r": 100,
+  "angle": 0,
+  "d": 110
+ },
+ "tessen-SRM-1": {
+  "loss": 0,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 0,
+  "r": 135,
+  "angle": 0,
+  "d": 147
+ },
+ "tessen-SRM--1": {
+  "loss": 0,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 0,
+  "r": 135,
+  "angle": 0,
+  "d": 147
+ },
+ "tessen-SRMP-1": {
+  "loss": 0,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 0,
+  "r": 100,
+  "angle": 0,
+  "d": 112
+ },
+ "tessen-SRMP--1": {
+  "loss": 0,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 0,
+  "r": 100,
+  "angle": 0,
+  "d": 112
+ },
+ "tessen-SA-1": {
+  "loss": 32.75247360000003,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 25,
+  "r": 135,
+  "angle": 1.14,
+  "d": 85
+ },
+ "tessen-SA--1": {
+  "loss": 32.75247360000003,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": -25,
+  "r": 135,
+  "angle": 1.14,
+  "d": 85
+ },
+ "tessen-SAP-1": {
+  "loss": 32.75247360000003,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 125,
+  "r": 100,
+  "angle": 1.14,
+  "d": 85
+ },
+ "tessen-SAP--1": {
+  "loss": 32.75247360000003,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": -125,
+  "r": 100,
+  "angle": 1.14,
+  "d": 85
+ },
+ "tessen-SAM-1": {
+  "loss": 0,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 0,
+  "r": 135,
+  "angle": 1.18,
+  "d": 85
+ },
+ "tessen-SAM--1": {
+  "loss": 0,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 0,
+  "r": 135,
+  "angle": 1.18,
+  "d": 85
+ },
+ "tessen-SAMP-1": {
+  "loss": 0,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 0,
+  "r": 100,
+  "angle": 1.18,
+  "d": 85
+ },
+ "tessen-SAMP--1": {
+  "loss": 0,
+  "cool": 4.5,
+  "slow": 0,
+  "vx": 0,
+  "r": 100,
+  "angle": 1.18,
+  "d": 85
+ },
+ "tessen-ER-1": {
+  "loss": 28.073548800000026,
+  "cool": 5.8,
+  "slow": 0,
+  "vx": 35,
+  "r": 115,
+  "angle": 0,
+  "d": 125
+ },
+ "tessen-ER--1": {
+  "loss": 28.073548800000026,
+  "cool": 5.8,
+  "slow": 0,
+  "vx": -35,
+  "r": 115,
+  "angle": 0,
+  "d": 125
+ },
+ "tessen-ERP-1": {
+  "loss": 28.073548800000026,
+  "cool": 6.3,
+  "slow": 0.8,
+  "vx": 60,
+  "r": 155,
+  "angle": 0,
+  "d": 165
+ },
+ "tessen-ERP--1": {
+  "loss": 28.073548800000026,
+  "cool": 6.3,
+  "slow": 0.8,
+  "vx": -60,
+  "r": 155,
+  "angle": 0,
+  "d": 165
+ },
+ "tessen-ERM-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 115,
+  "angle": 0,
+  "d": 127
+ },
+ "tessen-ERM--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 115,
+  "angle": 0,
+  "d": 127
+ },
+ "tessen-ERMP-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 167
+ },
+ "tessen-ERMP--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 0,
+  "d": 167
+ },
+ "tessen-EA-1": {
+  "loss": 28.073548800000026,
+  "cool": 5.8,
+  "slow": 0,
+  "vx": 35,
+  "r": 115,
+  "angle": 1.14,
+  "d": 85
+ },
+ "tessen-EA--1": {
+  "loss": 28.073548800000026,
+  "cool": 5.8,
+  "slow": 0,
+  "vx": -35,
+  "r": 115,
+  "angle": 1.14,
+  "d": 85
+ },
+ "tessen-EAP-1": {
+  "loss": 28.073548800000026,
+  "cool": 5.8,
+  "slow": 0.8,
+  "vx": 60,
+  "r": 155,
+  "angle": 1.14,
+  "d": 85
+ },
+ "tessen-EAP--1": {
+  "loss": 28.073548800000026,
+  "cool": 5.8,
+  "slow": 0.8,
+  "vx": -60,
+  "r": 155,
+  "angle": 1.14,
+  "d": 85
+ },
+ "tessen-EAM-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 115,
+  "angle": 1.18,
+  "d": 85
+ },
+ "tessen-EAM--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 115,
+  "angle": 1.18,
+  "d": 85
+ },
+ "tessen-EAMP-1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.18,
+  "d": 85
+ },
+ "tessen-EAMP--1": {
+  "loss": 0,
+  "cool": 6.3,
+  "slow": 0,
+  "vx": 0,
+  "r": 155,
+  "angle": 1.18,
+  "d": 85
+ }
+}
