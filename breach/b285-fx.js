@@ -1,7 +1,7 @@
 'use strict';
 
 // Combat and the lab use the same geometry and phase.
-function drawB285Effect(ctx, f, ownTeam, low = false) {
+function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
  const match = /^(b257|b258|b259|b183)([A-Z][A-Za-z]+)$/.exec(f.style || '');
  if (!match) return false;
  const [, family, kind] = match;
@@ -170,6 +170,13 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
     shape([[x,y],tip,[x+d*w*1.4,y-.4*w],heel],'#5acde2c9',sea,1);
     face([[x,y],tip,heel],foam);
    };
+   // A continuous, team-tinted floor shares the exact field radius.
+   // No inner contour: the split in the ridge grants no safe lane.
+   const iceFloor=opacity=>{
+    ctx.save();ctx.globalAlpha*=opacity;
+    ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.fillStyle=edge;ctx.fill();
+    ctx.restore();
+   };
    if(kind==='Launch'||(kind==='Hit'&&!a.shell)){
     // The shot already supplies world-space velocity direction.
     ctx.rotate(angle);
@@ -207,6 +214,7 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
    }else if(kind==='Warning'){
     // The full stroke is the pending test. Broken arcs preview only
     // the following radius, never the entire queue at once.
+    iceFloor((enemy?.13:.085)+.045*q);
     boundary();
     if(a.nextRadius&&a.nextRadius<r){
      ctx.setLineDash([3,7]);arc(a.nextRadius,0,tau,edge,1.6);ctx.setLineDash([]);
@@ -250,7 +258,8 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
     }
     for(const d of [-1,1])chip(d*grow*r*.24,8-19*grow+q*q*26,10,d);
    }else if(kind==='Shatter'||kind==='Condense'){
-    boundary();
+    if(layer!=='behind')boundary();
+    if(layer==='front')return true;
     const inwards=kind==='Condense',rise=ease(q/.29),fracture=sat((q-.19)/.32),fall=sat((q-.44)/.56);
     const span=r*(inwards?.87-.43*rise:.48+.32*rise);
     for(const d of [-1,1]){
@@ -291,58 +300,72 @@ function drawB285Effect(ctx, f, ownTeam, low = false) {
     const seal=stage===4,peak=stage===3;
     const surge=ease(q/.32),open=ease((q-.18)/.54),sink=sat((q-.51)/.49);
     const foot=Math.min(32,r*.34);
-    // A recessed, staggered shelf behind the active ridge. The open
-    // channel in the middle frames the victim and real disarm markers.
-    if(!low){
-     ctx.save();ctx.globalAlpha*=.48*(1-sink);
-     for(const d of [-1,1])for(let j=0;j<2;j++){
-      const x=d*r*(.49+j*.22),h=r*(peak?.97:seal?.59:stage===2?.49:.18);
-      slab(x,foot-r*.28,r*.24,h*(1-j*.36)*(.6+.4*surge),d*r*.12,j,open);
+    if(layer!=='front'){
+     iceFloor((enemy?.24:.16)*(1-sink));
+     // Recessed shelf beneath the main ridge.
+     if(!low){
+      ctx.save();ctx.globalAlpha*=.48*(1-sink);
+      for(const d of [-1,1])for(let j=0;j<2;j++){
+       const x=d*r*(.49+j*.22),h=r*(peak?.97:seal?.59:stage===2?.49:.18);
+       slab(x,foot-r*.28,r*.24,h*(1-j*.36)*(.6+.4*surge),d*r*.12,j,open);
+      }
+      ctx.restore();
      }
-     ctx.restore();
-    }
-    ctx.save();ctx.globalAlpha*=1-ease(q/.48);boundary();ctx.restore();
-    for(const d of [-1,1]){
-     const gap=r*(seal?.19+.14*(1-surge):peak?.20+.17*open:stage===2?.115+.10*open:.03+.11*open);
-     const at=(x,y)=>[d*(gap+x*(r-gap)),foot+y*r];
-     const bank=[at(.02,-.30),at(.32,-.46),at(.68,-.41),at(.92,-.22),at(.76,.02),at(.31,.13),at(0,.08)];
-     const front=bank.slice(3).map(([x,y])=>[x,y+r*(.055+.05*surge)*(1-sink)]);
-     face([...bank.slice(3),...front.reverse()],'#112951c9');
-     shape(bank,stage===1?'#6fdaf447':'#3976ba73','#96eeffb0',1.35);
-     for(let j=3;j<6;j++)vein(bank[j],bank[j+1],2.4,white);
-     const split=[at(0,.07),at(.24,-.17),at(.37,-.13),at(.55+.24*surge,-.32)];
-     for(let j=1;j<4;j++){
-      vein(split[j-1],split[j],3,deep);vein(split[j-1],split[j],1.45,foam);
-     }
-     for(let i=2;i>=0;i--){
-      const t=(i+.65)*(peak?.24:.27);
-      const x=d*(gap+(r-gap)*t),top=[0,.27,.65,1.18,.78][stage];
-      const h=r*top*(1-.22*i)*(.69+.31*surge)*(1-.85*sink*sink);
-      const lean=d*r*(stage===2?-.09*(1-t):peak?(.06+.18*open)*(1-i*.38):seal?-.06:.05);
-      slab(x,foot-r*(.14+.035*i),r*(.27-.08*open),h,lean,i,open);
-      if(peak||seal)chip(x+lean,foot-h-r*(.1+.21*open)+sink*sink*r*.38,6,d);
-     }
-    }
-    if(peak||seal){
-     const h=r*(peak?1.22:.87)*(.73+.27*surge)*(1-.93*sink);
-     // Leave the target visible through the cleft at maximum compression.
-     ctx.save();ctx.globalAlpha*=.09*(1-open);
-     slab(0,foot-5,r*.30,h,0,0,open);ctx.restore();
+     // Bridge both banks at boot level even when the target has left.
+     const span=r*.54;
+     face([[-span,foot-9],[0,foot-16],[span,foot-9],[span*.74,foot+6],[0,foot+10],[-span*.74,foot+6]],enemy?'#b960689c':'#347eacb8');
      for(const d of [-1,1]){
-      const root=[d*r*.21,foot-9],tip=[d*r*(.26+.13*open),foot-h*.93];
-      vein(root,tip,2,foam);
-      if(peak&&!low){
-       const lip=[d*r*(.42+.08*open),foot-h*.68];
-       face([tip,lip,root],'#79fff83d');
-       vein(lip,[d*r*.24,foot-h*.51],1.7,glow);
+      const seam=[0,foot-4],joint=[d*r*.18,foot-9];
+      vein(seam,joint,2.6,edge);vein(joint,[d*span,foot-4],1.8,foam);
+      vein([0,foot+5],[d*r*.32,foot+1],2,edge);
+     }
+     for(const d of [-1,1]){
+      const gap=r*(seal?.19+.14*(1-surge):peak?.20+.17*open:stage===2?.115+.10*open:.03+.11*open);
+      const at=(x,y)=>[d*(gap+x*(r-gap)),foot+y*r];
+      const bank=[at(.02,-.30),at(.32,-.46),at(.68,-.41),at(.92,-.22),at(.76,.02),at(.31,.13),at(0,.08)];
+      const front=bank.slice(3).map(([x,y])=>[x,y+r*(.055+.05*surge)*(1-sink)]);
+      face([...bank.slice(3),...front.reverse()],'#112951c9');
+      shape(bank,stage===1?'#6fdaf447':'#3976ba73','#96eeffb0',1.35);
+      for(let j=3;j<6;j++)vein(bank[j],bank[j+1],2.4,white);
+      const split=[at(0,.07),at(.24,-.17),at(.37,-.13),at(.55+.24*surge,-.32)];
+      for(let j=1;j<4;j++){
+       vein(split[j-1],split[j],3,deep);vein(split[j-1],split[j],1.45,foam);
+      }
+      for(let i=2;i>=0;i--){
+       const t=(i+.65)*(peak?.24:.27);
+       const x=d*(gap+(r-gap)*t),top=[0,.27,.65,1.18,.78][stage];
+       const h=r*top*(1-.22*i)*(.69+.31*surge)*(1-.85*sink*sink);
+       const lean=d*r*(stage===2?-.09*(1-t):peak?(.06+.18*open)*(1-i*.38):seal?-.06:.05);
+       slab(x,foot-r*(.14+.035*i),r*(.27-.08*open),h,lean,i,open);
+       if(peak||seal)chip(x+lean,foot-h-r*(.1+.21*open)+sink*sink*r*.38,6,d);
+      }
+     }
+     if(peak||seal){
+      const h=r*(peak?1.22:.87)*(.73+.27*surge)*(1-.93*sink);
+      // Leave the target visible through the cleft at maximum compression.
+      ctx.save();ctx.globalAlpha*=.09*(1-open);
+      slab(0,foot-5,r*.30,h,0,0,open);ctx.restore();
+      for(const d of [-1,1]){
+       const root=[d*r*.21,foot-9],tip=[d*r*(.26+.13*open),foot-h*.93];
+       vein(root,tip,2,foam);
+       if(peak&&!low){
+        const lip=[d*r*(.42+.08*open),foot-h*.68];
+        face([tip,lip,root],'#79fff83d');
+        vein(lip,[d*r*.24,foot-h*.51],1.7,glow);
+       }
       }
      }
     }
-    // Rime cuffs only at contacts where disarm actually succeeded.
+    if(layer==='behind')return true;
+    ctx.save();ctx.globalAlpha*=1-ease(q/.48);boundary();ctx.restore();
+    // Keep a dark keyline between the cuffs and the icy facets.
+    // Only actual disarm successes have lock coordinates.
     for(const [x,y] of a.locks||[])for(const d of [-1,1]){
-     const u=x+d*(21-3*surge+10*sink);
-     shape([[u,y-12],[u+d*4,y-5],[u+d*2,y+9],[u-d*6,y+6],[u-d*1.5,y+3]],'#27578b',glow,1.3);
-     vein([u,y-9],[u,y+8],1.8,foam);
+     const u=x+d*(16-2*surge+4*sink);
+     const cuff=[[u-d*3,y-7],[u+d*3,y-4],[u+d*3,y+6],[u-d*3,y+9],[u-d*3,y+5],[u,y+3],[u,y-2],[u-d*3,y-4]];
+     shape(cuff,deep,'#09172d',4);
+     shape(cuff,enemy?'#983f50':sea,enemy?'#ffb19d':glow,1.3);
+     vein([u+d*1.5,y-4],[u+d*1.5,y+6],1.6,foam);
     }
    }
   } else if (blade) {
