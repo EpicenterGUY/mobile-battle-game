@@ -73,6 +73,19 @@ inject('out.frames.push(frame);',"""P.strokeText=stamp;
  if(cast.endsWith('M')&&[0,8,30,90,150].includes(i)&&side===1&&view==='ally')frame.canvas=cv.toDataURL().split(',')[1];
  out.frames.push(frame);""")
 
+# 04U-V: object-identity log of every Glacier Q cue and third-hit sliver: one record per
+# created object, [view, first tick, style, x, y, r, life, max, stage, count, removal tick].
+# Read-only; repeats at the same position and radius stay separate.
+inject("(out.track??=[]).push([b.hp,", """{
+ const live=i===0?(window.__qaLive=new Map()):window.__qaLive;
+ for(const f of fx)if(!live.has(f)&&((f.style==='b258Ult'&&f.owner===a.id)||f.b319Fracture)){
+  const rec=[view,i,f.style||'b319Fracture',f.x,f.y,f.r,f.life,f.max,f.art?.stage??null,f.art?.count??null,null];
+  live.set(f,rec);(out.spawns??=[]).push(rec);
+ }
+ for(const [f,rec] of live)if(!fx.includes(f)){rec[10]=i;live.delete(f);}
+}
+ (out.track??=[]).push([b.hp,""")
+
 B=list(range(0,24))+[28,35,46]
 S=[0,5,10,12,13,14,15,16,17,18,19,20,21,23,26,30,36,41,48,58,70]
 E=[0,1,2,3,4,5,7,10,14,18,23,29,35,41,50]
