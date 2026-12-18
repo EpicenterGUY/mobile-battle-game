@@ -356,13 +356,16 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
     const drift=spent?.10:.06,q0=T<h0?g0:Math.min(1,h0/.4+drift*held+(1-h0/.4-drift)*out);
     const surge=ease(q0/.32),open=ease((q0-.18)/.54),sink=sat((g0-.51)/.49);
     const foot=Math.min(32,r*.34),base=ctx.globalAlpha;
-    // The field itself keeps the original 0.40 s envelope. Only the
-    // standing ice holds, so a spent bed never outstays the next warning.
+    // The floor tint and the outer shelf keep the original 0.40 s envelope,
+    // so a spent field never outstays the next warning as an area.
     const fade=Math.pow(1-sat(g0),.47);
-    const ground=base*fade*(spent?.86-.65*ease(g0/.54):1);
+    const ground0=base*fade*(spent?.86-.65*ease(g0/.54):1);
     const smooth=t=>t*t*(3-2*t),P=spent?.58:.79,top0=spent?.86:1;
-    const stand=T<h0?top0-(top0-P)*ease(T/h0):P;
+    const stand=T<h0?top0-(top0-P)*(spent?smooth:ease)(T/h0):P;
     const solid=base*stand*(stage===1?1-smooth(out):stage===2?1-sat((out-.2)/.6):1-sat(out/.55));
+    // A spent bed keeps half the facets' opacity, so the held ice never
+    // floats over a floor that has already gone (no centroid lift, vshake 0).
+    const ground=spent?Math.max(ground0,solid*.5):ground0;
     const crumble=i=>stage===1?smooth(sat((out-.15*i)/.7)):stage===2?sat(out/.7)**2:sat(out/.45);
     if(layer!=='front'){
      // A spent pulse is a fracture, never a second danger contour.
@@ -372,13 +375,13 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
      const relief=seal?0:thrust*thrust*(3-2*thrust);
      const impact=base*fade*relief*(low?.82:1);
      const lifts=stage===1?[.10,.31,.18]:stage===2?[.13,.33,.20]:[0,0,0];
-     ctx.globalAlpha=ground;
+     ctx.globalAlpha=ground0;
      iceFloor((spent?.045:enemy?.16:.11)*(1-sink));
      // Recessed shelf beneath the main ridge.
      if(!low){
       ctx.save();
       const fall=spent?sink:crumble(1);
-      ctx.globalAlpha=(spent?ground:solid)*.48*(1-fall);
+      ctx.globalAlpha=(spent?ground0:solid)*.48*(1-fall);
       for(const d of [-1,1])for(let j=0;j<2;j++){
        const x=d*r*(.49+j*.22),h=r*(peak?.97:seal?.59:stage===2?.49:.18);
        slab(x,foot-r*.28,r*.24,h*(1-j*.36)*(.6+.4*surge),d*r*.12,j,open);
