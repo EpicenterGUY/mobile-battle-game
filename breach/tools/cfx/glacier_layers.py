@@ -7,7 +7,10 @@ js="""()=>{
  const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.translate(200,200);
  const paint=(style,r,art,q,enemy,low,layer='both')=>{
   ctx.clearRect(-200,-200,400,400);
-  drawB285Effect(ctx,{x:0,y:0,r,style:'b258'+style,life:1-q,max:1,angle:.37,team:+enemy,art},0,low,layer);
+  // 04U: the Q pulse reads elapsed seconds. Probe it on its original 0.40 s
+  // clock so phase q means the same moment before and after.
+  const max=style==='Ult'?.4:1;
+  drawB285Effect(ctx,{x:0,y:0,r,style:'b258'+style,life:(1-q)*max,max,angle:.37,team:+enemy,art},0,low,layer);
  };
  const results={shots:[],zones:[]};
  for(const low of [0,1])for(const enemy of [0,1]){

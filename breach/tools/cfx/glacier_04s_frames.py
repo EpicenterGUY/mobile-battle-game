@@ -22,7 +22,7 @@ with lens.sync_playwright() as pw,pw.chromium.launch(executable_path='/usr/bin/c
    cast=c.split('-')[0]
    ticks=d.CASES.get(cast,d.CASES['X'])
    if view=='mobile' and cast!='idle':
-    ticks=sorted(set(ticks+list(range(0,{'X':54,'EM':52,'QM':198}[cast],2))))
+    ticks=sorted(set(ticks+list(range(0,{'X':54,'EM':52,'QM':232}[cast],2))))
    js=d.probe().replace('(vw===1280?tile:cv)','cv').replace('frame.scale=scale;',"""frame.scale=scale;frame.crop=[(cx-camX)*scale*cv.width/vw,(cy-camY)*scale*cv.height/vh,scale*cv.width/vw];""")
    js=js.replace('frame.scale=scale;',"""frame.tags=window.qaTags;frame.scale=scale;""")
    pg.evaluate("""()=>{if(!window.qaTagHook&&typeof b321PaintTags==='function'){
