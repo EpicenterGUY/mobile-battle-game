@@ -7,7 +7,9 @@ the checkout's index.html (B322_ICE_LIFE when present, else the fixed b73Cue lif
 Per tick: form = pixels with alpha >= 160 (solid ice silhouette, the faint floor excluded),
 bright = 04T metric (G*A > 40000 and B > 210), top = height of the highest solid pixel above
 the foot, outer = legible pixels (alpha >= 96) outside the NEXT pulse radius (115 after 1,
-75 after 2; 75 after 3 only before the transcend seal), the band that could read as live. cy = alpha-weighted centroid Y relative to the pulse centre. read = pixels with alpha >= 96 (a facet still legible over the map). Phases per column:
+75 after 2; 75 after 3 only before the transcend seal), the band that could read as live. cy = alpha-weighted centroid Y relative to the pulse centre. reach = how far (world px, 1 canvas px = 1 world px)
+the farthest legible pixel lies outside the NEXT radius, measured from the pulse centre (0 when none); side =
+how far (world px) the farthest legible pixel of the outer band lies beyond the next radius horizontally. read = pixels with alpha >= 96 (a facet still legible over the map). Phases per column:
  rise = first tick >= 90% of peak, hold = ticks >= 80% of peak, decay = ticks from the
  end of hold until form < 15% of peak, visible = ticks with form >= 5% of peak.
 Usage: glacier_04u_timing.py CHECKOUT OUT.json [--label NAME]
@@ -30,14 +32,14 @@ JS = r"""({lives,stages,low,enemy,own,chip})=>{
    ctx.globalAlpha=own?1:Math.pow(Math.max(0,Math.min(1,life/max)),.47);
    drawB285Effect(ctx,{x:0,y:0,r,style:'b258Ult',life,max,angle:0,team:+enemy,art:{stage,count,locks:[]}},0,low,'behind');
    const p=ctx.getImageData(0,0,380,380).data;
-   let form=0,bright=0,top=999,outer=0,sum=0,read=0,my=0;
+   let form=0,bright=0,top=999,outer=0,sum=0,read=0,my=0,reach=0,side=0;
    for(let y=0;y<380;y++)for(let x=0;x<380;x++){
-    const i=(y*380+x)*4,a=p[i+3];sum+=a;my+=a*y;if(a>=96){read++;if(next&&Math.abs(x-190)>next)outer++;}
+    const i=(y*380+x)*4,a=p[i+3];sum+=a;my+=a*y;if(a>=96){read++;if(next&&Math.abs(x-190)>next){outer++;side=Math.max(side,Math.abs(x+.5-190)-next);}const dd=Math.hypot(x+.5-190,y+.5-250);if(next&&dd>next)reach=Math.max(reach,dd-next);}
     if(p[i+1]*a>40000&&p[i+2]>210)bright++;
     if(a>=160){form++;if(y<top)top=y;}
    }
    const foot=Math.min(32,r*.34);
-   rows.push([k,form,bright,top===999?0:Math.round(250+foot-top),outer,Math.round(sum/255),read,sum?+(my/sum-250).toFixed(2):0]);
+   rows.push([k,form,bright,top===999?0:Math.round(250+foot-top),outer,Math.round(sum/255),read,sum?+(my/sum-250).toFixed(2):0,+reach.toFixed(1),+side.toFixed(1)]);
   }
   out[stage+'/'+count]={max,ticks:rows.length,rows};
  }
