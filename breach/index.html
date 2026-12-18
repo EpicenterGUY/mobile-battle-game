@@ -1146,20 +1146,32 @@ function legPose(a,b,offset){
  return {...out,x,y,toe:out.toe*(1-turn*.36),bend:out.bend};
 }
 function legacyBodyPose(a,lowerOnly=false){const up=lowerOnly?0:liftIntent(a),g=GAIT[a.hero],grounded=a.ground&&!a.crouch,idle=grounded&&Math.abs(a.vx)<12&&a.landPose<=0&&a.gait<.055;const stride=idle?0:a.gait,retreat=idle?0:clamp(a.retreatPose||0,0,1),style=RETREAT_STYLE[a.hero],brake=idle?0:clamp(a.retreatBrake||0,0,1),land=a.landPose>0?Math.sin(Math.PI*a.landPose/.16)*4.2:0,bob=grounded?Math.abs(Math.sin(a.walk))*stride*g[3]*lerp(1,.36,retreat):0,baseLean=idle?0:lerp((a.poseLean||0)*g[2],a.face*(style[2]+Math.sin(a.walk)*.28)*stride,retreat),lean=baseLean-a.face*up*(a.hero===4||a.hero===10?2.8:1.7),headX=lean-a.face*up*4.2,hipX=-baseLean*.22-a.face*retreat*stride*.85,air=!a.ground?clamp(a.vy/760,-1,1):0,brace=brake*1.4;return {idle,stride,lean,headX,up,hipX,air,retreat,brake,hip:(a.crouch?-15:-25)+land+bob+brace,sh:(a.crouch?-23:-36)+land+bob+brace-up*.8,head:(a.crouch?-30:-48)+land+bob+brace-up*.5};}
+// C-RETURN 02: visual-only leg travel direction. The stepping foot and the knee
+// used to mirror in one frame when vx changed sign (moveDir +1 -> -1) while
+// retreatPose was still rising, then partly snap back. Slew it at B322_LEG_SLEW
+// per second; it equals the old moveDir (face) at once only when standing
+// (|vx|<=15 and gait under the legacy idle gate), so an aim flip in place stays instant.
+// Movement, collision, combat and a.walk are untouched.
+const B322_LEG_SLEW=16;
+// C-RETURN 02: per-hero foot lift for the light gait only (GAIT[i][1] stays the
+// source for roster clones). 19 Reaper 11 -> 7: the knee no longer rises above
+// the hip at full walk (37/150 and 26/110 frames before). Stride and cadence unchanged.
+const B322_LIFT=new Map([[18,7]]);
+function b322LegDir(a,dt){const t=Math.abs(a.vx)>15?a.moveFace:a.face;a.legDir=Math.abs(a.vx)<=15&&a.gait<.055||!Number.isFinite(a.legDir)?t:a.legDir+clamp(t-a.legDir,-B322_LEG_SLEW*dt,B322_LEG_SLEW*dt);}
 // Reduced-motion retreat keeps a lead and trailing foot for compact focus stances.
 const B307_COMPACT_RETREAT=new Set([44]);
 function b307CompactRetreat(a){return reduceMotion&&a.ground&&!a.crouch&&B307_COMPACT_RETREAT.has(a.hero);}
-function legacyLegPose(a,b,offset){const {idle,stride,retreat,brake}=b,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face,phase=a.walk+offset*Math.PI,g=GAIT[a.hero],s=RETREAT_STYLE[a.hero],plant=a.face*.82*(offset?-STANCES[a.hero][4]:STANCES[a.hero][3]);let fx,fy;
+function legacyLegPose(a,b,offset){const {idle,stride,retreat,brake}=b,moveDir=Math.abs(a.vx)>15?a.moveFace:a.face,legDir=a.ground&&!a.crouch&&Number.isFinite(a.legDir)?a.legDir:moveDir,phase=a.walk+offset*Math.PI,g=GAIT[a.hero],lift=B322_LIFT.get(a.hero)??g[1],s=RETREAT_STYLE[a.hero],plant=a.face*.82*(offset?-STANCES[a.hero][4]:STANCES[a.hero][3]);let fx,fy;
 if(idle){fx=plant;fy=-1;}else if(!a.ground){const rise=clamp(-a.vy/760,0,1),fall=clamp(a.vy/760,0,1);fx=moveDir*(offset?-7-8*rise-3*fall:7+9*rise+4*fall);fy=offset?-5-10*rise+3*fall:-1-8*rise-2*fall;fx=lerp(fx,a.face*(offset?-10-3*rise:8+2*rise),retreat);fy=lerp(fy,offset?-5-5*rise:-3-8*rise,retreat);}
 else if(a.crouch){fx=lerp(moveDir*(offset?-6:9),a.face*(offset?-9:8),retreat);fy=-1;}
-else{fx=lerp(plant,moveDir*Math.sin(phase)*g[0],stride);fy=-1-Math.max(0,Math.cos(phase))*g[1]*stride;const extra=a.hero>=12,backX=plant*(1-stride)+a.face*((offset?-2:2)*stride*(1-stride)-Math.sin(phase)*Math.max((B435_GAIT[a.hero]?.[0]??1)<=.86?9.5:7,g[0]*s[0]*(extra?.78:.37))*stride),backY=-1-Math.max(0,Math.cos(phase))*g[1]*s[1]*(extra?.90:.62)*stride;
+else{fx=lerp(plant,legDir*Math.sin(phase)*g[0],stride);fy=-1-Math.max(0,Math.cos(phase))*lift*stride;const extra=a.hero>=12,backX=plant*(1-stride)+a.face*((offset?-2:2)*stride*(1-stride)-Math.sin(phase)*Math.max((B435_GAIT[a.hero]?.[0]??1)<=.86?9.5:7,g[0]*s[0]*(extra?.78:.37))*stride),backY=-1-Math.max(0,Math.cos(phase))*lift*s[1]*(extra?.90:.62)*stride;
  const compact=b307CompactRetreat(a);
  // The original retreat discarded the stance spacing at full stride.
  // A compact step carries weight between separate feet on the existing gait clock.
  const stepX=compact?plant+a.face*((offset?-1:1)*1.5-Math.sin(phase)*4.6)*stride:backX;
  const stepY=compact?-1-Math.max(0,Math.cos(phase))*2.7*stride:backY;
  fx=lerp(fx,stepX,retreat);fy=lerp(fy,stepY,retreat);fx-=a.face*brake*(offset?3:0);fy=lerp(fy,-1,brake*.65);}
-if(a.ground&&!idle){fx=lerp(fx,plant,b.up*.24);fy=lerp(fy,-1,b.up*.34);}else if(!a.ground){fy-=b.up*(offset?2:3);}if(b.bladeStep){const step=b.bladeStep*(a.hero===13?1-retreat*.8:1);fx=lerp(fx,a.face*(offset?-(b.bladeHeavy?15:11):(b.bladeHeavy?18:20)),step*.85);fy=a.ground?lerp(fy,-1,step):lerp(fy,offset?-10:-5,step*.65);}const facing=lerp(moveDir,a.face,Math.max(retreat,b.bladeStep||0));return {x:fx,y:fy,toe:facing*(idle?STANCES[a.hero][5]*.6:4),bend:-facing};}
+if(a.ground&&!idle){fx=lerp(fx,plant,b.up*.24);fy=lerp(fy,-1,b.up*.34);}else if(!a.ground){fy-=b.up*(offset?2:3);}if(b.bladeStep){const step=b.bladeStep*(a.hero===13?1-retreat*.8:1);fx=lerp(fx,a.face*(offset?-(b.bladeHeavy?15:11):(b.bladeHeavy?18:20)),step*.85);fy=a.ground?lerp(fy,-1,step):lerp(fy,offset?-10:-5,step*.65);}const facing=lerp(legDir,a.face,Math.max(retreat,b.bladeStep||0));return {x:fx,y:fy,toe:facing*(idle?STANCES[a.hero][5]*.6:4),bend:-facing};}
 // Visual reload phases, indexed by operative. Never modify the actual reload timer.
 const RELOAD_STYLE=['pump','none','core','pistol','bolt','none','none','none','mag','pistol','tank','clock',"bolt","none","none","none","none","none","none","pistol","none","mag","none","none",
 "mag",
@@ -3316,7 +3328,7 @@ function simulateShots(dt){for(let i=shots.length-1;i>=0;i--){let s=shots[i];if(
  if(tenthBounce(s,target))continue;if(s.wallPierce>0){if(s.b308Breach)b73Cue(s.a,'b308ParallaxBreach',s.x,s.y,34,Math.atan2(s.vy,s.vx),.42);s.wallPierce--;s.seen.add('w'+target.id);s.n*=.8;continue;}}if(kind==='platform'&&tenthBounce(s,{...target,h:9}))continue;burst(s.x,s.y,s.color,3);shots.splice(i,1);}else{s.x=nx;s.y=ny;s.vy=step.vy;if(s.b313Segment)b313RicoTravel(s);b201VantageTrace(s);if(s.life<=0||s.x<0||s.x>W||s.y<AIR_TOP||s.y>H){if(s.explosive)explode(s);else if(s.magOrb){magPulse(s.a,s.x,s.y,s.attract?105:125,s.n,s.magOrb,!!s.attract);ring(s.x,s.y,s.attract?105:125,s.color);}shots.splice(i,1);}}}}
 function b72aBackpedal(a,m){if(!(m*a.face<0&&a.shot>0))return 1;if(a.hero===4)return .75;if(mode==='survival'){if(BOT_MELEE.includes(a.hero))return 1;if(B441_LONG.includes(a.hero)||a.hero===59)return .76;if(B476_ROLES[a.hero]==='marksman')return .82;if(BOT_STYLE[a.hero].fire>=350)return .88;return 1;}if(mode!=='ascension'||BOT_MELEE.includes(a.hero)||!a.b71Growth)return 1;if(B441_LONG.includes(a.hero)||a.hero===59)return .72;if(B476_ROLES[a.hero]==='marksman')return .80;if(b111Ammo(a)>0&&BOT_STYLE[a.hero].fire>=350)return .90;return 1;}
 function physics(a,dt,m,jump,drop){if(a.hero===46&&a.b52Leap&&Number.isFinite(a.b52Leap.targetX)&&a.b52Leap.until>=elapsed&&!a.ground&&a.knock<=0){a.dash=Math.max(a.dash,dt*2);a.vx=b66nLeapVX(a.x,a.b52Leap.targetX,dt);jump=false;drop=false;}if(b292HandShield(a))m*=.85;if(a.hero===54&&a.nChargeDir&&a.dash>0&&m*a.nChargeDir<0){a.dash=0;a.dashStrike=null;a.vx=0;a.nChargeDir=0;}if(b66s2Left(a,'root')>0){m=0;jump=false;drop=false;if(a.dash<=0&&a.knock<=0)a.vx=0;}let h=HERO[a.hero],oldX=a.x,oldY=a.y,oldVX=a.vx,wasGround=a.ground,impact=0,ht=a.crouch?40:57,rigMode=b651Motion(a);if(drop&&a.ground&&a.y<745){a.drop=.22;a.ground=false;a.y+=3;}if(jump&&a.ground){burst(a.x,a.y-2,'#809aa3',3);a.vy=-760*rigMode.jump*b77bJump(a);a.ground=false;}if(a.dash>0&&Math.hypot(a.vx,a.vy)>330&&Math.floor(elapsed*30)!==Math.floor((elapsed-dt)*30))b246DashEmit(a,false);if(a.dash<=0&&a.knock<=0)a.vx=lerp(a.vx,m*b66m1Speed(h,rigMode)*rigMode.speed*(1+a.speedBonus +auxSpeed(a))*b72aBackpedal(a,m)*(a.slow>0?.68:1)*(a.crouch?.55:1),Math.min(1,dt*(a.ground?15:6)*rigMode.accel));a.vy=Math.min(970,a.vy+gravity*dt);a.x=clamp(a.x+a.vx*dt*b54DashScale(a),15,W-15);for(const w of walls)if(w.hp>0&&a.y>w.y&&a.y-ht<w.y+w.h){if(oldX+13<=w.x&&a.x+13>w.x){a.x=w.x-13;a.vx=0;}else if(oldX-13>=w.x+w.w&&a.x-13<w.x+w.w){a.x=w.x+w.w+13;a.vx=0;}}a.y+=a.vy*dt;a.ground=false;let landing=Infinity;if(a.vy>=0){for(const p of [...platforms,...b66nPlatforms()])if(a.x>p.x-8&&a.x<p.x+p.w+8&&oldY<=p.y+.1&&a.y>=p.y&&(a.drop<=0||p.y===750))landing=Math.min(landing,p.y);for(const w of walls)if(w.hp>0&&a.x+10>w.x&&a.x-10<w.x+w.w&&oldY<=w.y+.1&&a.y>=w.y)landing=Math.min(landing,w.y);}else for(const w of walls)if(w.hp>0&&a.x+10>w.x&&a.x-10<w.x+w.w&&oldY-ht>=w.y+w.h&&a.y-ht<w.y+w.h){a.y=w.y+w.h+ht;a.vy=0;}
-if(landing<Infinity){impact=a.vy;a.y=landing;if(!wasGround)b168LandCue(a);if(a.landingBlast){a.landingBlast=false;area(a,115,20,{knock:100});ring(a.x,landing-20,115,HERO[a.hero].color);followArt(a,'landing',a.x,landing-20,115,a.angle,a.followLanding);a.followLanding=null;}if(a.vy>410){a.landPose=.16;burst(a.x,landing-2,'#809aa3',5);}a.y=landing;a.vy=0;a.ground=true;}if(a.y<AIR_TOP){a.y=AIR_TOP;a.vy=Math.max(0,a.vy);}if(a.y>H){a.y=750;a.vy=0;a.ground=true;}if(Math.abs(a.vx)>18)a.moveFace=Math.sign(a.vx);a.gait=lerp(a.gait,clamp(Math.abs(a.vx)/220,0,1),1-Math.exp(-dt*18));if(Math.abs(a.vx)<8&&m===0){a.vx=0;}const ready=a.attack>0||a.flash>0||a.castTime>0||a.reload>0||b165GunCycle(a)||(a.shot>0&&a.vx*a.face< -18)||(a===me&&(firing||fireQueued||mouse.active&&keys.has('control')));a.readyPose=lerp(a.readyPose,ready?1:0,1-Math.exp(-dt*(ready?24:8)));
+if(landing<Infinity){impact=a.vy;a.y=landing;if(!wasGround)b168LandCue(a);if(a.landingBlast){a.landingBlast=false;area(a,115,20,{knock:100});ring(a.x,landing-20,115,HERO[a.hero].color);followArt(a,'landing',a.x,landing-20,115,a.angle,a.followLanding);a.followLanding=null;}if(a.vy>410){a.landPose=.16;burst(a.x,landing-2,'#809aa3',5);}a.y=landing;a.vy=0;a.ground=true;}if(a.y<AIR_TOP){a.y=AIR_TOP;a.vy=Math.max(0,a.vy);}if(a.y>H){a.y=750;a.vy=0;a.ground=true;}if(Math.abs(a.vx)>18)a.moveFace=Math.sign(a.vx);b322LegDir(a,dt);a.gait=lerp(a.gait,clamp(Math.abs(a.vx)/220,0,1),1-Math.exp(-dt*18));if(Math.abs(a.vx)<8&&m===0){a.vx=0;}const ready=a.attack>0||a.flash>0||a.castTime>0||a.reload>0||b165GunCycle(a)||(a.shot>0&&a.vx*a.face< -18)||(a===me&&(firing||fireQueued||mouse.active&&keys.has('control')));a.readyPose=lerp(a.readyPose,ready?1:0,1-Math.exp(-dt*(ready?24:8)));
 const retreat=retreatIntent(a),oldRetreat=a.retreatPose||0;a.retreatPose=lerp(oldRetreat,retreat,1-Math.exp(-dt*(retreat>oldRetreat?19:10)));const braking=a.ground&&oldRetreat>.35&&m*a.face>=0&&Math.abs(a.vx)>8?1:0;a.retreatBrake=lerp(a.retreatBrake||0,braking,1-Math.exp(-dt*16));{const c3d=b66m1Stride(a,oldX,dt,wasGround)*.035*GAIT[a.hero][5]*lerp(1,1.18,a.retreatPose);a.walk=(a.walk+c3d)%TAU;a.walkVis=((a.walkVis??a.walk)+c3d*C3_CADENCE*(C3_STYLE_CADENCE.get(a.hero)||1))%TAU;};a.poseLean=lerp(a.poseLean,clamp(a.vx/55,-6.5,6.5),1-Math.exp(-dt*13));updateLocomotion(a,dt,m,wasGround,oldVX,impact);dashStrikeTick(a);b52Physics(a,oldX,oldY,wasGround,impact);}
 let gadgets=[],supplies=[],zones=[],cores=[1000,1000],visibleIds=new Set(),visionNext=0;
 function resetTactics(){B651_STATE=new WeakMap();frontlineOrders.clear();frontlineOrderAt=-1;b72Orders.clear();b72Next=-1;heroFields=[];brLoot=[];brLastPhase=-1;gadgets=[];supplies=expandedSupplies();zones=expandedZones();cores=[1000,1000];resetArenaSystems();b71Reset();visibleIds=new Set();visionNext=0;}
@@ -9654,20 +9666,29 @@ const C3_HEAVY=new Map([
  [54,{lift:4.0,drag:.25,reach:13}],   // Banneret: advancing siege hammer, brisk return
  [65,{lift:4.8,drag:.38,reach:12.5}]  // Baryon
 ]);
+// C-RETURN 02: the heavy plant/drag/stamp pattern reaches full weight by 72 px/s
+// (was 118). At a 35% move request (~80 px/s) the planted sole used to hover
+// 0.2-0.5 px above the contact gate in a blend with the light gait, so both feet
+// read airborne for 9-10 frames per cycle. Full speed is unchanged.
+const B322_HEAVY_RAMP=60;
 function c3HeavySole(a,rig,i,base){
  const z=C3_HEAVY.get(a.hero);
  // Attacks/casts keep their authored combat footwork, and a landing keeps its settle pose.
  if(!z||!a.ground||a.crouch||reduceMotion||a.dash>0||a.knock>0||Math.abs(a.vx||0)<=12||a.walkVis==null)return base;
  if(a.attack>0||a.castTime>0||a.basicArt&&a.basicArtT>0||(a.locomotion?.land||0)>0)return base;
  const k=.035*C3_CADENCE*(C3_STYLE_CADENCE.get(a.hero)||1)*GAIT[a.hero][5]*lerp(1,1.18,a.retreatPose||0),D=TAU/k;
- const md=Math.sign(a.vx),R=Math.min(z.reach,D*.15),s1=Math.min(.32,2*R/D),s2=Math.max(.53,s1+(1-s1)*z.drag); // plant+drag >= half a cycle: one foot always grounded
+ // C-RETURN 02: follow the slewed leg direction, not the raw sign of vx, so a
+ // reversal does not mirror the heavy foot target in one frame (steady = sign(vx)).
+ const md=Number.isFinite(a.legDir)?a.legDir:Math.sign(a.vx),R=Math.min(z.reach,D*.15),s1=Math.min(.32,2*R/D),s2=Math.max(.53,s1+(1-s1)*z.drag); // plant+drag >= half a cycle: one foot always grounded
  const u=(((a.walkVis+i*Math.PI)%TAU)+TAU)%TAU/TAU;let x,y=-1,flat=true;
  if(u<s1)x=R-u*D;                                                     // plant: world-locked, sole flat
  else if(u<s2){const q=(u-s1)/(s2-s1);x=lerp(-R,-R*.35,bladeEase(q));} // drag: the scraping foot stays flat on the ground
  else{const q=(u-s2)/(1-s2);x=lerp(-R*.35,R,bladeEase(q));flat=false;
   // stamp height peaks while the foot passes under the hip; cap it so the knee never folds up to hip level
   y=-1-Math.sin(Math.PI*q)*Math.min(z.lift,4.4);}
- const w=bladeEase(clamp((Math.abs(a.vx)-12)/106,0,1));
+ // Mid-reversal |md| < 1: hand the foot back to the (slewed) light gait instead of
+ // ramping the heavy pattern in while its direction is still turning.
+ const w=bladeEase(clamp((Math.abs(a.vx)-12)/B322_HEAVY_RAMP,0,1))*Math.min(1,Math.abs(md));
  const toe=flat?lerp(base.toe??0,md*4,w):base.toe;
  return {...base,x:lerp(base.x,md*x,w),y:lerp(base.y,y,w),toe};
 }
