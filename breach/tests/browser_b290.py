@@ -1,5 +1,6 @@
 """B290 live pose, mounted jumping and combat captures. Use --reference for B289."""
 import argparse
+import json
 from base64 import b64decode
 from io import BytesIO
 from pathlib import Path
@@ -21,7 +22,7 @@ POSE = """() => {
   if(a===me&&!preview){
    const measure=[0,1].map(i=>a.hero===45&&b266Mounted(a)?b266RideLeg(a,rig,i):b66d1gLegPose(a,rig,i));
    legs.push({measure,face:a.face,ground:a.ground,vx:a.vx,vy:a.vy,x:a.x,y:a.y,
-     land:a.landPose,cast:a.castKind,casting:a.castTime>0,fire:a.flash>0,angle:a.angle});
+     timeMs:performance.now(),land:a.landPose,cast:a.castKind,casting:a.castTime>0,fire:a.flash>0,angle:a.angle});
    if(legs.length>1000)legs.shift();
   }
   return original.apply(this,arguments);
@@ -215,6 +216,14 @@ def trigon_pose(page,url,directory,label):
         # B294 made ground travel a crossing gait (feet pass each other; crossings >= 4 is that contract), so the
         # B290 "never closer than 4 px" rule now applies to the airborne and landing frames it was written for.
         airborne=[f for f in poses if not f["ground"] or f["land"]>0]
+        if directory:
+            # Persist the original RAF series before the gate, including a failing sample.
+            samples = [dict(frame=i, ms=f["timeMs"], grounded=f["ground"], land=f["land"],
+                            vx=f["vx"], vy=f["vy"], face=f["face"], gap=gap(f["measure"]))
+                       for i,f in enumerate(poses) if not f["ground"] or f["land"]>0]
+            (directory/"trigon-gap.json").write_text(json.dumps(dict(
+                chromium=page.context.browser.version, viewport=page.viewport_size,
+                minExclusive=4, samples=samples), indent=1))
         assert airborne and min(gap(f["measure"]) for f in airborne)>4.0, min(gap(f["measure"]) for f in airborne)
         assert all(max(l["p"]["boot"]["soleY"] for l in f["measure"])<=.001 for f in poses if f["ground"])
         assert any(f["measure"][0]["p"]["boot"]["f"]==f["measure"][1]["p"]["boot"]["f"]==-1 for f in poses)

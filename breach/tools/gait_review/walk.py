@@ -6,29 +6,39 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tests'))
 from browser_b293 import FREEZE_LOOP
 from browser_quality import serve
 from browser_regression import PREPARE,OBSERVE,select_hero,ROOT
-PROBE="""({prepare,id,film})=>{
+PROBE="""({prepare,id,film,diagnose=false,inverse=false,limit=750,slowEnd=60})=>{
  elapsed=12;paused=true;clearInput();Math.random=()=>.37;
  eval(prepare)({id,dist:940});mouse.active=true;
  const a=me;actors=[a];platforms=[{x:0,y:750,w:W}];
- a.x=a.px=720;a.walk=a.walkVis=0;a.gait=0;a.arrivalAt=-100;a.locomotion=makeLocomotion(a);
+ a.x=a.px=inverse?1800:720;a.walk=a.walkVis=0;a.gait=0;a.arrivalAt=-100;a.locomotion=makeLocomotion(a);
  const c=document.createElement('canvas'),g=c.getContext('2d');c.width=480;c.height=300;
- const frames=[],legs=[],plant=[],oldLeg=drawSilhouetteLeg,begin=b170BeginArms,phys=physics,sole=c3HeavySole;
+ const frames=[],legs=[],plant=[],phase=[],oldLeg=drawSilhouetteLeg,begin=b170BeginArms,phys=physics,sole=c3HeavySole;
  let f=0,top=null,wall=null;
- physics=function(actor,dt,m,...rest){return phys(actor,dt,actor===a&&f<60?m*.35:m,...rest)};
+ physics=function(actor,dt,m,...rest){return phys(actor,dt,actor===a&&f<slowEnd?m*.35:m,...rest)};
  c3HeavySole=function(actor,rig,i,p){
    const t=sole(...arguments);
    if(actor.hero===a.hero){
     const z=C3_HEAVY.get(a.hero);
-    if(t!==p&&z&&Math.abs(actor.vx)>=118){
+    if(t!==p&&z){
      const D=TAU/(.035*C3_CADENCE*(C3_STYLE_CADENCE.get(a.hero)||1)*GAIT[a.hero][5]*lerp(1,1.18,actor.retreatPose||0));
      const u=(((actor.walkVis+i*Math.PI)%TAU)+TAU)%TAU/TAU;
-     plant[i]=u<Math.min(.32,2*Math.min(z.reach,D*.15)/D);
+     const s1=Math.min(.32,2*Math.min(z.reach,D*.15)/D),s2=Math.max(.53,s1+(1-s1)*z.drag);
+     const full=Math.abs(actor.vx)>=118;
+     plant[i]=full&&u<s1;
+     phase[i]=u<s1?(full?'fixed':'blend'):u<s2?(full?'drag':'blendDrag'):'swing';
     }
    }
    return t;
  };
  drawSilhouetteLeg=function(actor,x,y,k,p,color,far){
   if(actor===a)legs[+far]=[p.x,p.y,p.boot.soleY,k.x,k.y,x,y,!!plant[+far]];
+  if(actor===a&&diagnose){
+   // Match drawWardrobeBootB93Core's lower edge. Use the same material
+   // endpoint on both frames for slip, never jump from heel to toe.
+   const q=p.boot,c=Math.cos(q.angle),s=Math.sin(q.angle);
+   const edge=d=>[actor.x+p.x+d*c-q.height*s,actor.y+p.y+d*s+q.height*c];
+   legs[+far].push(phase[+far]||'ordinary',edge(-q.f*q.heel),edge(q.f*(q.length-.25)));
+  }
   return oldLeg(...arguments);
  };
  b170BeginArms=function(actor,r,preview){
@@ -39,18 +49,18 @@ PROBE="""({prepare,id,film})=>{
   return begin(...arguments);
  };
  try{
-  for(f=0;f<750;f++){
+  for(f=0;f<limit;f++){
    if(f===674){wall=a.x+98;walls.push({x:wall,y:670,w:16,h:80,hp:500,max:500});}
    for(let n=0;n<2;n++){
     keys.clear();edges.clear();
-    if(f<240||f>=410)keys.add('d');else if(f<380)keys.add('a');
+    if(f<240||f>=410)keys.add(inverse?'a':'d');else if(f<380)keys.add(inverse?'d':'a');
     if(f===416&&!n)edges.add('space');
     if(f===566&&!n)edges.add('r');
     firing=f>=510&&f<562;
     mouse.x=(a.x+320-camX)*scale;mouse.y=(a.y+bodyPose(a).sh-camY)*scale;
     tick(STEP);
    }
-   b437rUpdate(a,2*STEP);legs.length=plant.length=0;top=null;
+   b437rUpdate(a,2*STEP);legs.length=plant.length=phase.length=0;top=null;
    ctx.save();ctx.setTransform(3,0,0,3,0,0);ctx.fillStyle='#152437';ctx.fillRect(0,0,160,100);
    const fy=82+Math.max(-20,a.y-750);
    ctx.translate(77-a.x,fy-a.y);
@@ -62,7 +72,7 @@ PROBE="""({prepare,id,film})=>{
    const row={f,x:a.x,y:a.y,v:a.vx,vy:a.vy,ground:a.ground,angle:a.angle,walk:a.walk,vis:a.walkVis,
     attack:a.attack,ammo:a.ammo,reload:a.reload,legs:legs.slice(),top,arms,wall,
     shots:shots.filter(s=>s.a===a).map(s=>[s.x,s.y,s.vx,s.vy])};
-   if(film){
+   if(film===true||film&&film.includes(f)){
     g.drawImage(cv,0,0,480,300,0,0,480,300);
     row.image=c.toDataURL('image/jpeg',.92).split(',')[1];
    }

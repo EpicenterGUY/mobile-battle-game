@@ -13,10 +13,9 @@ with sync_playwright() as pw,pw.chromium.launch(executable_path=shutil.which('ch
     assert len(heavy)==8
     out={}
     for mode,ids in [('slow',['reaper','caliber','tecton']),('heavy',heavy)]:
-        probe=PROBE.replace('f<750','f<240' if mode=='slow' else 'f<380')
-        if mode=='slow':probe=probe.replace('f<60?m','f<240?m')
+        limit=240 if mode=='slow' else 380
         for h in ids:
-            a=pg.evaluate(probe,dict(prepare=PREPARE,id=h,film=False))['frames']
+            a=pg.evaluate(PROBE,dict(prepare=PREPARE,id=h,film=False,limit=limit,slowEnd=240 if mode=="slow" else 60))['frames']
             d=out.setdefault(h,{})
             if mode=='slow':d['steady35']=section(a[30:240])
             else:

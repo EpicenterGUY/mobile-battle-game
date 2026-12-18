@@ -67,3 +67,67 @@ if __name__=='__main__':
         assert d==json.loads((root/(hero+'-old.json')).read_text()),hero
         out[hero]=analyze(d)
     Path(sys.argv[2]).write_text(json.dumps(out,indent=1)+'\n')
+
+
+def contacts(rows):
+    """Contiguous ground runs and signed world displacement per material point."""
+    groups={k:[] for k in ('all','ordinary','blend','blendDrag','drag','fixed','swing','transition')}
+    runs=[]
+    for foot in range(2):
+        previous=None
+        for r in rows:
+            leg=r['legs'][foot]
+            if not r['ground'] or not contact(leg):
+                previous=None
+                continue
+            heel,toe=leg[9:11]
+            # Keep the engine plane gate and require a drawn outsole inside it too.
+            if max(heel[1],toe[1]) < r['y']-.25:
+                previous=None
+                continue
+            phase=leg[8]
+            if previous is None or r['f']!=previous[0]+1:
+                run=dict(foot=foot,start=r['f'],points=[])
+                runs.append(run)
+                dx=None
+            else:
+                _,prior,h,t=previous
+                # Match the lower endpoint of the previous sample. Flat soles use heel.
+                dx=toe[0]-t[0] if t[1]>h[1] else heel[0]-h[0]
+                groups['all'].append(dx)
+                groups[phase if phase==prior else 'transition'].append(dx)
+            run['points'].append([phase,*[round(v,4) for v in heel+toe],None if dx is None else round(dx,4)])
+            run['spanMs']=round((r['f']-run['start'])*1000/60,2)
+            previous=r['f'],phase,heel,toe
+    stats={}
+    for k,values in groups.items():
+        distances=list(map(abs,values))
+        stats[k]=dict(pairs=len(values),median=med(distances),p95=pct(distances),
+                      max=pct(distances,1),spanMs=round(len(values)*1000/60,2) if values else None)
+    return dict(stats=stats,runs=runs)
+
+
+def reversals(rows):
+    def knee(leg):
+        x,y,_,kx,ky,hx,hy=leg[:7]
+        bend=(kx-hx)*(y-hy)-(ky-hy)*(x-hx)
+        return dict(x=round(kx,4),y=round(ky,4),bend=(bend>0)-(bend<0),
+                    contact=contact(leg),phase=leg[8])
+    steps=[]
+    turns=[]
+    for foot in range(2):
+        for a,b in pair(rows):
+            p,q=a['legs'][foot],b['legs'][foot]
+            d=math.dist(p[3:5],q[3:5])
+            steps.append((d,foot,a['f'],b['f']))
+        for a,b,c in zip(rows,rows[1:],rows[2:]):
+            p,q,r=[v['legs'][foot][3:5] for v in (a,b,c)]
+            if sum((j-i)*(k-j) for i,j,k in zip(p,q,r))<0:
+                # Half the extra path over direct displacement, no arbitrary jump threshold.
+                excess=(math.dist(p,q)+math.dist(q,r)-math.dist(p,r))/2
+                turns.append(dict(foot=foot,frames=[a['f'],b['f'],c['f']],returnPx=round(excess,4),
+                                  residual=round(math.dist(p,r),4)))
+    peak,foot,f,g=max(steps)
+    return dict(p95=pct([s[0] for s in steps]),max=round(peak,4),foot=foot,frames=[f,g],
+                pairs=len(steps),strongestReturn=max(turns,key=lambda t:t['returnPx'],default=None),
+                samples=[dict(frame=r['f'],vx=round(r['v'],3),knees=list(map(knee,r['legs']))) for r in rows])
