@@ -1,4 +1,13 @@
-# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (04U 커밋은 claude/fervent-carson-29qgla, ffe3a70e에서 빨리 감기 가능) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+
+## 2026-12-18 · C-FX 04U 글레이셔 Q 시간 완급 · 제작 A 후보, Dot 독립 검수 대기
+
+- 시작 `breach-b313-c-batch` ffe3a70e(기준 게임 435b6bca). 세션 제한으로 커밋은 **`claude/fervent-carson-29qgla`**에 push했다(ffe3a70e 직계, breach-b313-c-batch 미갱신). 최종 게임 `aa17983a4a6ce4859eb57c3f8923d3ae90548321`(1차 08ffc2b2, 흔들림 교정 4b4037e0), 도구 2cb3fe6. [04U 보고서](evidence/cfx-glacier/04u/README.md). 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`.
+- 게임 변경: b285-fx.js(Q 경과 초 기반 타격·유지·해제, 수명 표 B322_ICE_LIFE/CHIP), index.html 3곳(수명 참조·3타 파편 0.45초·Q 후면 감쇠 위임), fx-b285.html(실험실이 실제 수명으로 그림). 1·2타 0.48초, 3타·4/4 0.56초, 3/4 0.44초. 타격 구간은 04T 속도 그대로. 피해 t30·90·150, 반경 160→115→75, 상태·입력·판정 불변.
+- 측정: 판독 ≥35% 구간 1타 8→11·2타 9→13·3타 32→46틱, 정점 질량·밝은 픽셀 모두 04T 이하. 다음 범위 밖 띠(≥2%) 19→22~24틱, t+24 전 소멸. 1차의 Q 4틱 vshake 0.06과 첫 full 실패(fx-b285 End 미표시)를 교정·기록했다.
+- 검증: 로컬 full 27/27(dirty=false), 전투 72조건 b258Ult 수명 외 일치, 공개 B312 피해 206/206, vshake 4틱 Q 0·E 0.13(기존)·2틱 0, 레이어 64/구멍 0, 접점 7조건 동일, B290 단독 통과, 4화면 즉시 연습·저장 쓰기 0. 대표 8인은 48/48 2회·40/48 2회이며 같은 8개가 04T끼리도 바뀌는 프로브 간헐성(원인 미확인). **원격 CI 실행 없음**(이 브랜치에는 후보 워크플로 미적용). 실기기·청취·장시간·원격 브라우저 미검증.
+- 전달물(저장소 밖, 세션 scratchpad에서 사용자에게 전달): CFX04U-Lite.zip 2,554,605바이트 SHA-256 `69480e4ccbd1e172dd764eefec279a32b313e9956c91fe0c8e0f3fd68038ed3c`. Lite-1x.mp4(정상)·Lite-quarter.mp4(¼속도)·Glacier-aa17983a.html(SHA-256 `233b9a38…2a31`)·README·정지 시트 3장·SHA256SUMS. Sites 갱신 없음.
+- **정지** Dot 독립 검수 대기. 검수 포인트: 1·2타 유지 결정(불투명도 .58)의 360px 판독성, 세 타격 리듬 차이, t+9~24 이전 범위 잔광 오인, 3타 여운 0.56초 과다 여부. C-RETURN 02, C-FX 05, D-04·05, F-01, 배포·병합·최종 등급은 별도 승인 전 미착수. 04T 이전 대기열(E 무기 가림, 동작 감소 적중 차이, B290, SW) 유지.
 
 ## 2026-12-18 · C-FX 04T 글레이셔 Q 선명도 · 제작 A 후보, 검수 대기
 
