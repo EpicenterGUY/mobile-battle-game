@@ -139,7 +139,7 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
     g.addColorStop(.54,'#254d9670');g.addColorStop(.76,'#6bbdda90');
     g.addColorStop(1,'#123764cf');return g;
    };
-   const slab=(x,y,w,h,lean,i,split=0)=>{
+   const slab=(x,y,w,h,lean,i,split=0,impact=0)=>{
     const pt=(u,v)=>[x+w*u+lean*v,y-h*v];
     const l=pt(-.5,.77),a=pt(i===1?.04:-.18,1),b=pt(.28,.89),d=pt(.49,.66);
     const base=pt(-.36,0),heel=pt(.32,.02),ridge=pt(.025,.68);
@@ -156,6 +156,25 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
      face([pt(-.42,t),pt(.01,t+.13),pt(.41,t+.09),pt(.03,t+.05)],'#c1fffc96');
      vein(pt(-.32,.25),pt(-.08,.52),.75,glow);
      vein(pt(.16,.63),pt(.38,.58),1.1,deep);
+    }
+    if(impact>0){
+     // Q only. A deep keel and a bright cut share the existing crown.
+     // The reflected strip kinks at the spine as the pressure front rises.
+     ctx.save();ctx.globalAlpha=impact;
+     const keel=pt(-.09,.12),fold=pt(.09,.56);
+     face([a,b,d,pt(.26,.18),keel,fold],'#112f68');
+     face([l,a,fold,keel],'#24c8ed');
+     face([a,b,fold],'#c4ffff');
+     vein(l,keel,w*.105,'#2286bf');
+     vein(a,keel,w*.075,white);
+     vein(b,d,w*.088,glow);
+     vein(l,a,w*.10,foam);
+     if(!low){
+      const t=.24+.42*ease(q/.29);
+      face([pt(-.39,t),pt(.04,t+.13),pt(.4,t+.04),pt(.06,t+.015)],'#c5ffffdf');
+      vein(pt(.29,.32),fold,w*.055,glow);
+     }
+     ctx.restore();
     }
     if(split>0){
      const cut=[pt(.18,.94),pt(-.09,.72),pt(.13,.63),pt(-.16,.63-.52*split)];
@@ -325,6 +344,12 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
     if(layer!=='front'){
      // A spent pulse is a fracture, never a second danger contour.
      const spent=stage<3;
+     // Hold specular contrast through the initial thrust only. At t+9
+     // the first two hits return to the original spent-field rendering.
+     const thrust=1-sat((q-.105)/(spent?.08:.35));
+     const relief=seal?0:thrust*thrust*(3-2*thrust);
+     const impact=ctx.globalAlpha*relief*(low?.82:1);
+     const lifts=stage===1?[.10,.31,.18]:stage===2?[.13,.33,.20]:[0,0,0];
      if(spent)ctx.globalAlpha*=.86-.65*ease(q/.54);
      iceFloor((spent?.045:enemy?.16:.11)*(1-sink));
      // Recessed shelf beneath the main ridge.
@@ -356,12 +381,25 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
       for(let j=1;j<4;j++){
        vein(split[j-1],split[j],3,deep);vein(split[j-1],split[j],1.45,foam);
       }
+      if(peak&&impact>0){
+       // The third blow splits the visible plinth below the three targets.
+       ctx.save();ctx.globalAlpha=impact;
+       const heel=at(.31,.19),toe=at(.76,.02),cut=at(.22,-.04);
+       face([bank[6],heel,toe,bank[3],cut],'#164a87');
+       face([heel,toe,bank[3],bank[5]],'#4dcfe9');
+       vein(cut,bank[3],3.6,foam);vein(heel,bank[6],2.3,glow);
+       ctx.restore();
+      }
       for(let i=2;i>=0;i--){
        const t=(i+.65)*(peak?.24:.27);
        const x=d*(gap+(r-gap)*t),top=[0,.27,.65,1.18,.78][stage];
-       const h=r*top*(1-.22*i)*(.69+.31*surge)*(1-.85*sink*sink);
-       const lean=d*r*(stage===2?-.09*(1-t):peak?(.06+.18*open)*(1-i*.38):seal?-.06:.05);
-       slab(x,foot-r*(.14+.035*i),r*(.27-.08*open),h,lean,i,open);
+       // The first shelf lifts in a broad row, then the second folds in.
+       // Keep the last cleft free for the victim and the status tether.
+       const rise=peak?surge+(1-surge)*relief*(low?.45:.85):surge;
+       const h=r*top*(1-.22*i)*(.69+.31*rise)*(1-.85*sink*sink)+r*lifts[i]*relief*(low?.65:1);
+       const bend=low?0:relief*(stage===1?.04:stage===2?-.08:0);
+       const lean=d*r*(stage===2?-.09*(1-t)+bend:peak?(.06+.18*open)*(1-i*.38):seal?-.06:.05+bend);
+       slab(x,foot-r*(.14+.035*i),r*(.27-.08*open),h,lean,i,open,impact);
        if(peak||seal)chip(x+lean,foot-h-r*(.1+.21*open)+sink*sink*r*.38,6,d);
       }
      }
