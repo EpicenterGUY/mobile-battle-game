@@ -1,5 +1,14 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (04U 커밋은 claude/fervent-carson-29qgla, ffe3a70e에서 빨리 감기 가능) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-18 · C-FX 04U-V 검증 신뢰성 보강 · 제작 A 후보 유지, Dot 독립 재검수 대기
+
+- 브랜치 `claude/fervent-carson-29qgla`(시작 7bc1fb79, breach-b313-c-batch ffe3a70e 직계, 활성 후보 미갱신). 검수 게임 `aa17983a` 그대로: 런타임 27개 바이트 일치. 도구 2d793c1(델타·계측) · 50446ee(초월 촬영·전 수명·8인). [04U-V 보고서](evidence/cfx-glacier/04uv/README.md). 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`.
+- 델타: 이전 도구가 같은 좌표·반경 연출을 합쳐 초월 4타 삭제·지연·3타 복제를 통과시킨 결함을 재현했다. browser_b313_glacier.py에 객체 단위 생성·제거 기록(읽기 전용)을 추가했다. 새 glacier_04u_delta.py는 72조건 집합을 강제하고, Q를 생성 순서대로 하나씩 비교하며, 승인 수명과 그에 따른 표시 지속만 허용한다. 실제 04T→04U 72조건·Q 128개 통과, `--self-test` 합성 실패 17/17 거부.
+- 초월 Q: 360·접힘·펼침·저품질+동작 감소, 아군·적군 촬영. 타격 t30·87·90·150·204, 대상 상태·경고·필드 전 프레임 동일. 3/4 외곽 조각 t+31~42, 링 밖 면적 최대 49 월드px²(거리 아님), 거리 최대 12.5 월드px(360에서 7.5 CSS px), t+43~53 경고선만, t+54 재결빙. 04U 정정: 1·2타 다음 범위 밖 2% 미만 잔여가 t+36/43까지 남는다. 두 항목 모두 수정 제안만 남겼다(미적용). 전 수명 레이어 통과, D-03·접점 통과, 0~270틱 vshake 일반 0.06·초월 0.06/0.03(04T 0.10/0.09/0.02, 기준 이내). 초월 4/4 꼬리 3.1px 반전 1회 신규, 층 shake 증가 기록.
+- 8인 간헐성: 원인은 적응형 품질 단계 b124zPerf.level(실제 프레임 비용 기반)이 프로브 렌더 밀도를 바꾸는 것. performance.now 고정·단계 고정에서 0, Date.now·시드 고정에서는 재현. glacier_04uv_iso8.py(단계 고정, 발견 단계 기록)로 6/6 비교 48/48. 다른 render() 기반 촬영 프로브의 같은 위험은 미해결로 남긴다.
+- 검증: 로컬 full 27/27(50446ee7, dirty=false), 공개 B312 피해 206/206. **원격 CI 0건**(정책 불변). 실기기·청취·장시간 미검증. CFX04UV-Lite.zip 1,622,165바이트 SHA-256 `e11532b4145bbab9e60de9fcb6836adf7f9339eefbe0440b475e59bf68a10ec4`(초월 비교 영상 정상·¼속도, 시트 4장, 보고서, 델타·자체시험·8인 결과). 실행 HTML은 04U의 Glacier-aa17983a.html 그대로(런타임 불변).
+- **정지** Dot 재검수 대기. 3/4 외곽 조각·1·2타 잔여의 혼동 여부와 수정 제안 채택은 승인 후에만 진행. 빨리 감기 통합·배포·병합·C-RETURN 02·보행·기타 대기열(F-01, B290, SW, 난전 가림) 미착수 유지.
+
 ## 2026-12-18 · C-FX 04U 글레이셔 Q 시간 완급 · 제작 A 후보, Dot 독립 검수 대기
 
 - 시작 `breach-b313-c-batch` ffe3a70e(기준 게임 435b6bca). 세션 제한으로 커밋은 **`claude/fervent-carson-29qgla`**에 push했다(ffe3a70e 직계, breach-b313-c-batch 미갱신). 최종 게임 `aa17983a4a6ce4859eb57c3f8923d3ae90548321`(1차 08ffc2b2, 흔들림 교정 4b4037e0), 도구 2cb3fe6. [04U 보고서](evidence/cfx-glacier/04u/README.md). 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`.

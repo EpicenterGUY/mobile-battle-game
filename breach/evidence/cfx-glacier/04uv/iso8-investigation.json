@@ -1,0 +1,291 @@
+{
+ "asis_vs_seed": {
+  "asis": {
+   "runs": 6,
+   "flaky": {
+    "caliber-0--1": 2,
+    "caliber-0-1": 2,
+    "caliber-1--1": 2,
+    "caliber-1-1": 2,
+    "caliber-2--1": 2,
+    "caliber-2-1": 2,
+    "inertia-2--1": 2,
+    "inertia-2-1": 2
+   }
+  },
+  "seed": {
+   "runs": 6,
+   "flaky": {
+    "caliber-0--1": 2,
+    "caliber-0-1": 2,
+    "caliber-1--1": 2,
+    "caliber-1-1": 2,
+    "caliber-2--1": 2,
+    "caliber-2-1": 2,
+    "inertia-2--1": 2,
+    "inertia-2-1": 2
+   }
+  }
+ },
+ "clock": {
+  "clock": {
+   "runs": 6,
+   "flaky": {}
+  }
+ },
+ "order_caliber_last": {
+  "asis": {
+   "runs": 6,
+   "flaky": {}
+  }
+ },
+ "perf_vs_date": {
+  "perf": {
+   "runs": 6,
+   "flaky": {}
+  },
+  "date": {
+   "runs": 6,
+   "flaky": {
+    "caliber-0--1": 2,
+    "caliber-0-1": 2,
+    "caliber-1--1": 2,
+    "caliber-1-1": 2,
+    "caliber-2--1": 2,
+    "caliber-2-1": 2,
+    "inertia-2--1": 2,
+    "inertia-2-1": 2
+   }
+  }
+ },
+ "level_trace": {
+  "asis": {
+   "runs": 6,
+   "flaky": {
+    "caliber-0--1": 2,
+    "caliber-0-1": 2,
+    "caliber-1--1": 2,
+    "caliber-1-1": 2,
+    "caliber-2--1": 2,
+    "caliber-2-1": 2,
+    "inertia-2--1": 2,
+    "inertia-2-1": 2
+   },
+   "levels": [
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0.033
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0.033
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0.033
+     ]
+    },
+    {
+     "caliber-0-1": [
+      1,
+      1,
+      0.067
+     ],
+     "inertia-2-1": [
+      1,
+      1,
+      0.067
+     ],
+     "morrow-0-1": [
+      1,
+      1,
+      0.067
+     ]
+    },
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0.05
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0.05
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0.05
+     ]
+    },
+    {
+     "caliber-0-1": [
+      1,
+      1,
+      0
+     ],
+     "inertia-2-1": [
+      1,
+      1,
+      0
+     ],
+     "morrow-0-1": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "caliber-0-1": [
+      1,
+      1,
+      0.067
+     ],
+     "inertia-2-1": [
+      1,
+      1,
+      0.067
+     ],
+     "morrow-0-1": [
+      1,
+      1,
+      0.067
+     ]
+    }
+   ]
+  }
+ },
+ "pinned": {
+  "asis": {
+   "runs": 6,
+   "flaky": {},
+   "levels": [
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "caliber-0-1": [
+      0,
+      0,
+      0
+     ],
+     "inertia-2-1": [
+      0,
+      0,
+      0
+     ],
+     "morrow-0-1": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "note": "435b6bca vs itself, 6 page loads per mode, distinct sha256 per crop. INIT modes: asis, seed=Math.random at load, clock=performance.now+Date.now frozen, perf=performance.now only, date=Date.now only. level_trace = b124zPerf.level, visualDensity, hot at render. pinned = level/hot/cool=0 before render."
+}
