@@ -346,7 +346,7 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
      const spent=stage<3;
      // Hold specular contrast through the initial thrust only. At t+9
      // the first two hits return to the original spent-field rendering.
-     const thrust=1-sat((q-.105)/(spent?.08:.35));
+     const thrust=1-sat(spent?q/.185:(q-.105)/.35);
      const relief=seal?0:thrust*thrust*(3-2*thrust);
      const impact=ctx.globalAlpha*relief*(low?.82:1);
      const lifts=stage===1?[.10,.31,.18]:stage===2?[.13,.33,.20]:[0,0,0];
@@ -395,7 +395,10 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
        const x=d*(gap+(r-gap)*t),top=[0,.27,.65,1.18,.78][stage];
        // The first shelf lifts in a broad row, then the second folds in.
        // Keep the last cleft free for the victim and the status tether.
-       const rise=peak?surge+(1-surge)*relief*(low?.45:.85):surge;
+       // Start at the crest on impact. Let the old shelf catch up under
+       // the receding facets instead of first rising, then snapping down.
+       const lead=spent?1:peak?(low?.45:.85):0;
+       const rise=surge+(1-surge)*relief*lead;
        const h=r*top*(1-.22*i)*(.69+.31*rise)*(1-.85*sink*sink)+r*lifts[i]*relief*(low?.65:1);
        const bend=low?0:relief*(stage===1?.04:stage===2?-.08:0);
        const lean=d*r*(stage===2?-.09*(1-t)+bend:peak?(.06+.18*open)*(1-i*.38):seal?-.06:.05+bend);
