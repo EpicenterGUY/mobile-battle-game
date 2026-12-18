@@ -105,7 +105,7 @@ def inputs(page, mobile):
     return results
 
 
-def smoke(page, url, review, name):
+def smoke(page, url, review, name, live):
     w,h,_=VIEWS[name]
     page.add_init_script(f"({FREEZE_LOOP})();"+SEED)
     assert page.goto(url).ok
@@ -118,12 +118,22 @@ def smoke(page, url, review, name):
     page.wait_for_function("navigator.serviceWorker.controller!==null")
     page.wait_for_load_state("networkidle")
     page.context.set_offline(True)
-    try:
-        response=page.reload()
-        page.wait_for_load_state("networkidle")
-        assert response.ok and response.from_service_worker and page.locator("#btEnter").is_visible()
-    finally:
+    response=page.reload()
+    page.wait_for_load_state("networkidle")
+    assert response.ok and response.from_service_worker and page.locator("#btEnter").is_visible()
+    # Cold boot and live reconnect are different tests. In the latter,
+    # Chromium may report ERR_FAILED on the online event's network-only
+    # buildCheck. Keep that failure, never retry it as a cold boot.
+    if not live:
+        page.goto("about:blank")
         page.context.set_offline(False)
+    with page.expect_response(lambda r:r.url.startswith(url+"index.html?buildCheck=")) as online:
+        if live:
+            page.context.set_offline(False)
+        else:
+            assert page.goto(url).ok
+    assert online.value.ok and online.value.finished() is None
+    assert page.evaluate("navigator.onLine")
     assert page.goto(review).ok
     assert page.locator("#reviewHero").input_value()=="37"
     button=page.locator("#reviewStart")
@@ -142,7 +152,7 @@ def smoke(page, url, review, name):
     page.locator("#lobby").click()
     page.locator("#btBack").click()
     assert page.locator("#breachTitle").is_visible() and page.evaluate(RELEASE)
-    return dict(view=VIEWS[name],offline=True,resume=True,resize=True,resultReturn=True,inputs=controls)
+    return dict(view=VIEWS[name],offline=True,onlineBuildCheck=True,resume=True,resize=True,resultReturn=True,inputs=controls)
 
 
 def run(args):
@@ -151,7 +161,7 @@ def run(args):
     git=lambda *a:subprocess.check_output(["git","-C",str(ROOT),*a],text=True).strip()
     rows=[]
     report=dict(head=git("rev-parse","HEAD"),game=git("log","-1","--format=%H","--","breach/index.html"),
-                runtime=runtime_identity(),seed=313,tests=rows)
+                runtime=runtime_identity(),seed=313,liveReconnect=args.live_reconnect,tests=rows)
     start=time.monotonic()
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         subprocess.run([sys.executable,str(TOOLS/"cfx/stage_candidate.py"),"--out",str(Path(tmp)/"breach"),
@@ -168,12 +178,14 @@ def run(args):
                 pg.on("pageerror",lambda e:errors.append("pageerror"))
                 pg.on("crash",lambda *_:errors.append("crash"))
                 pg.on("console",lambda m:errors.append("console") if m.type=="error" else None)
+                pg.on("requestfailed",lambda r:errors.append("buildCheck failed")
+                      if "index.html?buildCheck=" in r.url else None)
                 if args.trace_on_failure:
                     pg.context.tracing.start(screenshots=False,snapshots=False,sources=False)
                 row=dict(name=name,errors=errors,ok=False)
                 rows.append(row)
                 try:
-                    row.update(smoke(pg,url,review,name))
+                    row.update(smoke(pg,url,review,name,args.live_reconnect))
                     assert not errors,errors
                     row["ok"]=True
                 except Exception as exc:
@@ -194,5 +206,7 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("out",type=Path)
     ap.add_argument("--views",nargs="+",choices=VIEWS,default=list(VIEWS))
+    ap.add_argument("--live-reconnect",action="store_true",
+                    help="restore connectivity in the offline tab instead of a fresh online boot")
     ap.add_argument("--trace-on-failure",action="store_true")
     sys.exit(run(ap.parse_args()))
