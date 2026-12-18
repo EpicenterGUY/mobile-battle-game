@@ -1,5 +1,15 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-18 · C-FX 04S 글레이셔 · 구현·계측 종료, Dot 및 사용자 검수 대기
+
+- 활성 `breach-b313-c-batch`. 재개 시 원격·로컬 모두 `aeaece07e1afdc8ba8347b66091eb0162afe57ce`, 미추적 04s 경량 CI 증거를 보존했다. 이전 게임 `cdfe2beb` → 게임 `52cd8b977604e8b898b3f85569cfe22619d0cef2`, 도구 `aeaece07e1afdc8ba8347b66091eb0162afe57ce`, [증거·Dot 보고서](evidence/cfx-glacier/04s/README.md) `87521d89bb4583d17e4f25f6b3f3327146f08f2e`. 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인. 게임·도구 이후 런타임 변경 없음.
+- 사용자 전달 기준으로 D-03 Dot 독립 검수 완료, 관리대장 v7 반영. v7 원본 대조는 미실시. **04S 제작 A 후보, 진행·최종 승인 대기**. 36 텍톤·35 캘리버·19 리퍼의 A+ 진행 승인과 잔여 대기열 유지.
+- index.html과 b285-fx.js에 SPACE 발동 틱 지팡이 자세·양측 냉각·실제 둔화 표식, E 중앙 전경 절제, Q 경계 전환과 대상별 무장 해제 연결을 반영했다. glacier_04s.py와 glacier_04s_frames.py로 좌우 자세·발사점·실제 표시 귀속을 대조했다. 도구와 게임 커밋을 다시 적용하지 말 것.
+- 로컬 full 27/27, 공개 B312 피해 206/206, 글레이셔 72조건 14,524틱, 대표 8인 48/48, 4화면 입력·즉시 연습 통과. SPACE ±111 적중, ±112 미적중. Q t90 3명 제어, 연속 표본 t150 신규 제어 0·파편 3. [원격 경량 26/26](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/50227491396). 원격 full·브라우저, 실기기·청취·장시간 미검증. B290 단독 통과에도 이전 f74 간헐 실패 유지.
+- 360px E 아군 템페스트 참격이 중앙 무기를 일부 가린다. 공통 순서는 유지. 이동 t40 기존 팔꿈치 도약 잔존. 동작 감소가 b258StaffGrip을 거쳐 발사점을 약 6.3px 뒤로 옮겨 평타 t18→19, SHIFT t16→17. 전후 동일한 기존 전투 의존성이며 판정 변경은 별도 승인 대상이다. SW 재연결 문제도 유지.
+- 별도 전달물 CFX04S-Dot.zip SHA-256 `29db2da66cf426f0dd09b7e3b4b0ed730b74f335aff8ccb152f3842539ed9d66`. 내부 SHA256SUMS.txt, 원본, 정상·¼속도 영상, Glacier-52cd8b97.html 포함. HTTP 즉시 연습에 글레이셔 기본 및 이전 3인 유지. 관리형 브라우저 file 직접 접근은 차단. 기존 Sites는 갱신하지 않았다.
+- **Claude Code 재개점** · git status --short --branch, git rev-parse HEAD, git ls-remote --heads origin breach-b313-c-batch 확인 후 이 절과 04s 보고서만 먼저 확인한다. 다음 입력은 Dot·사용자의 360px EM t8·13, 두 진영 QM t89~99·149~150, SPACE 식별 피드백이다. 새 승인 전 후속 구현·배포·병합 금지. C-RETURN 02, C-FX 05, D-04·05, B290, SW, Sites 모두 보류. 공개 B312 및 병렬 후보 보존.
+
 ## 2026-12-18 · D-03 종료 · Dot 독립 검수 대기
 
 - 활성 `breach-b313-c-batch` 시작 46ba6b0c 원격·로컬 일치, 미커밋 0. 게임 `cdfe2beb1b683bbe87b420399c17ac237b23f5b1` 그대로다. 심층 도구 969febbd, 재연결 구분 6efbdcb7, 최종 도구 `74acbf0a1d35408b9df1431d2d43528ca2a778b5`. 문서·증거 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인한다. [Dot 보고서·실행법·좌표](evidence/d03/README.md).

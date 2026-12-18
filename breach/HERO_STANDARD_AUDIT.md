@@ -8,6 +8,10 @@
 |[35 캘리버](evidence/cfx-caliber/q-review/README.md) 10d9ddb3|A 후보|정지·연속 A+ 후보|승인|C-RETURN 높은 조준 견착·반동, 공통 UI 총구와 상태 겹침|
 |[19 리퍼](evidence/cfx-reaper/refine/README.md) ca1850a9|A 후보|정지 6종 A+ 후보|승인|낫과 참격 연결·월식·모바일 표시 개선 인정, 실전 재미 별도|
 |[38 글레이셔 04R](evidence/cfx-glacier/refine/README.md) cdfe2beb|A 후보 유지|Dot E 가림·Q 중앙 개선 확인, 일반 FX 사용자 육안 확인|대기|360px 난전 미완료, Q 전환·귀속, SPACE 후속|
+|[38 글레이셔 04S](evidence/cfx-glacier/04s/README.md) 52cd8b97|A 후보 유지|Dot·사용자 검수 대기|대기|SPACE 양측 방출·둔화, E 중앙 무기 부분 가림 잔존, Q 양 진영 t89~99·149~150 상태 귀속|
+
+**Dot v7 인수 · 04S** · 사용자가 전달한 D-03 독립 검수 완료 및 기준을 적용했다. v7 원본은 별도 대조하지 않았다. 72조건·좌우 SPACE 20쌍·8인 48표본 보존. 360px EM의 아군 참격과 표적 무기 식별은 미완료다. Q 연속 3타에서 파편 3과 기존 2타 상태 잔여를 구분한다. 별도 3타 단독 냉각 조건의 제어는 유지한다. 동작 감소 시 평타·SHIFT 실제 적중 +1틱은 04R부터 발사점에 의존하며 미수정이다. 이동 중 t40 팔꿈치, B290 간헐 실패, 실기기 및 실전 재미 검수는 남겨 둔다. [도구 aeaece07의 대조 결과](evidence/cfx-glacier/04s/results.json)와 증거 87521d89를 기준으로 한다.
+
 
 리퍼 [직전 a1f8058a](evidence/cfx-reaper/README.md)의 독립 정지 검수 A 이력을 유지한다. 네 캐릭터 모두 최종 S 승인 대기. B290 트라이곤 동시 실행 발 간격 실패는 원인 미확정으로 검증 안정성 대기열에 둔다.
 
