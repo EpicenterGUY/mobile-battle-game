@@ -1150,14 +1150,15 @@ function legacyBodyPose(a,lowerOnly=false){const up=lowerOnly?0:liftIntent(a),g=
 // used to mirror in one frame when vx changed sign (moveDir +1 -> -1) while
 // retreatPose was still rising, then partly snap back. Slew it at B322_LEG_SLEW
 // per second; it equals the old moveDir (face) at once only when standing
-// (|vx|<=15 and gait under the legacy idle gate), so an aim flip in place stays instant.
+// (|vx|<=15 and gait under the legacy idle gate), so an aim flip in place stays instant,
+// and during dash or knockback, whose authored leg poses keep the old instant direction.
 // Movement, collision, combat and a.walk are untouched.
 const B322_LEG_SLEW=16;
 // C-RETURN 02: per-hero foot lift for the light gait only (GAIT[i][1] stays the
 // source for roster clones). 19 Reaper 11 -> 7: the knee no longer rises above
 // the hip at full walk (37/150 and 26/110 frames before). Stride and cadence unchanged.
 const B322_LIFT=new Map([[18,7]]);
-function b322LegDir(a,dt){const t=Math.abs(a.vx)>15?a.moveFace:a.face;a.legDir=Math.abs(a.vx)<=15&&a.gait<.055||!Number.isFinite(a.legDir)?t:a.legDir+clamp(t-a.legDir,-B322_LEG_SLEW*dt,B322_LEG_SLEW*dt);}
+function b322LegDir(a,dt){const t=Math.abs(a.vx)>15?a.moveFace:a.face;a.legDir=Math.abs(a.vx)<=15&&a.gait<.055||a.dash>0||a.knock>0||!Number.isFinite(a.legDir)?t:a.legDir+clamp(t-a.legDir,-B322_LEG_SLEW*dt,B322_LEG_SLEW*dt);}
 // Reduced-motion retreat keeps a lead and trailing foot for compact focus stances.
 const B307_COMPACT_RETREAT=new Set([44]);
 function b307CompactRetreat(a){return reduceMotion&&a.ground&&!a.crouch&&B307_COMPACT_RETREAT.has(a.hero);}
