@@ -1,5 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-18 · C-FX 04T 글레이셔 Q 선명도 · 제작 A 후보, 검수 대기
+
+- `breach-b313-c-batch` 시작 f2f38c0c, 기준 게임 52cd8b97. 최종 게임 `435b6bca5b0e1fda0418b230d3667c4984f52725`, [비교·검수 보고서](evidence/cfx-glacier/04t/README.md) `c5b927e6b7a47bddd7b1da9ccdf3db796e41a5fa`. 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`. 도구 변경 없음. **게임 변경은 breach/b285-fx.js 한 파일**이다. index.html 마지막 커밋은 04S이므로 stage_candidate.py 사용 시 `--sha 435b6bca --label 'C-FX 04T' --review glacier,reaper,caliber,tecton`을 명시한다.
+- 1·2타의 심부·모서리와 굴절 띠, 3타 하단 파쇄를 인물 뒤에서 강조했다. 첫 시안 8b7bda6c의 Q 4틱 흔들림 0.21 실패를 보존했다. 정점부터 감쇠하도록 고쳐 4틱·2틱 모두 0. [최종 경량 CI 50317189638](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/50317189638) 성공. 로컬 full 27/27(미추적 증거로 dirty=true, 코드 일치), B312 피해 206/206, 글레이셔 72조건, 8인 48개 일치. 실기기·청취·장시간·원격 브라우저 및 full 미검증.
+- 사용자 전달 Dot v8 04S 독립 검수 완료. 비공개 Sites v7은 소유자 전용 04S 유지. 04T 배포·최종 승인 없음. CFX04T-Lite.zip 2,608,605바이트 SHA-256 `81b94ddbcc0d6309f55bcde6a79e2f921c7f87641640998bbdfacdfc141cb7ed`.
+- 재개 시 원격·로컬 대조 후 이 절과 04t 보고서 기준으로 360px Q 타격·무장 해제 식별성과 정상 속도 피드백을 먼저 확인한다. 04T 독립·사용자 검수 대기. E 중앙 무기 가림, F-01 동작 감소에 따른 적중 차이(글레이셔·아스트레아·스위치백), B290 간헐 실패와 기존 대기열을 보존한다. 별도 승인 전 F-01, C-RETURN 02, C-FX 05, D-04·05, 배포·병합 금지.
+
 ## 2026-12-18 · C-FX 04S 글레이셔 · 구현·계측 종료, Dot 및 사용자 검수 대기
 
 - 활성 `breach-b313-c-batch`. 재개 시 원격·로컬 모두 `aeaece07e1afdc8ba8347b66091eb0162afe57ce`, 미추적 04s 경량 CI 증거를 보존했다. 이전 게임 `cdfe2beb` → 게임 `52cd8b977604e8b898b3f85569cfe22619d0cef2`, 도구 `aeaece07e1afdc8ba8347b66091eb0162afe57ce`, [증거·Dot 보고서](evidence/cfx-glacier/04s/README.md) `87521d89bb4583d17e4f25f6b3f3327146f08f2e`. 문서 HEAD는 `git log -1 --format=%H -- breach/AI_RESUME.md`로 확인. 게임·도구 이후 런타임 변경 없음.
