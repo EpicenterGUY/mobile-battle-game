@@ -1,4 +1,18 @@
-# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (04U 커밋은 claude/fervent-carson-29qgla, ffe3a70e에서 빨리 감기 가능) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (04U·04U-V 통합 완료, 활성 HEAD는 `git ls-remote --heads origin breach-b313-c-batch`) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+
+## 2026-12-18 · C-FX 04U·04U-V 활성 후보 통합 · Dot v11 반영, 제작 A 후보 유지
+
+- 소유자 승인으로 `breach-b313-c-batch`를 ffe3a70e → `16a94d48309332ee956483405dd319f9e6d20bfa`로 **빨리 감기만** 갱신했다(+8/-0 재확인, 강제 push·재작성·충돌 해결·main 병합 없음). 실제 게임 `aa17983a4a6ce4859eb57c3f8923d3ae90548321`, 런타임 27개 파일(stage_candidate 25 + fx-b285.html·sw.js) 바이트 일치. 이 통합 기록 커밋이 이후 문서 HEAD이며 확인은 `git log -1 --format=%H -- breach/AI_RESUME.md`.
+- Dot v11 독립 재검수 완료: 일반·초월 Q 위험선 구분 확인, 추가 FX 수정 없이 통합 권고, 델타 검사 결함 해결, 대표 8인 렌더 간헐성은 품질 고정 조건에서 해결. 제작 A 후보 유지. 최종 등급·공개·Sites 갱신 없음.
+- 원격 경량 검사: 통합 push가 비문서 파일(breach/tools, breach/tests)을 포함해 후보 워크플로가 자동 실행됐다. [실행 50342300911](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/50342300911) 대상 16a94d48 push, syntax 프로필 `Run candidate checks` **success**, 요약 아티팩트 breach-syntax-50342300911-1(955바이트). 브라우저 설치 단계는 수동 full 전용 정책대로 생략됐다. 원격 full·브라우저, 실기기·청취·장시간은 미검증. 이 문서 커밋은 문서만 바꿔 후보 워크플로가 걸리지 않는다. 권한·정책 변경 없음.
+- **신규 잔여 검수 항목(이번에 수정하지 않음)**
+  1. glacier_04u_delta.py: 기준·후보 양쪽 프레임 배열의 공백(빈 frames) 검출 없음.
+  2. 기록 행의 b258Ult 각도·수명 변조를 검출하지 못함(좌표·반경·단계·개수·생성 수명 중심).
+  3. 공통 촬영 도구(glacier_04s_frames.py·glacier_d03.py·b312 동작 조사 등)의 적응형 품질 b124zPerf.level 표준화 필요. 현재 고정은 glacier_04uv_iso8.py에만 있음.
+  4. 초월 4/4타 t266 부근 꼬리 반전(2틱 간격 3.1px 1회) 실기 확인.
+  5. 초월 상태 아이콘(b321 태그) 귀속은 04uv 촬영에서 미계측.
+- 기존 대기열 유지: F-01 동작 감소 적중 차이, B290 간헐 실패, 서비스 워커 재연결, 360px 난전 무기 가림(E 중앙·2타 아군 참격), 보행·관절(C-RETURN 02), C-FX 05, D-04·05, 04U 정정 항목(1·2타 다음 범위 밖 2% 미만 잔여 t+36/43), 3/4타 외곽 조각 수정 제안(미적용).
+- **정지** 비공개 Sites 갱신, 공개판 배포, 추가 FX 수정, C-RETURN 02 및 후속 개발은 별도 승인 전 미착수. 다음 입력은 사용자 지시다.
 
 ## 2026-12-18 · C-FX 04U-V 검증 신뢰성 보강 · 제작 A 후보 유지, Dot 독립 재검수 대기
 
