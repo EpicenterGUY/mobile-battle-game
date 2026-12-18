@@ -212,29 +212,30 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
      chip(x,-15-q*9,5,-d);
     }
    }else if(kind==='Warning'){
-    // The full stroke is the pending test. Broken arcs preview only
-    // the following radius, never the entire queue at once.
-    iceFloor((enemy?.13:.085)+.045*q);
+    // Only the pending impact has a continuous floor and team perimeter.
+    // Inset notches are the NEXT test, never a second live circumference.
+    iceFloor((enemy?.145:.10)+.035*q);
     boundary();
-    if(a.nextRadius&&a.nextRadius<r){
-     ctx.setLineDash([3,7]);arc(a.nextRadius,0,tau,edge,1.6);ctx.setLineDash([]);
-    }
-    arc(r-5,-Math.PI/2,-Math.PI/2+tau*q,'#f0ffffd9',2);
-    // Frost buds point toward the next test. The outer edge and dotted
-    // next-radius cue still come from the live pending field.
-    const focus=low?.62:ease(q);
-    for(const d of [-1,1]){
-     const x=d*r*(.94-.31*q);
-     for(let i=0;i<3;i++){
-      const y=(i-1)*r*.29;
-      const k=x-d*r*.08*(i%2);
-      const nose=[k-d*4*focus,y],tail=[k+d*10,y];
-      face([[k+d*9,y-8],nose,[k+d*9,y+8],[k+d*5,y]],deep);
-      vein(nose,[k+d*9,y-8],2.1,foam);vein(nose,[k+d*9,y+8],1.9,edge);
-      if(!low)vein(tail,[k+d*15,y],1.45,glow);
+    const next=a.nextRadius&&a.nextRadius<r?a.nextRadius:0;
+    for(let j=0;j<8;j++){
+     ctx.save();ctx.rotate(j*tau/8);
+     const h=r-3,w=low?5:5+4*(1-ease(q/.28));
+     const tooth=[[h,-w],[h-9,0],[h,w],[h-3,0]];
+     shape(tooth,edge,deep,1.35);
+     vein([h,-w],[h-9,0],2,foam);
+     if(next){
+      ctx.globalAlpha*=.68;
+      vein([next+6,-5],[next,0],2,edge);
+      vein([next+6,5],[next,0],2,edge);
      }
+     ctx.restore();
     }
-    label('빙점 '+stage+'/'+(a.count||3)+(a.sameRadius?' · 재결빙':''),0,-Math.max(94,r*.69),a.sameRadius?112:70);
+    // A narrowing pair of pressure marks counts down at the top and foot.
+    for(const d of [-1,1]){
+     const k=d*Math.PI/2,span=(1-q)*.86;
+     arc(r-6,k-span,k+span,foam,2);
+    }
+    label('빙점 '+stage+'/'+(a.count||3)+(a.sameRadius?' · 재결빙':''),0,Math.max(134,r+13),a.sameRadius?112:70);
    }else if(kind==='Hit'){
     // A cracked capsule seeds branching rime rather than a circular wave.
     boundary();
@@ -275,23 +276,44 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
       const h=r*(.36+.62*lift)*[.90,.67,.49][i]*(1-.82*fall*fall);
       const lean=d*r*(inwards?-.10+.22*fracture:.1+.1*rise+.1*fracture);
       const y=foot-i*4+fall*7;
+      // Keep the central facets transparent behind wrists. Outer faces
+      // still carry the full cleavage and impact height.
+      ctx.save();
+      if(!inwards&&i===0)ctx.globalAlpha*=.34+.34*fall;
       slab(x,y,r*(inwards?.18:.21)*(1-.3*fall),h,lean,i,fracture);
       if(!low&&fracture>0&&i<2){
        const seam=[x+lean*.62,y-h*.56];
        vein(seam,[x+lean+d*12*fracture,y-h*.87],1.5,foam);
       }
+      ctx.restore();
       if(fracture>0)chip(x+lean,foot-h-r*.17*fracture+fall*fall*r*.36,5+i,d);
      }
     }
    }else if(kind==='Vent'){
     boundary();
+    // Two short exhaust slots at the ribs. Pressure peels away from the
+    // ports into a translucent wedge, then breaks into receding facets.
+    const push=ease(q/.6),split=ease((q-.27)/.5),tail=ease((q-.43)/.52);
     for(const d of [-1,1]){
-     const x=d*r*ease(q/.74);
-     for(let i=0;i<3;i++){
-      const y=-16+i*16-10*q;
-      const p=[x*(.57-.12*i),y],m=[x*.68,y-6],tip=[x*(.85+.06*(i%2)),y+1];
-      stroke(p,m,glow,4);stroke(m,tip,white,2);
-      chip(...tip,5,d);
+     const at=(x,y)=>[d*x,y];
+     const reach=r*(.29+.62*push),root=8+tail*61;
+     const lip=at(root,3),knee=at(root+(reach-root)*.46,-3-5*split),tip=at(reach,-1-10*split);
+     if(q<.47){
+      shape([at(6,-4),at(13,0),at(11,10),at(6,8)],deep,edge,1.4);
+      vein(at(9,-2),at(9,7),2.4,white);
+     }
+     const top=at(reach*.85,-10-9*push-6*split),base=at(reach*.73,11+8*push);
+     ctx.save();ctx.globalAlpha*=1-tail;
+     face([lip,top,tip,base],low?'#64eaff77':glass(lip,tip));
+     face([knee,top,tip],'#c2faff9c');
+     vein(lip,knee,5,sea);vein(lip,knee,3.1,foam);vein(knee,tip,4,glow);
+     vein(lip,base,2.3,edge);vein(top,tip,2,white);
+     ctx.restore();
+     if(q>.18){
+      const u=reach*.78+6*split;
+      const shard=at(u,8+11*split);
+      vein(shard,at(reach,6+6*split),3.2,foam);
+      if(!low)chip(u*d,-7-9*split,5,d);
      }
     }
    }else if(kind==='Ult'){
@@ -301,7 +323,10 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
     const surge=ease(q/.32),open=ease((q-.18)/.54),sink=sat((q-.51)/.49);
     const foot=Math.min(32,r*.34);
     if(layer!=='front'){
-     iceFloor((enemy?.24:.16)*(1-sink));
+     // A spent pulse is a fracture, never a second danger contour.
+     const spent=stage<3;
+     if(spent)ctx.globalAlpha*=.86-.65*ease(q/.54);
+     iceFloor((spent?.045:enemy?.16:.11)*(1-sink));
      // Recessed shelf beneath the main ridge.
      if(!low){
       ctx.save();ctx.globalAlpha*=.48*(1-sink);
@@ -357,16 +382,8 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
      }
     }
     if(layer==='behind')return true;
-    ctx.save();ctx.globalAlpha*=1-ease(q/.48);boundary();ctx.restore();
-    // Keep a dark keyline between the cuffs and the icy facets.
-    // Only actual disarm successes have lock coordinates.
-    for(const [x,y] of a.locks||[])for(const d of [-1,1]){
-     const u=x+d*(16-2*surge+4*sink);
-     const cuff=[[u-d*3,y-7],[u+d*3,y-4],[u+d*3,y+6],[u-d*3,y+9],[u-d*3,y+5],[u,y+3],[u,y-2],[u-d*3,y-4]];
-     shape(cuff,deep,'#09172d',4);
-     shape(cuff,enemy?'#983f50':sea,enemy?'#ffb19d':glow,1.3);
-     vein([u+d*1.5,y-4],[u+d*1.5,y+6],1.6,foam);
-    }
+    // The live status tag follows the victim. Do not leave an icon on
+    // their old world position, nor redraw the spent field perimeter.
    }
   } else if (blade) {
    ctx.rotate(angle);
