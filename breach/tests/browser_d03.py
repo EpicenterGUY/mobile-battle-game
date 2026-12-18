@@ -132,7 +132,7 @@ def smoke(page, url, review, name, live):
             page.context.set_offline(False)
         else:
             assert page.goto(url).ok
-    assert online.value.ok and online.value.finished() is None
+    assert online.value.ok and b'<meta name="breach-build"' in online.value.body()
     assert page.evaluate("navigator.onLine")
     assert page.goto(review).ok
     assert page.locator("#reviewHero").input_value()=="37"
