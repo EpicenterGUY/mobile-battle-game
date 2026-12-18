@@ -1,5 +1,13 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (04U·04U-V 통합 완료, 활성 HEAD는 `git ls-remote --heads origin breach-b313-c-batch`) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## 2026-12-18 · C-FX 04U 비공개 Sites 배포 시도 · 미배포, Codex 인수인계
+
+- **배포하지 않았다.** Claude 환경에 기존 소유자 전용 Sites 도구가 없고(아티팩트 도구의 옛 d74f842는 별개 저장소), 승인대로 우회·신규 사이트 없이 중단했다. Sites는 v8(게임 435b6bca) 그대로다. 접근 권한·주소·공개 설정 변경 없음.
+- 기준: 활성 `breach-b313-c-batch` HEAD 544d883e, 게임 `aa17983a`, 통합 CI 50342300911 성공. 이 문서 커밋은 `claude/fervent-carson-29qgla`에만 있고 활성 후보에는 아직 없다(이번 승인 범위 밖). 활성 후보 반영은 별도 빨리 감기 승인이 필요하다.
+- 산출: [배포 인수인계](evidence/cfx-glacier/04u-deploy/HANDOFF-CODEX.md) · 직접 실행 [stage](evidence/cfx-glacier/04u-deploy/direct-stage.json)·[단일 HTML](evidence/cfx-glacier/04u-deploy/direct-standalone.json) · 도구 glacier_04u_direct.py. CFX04U-Deploy.zip(1,991,974바이트, SHA-256 `c442833262408e67f74f8e7cc5ca6c3ed8fe5f1e5b0fb32f9462753813f74db8`): stage/ 25개 파일, 단일 HTML, SHA256SUMS 26개(압축 해제 후 전부 OK), MANIFEST, 인수인계, 직접 실행 결과.
+- 로컬 직접 실행(배포 환경 아님): 4화면(PC 키보드·360·접힘·펼침 터치)에서 배지·검수 패널·글레이셔 즉시 연습·전투 시계·일반 Q 1/3→3/3(반경 160/115/75)·초월 Q 1/4→4/4(마지막 75)·저장 쓰기 0·오류 0, 리퍼·캘리버·텍톤 재선택 통과. 충전·쿨다운·초월 플래그는 상태 보조, 키/탭은 실제 입력. 런타임 25개 중 23개 aa17983a와 동일, index.html·storage.js는 검수 후보 변환만 다르며 되돌리면 원본과 일치.
+- 다음 작업은 Codex의 Sites 갱신(v9 예상)과 소유자 라이브 확인이다. 배포 후 Sites 버전·주소·사이트 소스 SHA·확인 결과를 이 카드에 기록한다. 04U-V 신규 잔여 5건, F-01, B290, 서비스 워커, 난전 가림, 보행·관절, 1·2타 잔여·3/4 외곽 조각 제안 유지. 제작 A 후보 유지, 게임 코드·공개판·권한·FX·C-RETURN 02 미착수.
+
 ## 2026-12-18 · C-FX 04U·04U-V 활성 후보 통합 · Dot v11 반영, 제작 A 후보 유지
 
 - 소유자 승인으로 `breach-b313-c-batch`를 ffe3a70e → `16a94d48309332ee956483405dd319f9e6d20bfa`로 **빨리 감기만** 갱신했다(+8/-0 재확인, 강제 push·재작성·충돌 해결·main 병합 없음). 실제 게임 `aa17983a4a6ce4859eb57c3f8923d3ae90548321`, 런타임 27개 파일(stage_candidate 25 + fx-b285.html·sw.js) 바이트 일치. 이 통합 기록 커밋이 이후 문서 HEAD이며 확인은 `git log -1 --format=%H -- breach/AI_RESUME.md`.
