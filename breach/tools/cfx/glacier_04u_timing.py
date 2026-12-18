@@ -59,7 +59,7 @@ JS = r"""({lives,stages,low,enemy,own,chip})=>{
 
 def lives(root):
     """Cue lives, whether the caller fades the Q pulse, and the third-hit sliver life."""
-    src = (root/'breach/index.html').read_text()
+    src = (root/'breach/index.html').read_text()+(root/'breach/b285-fx.js').read_text()
     own = "f.style==='b258Ult'?1:" in src
     table = re.search(r"const B322_ICE_LIFE=\{([^}]*)\},B322_ICE_CHIP=([0-9.]+)", src)
     if table:

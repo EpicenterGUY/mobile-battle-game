@@ -1,5 +1,11 @@
 'use strict';
 
+// 04U Glacier Q visual life per stage/count, in seconds. Damage, radius,
+// status and the 0.25/0.75/1.25/1.70 s pulse clock are unchanged. Spent
+// pulses end before the next pulse (0.50 s; 0.45 s before the transcend
+// seal). B322_ICE_CHIP is the third hit's falling sliver cue.
+const B322_ICE_LIFE={'1/3':.48,'2/3':.48,'3/3':.56,'1/4':.48,'2/4':.48,'3/4':.44,'4/4':.56},B322_ICE_CHIP=.45;
+
 // Combat and the lab use the same geometry and phase.
 function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
  const match = /^(b257|b258|b259|b183)([A-Z][A-Za-z]+)$/.exec(f.style || '');
@@ -352,7 +358,9 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
     const L=Math.max(.001,f.max),T=q*L,g0=T/.4;
     qs=g0;
     const [h0,R]=spent?(stage===1?[.12,.24]:[.10,.17]):[.16,.22];
-    const H=Math.max(0,L-h0-R),held=sat((T-h0)/Math.max(.001,H)),out=sat((T-h0-H)/R);
+    // The release would finish two ticks after removal: like the original,
+    // the last rendered tick keeps a faint trace instead of a blank frame.
+    const H=Math.max(0,L-h0-R),held=sat((T-h0)/Math.max(.001,H)),out=sat((T-h0-H)/(R+1/60));
     const drift=spent?.10:.06,q0=T<h0?g0:Math.min(1,h0/.4+drift*held+(1-h0/.4-drift)*out);
     const surge=ease(q0/.32),open=ease((q0-.18)/.54),sink=sat((g0-.51)/.49);
     const foot=Math.min(32,r*.34),base=ctx.globalAlpha;
@@ -362,7 +370,7 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
     const ground0=base*fade*(spent?.86-.65*ease(g0/.54):1);
     const smooth=t=>t*t*(3-2*t),P=spent?.58:.79,top0=spent?.86:1;
     const stand=T<h0?top0-(top0-P)*(spent?smooth:ease)(T/h0):P;
-    const solid=base*stand*(stage===1?1-smooth(out):stage===2?1-sat((out-.2)/.6):1-sat(out/.55));
+    const solid=base*stand*(stage===1?1-smooth(out):stage===2?1-sat((out-.2)/.8):1-sat(out/.55));
     // A spent bed keeps half the facets' opacity, so the held ice never
     // floats over a floor that has already gone (no centroid lift, vshake 0).
     const ground=spent?Math.max(ground0,solid*.5):ground0;
