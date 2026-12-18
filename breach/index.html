@@ -8599,7 +8599,8 @@ function b320IceBehind(){
   const style=b1832Kind(f);
   ctx.save();
   try{
-   ctx.globalAlpha=b1832Fade(f.life,f.max,style);
+   // 04U: the Q pulse carries its own hold and release envelope.
+   ctx.globalAlpha=f.style==='b258Ult'?1:b1832Fade(f.life,f.max,style);
    b1832Scope(style,()=>drawB285Effect(ctx,f,me?.team,b311Low(),'behind'));
   }finally{ctx.restore();}
  }
@@ -11616,6 +11617,10 @@ function b66h2ClusterImpact(s){
  if(s.b66h2ClusterAsc)reworkField(a,'b66h2Cluster',p,145,14,.85,0,.6).b268Stage=2;
  a.ultLock=Math.max(a.ultLock,s.b66h2ClusterAsc?1:.5);
 }
+// 04U Q visual life per stage/count, in seconds. Damage, radius, status
+// and the 0.25/0.75/1.25/1.70 s pulse clock are unchanged. Spent pulses
+// end before the next pulse (0.50 s; 0.45 s before the transcend seal).
+const B322_ICE_LIFE={'1/3':.48,'2/3':.48,'3/3':.56,'1/4':.48,'2/4':.48,'3/4':.44,'4/4':.56},B322_ICE_CHIP=.45;
 function b66h2Glacier(a,p,n,v){
  const group={};
  for(const [r,d,t,slow,bonus] of [[160,12+n*2,.25,2,0],[115,16+n*3,.75,1.8,0],[75,20+n*3,1.25,1.8,10],...(v?[[75,14,1.70,1.2,0]]:[])]){
@@ -11641,14 +11646,15 @@ function b66h2bImpact(f){
    if(f.type==='b66h2Ice'){
     // Preserve the original FX slot even when protection or a shield
     // absorbs the entire hit. Disarm cuffs have their own success gate.
-    if(f.b258Stage===3&&extra>0&&b.hp<hpBefore)fx.at(-1).b319Fracture=true;
+    // 04U: the third blow's chips fly, then settle. Visual life only.
+    if(f.b258Stage===3&&extra>0&&b.hp<hpBefore){const g=fx.at(-1);g.b319Fracture=true;g.life=g.max=B322_ICE_CHIP;}
     else fx.at(-1).b313Ice=true;
    }
   }
  }
  if(a.hero===51&&f.type==='b66h2Cluster'){b73Cue(a,'b307ParallaxEcho',f.x,f.y,f.r,0,.46);return;}
  if(a.hero===47&&f.type==='b66h2Cluster'){b73Cue(a,'b268Echo',f.x,f.y,f.r,0,.46,{stage:f.b268Stage||1});return;}
- if(f.type==='b66h2Ice')b73Cue(a,'b258Ult',f.x,f.y,f.r,0,.40,{stage:f.b258Stage||1,count:f.b258Count||3,locks});
+ if(f.type==='b66h2Ice')b73Cue(a,'b258Ult',f.x,f.y,f.r,0,B322_ICE_LIFE[(f.b258Stage||1)+'/'+(f.b258Count||3)]||.40,{stage:f.b258Stage||1,count:f.b258Count||3,locks});
  else {ring(f.x,f.y,f.r,c);fx.push({kind:'blastWave',x:f.x,y:f.y,r:f.r,life:.4,max:.4,color:c,vx:0,vy:0});burst(f.x,f.y,c,18);}
 }
 function b66h2bWarning(f,progress){

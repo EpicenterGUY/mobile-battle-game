@@ -139,6 +139,7 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
     g.addColorStop(.54,'#254d9670');g.addColorStop(.76,'#6bbdda90');
     g.addColorStop(1,'#123764cf');return g;
    };
+   let qs=q;
    const slab=(x,y,w,h,lean,i,split=0,impact=0)=>{
     const pt=(u,v)=>[x+w*u+lean*v,y-h*v];
     const l=pt(-.5,.77),a=pt(i===1?.04:-.18,1),b=pt(.28,.89),d=pt(.49,.66);
@@ -170,7 +171,7 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
      vein(b,d,w*.088,glow);
      vein(l,a,w*.10,foam);
      if(!low){
-      const t=.24+.42*ease(q/.29);
+      const t=.24+.42*ease(qs/.29);
       face([pt(-.39,t),pt(.04,t+.13),pt(.4,t+.04),pt(.06,t+.015)],'#c5ffffdf');
       vein(pt(.29,.32),fold,w*.055,glow);
      }
@@ -218,10 +219,15 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
    }else if(kind==='Fracture'){
     // Stage-three damage bonus on chilled targets. Outward slivers,
     // independent of whether a disarm was applied on this tick.
+    // 04U: original 0.32 s flight, then the slivers keep falling to the
+    // boots and settle while the outer fade runs out. The tie fades first.
+    const s=q*Math.max(.001,f.max)/.32;
     for(const d of [-1,1]){
-     const u=d*r*(.60+.28*ease(q)),y=low?-5:-5-9*ease(q)+14*q*q;
+     const u=d*r*(.60+.28*ease(s)),y=low?-5:Math.min(24,-5-9*ease(s)+14*s*s);
      chip(u,y,4,d);
+     ctx.save();ctx.globalAlpha*=1-sat((s-.7)/.4);
      vein([u,y],[d*r*.42,1],1.4,glow);
+     ctx.restore();
     }
    }else if(kind==='Break'){
     // Only a previously slowed victim produces the paired broken jaws.
@@ -338,23 +344,41 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
    }else if(kind==='Ult'){
     // The bed freezes across, buckles, then tears down its fault.
     // The fourth pulse closes the fault at the same 75 px radius.
-    const seal=stage===4,peak=stage===3;
-    const surge=ease(q/.32),open=ease((q-.18)/.54),sink=sat((q-.51)/.49);
-    const foot=Math.min(32,r*.34);
+    const seal=stage===4,peak=stage===3,spent=stage<3,last=stage>=(a.count||3);
+    // 04U tempo, in seconds since the pulse. Up to h0 the strike keeps the
+    // 04T pace, so a longer cue adds a hold and a release, never a slower
+    // hit. 1 widens, then settles outside-in. 2 clamps, then gives way at
+    // once. 3 holds the open cleft, sheds its facets and leaves the fault.
+    const L=Math.max(.001,f.max),T=q*L,g0=T/.4;
+    qs=g0;
+    const [h0,R]=spent?(stage===1?[.12,.24]:[.10,.17]):[.16,.22];
+    const H=Math.max(0,L-h0-R),held=sat((T-h0)/Math.max(.001,H)),out=sat((T-h0-H)/R);
+    const drift=spent?.10:.06,q0=T<h0?g0:Math.min(1,h0/.4+drift*held+(1-h0/.4-drift)*out);
+    const surge=ease(q0/.32),open=ease((q0-.18)/.54),sink=sat((g0-.51)/.49);
+    const foot=Math.min(32,r*.34),base=ctx.globalAlpha;
+    // The field itself keeps the original 0.40 s envelope. Only the
+    // standing ice holds, so a spent bed never outstays the next warning.
+    const fade=Math.pow(1-sat(g0),.47);
+    const ground=base*fade*(spent?.86-.65*ease(g0/.54):1);
+    const smooth=t=>t*t*(3-2*t),P=spent?.58:.79,top0=spent?.86:1;
+    const stand=T<h0?top0-(top0-P)*ease(T/h0):P;
+    const solid=base*stand*(stage===1?1-smooth(out):stage===2?1-sat((out-.2)/.6):1-sat(out/.55));
+    const crumble=i=>stage===1?smooth(sat((out-.15*i)/.7)):stage===2?sat(out/.7)**2:sat(out/.45);
     if(layer!=='front'){
      // A spent pulse is a fracture, never a second danger contour.
-     const spent=stage<3;
      // Hold specular contrast through the initial thrust only. At t+9
      // the first two hits return to the original spent-field rendering.
-     const thrust=1-sat(spent?q/.185:(q-.105)/.35);
+     const thrust=1-sat(spent?q0/.185:(q0-.105)/.35);
      const relief=seal?0:thrust*thrust*(3-2*thrust);
-     const impact=ctx.globalAlpha*relief*(low?.82:1);
+     const impact=base*fade*relief*(low?.82:1);
      const lifts=stage===1?[.10,.31,.18]:stage===2?[.13,.33,.20]:[0,0,0];
-     if(spent)ctx.globalAlpha*=.86-.65*ease(q/.54);
+     ctx.globalAlpha=ground;
      iceFloor((spent?.045:enemy?.16:.11)*(1-sink));
      // Recessed shelf beneath the main ridge.
      if(!low){
-      ctx.save();ctx.globalAlpha*=.48*(1-sink);
+      ctx.save();
+      const fall=spent?sink:crumble(1);
+      ctx.globalAlpha=(spent?ground:solid)*.48*(1-fall);
       for(const d of [-1,1])for(let j=0;j<2;j++){
        const x=d*r*(.49+j*.22),h=r*(peak?.97:seal?.59:stage===2?.49:.18);
        slab(x,foot-r*.28,r*.24,h*(1-j*.36)*(.6+.4*surge),d*r*.12,j,open);
@@ -362,6 +386,9 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
       ctx.restore();
      }
      // Bridge both banks at boot level even when the target has left.
+     // A spent bed fades on the original clock; the last fault lingers.
+     const bed=spent?ground:base*stand*(1-smooth(out));
+     ctx.globalAlpha=bed;
      const span=r*.54;
      face([[-span,foot-9],[0,foot-16],[span,foot-9],[span*.74,foot+6],[0,foot+10],[-span*.74,foot+6]],enemy?'#b960689c':'#347eacb8');
      for(const d of [-1,1]){
@@ -374,10 +401,13 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
       const at=(x,y)=>[d*(gap+x*(r-gap)),foot+y*r];
       const bank=[at(.02,-.30),at(.32,-.46),at(.68,-.41),at(.92,-.22),at(.76,.02),at(.31,.13),at(0,.08)];
       const front=bank.slice(3).map(([x,y])=>[x,y+r*(.055+.05*surge)*(1-sink)]);
+      ctx.globalAlpha=bed;
       face([...bank.slice(3),...front.reverse()],'#112951c9');
       shape(bank,stage===1?'#6fdaf447':'#3976ba73','#96eeffb0',1.35);
       for(let j=3;j<6;j++)vein(bank[j],bank[j+1],2.4,white);
       const split=[at(0,.07),at(.24,-.17),at(.37,-.13),at(.55+.24*surge,-.32)];
+      // The last fault cools after its facets fall: a thin seam, no fill.
+      if(last&&!spent)ctx.globalAlpha=base*stand*(1-out)**1.6;
       for(let j=1;j<4;j++){
        vein(split[j-1],split[j],3,deep);vein(split[j-1],split[j],1.45,foam);
       }
@@ -390,6 +420,7 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
        vein(cut,bank[3],3.6,foam);vein(heel,bank[6],2.3,glow);
        ctx.restore();
       }
+      ctx.globalAlpha=solid;
       for(let i=2;i>=0;i--){
        const t=(i+.65)*(peak?.24:.27);
        const x=d*(gap+(r-gap)*t),top=[0,.27,.65,1.18,.78][stage];
@@ -398,19 +429,35 @@ function drawB285Effect(ctx, f, ownTeam, low = false, layer = 'both') {
        // Start at the crest on impact. Let the old shelf catch up under
        // the receding facets instead of first rising, then snapping down.
        const lead=spent?1:peak?(low?.45:.85):0;
-       const rise=surge+(1-surge)*relief*lead;
-       const h=r*top*(1-.22*i)*(.69+.31*rise)*(1-.85*sink*sink)+r*lifts[i]*relief*(low?.65:1);
-       const bend=low?0:relief*(stage===1?.04:stage===2?-.08:0);
+       // A spent facet outside the next, smaller ring sinks as the flash
+       // clears (t+9 to t+19), so the old band never outlasts its 0.40 s
+       // original or reads as part of the live warning.
+       const beyond=spent&&Math.abs(x)+r*.07>r*(stage===1?.72:.65)?smooth(sat((T-.6*h0)/.085)):0;
+       const rise=surge+(1-surge)*relief*lead,fall=Math.max(crumble(2-i),beyond);
+       // Hold: 1 keeps leaning out, 2 keeps closing and bows a little.
+       const press=stage===2?ease(held):0;
+       const stand0=r*top*(1-.22*i)*(.69+.31*rise)*(1-.06*press)+r*lifts[i]*relief*(low?.65:1);
+       const h=stand0*(1-.85*fall*fall);
+       const bend=low?0:relief*(stage===1?.04:stage===2?-.08:0)+(stage===1?.035:-.045)*(spent?ease(held):0);
        const lean=d*r*(stage===2?-.09*(1-t)+bend:peak?(.06+.18*open)*(1-i*.38):seal?-.06:.05+bend);
+       ctx.globalAlpha=solid*(1-.75*beyond);
        slab(x,foot-r*(.14+.035*i),r*(.27-.08*open),h,lean,i,open,impact);
-       if(peak||seal)chip(x+lean,foot-h-r*(.1+.21*open)+sink*sink*r*.38,6,d);
+       if(peak||seal){
+        // Facets ride the crest, then break off and drop to the floor.
+        const y=foot-stand0-r*(.1+.21*open),s=Math.max(0,T-h0-H);
+        const air=Math.min(.75*foot+r*.1+stand0,-(60-12*i)*s+2600*s*s);
+        ctx.save();ctx.globalAlpha=base*stand*(1-sat((out-.45)/.55));
+        chip(x+lean+d*(95+30*i)*s,y+air,6-s*4,d);
+        ctx.restore();
+       }
       }
      }
      if(peak||seal){
-      const h=r*(peak?1.22:.87)*(.73+.27*surge)*(1-.93*sink);
+      const h=r*(peak?1.22:.87)*(.73+.27*surge)*(1-.93*crumble(1));
       // Leave the target visible through the cleft at maximum compression.
-      ctx.save();ctx.globalAlpha*=.09*(1-open);
+      ctx.save();ctx.globalAlpha=solid*.09*(1-open);
       slab(0,foot-5,r*.30,h,0,0,open);ctx.restore();
+      ctx.globalAlpha=solid;
       for(const d of [-1,1]){
        const root=[d*r*.21,foot-9],tip=[d*r*(.26+.13*open),foot-h*.93];
        vein(root,tip,2,foam);
