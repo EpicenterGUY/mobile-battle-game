@@ -1,4 +1,13 @@
-# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (04U·04U-V 통합 완료, 활성 HEAD는 `git ls-remote --heads origin breach-b313-c-batch`) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (C-RETURN 02 통합 완료, 활성 HEAD는 `git ls-remote --heads origin breach-b313-c-batch`) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+
+## C-RETURN 02 · Dot v12 및 02-V 검수 후 활성 후보 통합 완료
+
+- 사용자 승인으로 breach-b313-c-batch를 544d883e에서 25f6e15a0a7a4cad19669dabfa85f4677b76d609까지 빨리 감기했다(+5/−0). a1114d2f의 04U 인수인계도 포함했다. 게임은 598dfe903fabf0db11cfd7d40313c5090e25ca90과 동일하다.
+- 통합 시점 25f6e15a 대상 [원격 경량 CI 50437805138](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/50437805138) 성공. 이후 두 문서만 갱신했다. 전체 회귀는 반복하지 않았다.
+- 사용자 전달 기준 Dot v12 독립 검수 완료. 케언 D→A와 바리온 A→D의 접촉발 이동 증가 수치는 Dot v12 원기록 기준으로 유지한다. 이 저장소의 무릎 최대 이동량이나 저속 끌기 P95로 대체하지 않는다.
+- 02-V 추가 관찰 · 게임 aa17983a와 598dfe90을 return02_film.py로 비교했다. 1280×800 게임 배율에 맞춘 60fps 정상 속도 연속 프레임에서 케언 f247→248의 접촉발 이동과 바리온 전환 직후의 짧은 보정이 보였다. 두 장면에서 두드러진 미끄럼은 관찰되지 않았다. 실제 전투 화면 전체와 실기기 체감은 미검증이다.
+- 유지 항목 · 리퍼 무릎 P95 목표 미달, 잔여 반전 8인, 벡터 순간 원복, 경량 저속 접지, 글레이셔 평타 떨림, 아스트레아 지팡이 파지, F-01, B290 간헐 실패, 서비스 워커 및 기존 대기열. 기존 승인과 제작 등급 유지.
+- 공개 B312와 Sites v9 유지. 최종 S 승인과 후속 작업은 별도 지시 대기.
 
 ## 2026-12-18 · C-RETURN 02 급반전·저속 접지 시범 · Dot 독립 검수 대기
 
