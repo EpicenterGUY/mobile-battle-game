@@ -1,5 +1,12 @@
 # BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (C-RETURN 02 통합 완료, 활성 HEAD는 `git ls-remote --heads origin breach-b313-c-batch`) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
 
+## F-01-R · Dot v14 반영 · Dot 독립 재검수 대기
+
+- F01V-Lite.zip에서 84a259feb067f963fe15341319bc26c925693cd9를 복원했다. 로컬 f01-r-review의 게임 763bb28dceac757c801586e63ddbe39b4168854d, 도구 3d78386c, [보고서와 재현 자료](evidence/f01r/README.md) 63690d2f. 최종 문서 HEAD는 git log -1 --format=%H -- breach/AI_RESUME.md로 확인한다.
+- 런타임은 b289LiveRig의 감소 ON 발사 위치 보정만 변경했다. 매 발 새 자세에서 총과 양손에 같은 감쇠를 적용한다. 정밀 양방향 첫 발 t9→10 이동 3.374→0.092, 정지 2.403→0 월드 px. OFF 704프레임 일치. 추가 92조건에서 발사 순간 로컬 오차와 파지 오차 0.
+- 로컬 full 27/27, B312 피해 206/206, F-01-V 1,408쌍 옵션 차이 62→0 및 기존 OFF 변경 0, 요격선 4→0, 자체검증 변조 12종 거부. 발동만 230건과 모노리스 이동 E 거절 1건으로 기존 비교기 종료코드 2 유지. 원격 CI 실행 없음. 실기기·청취·장시간 미검증.
+- **정지** F01R-Lite.zip을 통한 Dot 독립 재검수 대기. t9→10, t77→78, t145→146 및 급반전과 Shift 총신 전환을 확인한다. 활성 6e60045e, 공개 B312 5f67d39c, 소유자 전용 Sites v10, 등급과 기존 대기열 유지. 통합·원격 push·배포·후속 개발 없음.
+
 ## F-01-V · Dot v13 반영 · 통합 보류 및 독립 재검수 대기
 
 - 활성 원격 6e60045e와 게임 598dfe90, 공개 B312 5f67d39c, 소유자 전용 Sites v10 유지. 기존 로컬 94aef120 이후 검수 전용 브랜치 f01-v-review. 게임 44350d106794093b4ead94f3a025c513216ec180 그대로. 도구 7e3de0df, [증거 및 재현 안내](evidence/f01v/README.md) 1c8fe002.
