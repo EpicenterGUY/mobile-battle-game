@@ -1,0 +1,56 @@
+{
+ "r02": {
+  "count": 2,
+  "beforeSha256": "4b30940407b1898040a6bacb20da3abb79cbf0cd7ccbeab6ee90dc0a433fd133",
+  "afterSha256": "4b30940407b1898040a6bacb20da3abb79cbf0cd7ccbeab6ee90dc0a433fd133",
+  "identical": true
+ },
+ "rev": {
+  "count": 2,
+  "beforeSha256": "d29c123bfc5f18c726acf85ccabcd4bf86bdca494495ef066ae8190f5f394064",
+  "afterSha256": "d29c123bfc5f18c726acf85ccabcd4bf86bdca494495ef066ae8190f5f394064",
+  "identical": true,
+  "changed": []
+ },
+ "gait": {
+  "count": 568,
+  "beforeSha256": "ae58372e96fa2fa9b0a965daaacb769dec932fd77f13e072bb672b6c2d868fa9",
+  "afterSha256": "ae58372e96fa2fa9b0a965daaacb769dec932fd77f13e072bb672b6c2d868fa9",
+  "identical": true,
+  "status": {
+   "screen-pass": 568
+  }
+ },
+ "grip": {
+  "count": 1120,
+  "beforeSha256": "8ceb154157b0ede5de360835c1d3d6051ef38136bc8a758f7ea068214d85344e",
+  "afterSha256": "8ceb154157b0ede5de360835c1d3d6051ef38136bc8a758f7ea068214d85344e",
+  "identical": true,
+  "status": {
+   "screen-pass": 560,
+   "no-linked-support-contact": 560
+  }
+ },
+ "damage": {
+  "count": 206,
+  "beforeSha256": "28faa8571383b953cd1e9583465b1fe129266e4e0885bce5389c9921ba4f89f6",
+  "afterSha256": "28faa8571383b953cd1e9583465b1fe129266e4e0885bce5389c9921ba4f89f6",
+  "identical": true
+ },
+ "fixed": {
+  "rows": 1408,
+  "oldDifferences": 62,
+  "newDifferences": 0,
+  "offChanges": 0,
+  "beforeSha256": "84b512b009ce7621287b7df2d6400b0e43e9dc65dbf07844d493e48cf437e922",
+  "afterSha256": "27049f419e7bc7635a07c566bbfa28ee3283835a75ddd4c62bb6ae018b6672e5"
+ },
+ "seeded": {
+  "rows": 1408,
+  "oldDifferences": 62,
+  "newDifferences": 0,
+  "offChanges": 0,
+  "beforeSha256": "84b512b009ce7621287b7df2d6400b0e43e9dc65dbf07844d493e48cf437e922",
+  "afterSha256": "27049f419e7bc7635a07c566bbfa28ee3283835a75ddd4c62bb6ae018b6672e5"
+ }
+}
