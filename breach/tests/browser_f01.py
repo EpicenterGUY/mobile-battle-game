@@ -8,8 +8,11 @@ from browser_quality import serve
 from browser_regression import OBSERVE, PREPARE, select_hero
 from playwright.sync_api import sync_playwright
 
-PROBE = r"""async ({prepare,id,cast,side,dist,mode,red})=>{
- elapsed=35; clearInput(); reduceMotion=red; visualDensity=0; Math.random=()=>.37;
+PROBE = r"""async ({prepare,id,cast,side,dist,mode,red,seeded=false})=>{
+ elapsed=35; clearInput(); reduceMotion=red; visualDensity=0;
+ // Match the gait/Glacier fixture or use a repeatable nonconstant stream per case.
+ let seed=0xF01;
+ Math.random=seeded?()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296):()=>.37;
  eval(prepare)({id,side,dist,transcend:cast==='QT'});
  const [a,b,c]=actors; platforms=[{x:0,y:750,w:W}];walls=[];
  Object.assign(a,{level:5,ultLock:0,arrivalAt:-100,mutations:[0,0],cool:[0,0,0,0,0],ult:100,mobCD:0});
@@ -86,7 +89,7 @@ def run(args):
             if args.focus and not focus: continue
             for cast,side,dist,mode in scenarios(hero):
                 key=f'{hero}/{cast}/{side}/{dist}/{mode}'
-                out[key]=[pg.evaluate(PROBE,dict(prepare=PREPARE,id=hero,cast=cast,side=side,dist=dist,mode=mode,red=r)) for r in (False,True)]
+                out[key]=[pg.evaluate(PROBE,dict(prepare=PREPARE,id=hero,cast=cast,side=side,dist=dist,mode=mode,red=r,seeded=args.seeded)) for r in (False,True)]
                 a,b=out[key]
                 if a!=b or not a['ok']:
                     print(key,a['ok'],*[([round(v,3) for v in z['launch'][0][:3]] if z['launch'] else None,z['hitTick']) for z in (a,b)],flush=True)
@@ -149,6 +152,7 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('root',type=Path,nargs='?')
     ap.add_argument('out',type=Path,nargs='?')
+    ap.add_argument('--seeded',action='store_true')
     ap.add_argument('--focus',action='store_true')
     ap.add_argument('--compare',action='store_true',help='arguments are before.json and after.json')
     ap.add_argument('--self-test',action='store_true')
