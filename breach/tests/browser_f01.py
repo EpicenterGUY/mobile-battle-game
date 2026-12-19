@@ -60,6 +60,27 @@ PROBE = r"""async ({prepare,id,cast,side,dist,mode,red,seeded=false})=>{
  return {ok,firstEffect,hitTick,events,launch,hash,wall:walls.map(w=>w.hp),ticks:t}
 }"""
 
+def expanded():
+    """Retain a byte-comparable F-01 prefix and follow pending actions beyond it."""
+    js=PROBE
+    for key, val in [
+        (' try{', Path(__file__).with_name('f01_observe.js').read_text()+'\n try{'),
+        ("t<(k===2?360:cast==='B'?120:240)", "t<horizon+1440"),
+        ('log.push([sample(a)', 'if(t<horizon)log.push([sample(a)'),
+        ('\n }\n }finally{fire=orig}', """
+  observe();
+  if(t+1===horizon)core={ok,firstEffect,hitTick,events:events.slice(),launch:launch.slice(),wall:walls.map(w=>w.hp),ticks:t+1};
+  if(t+1>=horizon&&!pending.length&&t-last>=24){completed=true;t++;break}
+ }
+ }finally{fire=orig;hit=originalHit}"""),
+        ('return {ok,firstEffect,hitTick,events,launch,hash,wall:walls.map(w=>w.hp),ticks:t}',
+         'return {...core,hash,detail:{trace,denial,stop:t,completed,pending}}')]:
+        if js.count(key)!=1:
+            raise ValueError('probe drift: '+key)
+        js=js.replace(key,val)
+    return js
+
+
 def scenarios(hero):
     focus=hero in ('glacier','astraea','switchback')
     cases=[('B',1,47,'idle'),('B',1,215,'idle'),('B',-1,215,'run'),('B',1,105,'air'),('B',-1,175,'wall')]
@@ -83,13 +104,14 @@ def run(args):
         pg.evaluate(OBSERVE)
         ids=pg.evaluate('window.qaManualFrames=true;HERO.map(h=>h.id)')
         assert len(set(ids))==70
+        probe=expanded()
         out={}
         for hero in ids:
             focus=hero in ('glacier','astraea','switchback')
             if args.focus and not focus: continue
             for cast,side,dist,mode in scenarios(hero):
                 key=f'{hero}/{cast}/{side}/{dist}/{mode}'
-                out[key]=[pg.evaluate(PROBE,dict(prepare=PREPARE,id=hero,cast=cast,side=side,dist=dist,mode=mode,red=r,seeded=args.seeded)) for r in (False,True)]
+                out[key]=[pg.evaluate(probe,dict(prepare=PREPARE,id=hero,cast=cast,side=side,dist=dist,mode=mode,red=r,seeded=args.seeded)) for r in (False,True)]
                 a,b=out[key]
                 if a!=b or not a['ok']:
                     print(key,a['ok'],*[([round(v,3) for v in z['launch'][0][:3]] if z['launch'] else None,z['hitTick']) for z in (a,b)],flush=True)
@@ -106,46 +128,15 @@ def classify(row):
 
 
 def compare(before, after, expected):
-    if not expected or set(before) != expected or set(after) != expected:
-        raise ValueError('empty or missing cases')
-    counts = {}
-    for key in sorted(expected):
-        cast = key.split('/')[1]
-        length = 360 if cast.startswith('Q') else 120 if cast == 'B' else 240
-        a, b = before[key]
-        x, y = after[key]
-        for row in (a, b, x, y):
-            if row['ticks'] != length or len(row['hash']) != 64:
-                raise ValueError('incomplete trace: '+key)
-        if any(not 0 <= shot[0] < length for shot in row['launch']):
-                raise ValueError('out-of-window launch: '+key)
-        if a != x or x != y:
-            raise ValueError('normal drift or residual option difference: '+key)
-        status = classify(x)
-        counts[status] = counts.get(status, 0)+1
-        if status == 'not-fired':
-            print('NOT FIRED', key)
-        if a != b:
-            counts['baseline-diff'] = counts.get('baseline-diff', 0)+1
-    if not counts.get('observed'):
-        raise ValueError('no observed effects')
-    return counts
+    from f01_contract import verified, manifest
+    if expected != manifest():
+        raise ValueError('scenario manifest mismatch')
+    return verified(before, after)
 
 
 def self_test():
-    key = 'sample/B/1/215/idle'
-    ok = dict(ok=True, ticks=120, firstEffect=24, launch=[[24]], hash='a'*64)
-    good = {key: [ok,ok]}
-    for bad in [{}, {key:[dict(ok,launch=[[120]])]*2}, {key:[]}, {key:[dict(ok,ticks=119)]*2},
-                {key:[dict(ok,ok=False)]*2}, {key:[dict(ok,firstEffect=None)]*2},
-                {key:[ok,dict(ok,hash='b'*64)]}]:
-        try:
-            compare(bad,bad,{key})
-        except ValueError:
-            continue
-        raise AssertionError('invalid sample accepted')
-    assert compare(good,good,{key}) == {'observed':1}
-    print('self-test OK')
+    from f01_contract import self_test as exercise
+    exercise()
 
 
 if __name__=='__main__':
@@ -153,6 +144,7 @@ if __name__=='__main__':
     ap.add_argument('root',type=Path,nargs='?')
     ap.add_argument('out',type=Path,nargs='?')
     ap.add_argument('--seeded',action='store_true')
+    ap.add_argument('--extended',action='store_true',help='extended observation is now the default')
     ap.add_argument('--focus',action='store_true')
     ap.add_argument('--compare',action='store_true',help='arguments are before.json and after.json')
     ap.add_argument('--self-test',action='store_true')
@@ -162,11 +154,8 @@ if __name__=='__main__':
     elif not args.root or not args.out:
         ap.error('provide both paths')
     elif args.compare:
-        roster=json.loads((Path(__file__).resolve().parents[1]/'standards/roster-order.json').read_text())['order']
-        expected={f'{hero}/{k}/{side}/{d}/{mode}' for _,hero in roster for k,side,d,mode in scenarios(hero)}
-        if len(roster)!=70 or len(expected)!=1408:
-            raise ValueError('scenario manifest mismatch')
-        counts=compare(json.loads(args.root.read_text()), json.loads(args.out.read_text()), expected)
+        from f01_contract import read, verified
+        counts=verified(read(args.root), read(args.out))
         print(counts)
         if counts.get('not-fired'):
             raise SystemExit(2)
