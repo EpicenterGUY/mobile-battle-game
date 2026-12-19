@@ -187,12 +187,13 @@ function b289RiflePose(a,aim=a.angle,carry=false,combat=false){
  return b293RifleLower(a,rig);
 }
 function b289LiveRig(a){
- const shot=a.b122cVisualShot,age=shot?elapsed-shot.at:Infinity;
- if(age>=0&&age<=.075){
+ const shot=a.b122cVisualShot,age=shot?elapsed-shot.at:Infinity,hold=.075;
+ if(age>=0&&age<=hold){
   const rig=b289RiflePose(a,shot.poseAngle,false);
-  // Anchor reduced art to the actual release instead of animating recoil.
   if(!reduceMotion||shot.blocked||!shot.b189Local)return rig;
-  const tip=rig.point(rig.def.tip),dx=shot.b189Local.x-tip.x,dy=shot.b189Local.y-tip.y;
+  // Ease the shared release offset out of the fresh pose during the aim lock.
+  const tip=rig.point(rig.def.tip),weight=1-bladeEase(age/hold);
+  const dx=(shot.b189Local.x-tip.x)*weight,dy=(shot.b189Local.y-tip.y)*weight;
   const shift=p=>({...p,x:p.x+dx,y:p.y+dy}),front=shift(rig.front),rear=shift(rig.rear);
   return {...rig,ox:rig.ox+dx,oy:rig.oy+dy,front,rear,point:(x,y)=>shift(rig.point(x,y)),
    b162Arms:{...rig.b162Arms,front,rear}};
