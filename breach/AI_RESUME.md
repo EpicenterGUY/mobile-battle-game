@@ -1,4 +1,11 @@
-# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (C-RETURN 02 통합 완료, 활성 HEAD는 `git ls-remote --heads origin breach-b313-c-batch`) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+# BREACH AI 재개 카드 · 공개 B312 · 활성 후보 breach-b313-c-batch (F-01 통합 완료, 활성 HEAD는 `git ls-remote --heads origin breach-b313-c-batch`) (병렬: breach-b313-fx d77111b · breach-b313-difficulty-p6 94062f0d · breach-b313-title b724fe2) · 실기기·소유자 검토 전 병합·공개 금지
+
+## F-01 · Dot v15 및 SHIFT 후속 검수 후 활성 후보 통합 완료
+
+- 사용자 승인에 따라 breach-b313-c-batch를 6e60045e에서 50ce83532b10128802042ad7b0735f518c73451b까지 빨리 감기했다(+13/−0). 미커밋 변경 없이 통합했고 게임은 763bb28dceac757c801586e63ddbe39b4168854d와 동일하다. 이번 기록은 문서 두 개만 갱신했다.
+- 통합 커밋 50ce8353의 [원격 경량 CI 50507858983](https://github.com/EpicenterGUY/mobile-battle-game/actions/runs/50507858983) 성공. push로 실행한 Breach candidate checks의 syntax 및 엔진 검사와 요약 업로드 성공. 아티팩트 breach-syntax-50507858983-1. 이후 문서 전용 커밋은 워크플로 경로 필터에서 제외된다.
+- [F-01-R 검수 자료](evidence/f01r/README.md) 및 [품질 기록](HERO_STANDARD_AUDIT.md) 참조. SHIFT 정밀↔점사 후속 검수에서 양손 파지가 유지됐다. 동작 감소 ON 총신 길이 즉시 변경과 이펙트 가림은 관찰 사항으로 남긴다.
+- 효과 미확인 230건, 모노리스 이동 E 정상 거절 1건(비교기 종료 2), 모바일 실기기·청취·장시간 미검증, 기존 미해결 항목과 승인 등급 유지. 공개 B312(main 5f67d39c), 소유자 전용 Sites v10 유지. 공개판 병합·배포·후속 개발 없이 별도 지시 대기.
 
 ## F-01-R · Dot v14 반영 · Dot 독립 재검수 대기
 
