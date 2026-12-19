@@ -1114,8 +1114,8 @@ function updateLocomotion(a,dt,m,wasGround,oldVX,impact){
  if(v.face!==a.face){v.face=a.face;v.turn=1;}else v.turn=Math.max(0,v.turn-dt*7);
  v.air=blend(v.air,a.ground?0:clamp(a.vy/760,-1,1),18);v.clock=(v.clock+dt*(p[8]*1.4+.4))%TAU;
 }
-function bodyPose(a,visual=false,lowerOnly=false){
- const b=legacyBodyPose(a,lowerOnly),gated=!lowerOnly&&(a.flash>0||a.attack>0||a.castTime>0||a.reload>0),k=gated?b307LocoReturn(a):1;if(!visual||reduceMotion||!a.locomotion||k<=0)return b;
+function bodyPose(a,visual=false,lowerOnly=false,reduced=reduceMotion){
+ const b=legacyBodyPose(a,lowerOnly),gated=!lowerOnly&&(a.flash>0||a.attack>0||a.castTime>0||a.reload>0),k=gated?b307LocoReturn(a):1;if(!visual||reduced||!a.locomotion||k<=0)return b;
  const v=a.locomotion,p=LOCOMOTION[a.hero],face=a.face||1,move=Math.abs(a.vx)>15?a.moveFace:face,ground=a.ground,step=b.stride,breath=(1-step)*Math.sin(v.clock)*p[5],land=Math.sin(Math.PI*v.land)*v.landPower*p[4],rise=ground?0:Math.max(0,-v.air),fall=ground?0:Math.max(0,v.air),launch=ground?0:v.launch*p[3],turn=Math.sin(Math.PI*v.turn),dash=clamp(a.dash*3,0,1);
  // Softly blend stance height; physical crouch hitbox switches as before.
  const crouchDelta=v.crouch-(a.crouch?1:0),drop=ground?land*5.5+v.brake*2.1+step*1.6*p[0]:launch*2.6+fall*.7;
@@ -1547,13 +1547,13 @@ function oldOnyxArtPose(a){
  return {...p,flip:face,body:b,sh:b.sh,ox:origin.x,oy:origin.y,angle,frontAngle,ux:u,uy:v,recoil:0,point:(x,y=0)=>({x:origin.x+u*x-v*y*face,y:origin.y+v*x+u*y*face}),rear,front,gauntlet:true,high:0,hang:0};
 }
 // B35.2: separate visual-only articulated fist and spear rigs.
-function onyxArtPose(a){
+function onyxArtPose(a,combat=false){
  const p=weaponPose(a,'art'),b=p.body,cast=!a.onyxBasic&&a.castTime>0&&a.castDur>0,active=cast||a.attack>0;
  if(!active)return oldOnyxArtPose(a);
  const q=cast?clamp(1-a.castTime/a.castDur,0,1):clamp(1-a.attack/Math.max(.001,a.attackDur),0,1),strike=cast?a.castAngle:(a.qaOnyx?.angle??a.onyxAttackAngle??a.angle),face=cast?(Math.abs(Math.cos(strike))>.12?Math.sign(Math.cos(strike)):a.face||1):(a.qaOnyx?.face??(Math.abs(Math.cos(strike))>.12?Math.sign(Math.cos(strike)):a.face||1)),aim=onyxStrikePitch(strike,face);
  const slam=cast&&a.castKind===2,guard=cast&&a.castKind===1&&a.castVariant!==2,step=!cast&&a.qaOnyx?.step===1,rip=!cast&&b244OnyxRip(a),lead=cast?(a.swingDir>=0?1:-1):rip?1:step?1:-1;
  const e=sampleHeavy(step?[[0,[0,0,0]],[.22,[-5,-2,0]],[.45,[9,3,1]],[.66,[7,4,.8]],[1,[0,0,0]]]:[[0,[0,0,0]],[.16,[-3,-1,0]],[.38,[7,1,1]],[.58,[5,2,.8]],[1,[0,0,0]]],q);
- const motion=reduceMotion?.35:1,lean=face*(guard?e[0]*.20:e[0]*(slam?1.05:.83))*motion;b.lean+=lean;b.headX+=lean*.82;b.sh+=(slam?e[1]*2.4:e[1])*motion;b.head+=(slam?e[1]*2:e[1])*motion;b.hip+=(slam?e[1]*2:e[1]*.6)*motion;b.hipX+=face*e[2]*3*motion;b.bladeStep=e[2]*motion;b.bladeHeavy=slam;b.idle=false;
+ const motion=!combat&&reduceMotion?.35:1,lean=face*(guard?e[0]*.20:e[0]*(slam?1.05:.83))*motion;b.lean+=lean;b.headX+=lean*.82;b.sh+=(slam?e[1]*2.4:e[1])*motion;b.head+=(slam?e[1]*2:e[1])*motion;b.hip+=(slam?e[1]*2:e[1]*.6)*motion;b.hipX+=face*e[2]*3*motion;b.bladeStep=e[2]*motion;b.bladeHeavy=slam;b.idle=false;
  const guardPose=[10,5,-.12],rest=[8,12,.26],peak=cast?.38:step?.45:.375;
  const hand=(side)=>{
   let f;
@@ -1767,7 +1767,7 @@ function b307SoftCap(v,cap,gap){
  const r=clamp(gap*.6,0,10);if(r<=.01)return Math.min(v,cap);
  const x=(cap-v)/r;return x>30?v:cap-r*Math.log1p(Math.exp(x));
 }
-function weaponPose(a,visual=false){if(a.hero===39)return b289RiflePose(a,a.angle,!!visual);if(a.hero===15)return b205BowPose(a,bodyPose(a,visual===true));if(a.hero===17)return b212AuroraPose(a,bodyPose(a,visual===true));if(a.hero===19)return b215VectorPose(a,bodyPose(a,false));if(visual===true&&a.hero===22)return onyxArtPose(a);if(visual===true&&a.hero===16)return talonArtPose(a);if(visual===true&&a.hero===38){const p=heavyOverheadPose(a);if(p)return b437dPose(a,p);}if(visual&&[1,6,13,18].includes(a.hero))return bladePose(a,true);if(visual===true){if(a.flash>0&&a.hero!==15)return weaponPose(a,false);return basicBodyArt(a,castBodyArt(a,finishWeaponArt(a,weaponPose(a,'art'))));}if([1,6,13,18].includes(a.hero))return bladePose(a,false);const def=RIGS[a.hero],face=a.face||1,b=bodyPose(a,visual==='art'),st=STANCES[a.hero],carry=CARRY[a.hero],t=clamp(a.attack/(a.attackDur||.17),0,1),rp=reloadPose(a),load=rp.q;
+function weaponPose(a,visual=false){if(a.hero===39)return b289RiflePose(a,a.angle,!!visual,!visual);if(a.hero===15)return b205BowPose(a,bodyPose(a,visual===true));if(a.hero===17)return b212AuroraPose(a,bodyPose(a,visual===true));if(a.hero===19)return b215VectorPose(a,bodyPose(a,false));if(visual===true&&a.hero===22)return onyxArtPose(a);if(visual===true&&a.hero===16)return talonArtPose(a);if(visual===true&&a.hero===38){const p=heavyOverheadPose(a);if(p)return b437dPose(a,p);}if(visual&&[1,6,13,18].includes(a.hero))return bladePose(a,true);if(visual===true){if(a.flash>0&&a.hero!==15)return weaponPose(a,false);return basicBodyArt(a,castBodyArt(a,finishWeaponArt(a,weaponPose(a,'art'))));}if([1,6,13,18].includes(a.hero))return bladePose(a,false);const def=RIGS[a.hero],face=a.face||1,b=bodyPose(a,visual==='art'),st=STANCES[a.hero],carry=CARRY[a.hero],t=clamp(a.attack/(a.attackDur||.17),0,1),rp=reloadPose(a),load=rp.q;
  const melee=a.hero===1||a.hero===6,localAim=Math.atan2(Math.sin(a.angle),Math.cos(a.angle)*face),active=a.attack>0||a.flash>0,cast=a.castTime>0&&a.castKind>=0?(evolutionArt(a.hero,a.castKind,a.castVariant)?.slice(2)||CHOREO[a.hero][a.castKind]):null,q=cast?clamp(1-a.castTime/a.castDur,0,1):0,envelope=cast?Math.sin(Math.PI*q):0;
  const ready=active||cast||a.reload>0||a.guard>0||b165GunCycle(a)?1:clamp(Math.max(a.readyPose||0,(a.hero===2||a.hero===4)&&a.knock<=0&&a.ground&&Math.abs(a.vx)<18?1:0,a.hero===2&&a.knock<=0?1:0),0,1),castAmp=a.flash>0||a.reload>0?0:envelope,tilt=a.flash>0?0:rp.env*({pump:.20,core:-.35,pistol:-.62,bolt:.12,mag:-.42,tank:.28,clock:-.5}[rp.type]||0);
  const readyCarry=b271CarryEligible(a,def),carryAngle=readyCarry?b271CarryAngle(a,b,def):lerp(lerp(carry[0],carry[1],b.stride),a.hero===12?.26:a.hero===14?.38:carry[1],a.hero>=12?b.retreat:0)+Math.sin(a.walk)*b.stride*.11+(a.ground?0:b.air*.12),rest=lerp(carryAngle,localAim,ready);
@@ -1823,13 +1823,13 @@ if(a.hero===16&&active&&a.flash<=0&&!reduceMotion){const thrust=a.dash>0?Math.si
 if(p.def.front&&a.flash<=0){for(let j=0;j<3;j++){let dx=0,dy=0;for(const [hand,sign] of [[p.rear,1],[p.front,-1]]){const x=hand.x-p.body.lean-face*1.5*sign,y=hand.y-p.sh,d=Math.hypot(x,y),limit=sign===1?25:27;if(d>limit){dx-=x*(1-limit/d);dy-=y*(1-limit/d);}}translateArtRig(p,dx,dy);}}
 return p;}
 function translateArtRig(p,dx,dy){if(Math.abs(dx)+Math.abs(dy)<1e-8)return;if(p.point(p.def.tip).y+dy>0&&p.point(p.def.tip).y<=0)dy=-p.point(p.def.tip).y;const prev=p.point;p.ox+=dx;p.oy+=dy;p.rear={x:p.rear.x+dx,y:p.rear.y+dy};p.front={x:p.front.x+dx,y:p.front.y+dy};p.point=(x,y=0)=>{const v=prev(x,y);return{x:v.x+dx,y:v.y+dy};};}
-function muzzle(a){const p=weaponPose(a),v=b75aMagic(a.hero)?b75eGeometry(a,p.body,a.face||1).focus:p.point(p.def.tip);return{x:a.x+v.x,y:a.y+v.y};}
+function muzzle(a){const p=weaponPose(a),v=b75aMagic(a.hero)?b75eGeometry(a,p.body,a.face||1,true).focus:p.point(p.def.tip);return{x:a.x+v.x,y:a.y+v.y};}
 function autoTarget(a){const t=actors.find(b=>b.id===a.autoTargetId&&b.team!==a.team&&b.hp>0&&b.dead<=0&&b.protect<=0);return t&&sight(a,t)?t:null;}
 // B123a: a corrected shot uses the same aim for its barrel and launch origin.
 function b123aTip(a,poseAngle,offhand=false){
  return b122cWithAim(a,poseAngle,()=>{const p=weaponPose(a,false);
   if(a.hero===19&&p.b215Vector){const z=b215VectorMuzzle(p,offhand);return {x:a.x+z.x,y:a.y+z.y};}
-  const v=b75aMagic(a.hero)?b75eGeometry(a,p.body,p.flip).focus:p.point(p.def.tip);return {x:a.x+v.x,y:a.y+v.y};
+  const v=b75aMagic(a.hero)?b75eGeometry(a,p.body,p.flip,true).focus:p.point(p.def.tip);return {x:a.x+v.x,y:a.y+v.y};
  });
 }
 // B243: gentle ballistic drop with a low-angle solution for existing auto-target assistance.
@@ -1873,7 +1873,7 @@ function b437qaRemember(a,s,offhand){
  }
  if(a.hero===12){r.b313Kind=s.b199Vantage;r.b313Recover=s.b199Vantage==='basic'?.13:a.castDur;r.b313Focus=s.b199Focus||0;}
  if(a.hero===51)r.b307LensRecoil=s.b73Rail?'second':s.b66h2Rail?'ultimate':s.b307ParallaxE|| (s.rail?'observation':'basic');
- if(a.hero===5||a.hero===14||a.hero===15||a.hero===17){r.b189Local={x:s.x-a.x,y:s.y-a.y};}B437QA_LAUNCH.set(s,r);let pair=B437QA_FLASH.get(a);if(!pair){pair=[null,null];B437QA_FLASH.set(a,pair);}
+ if(a.hero===5||a.hero===14||a.hero===15||a.hero===17||a.hero===39){r.b189Local={x:s.x-a.x,y:s.y-a.y};}B437QA_LAUNCH.set(s,r);let pair=B437QA_FLASH.get(a);if(!pair){pair=[null,null];B437QA_FLASH.set(a,pair);}
  const i=offhand?1:0;if(!pair[i]||pair[i].at!==elapsed)pair[i]=r;const prev=a.b122cVisualShot;if(!prev||prev.at!==elapsed||Math.abs(b437rDelta(r.poseAngle??a.angle,r.angle))<Math.abs(b437rDelta(prev.poseAngle??a.angle,prev.angle)))a.b122cVisualShot=r;
 }
 function b437qaTail(s,x,y){
@@ -2414,7 +2414,8 @@ function spendOnyx(a){const n=onyxChain(a);a.onyxChain=0;a.onyxChainUntil=0;retu
 function onyxBasicHit(a){
  const rip=a.onyxRipUntil>elapsed,charged=rip&&onyxChain(a)===3,hook=a.qaOnyx?.step===1;
  if(a.qaOnyx)a.qaOnyx.rip=rip;
- const rig=b162CommonRig(a,onyxArtPose(a)),lead=rip||hook,hand=lead?rig.rear:rig.front,angle=lead?rig.angle:rig.frontAngle;
+ // F-01: the fist used for body and cover contact keeps the full reach.
+ const rig=b162CommonRig(a,onyxArtPose(a,true)),lead=rip||hook,hand=lead?rig.rear:rig.front,angle=lead?rig.angle:rig.frontAngle;
  const x=a.x+hand.x+Math.cos(angle)*4,y=a.y+hand.y+Math.sin(angle)*4,r=rip?42:hook?37:32,seen=new Set();
  const damage=(a.wardT>0?32:26)+(rip?14:0)+(charged?6:0);
  for(const b of actors){
@@ -13408,7 +13409,7 @@ function b203OrbitField(f,enemy){
  for(let i=0;i<g.length;i++){const a=-Math.PI/2+i*.26;circle(Math.cos(a)*r*.78,Math.sin(a)*r*.78,4,i===0?'#f5fcff':'#507ca6','#b7e5ff',1.1);}for(let i=0;i<4;i++){const a=i*TAU/4,ux=Math.cos(a),uy=Math.sin(a),z=rr*.90,dir=f.pull?-1:1;line(ux*z,uy*z,ux*(z-dir*11)-uy*6,uy*(z-dir*11)+ux*6,c,2.1);line(ux*z,uy*z,ux*(z-dir*11)+uy*6,uy*(z-dir*11)-ux*6,c,2.1);}
  }finally{ctx.restore();}
 }
-function b75eGeometry(a,b,yaw=a.face||1){const f=clamp(yaw,-1,1),h=a.hero,staff=h===37||h===62,book=h===60,held=staff||book,active=a.flash>0||a.attack>0||a.castTime>0||a.basicArt&&a.basicArtT>0,phase=a.castTime>0?clamp(1-a.castTime/Math.max(.01,a.castDur),0,1):a.basicArt&&a.basicArtT>0?clamp(1-a.basicArtT/Math.max(.01,BASIC_STYLE[h][0]),0,1):0,e=reduceMotion?0:Math.sin(Math.PI*phase),dy=active?Math.sin(a.angle||0):0,side=Math.abs(f),x=b.lean+f*(held?14:12)+(1-side)*3,y=b.sh+(staff?9:book?4:2)+clamp(dy*5,-5,5)-e*(held?4:3),hand={x,y},off={x:b.lean-f*(5+e*3)-(1-side)*5,y:b.sh+15-e*(h===60||h===62?9:4)},focus=staff?{x:x+f*(6+e*3),y:y-23}:book?{x:x+f*5,y:y-8}:h===5?{x:x+f*2,y:y-3}:h===61?{x:x+f*3,y:y-5}:{x:x+f*8,y:y-10};const g={hand,off,focus,f,staff,book,e};if(staff)return b258StaffGrip(a,b,g);if(h===14)return b203OrbitGrip(a,b,g);if(h===41)return b75fTrigonGrip(a,b,g);if(h===60)return b79aBookGrip(a,b,g);const out=h===5?(b189PolarisGrip(a,b,g)||b76aMagicGrip(a,b,g)):h===44?b124cMagicGesture(a,b,g,false):b76aMagicGrip(a,b,g);if(h===61&&a.b76aRelease&&elapsed-a.b76aRelease.at>=0&&elapsed-a.b76aRelease.at<.20){const an=a.b122cBloodAim?.at===a.b76aRelease.at?a.b122cBloodAim.angle:a.b76aRelease.angle;return {...out,focus:{x:out.hand.x+Math.cos(an)*8,y:out.hand.y+Math.sin(an)*8},b122cAngle:an};}return out;}
+function b75eGeometry(a,b,yaw=a.face||1,combat=false){const f=clamp(yaw,-1,1),h=a.hero,staff=h===37||h===62,book=h===60,held=staff||book,active=a.flash>0||a.attack>0||a.castTime>0||a.basicArt&&a.basicArtT>0,phase=a.castTime>0?clamp(1-a.castTime/Math.max(.01,a.castDur),0,1):a.basicArt&&a.basicArtT>0?clamp(1-a.basicArtT/Math.max(.01,BASIC_STYLE[h][0]),0,1):0,e=reduceMotion?0:Math.sin(Math.PI*phase),dy=active?Math.sin(a.angle||0):0,side=Math.abs(f),x=b.lean+f*(held?14:12)+(1-side)*3,y=b.sh+(staff?9:book?4:2)+clamp(dy*5,-5,5)-e*(held?4:3),hand={x,y},off={x:b.lean-f*(5+e*3)-(1-side)*5,y:b.sh+15-e*(h===60||h===62?9:4)},focus=staff?{x:x+f*(6+e*3),y:y-23}:book?{x:x+f*5,y:y-8}:h===5?{x:x+f*2,y:y-3}:h===61?{x:x+f*3,y:y-5}:{x:x+f*8,y:y-10};const g={hand,off,focus,f,staff,book,e};if(staff)return b258StaffGrip(a,b,g,combat);if(h===14)return b203OrbitGrip(a,b,g);if(h===41)return b75fTrigonGrip(a,b,g);if(h===60)return b79aBookGrip(a,b,g);const out=h===5?(b189PolarisGrip(a,b,g)||b76aMagicGrip(a,b,g)):h===44?b124cMagicGesture(a,b,g,false):b76aMagicGrip(a,b,g);if(h===61&&a.b76aRelease&&elapsed-a.b76aRelease.at>=0&&elapsed-a.b76aRelease.at<.20){const an=a.b122cBloodAim?.at===a.b76aRelease.at?a.b122cBloodAim.angle:a.b76aRelease.angle;return {...out,focus:{x:out.hand.x+Math.cos(an)*8,y:out.hand.y+Math.sin(an)*8},b122cAngle:an};}return out;}
 
 // B75f: release-synchronized throw gesture, not tied to a gun animation.
 function b75fTrigonGrip(a,b,g){const p=b124cMagicGesture(a,b,g,true);return {...p,off:g.off};}
@@ -18706,10 +18707,13 @@ B124E_NUMBERS[36]=[['반경105 · 피해12 / 회복20(강화28)','대체 피해2
 B124L_TACTICS[36]=['실제 치료를 통해 확보한 원격 환자 중심 의료 지원','시야 차단·280 거리 이탈·환자 표식 만료','SHIFT 치료 → 평타 앰플 → E 원격 치료 또는 Q 위급 수호'];
 
  // B258: held-staff choreography. Same geometry supplies grip, focus and launch origin.
- function b258StaffGrip(a,b,g){
+ function b258StaffGrip(a,b,g,combat=false){
   const f=g.f,h=a.hero,side=Math.abs(f),z=a.b76aRelease,age=z?elapsed-z.at:Infinity,live=age>=0&&age<.30,cast=a.castTime>0&&a.castDur>0&&a.castKind>=0,q=cast?clamp(1-a.castTime/a.castDur,0,1):0,k=cast?a.castKind:-1;
-  const release=live?(age<=.075?1:1-clamp((age-.075)/.225,0,1)):0,prep=cast?Math.sin(Math.PI*q)**2:0,e=reduceMotion?(live&&age<=.075?.70:0):Math.max(release*release*(3-2*release),prep*.76);
-  const aim=live&&Number.isFinite(z.angle)?z.angle:cast&&Number.isFinite(a.castAngle)?a.castAngle:a.angle||0,pitch=Math.sin(aim),stride=reduceMotion?0:Math.sin(a.walk||0)*clamp(Math.abs(a.vx||0)/320,0,1),lift=k===2?10:k===1?4:0;
+  // F-01: use the same staff extension at release. Reduced art omits wind-up
+  // and stride, then settles without oscillation. Never change the option.
+  const reduced=!combat&&reduceMotion,release=live?(age<=.075?1:1-clamp((age-.075)/.225,0,1)):0;
+  const prep=cast&&!reduced?Math.sin(Math.PI*q)**2:0,e=Math.max(release*release*(3-2*release),prep*.76);
+  const aim=live&&Number.isFinite(z.angle)?z.angle:cast&&Number.isFinite(a.castAngle)?a.castAngle:a.angle||0,pitch=Math.sin(aim),stride=reduced?0:Math.sin(a.walk||0)*clamp(Math.abs(a.vx||0)/320,0,1),lift=k===2?10:k===1?4:0;
   const anchor={x:b.lean,y:b.sh},hand=b162ClampHand(anchor,{x:b.lean+f*(13+e*(h===37?7:5))+(1-side)*2,y:b.sh+8+stride*(1-e)*1.8+e*(pitch*6-lift-3)},22);
   const tilt=f*(.19+e*(h===37?.70:.48)*(1+.30*pitch)-(k===2?.10*e:0)),dx=Math.sin(tilt)*28,dy=-Math.cos(tilt)*28,focus={x:hand.x+dx,y:hand.y+dy};
   const rest={x:b.lean-f*7-(1-side)*3,y:b.sh+15},target=h===37?{x:hand.x-dx*.42,y:hand.y-dy*.42}:{x:b.lean-f*(9+e*4),y:b.sh+8-e*(k===2?17:k===1?12:6)};

@@ -9,9 +9,9 @@ function b289Protocol(a){
 function b289MorphTime(a){
  return a.b289Morph?.end>elapsed?a.b289Morph:null;
 }
-function b289ModeBlend(a){
+function b289ModeBlend(a,reduced=reduceMotion){
  const morph=b289MorphTime(a),to=Number(!!a.b46Burst);
- if(!morph||reduceMotion)return to;
+ if(!morph||reduced)return to;
  return lerp(1-to,to,bladeEase(clamp((elapsed-morph.start)/(morph.end-morph.start),0,1)));
 }
 function b289Basic(a){
@@ -31,7 +31,7 @@ function b289OpenSlot(a){
  a.cool[1]=0;
 }
 function b289InterceptRay(a,angle,variant){
- const tip=b289RiflePose(a,angle,false).point(b289RifleLength(a));
+ const rig=b289RiflePose(a,angle,false,true),tip=rig.point(rig.def.tip);
  const x=a.x+tip.x,y=a.y+tip.y,length=variant===2?405:variant===1?670:590;
  const ray={x,y,angle,length,width:B289_INTERCEPT_HALF};
  ray.length=clearLine(a.x,a.y-28,x,y)?b289LineLength(ray):0;
@@ -153,14 +153,16 @@ function b289Bot(a,b,d){
  if(a.mobCD<=0&&a.ammo<=3)return mobility(a);
  return false;
 }
-function b289RifleLength(a){return lerp(33,25,b289ModeBlend(a));}
-function b289RiflePose(a,aim=a.angle,carry=false){
- const b=bodyPose(a,true,true),speed=clamp(Math.abs(a.vx)/280,0,1),morph=b289ModeBlend(a);
+function b289RifleLength(a,morph=b289ModeBlend(a)){return lerp(33,25,morph);}
+// F-01: shots and interception rays share normal shoulder, stock and recoil.
+function b289RiflePose(a,aim=a.angle,carry=false,combat=false){
+ const reduced=!combat&&reduceMotion;
+ const b=bodyPose(a,true,true,reduced),speed=clamp(Math.abs(a.vx)/280,0,1),morph=b289ModeBlend(a,reduced);
  const useAim=!carry||a.readyPose>.28||a.flash>0||a.castTime>0||a.b289Gate||a.reload>0;
  const rest=(a.face||1)===1?.15+speed*.09:Math.PI-.15-speed*.09;
  const load=a.reload>0?Math.sin(Math.PI*clamp(a.reload/(HERO[39].reload||1),0,1)):0;
  let angle=useAim?aim:rest;
- if(carry&&!reduceMotion){
+ if(carry&&!reduced){
   const raise=a.castKind===2&&a.castTime>0?Math.sin(Math.PI*clamp(1-a.castTime/a.castDur,0,1))*.21:0;
   angle+=Math.cos(aim)*(load*.30-raise);
  }
@@ -168,8 +170,8 @@ function b289RiflePose(a,aim=a.angle,carry=false){
  const f=ux<0?-1:1,side=Math.sign(yaw||f)*(.22+.78*Math.abs(yaw)),depth=Math.sign(uy)*Math.sqrt(Math.max(0,1-yaw*yaw));
  const contact={x:b.lean+yaw*1.6,y:b.sh+1.6};
  const ax=b.lean-yaw*1.6,ay=b.sh+2.2;
- const def={rear:[7,5.3],front:[lerp(16.3,14.6,morph),4.3],tip:b289RifleLength(a)};
- const age=elapsed-(a.b289RecoilAt??-100),kick=reduceMotion?0:clamp(1-age/.16,0,1)*lerp(2.4,1.2,morph);
+ const def={rear:[7,5.3],front:[lerp(16.3,14.6,morph),4.3],tip:b289RifleLength(a,morph)};
+ const age=elapsed-(a.b289RecoilAt??-100),kick=reduced?0:clamp(1-age/.16,0,1)*lerp(2.4,1.2,morph);
  const outward=yaw*5.6*Math.abs(uy)-depth*8;
  let ox=contact.x+outward-ux*kick,oy=contact.y-uy*kick-(a.ground?Math.max(0,uy)*3:0);
  const clearance=oy+uy*def.tip+(Math.max(0,uy)*2);
@@ -186,7 +188,15 @@ function b289RiflePose(a,aim=a.angle,carry=false){
 }
 function b289LiveRig(a){
  const shot=a.b122cVisualShot,age=shot?elapsed-shot.at:Infinity;
- if(age>=0&&age<=.075)return b289RiflePose(a,shot.poseAngle,false);
+ if(age>=0&&age<=.075){
+  const rig=b289RiflePose(a,shot.poseAngle,false);
+  // Anchor reduced art to the actual release instead of animating recoil.
+  if(!reduceMotion||shot.blocked||!shot.b189Local)return rig;
+  const tip=rig.point(rig.def.tip),dx=shot.b189Local.x-tip.x,dy=shot.b189Local.y-tip.y;
+  const shift=p=>({...p,x:p.x+dx,y:p.y+dy}),front=shift(rig.front),rear=shift(rig.rear);
+  return {...rig,ox:rig.ox+dx,oy:rig.oy+dy,front,rear,point:(x,y)=>shift(rig.point(x,y)),
+   b162Arms:{...rig.b162Arms,front,rear}};
+ }
  if(a.b289InterceptAim?.until>elapsed)return b289RiflePose(a,a.b289InterceptAim.angle,false);
  return b289RiflePose(a,a.b289Gate?.angle??a.angle,true);
 }
