@@ -66,6 +66,11 @@ def main():
             else:
                 continue
             token = f'{attr}="./{rel}"'
+            # A release may version its script URL to bypass the preceding HTTP cache.
+            if attr == 'src' and token not in s:
+                build = re.search(r'<meta name="breach-build" content="(B[0-9.]+)">', s)
+                if build:
+                    token = f'src="./{rel}?v={build[1]}"'
             if token not in s: sys.exit(f"missing script or icon reference: {rel}")
             data = base64.b64encode((out / rel).read_bytes()).decode('ascii')
             s = s.replace(token, f'{attr}="data:{mime};base64,{data}"')
