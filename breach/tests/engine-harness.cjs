@@ -13,8 +13,24 @@ function runEngine(mock, probe) {
  const boot = source.lastIndexOf("\nif(window!==parent&&new URLSearchParams(location.search)");
  if (boot < 0) throw Error('Breach UI bootstrap is missing');
  const dependencies = scripts.slice(0, engine).flatMap(([, attrs]) => {
-  const src = attrs.match(/\bsrc="(\.\/[^"]+)"/)?.[1];
-  return src && !/\bdefer\b/.test(attrs) ? [fs.readFileSync(path.join(root, src), 'utf8')] : [];
+  // Only local classic scripts belong in the VM. The query and fragment
+  // are URL metadata, never part of the filesystem path.
+  const sources = [...attrs.matchAll(/\s+src\s*=\s*(["'])(.*?)\1(?=\s|$)/gi)];
+  if (!sources.length && !/\s+src\b/i.test(attrs)) return [];
+  if (sources.length !== 1 || /\s+src\b/i.test(attrs.replace(sources[0][0], ''))) {
+   throw Error('Invalid script src attribute');
+  }
+  const [file] = sources[0][2].split(/[?#]/, 1);
+  if (!/^\.\/(?:[\w-]+\/)*[\w.-]+\.js$/.test(file)) {
+   throw Error('Invalid local script path: ' + file);
+  }
+  const local = path.resolve(root, file);
+  if (fs.realpathSync(local) !== local || !fs.statSync(local).isFile()) {
+   throw Error('Expected a regular local script: ' + file);
+  }
+  // Deferred UI code must exist but does not execute before engine boot.
+  const remaining = attrs.replace(sources[0][0], '');
+  return /\sdefer(?:\s|=|$)/i.test(remaining) ? [] : [fs.readFileSync(local, 'utf8')];
  });
  const environment = mock.replace(',window={}', ',window=globalThis');
  return vm.runInNewContext(

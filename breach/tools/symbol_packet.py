@@ -1,8 +1,11 @@
 """Combine literal symbol discovery with bounded, deduplicated source windows.
 
 Windows are previews, NOT complete function bodies or resolved dependencies.
+If the hex file map would exceed the byte budget, files_sha256_base64
+holds the same paths and full 32-byte digests in standard Base64.
 """
 import argparse
+import base64
 import json
 
 from dev import ROOT, BREACH
@@ -76,6 +79,25 @@ def self_test():
     print("PASS symbol packet: literal matches, boundary clipping, outside exclusion, overlap, budget, missing symbol")
 
 
+def encode_output(output, budget):
+    def encode(data):
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+    encoded = encode(output)
+    if len(encoded.encode("utf-8")) <= budget:
+        return encoded
+
+    # Preserve every file and every bit of each SHA-256. Leave the original
+    # navigation object intact and still enforce the combined limit in main.
+    navigation = output["navigation"].copy()
+    hashes = navigation.pop("files_sha256")
+    navigation["files_sha256_base64"] = {
+        path: base64.b64encode(bytes.fromhex(digest)).decode("ascii")
+        for path, digest in hashes.items()
+    }
+    return encode({**output, "navigation": navigation})
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--symbol", action="append", default=[])
@@ -98,7 +120,7 @@ def main():
         if len(spans) > 24:
             p.error("too many spans; narrow query or use --plan-only")
         output["packet"] = packet(BREACH, spans, a.budget)
-    encoded = json.dumps(output, ensure_ascii=False, separators=(",", ":"))
+    encoded = encode_output(output, a.budget)
     if len(encoded.encode("utf-8")) > a.budget:
         p.error("combined output exceeds budget; narrow query or raise budget explicitly")
     print(encoded)
