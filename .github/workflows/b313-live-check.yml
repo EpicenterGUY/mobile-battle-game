@@ -1,0 +1,110 @@
+name: B313 deployed Pages verification
+on:
+  push:
+    branches: [breach-b313-live-check]
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bd240366a9ad43f8b88937ed2c4d5b6ef78c028c
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the release browser
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Verify release, game assets, cache and reconnect on the public site
+        shell: python
+        run: |
+          """B313 Pages smoke test. Clean browser, read-only, no saved profile."""
+          import ast, hashlib, re, subprocess
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+
+          site = 'https://epicenterguy.github.io/mobile-battle-game/breach/'
+          release = 'bd240366a9ad43f8b88937ed2c4d5b6ef78c028c'
+          runtime = '400894386e16072d552081879383b1a0e38ba094995e88fa3424e18ba98626e8'
+          cache = 'breach-offline-v313-b313'
+          root = Path('breach')
+          sha = lambda data: hashlib.sha256(data).hexdigest()
+          files = subprocess.check_output(['git','ls-files','-z','--','breach']).decode().split('\0')
+          digest = hashlib.sha256()
+          expected = {}
+          for name in files:
+              if not name or name.endswith('.md') or name.split('/')[1] in ('tools','tests','evidence','standards','docs','server','vite-lab'):
+                  continue
+              data = Path(name).read_bytes()
+              expected[name[7:]] = sha(data)
+              digest.update(name.encode()+b'\0'+hashlib.sha256(data).digest())
+          assert digest.hexdigest()==runtime and len(expected)==55
+          scripts = re.findall(r'<script[^>]* src="\./([^"]+)"', (root/'index.html').read_text())
+          assert len(scripts)==22 and sum(s.endswith('?v=B313') for s in scripts)==9
+          resources = ast.literal_eval(re.search(r'const resources=(\[.*?\]);',(root/'sw.js').read_text())[1])
+          cache_ref = {site+n:expected[n or 'index.html'] for n in resources}
+          assert len(cache_ref)==44
+          print('Release',release,'runtime',runtime,flush=True)
+
+          def verify_ui(page):
+              page.wait_for_function("document.getElementById('btBuild').textContent.startsWith('B313 ')")
+              assert page.locator('#btBuild').is_visible()
+              assert page.locator('meta[name="breach-build"]').get_attribute('content')=='B313'
+              assert page.evaluate('BREACH_BUILD')=='B313'
+              page.wait_for_function("navigator.serviceWorker.controller?.state==='activated'")
+              state = page.evaluate("""async () => {
+                 const sw=navigator.serviceWorker, r=await sw.ready;
+                 return [isSecureContext,r.scope,r.active.state,sw.controller===r.active,
+                         sw.controller.scriptURL,await caches.keys()];
+              }""")
+              assert state==[True,site,'activated',True,site+'sw.js',[cache]],state
+              actual = page.evaluate("""async name => {
+                 const store=await caches.open(name), out={};
+                 for (const key of await store.keys()){
+                   const resp=await store.match(key);
+                   if (!resp.ok) throw Error('cached error');
+                   const hash=await crypto.subtle.digest('SHA-256',await resp.arrayBuffer());
+                   out[key.url]=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+                 }
+                 return out;
+              }""",cache)
+              assert actual==cache_ref, [k for k in cache_ref if cache_ref[k]!=actual.get(k)]
+              print('PASS B313 visible, meta and engine B313, active worker controls scope,',cache,'44/44 hashes',flush=True)
+
+          with sync_playwright() as pw, pw.chromium.launch() as browser:
+              ctx=browser.new_context(viewport={'width':1280,'height':800})
+              p=ctx.new_page()
+              p.set_default_timeout(60000)
+              errors=[]
+              p.on('pageerror',lambda err: errors.append(str(err)))
+              responses=[]
+              p.on('response',lambda r: responses.append(r) if r.request.resource_type=='script' and r.url.startswith(site) else None)
+              first=p.goto(site,wait_until='load')
+              assert first.status==200 and first.url==site and sha(first.body())==expected['index.html']
+              verify_ui(p)
+              assert sorted(r.url for r in responses)==sorted(site+s for s in scripts)
+              for r in responses:
+                  assert r.status==200 and sha(r.body())==expected[r.url[len(site):].split('?')[0]],r.url
+              print('PASS live root and 22/22 scripts, 9 versioned URLs',flush=True)
+              for name,h in expected.items():
+                  r=ctx.request.get(site+name,fail_on_status_code=True,max_redirects=0)
+                  assert r.status==200 and sha(r.body())==h,name
+                  if name=='sw.js':
+                      assert 'javascript' in r.headers['content-type']
+                      print('PASS sw.js',h,flush=True)
+                  r.dispose()
+              print('PASS public files 55/55 including manual and release notes',flush=True)
+              ctx.set_offline(True)
+              offline=p.reload(wait_until='load')
+              assert offline.status==200 and offline.from_service_worker and sha(offline.body())==expected['index.html']
+              verify_ui(p)
+              print('PASS offline B313 reload via service worker',flush=True)
+              ctx.set_offline(False)
+              p.wait_for_function("document.getElementById('btPwaStatus').textContent.includes('최신 버전')")
+              assert not errors, errors
+              print('PASS online reconnect and no page errors',flush=True)
