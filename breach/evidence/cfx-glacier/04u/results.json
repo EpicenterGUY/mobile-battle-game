@@ -1,0 +1,119 @@
+{
+ "game": "aa17983a4a6ce4859eb57c3f8923d3ae90548321",
+ "reference": "435b6bca5b0e1fda0418b230d3667c4984f52725",
+ "public": "5f67d39c2948bb2cfa8384b842d8e0d37ad069d7",
+ "fx_sha256": "11cda3981f5ca91e97e0c6565c8fbc7eae1473b93170e940ea454131055966d5",
+ "index_sha256": "f32ddb5af70d41cbab18e83d307704c3af18ae400af970891a8ec82a4f29ce7e",
+ "lab_sha256": "0fe47e0cb1035b758b47b4b9d541bd53d6bf11592acdc9c372b91ce5e8b4cdd8",
+ "standalone_sha256": "233b9a38cac48846eeaec41b4862dd6b1446ff1ea63bf51da3f1524382e72a31",
+ "damage": {
+  "cases": 206,
+  "same": 206,
+  "linesSha256": "c5558ec9130c96f0a3d3a78cd46ce763c86feb820ca32ed6a8810c9534afa59a"
+ },
+ "combat": 72,
+ "motion": {
+  "candidate": {
+   "4": {
+    "B": {
+     "vshake": 0,
+     "ishake": 0.15,
+     "shake": 1.24
+    },
+    "S": {
+     "vshake": 0,
+     "ishake": 0,
+     "shake": 0.06
+    },
+    "E": {
+     "vshake": 0.13,
+     "ishake": 0.13,
+     "shake": 1.18
+    },
+    "Q": {
+     "vshake": 0,
+     "ishake": 0.07,
+     "shake": 1.76
+    }
+   },
+   "2": {
+    "B": {
+     "vshake": 0,
+     "ishake": 0.07,
+     "shake": 0.5
+    },
+    "S": {
+     "vshake": 0,
+     "ishake": 0.07,
+     "shake": 0.29
+    },
+    "E": {
+     "vshake": 0,
+     "ishake": 0.05,
+     "shake": 0.46
+    },
+    "Q": {
+     "vshake": 0,
+     "ishake": 0.03,
+     "shake": 0.33
+    }
+   }
+  },
+  "reference": {
+   "4": {
+    "B": {
+     "vshake": 0,
+     "ishake": 0.15,
+     "shake": 1.24
+    },
+    "S": {
+     "vshake": 0,
+     "ishake": 0,
+     "shake": 0.07
+    },
+    "E": {
+     "vshake": 0.13,
+     "ishake": 0.13,
+     "shake": 1.18
+    },
+    "Q": {
+     "vshake": 0,
+     "ishake": 0.03,
+     "shake": 0.54
+    }
+   },
+   "2": {
+    "B": {
+     "vshake": 0,
+     "ishake": 0.07,
+     "shake": 0.5
+    },
+    "S": {
+     "vshake": 0,
+     "ishake": 0.07,
+     "shake": 0.29
+    },
+    "E": {
+     "vshake": 0,
+     "ishake": 0.05,
+     "shake": 0.46
+    },
+    "Q": {
+     "vshake": 0,
+     "ishake": 0.03,
+     "shake": 0.39
+    }
+   }
+  }
+ },
+ "lives": {
+  "1/3": 0.48,
+  "2/3": 0.48,
+  "3/3": 0.56,
+  "1/4": 0.48,
+  "2/4": 0.48,
+  "3/4": 0.44,
+  "4/4": 0.56
+ },
+ "chip": 0.45
+}

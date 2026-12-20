@@ -1,0 +1,189 @@
+{
+  "task": "D-02",
+  "branch": "breach-b313-c-batch",
+  "event": "push",
+  "run_id": 50107444008,
+  "attempt": 1,
+  "head": "f8e1f65a3abdda234a89d12c15dcb0d230d1cc9d",
+  "expected_head": "f8e1f65a3abdda234a89d12c15dcb0d230d1cc9d",
+  "index_sha256": "3f1901184aa05e6cfa82ac974d5656d991fd129ac2b3092386b45e15ffd70ffc",
+  "dirty": false,
+  "profile": "syntax",
+  "state": "success",
+  "passed": true,
+  "first_failure": null,
+  "expected_steps": [
+    "inline-0",
+    "js-b284-fx.js",
+    "js-b285-fx.js",
+    "js-b286-fx.js",
+    "js-b287-fx.js",
+    "js-b288-fx.js",
+    "js-b289-switchback.js",
+    "js-b289-fx.js",
+    "js-b290-fx.js",
+    "js-b291-fx.js",
+    "js-b292-fx.js",
+    "js-b293-fx.js",
+    "js-b294-fx.js",
+    "js-effects__follow-art-dispatch.js",
+    "js-effects__team-cues.js",
+    "js-effects__contact-cues.js",
+    "js-audio__tone-scheduler.js",
+    "js-settings__storage.js",
+    "js-input__rules.js",
+    "js-ui__control-view.js",
+    "js-ui__hud-match-view.js",
+    "js-ui__hud-combat-view.js",
+    "js-ui__release-notes.js",
+    "js-sw.js",
+    "b66h2b",
+    "b652r-rider"
+  ],
+  "steps": [
+    {
+      "name": "inline-0",
+      "exit": 0,
+      "seconds": 0.07
+    },
+    {
+      "name": "js-b284-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b285-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b286-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b287-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b288-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b289-switchback.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b289-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b290-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b291-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b292-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b293-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-b294-fx.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-effects__follow-art-dispatch.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-effects__team-cues.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-effects__contact-cues.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-audio__tone-scheduler.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-settings__storage.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-input__rules.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-ui__control-view.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-ui__hud-match-view.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-ui__hud-combat-view.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-ui__release-notes.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "js-sw.js",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "b66h2b",
+      "exit": 0,
+      "seconds": 1.57
+    },
+    {
+      "name": "b652r-rider",
+      "exit": 0,
+      "seconds": 0.71
+    }
+  ],
+  "not_run": [],
+  "evidence": "breach-syntax-50107444008-1/summary.json",
+  "B290": "intermittent, unresolved; not run",
+  "unverified": [
+    "full",
+    "visual review",
+    "physical Fold7",
+    "audio",
+    "endurance",
+    "release"
+  ],
+  "runtime_sha256": "6a2beb4166f127b330c9d1718b26079b144f49ca2968ec5de286f1105ee16f7b",
+  "runtime_files": 55,
+  "seconds_before_upload": 20
+}

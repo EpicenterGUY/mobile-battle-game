@@ -1,0 +1,1142 @@
+{
+ "360-S-1": {
+  "contact": {
+   "tip": [
+    44,
+    1.9999999999998863
+   ],
+   "pin": [
+    14,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 32.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-S--1": {
+  "contact": {
+   "tip": [
+    44.00000000000006,
+    1.9999999999998863
+   ],
+   "pin": [
+    14.000000000000057,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 32.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-SO-1": {
+  "contact": {
+   "tip": [
+    44,
+    1.9999999999998863
+   ],
+   "pin": [
+    14,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 32.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-SO--1": {
+  "contact": {
+   "tip": [
+    44.00000000000006,
+    1.9999999999998863
+   ],
+   "pin": [
+    14.000000000000057,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 32.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-E-1": {
+  "contact": {
+   "tip": [
+    44,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 28.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-E--1": {
+  "contact": {
+   "tip": [
+    44.00000000000006,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 28.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-EO-1": {
+  "contact": {
+   "tip": [
+    44,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 28.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-EO--1": {
+  "contact": {
+   "tip": [
+    44.00000000000006,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 28.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-EM-1": {
+  "contact": {
+   "tip": [
+    44,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 49.9,
+  "refund": 0,
+  "tags": [
+   "BANNERET",
+   "RUPTURE",
+   "RUBER"
+  ],
+  "labels": {
+   "before": [
+    140,
+    196
+   ],
+   "after": [
+    140,
+    0
+   ]
+  }
+ },
+ "360-EM--1": {
+  "contact": {
+   "tip": [
+    44.00000000000006,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 49.9,
+  "refund": 0,
+  "tags": [
+   "RUBER",
+   "RUPTURE",
+   "BANNERET"
+  ],
+  "labels": {
+   "before": [
+    140,
+    252
+   ],
+   "after": [
+    140,
+    0
+   ]
+  }
+ },
+ "360-Q-1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   71
+  ],
+  "loss": 59.7,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    0
+   ]
+  }
+ },
+ "360-Q--1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   71
+  ],
+  "loss": 59.7,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    0
+   ]
+  }
+ },
+ "360-QO-1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   71
+  ],
+  "loss": 51.5,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    0
+   ]
+  }
+ },
+ "360-QO--1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   71
+  ],
+  "loss": 51.5,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    0
+   ]
+  }
+ },
+ "360-QOM-1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   67,
+   71
+  ],
+  "loss": 73.2,
+  "refund": 0,
+  "tags": [
+   "BANNERET",
+   "RUPTURE",
+   "RUBER"
+  ],
+  "labels": {
+   "before": [
+    140,
+    220
+   ],
+   "after": [
+    140,
+    0
+   ]
+  }
+ },
+ "360-QOM--1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   67,
+   71
+  ],
+  "loss": 73.2,
+  "refund": 0,
+  "tags": [
+   "RUBER",
+   "RUPTURE",
+   "BANNERET"
+  ],
+  "labels": {
+   "before": [
+    140,
+    268
+   ],
+   "after": [
+    140,
+    0
+   ]
+  }
+ },
+ "360-E2-1": {
+  "contact": {
+   "tip": [
+    44,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 122,
+  "hits": [
+   19
+  ],
+  "loss": 35.1,
+  "refund": 3.49166666666666,
+  "tags": [],
+  "labels": {
+   "before": [
+    16,
+    0
+   ],
+   "after": [
+    16,
+    0
+   ]
+  }
+ },
+ "360-E2--1": {
+  "contact": {
+   "tip": [
+    44.00000000000006,
+    1.9999999999998863
+   ]
+  },
+  "ticks": 122,
+  "hits": [
+   19
+  ],
+  "loss": 35.1,
+  "refund": 3.49166666666666,
+  "tags": [],
+  "labels": {
+   "before": [
+    16,
+    0
+   ],
+   "after": [
+    16,
+    0
+   ]
+  }
+ },
+ "360-E2K-1": {
+  "contact": {},
+  "ticks": 122,
+  "hits": [],
+  "loss": 0,
+  "refund": 5.491666666666641,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-E2K--1": {
+  "contact": {},
+  "ticks": 122,
+  "hits": [],
+  "loss": 0,
+  "refund": 5.491666666666641,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-B-1": {
+  "contact": {
+   "tip": [
+    44.13749581196993,
+    0.8253497427268712
+   ]
+  },
+  "ticks": 102,
+  "hits": [
+   18
+  ],
+  "loss": 32.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    10,
+    0
+   ],
+   "after": [
+    10,
+    0
+   ]
+  }
+ },
+ "360-B--1": {
+  "contact": {
+   "tip": [
+    44.13749581196981,
+    0.8253497427269849
+   ]
+  },
+  "ticks": 102,
+  "hits": [
+   18
+  ],
+  "loss": 32.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    10,
+    0
+   ],
+   "after": [
+    10,
+    0
+   ]
+  }
+ },
+ "360-BO-1": {
+  "contact": {},
+  "ticks": 102,
+  "hits": [
+   18
+  ],
+  "loss": 34.2,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    10,
+    0
+   ],
+   "after": [
+    10,
+    0
+   ]
+  }
+ },
+ "360-BO--1": {
+  "contact": {},
+  "ticks": 102,
+  "hits": [
+   18
+  ],
+  "loss": 34.2,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    10,
+    0
+   ],
+   "after": [
+    10,
+    0
+   ]
+  }
+ },
+ "360-X-1": {
+  "contact": {},
+  "ticks": 102,
+  "hits": [],
+  "loss": 0,
+  "refund": 7.674999999999989,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-X--1": {
+  "contact": {},
+  "ticks": 102,
+  "hits": [],
+  "loss": 0,
+  "refund": 7.674999999999989,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-XO-1": {
+  "contact": {},
+  "ticks": 102,
+  "hits": [],
+  "loss": 0,
+  "refund": 7.674999999999989,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-XO--1": {
+  "contact": {},
+  "ticks": 102,
+  "hits": [],
+  "loss": 0,
+  "refund": 7.674999999999989,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-E2F-1": {
+  "contact": {},
+  "ticks": 122,
+  "hits": [],
+  "loss": 0,
+  "refund": 5.491666666666641,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-E2F--1": {
+  "contact": {},
+  "ticks": 122,
+  "hits": [],
+  "loss": 0,
+  "refund": 5.491666666666641,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-E2O-1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 35.1,
+  "refund": 5.566666666666645,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-E2O--1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 35.1,
+  "refund": 5.566666666666645,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-E1-1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 35.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-E1--1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 35.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-S1-1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 39.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-S1--1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 39.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-S2O-1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 28.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-S2O--1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 28.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-QT-1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   71
+  ],
+  "loss": 69,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    0
+   ]
+  }
+ },
+ "360-QT--1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   71
+  ],
+  "loss": 69,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    0
+   ]
+  }
+ },
+ "360-QTO-1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   71
+  ],
+  "loss": 60.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    0
+   ]
+  }
+ },
+ "360-QTO--1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26,
+   71
+  ],
+  "loss": 60.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    0
+   ]
+  }
+ },
+ "360-QK-1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26
+  ],
+  "loss": 24.6,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    22,
+    0
+   ],
+   "after": [
+    22,
+    0
+   ]
+  }
+ },
+ "360-QK--1": {
+  "contact": {},
+  "ticks": 302,
+  "hits": [
+   26
+  ],
+  "loss": 24.6,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    22,
+    0
+   ],
+   "after": [
+    22,
+    0
+   ]
+  }
+ },
+ "360-BK-1": {
+  "contact": {},
+  "ticks": 54,
+  "hits": [],
+  "loss": 0,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-BK--1": {
+  "contact": {},
+  "ticks": 54,
+  "hits": [],
+  "loss": 0,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-EA-1": {
+  "contact": {
+   "tip": [
+    39.966911382615876,
+    -9.419861249428095
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 28.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-EA--1": {
+  "contact": {
+   "tip": [
+    39.96691138261599,
+    -9.419861249428095
+   ]
+  },
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 28.1,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    28,
+    0
+   ],
+   "after": [
+    28,
+    0
+   ]
+  }
+ },
+ "360-EC-1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 60.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    48,
+    20
+   ],
+   "after": [
+    48,
+    0
+   ]
+  }
+ },
+ "360-EC--1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [
+   0
+  ],
+  "loss": 60.8,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    48,
+    20
+   ],
+   "after": [
+    48,
+    0
+   ]
+  }
+ },
+ "360-EF-1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [],
+  "loss": 0,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "360-EF--1": {
+  "contact": {},
+  "ticks": 104,
+  "hits": [],
+  "loss": 0,
+  "refund": 0,
+  "tags": [],
+  "labels": {
+   "before": [
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ }
+}

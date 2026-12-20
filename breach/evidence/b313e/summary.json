@@ -1,0 +1,200 @@
+{
+  "head": "9f414974eebfbbf8c13458a5be262e39e9a70eb5",
+  "dirty": true,
+  "index_sha256": "0bc9f315b951f391f8c70790b3e657325b48f3a19d3dbf736ab445ca50b2e4ff",
+  "profile": "full",
+  "expected_steps": [
+    "inline-0",
+    "js-b284-fx.js",
+    "js-b285-fx.js",
+    "js-b286-fx.js",
+    "js-b287-fx.js",
+    "js-b288-fx.js",
+    "js-b289-switchback.js",
+    "js-b289-fx.js",
+    "js-b290-fx.js",
+    "js-b291-fx.js",
+    "js-b292-fx.js",
+    "js-b293-fx.js",
+    "js-b294-fx.js",
+    "js-effects__follow-art-dispatch.js",
+    "js-effects__team-cues.js",
+    "js-effects__contact-cues.js",
+    "js-audio__tone-scheduler.js",
+    "js-settings__storage.js",
+    "js-input__rules.js",
+    "js-ui__control-view.js",
+    "js-ui__hud-match-view.js",
+    "js-ui__hud-combat-view.js",
+    "js-ui__release-notes.js",
+    "js-sw.js",
+    "check_hero_standard",
+    "browser_regression",
+    "browser_release_notes"
+  ],
+  "steps": [
+    {
+      "name": "inline-0",
+      "exit": 0,
+      "seconds": 0.25,
+      "log": "inline-0.log"
+    },
+    {
+      "name": "js-b284-fx.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "log": "js-b284-fx.js.log"
+    },
+    {
+      "name": "js-b285-fx.js",
+      "exit": 0,
+      "seconds": 0.06,
+      "log": "js-b285-fx.js.log"
+    },
+    {
+      "name": "js-b286-fx.js",
+      "exit": 0,
+      "seconds": 0.04,
+      "log": "js-b286-fx.js.log"
+    },
+    {
+      "name": "js-b287-fx.js",
+      "exit": 0,
+      "seconds": 0.07,
+      "log": "js-b287-fx.js.log"
+    },
+    {
+      "name": "js-b288-fx.js",
+      "exit": 0,
+      "seconds": 0.09,
+      "log": "js-b288-fx.js.log"
+    },
+    {
+      "name": "js-b289-switchback.js",
+      "exit": 0,
+      "seconds": 0.04,
+      "log": "js-b289-switchback.js.log"
+    },
+    {
+      "name": "js-b289-fx.js",
+      "exit": 0,
+      "seconds": 0.08,
+      "log": "js-b289-fx.js.log"
+    },
+    {
+      "name": "js-b290-fx.js",
+      "exit": 0,
+      "seconds": 0.1,
+      "log": "js-b290-fx.js.log"
+    },
+    {
+      "name": "js-b291-fx.js",
+      "exit": 0,
+      "seconds": 0.06,
+      "log": "js-b291-fx.js.log"
+    },
+    {
+      "name": "js-b292-fx.js",
+      "exit": 0,
+      "seconds": 0.03,
+      "log": "js-b292-fx.js.log"
+    },
+    {
+      "name": "js-b293-fx.js",
+      "exit": 0,
+      "seconds": 0.11,
+      "log": "js-b293-fx.js.log"
+    },
+    {
+      "name": "js-b294-fx.js",
+      "exit": 0,
+      "seconds": 0.07,
+      "log": "js-b294-fx.js.log"
+    },
+    {
+      "name": "js-effects__follow-art-dispatch.js",
+      "exit": 0,
+      "seconds": 0.04,
+      "log": "js-effects__follow-art-dispatch.js.log"
+    },
+    {
+      "name": "js-effects__team-cues.js",
+      "exit": 0,
+      "seconds": 0.06,
+      "log": "js-effects__team-cues.js.log"
+    },
+    {
+      "name": "js-effects__contact-cues.js",
+      "exit": 0,
+      "seconds": 0.03,
+      "log": "js-effects__contact-cues.js.log"
+    },
+    {
+      "name": "js-audio__tone-scheduler.js",
+      "exit": 0,
+      "seconds": 0.03,
+      "log": "js-audio__tone-scheduler.js.log"
+    },
+    {
+      "name": "js-settings__storage.js",
+      "exit": 0,
+      "seconds": 0.06,
+      "log": "js-settings__storage.js.log"
+    },
+    {
+      "name": "js-input__rules.js",
+      "exit": 0,
+      "seconds": 0.03,
+      "log": "js-input__rules.js.log"
+    },
+    {
+      "name": "js-ui__control-view.js",
+      "exit": 0,
+      "seconds": 0.08,
+      "log": "js-ui__control-view.js.log"
+    },
+    {
+      "name": "js-ui__hud-match-view.js",
+      "exit": 0,
+      "seconds": 0.09,
+      "log": "js-ui__hud-match-view.js.log"
+    },
+    {
+      "name": "js-ui__hud-combat-view.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "log": "js-ui__hud-combat-view.js.log"
+    },
+    {
+      "name": "js-ui__release-notes.js",
+      "exit": 0,
+      "seconds": 0.08,
+      "log": "js-ui__release-notes.js.log"
+    },
+    {
+      "name": "js-sw.js",
+      "exit": 0,
+      "seconds": 0.07,
+      "log": "js-sw.js.log"
+    },
+    {
+      "name": "check_hero_standard",
+      "exit": 0,
+      "seconds": 20.49,
+      "log": "check_hero_standard.log"
+    },
+    {
+      "name": "browser_regression",
+      "exit": 0,
+      "seconds": 99.99,
+      "log": "browser_regression.log"
+    },
+    {
+      "name": "browser_release_notes",
+      "exit": 0,
+      "seconds": 50.89,
+      "log": "browser_release_notes.log"
+    }
+  ],
+  "passed": true
+}

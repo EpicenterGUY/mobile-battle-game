@@ -9,7 +9,11 @@ on:
 permissions:
   contents: read
 jobs:
+  candidate-full:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/breach-b313-c-batch'
+    uses: ./.github/workflows/breach-candidate.yml
   helper:
+    if: github.ref != 'refs/heads/breach-b313-c-batch'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:

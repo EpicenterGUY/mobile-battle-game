@@ -1,0 +1,246 @@
+{
+ "before": {
+  "cases": {
+   "fresh": {
+    "damage": 14.302200000000084,
+    "slow": 1.8,
+    "shield": 0,
+    "disarm": 0,
+    "cuffs": 0,
+    "shards": 0
+   },
+   "chilled": {
+    "damage": 21.4532999999999,
+    "slow": 1.8,
+    "shield": 0,
+    "disarm": 0.6499999999999986,
+    "cuffs": 1,
+    "shards": 1
+   },
+   "lockout": {
+    "damage": 21.4532999999999,
+    "slow": 1.8,
+    "shield": 0,
+    "disarm": 0,
+    "cuffs": 0,
+    "shards": 1
+   },
+   "absorbed": {
+    "damage": 0,
+    "slow": 1.8,
+    "shield": 470.45,
+    "disarm": 0.6499999999999986,
+    "cuffs": 1,
+    "shards": 0
+   },
+   "protected": {
+    "damage": 0,
+    "slow": 1,
+    "shield": 0,
+    "disarm": 0,
+    "cuffs": 0,
+    "shards": 0
+   },
+   "stage2": {
+    "damage": 11.441759999999931,
+    "slow": 1.8,
+    "shield": 0,
+    "disarm": 0.6499999999999986,
+    "cuffs": 1,
+    "shards": 0
+   },
+   "echo": {
+    "damage": 10.011539999999968,
+    "slow": 1.2,
+    "shield": 0,
+    "disarm": 0.6499999999999986,
+    "cuffs": 1,
+    "shards": 0
+   }
+  },
+  "angles": [
+   {
+    "style": "b258Launch",
+    "angle": -2.45,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": -0.68,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": 0,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": 0.68,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": 2.45,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": 3.141592653589793,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": -2.45,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": -0.68,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": 0,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": 0.68,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": 2.45,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": 3.141592653589793,
+    "error": 0
+   }
+  ]
+ },
+ "after": {
+  "cases": {
+   "fresh": {
+    "damage": 14.302200000000084,
+    "slow": 1.8,
+    "shield": 0,
+    "disarm": 0,
+    "cuffs": 0,
+    "shards": 0
+   },
+   "chilled": {
+    "damage": 21.4532999999999,
+    "slow": 1.8,
+    "shield": 0,
+    "disarm": 0.6499999999999986,
+    "cuffs": 1,
+    "shards": 1
+   },
+   "lockout": {
+    "damage": 21.4532999999999,
+    "slow": 1.8,
+    "shield": 0,
+    "disarm": 0,
+    "cuffs": 0,
+    "shards": 1
+   },
+   "absorbed": {
+    "damage": 0,
+    "slow": 1.8,
+    "shield": 470.45,
+    "disarm": 0.6499999999999986,
+    "cuffs": 1,
+    "shards": 0
+   },
+   "protected": {
+    "damage": 0,
+    "slow": 1,
+    "shield": 0,
+    "disarm": 0,
+    "cuffs": 0,
+    "shards": 0
+   },
+   "stage2": {
+    "damage": 11.441759999999931,
+    "slow": 1.8,
+    "shield": 0,
+    "disarm": 0.6499999999999986,
+    "cuffs": 1,
+    "shards": 0
+   },
+   "echo": {
+    "damage": 10.011539999999968,
+    "slow": 1.2,
+    "shield": 0,
+    "disarm": 0.6499999999999986,
+    "cuffs": 1,
+    "shards": 0
+   }
+  },
+  "angles": [
+   {
+    "style": "b258Launch",
+    "angle": -2.45,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": -0.68,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": 0,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": 0.68,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": 2.45,
+    "error": 0
+   },
+   {
+    "style": "b258Launch",
+    "angle": 3.141592653589793,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": -2.45,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": -0.68,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": 0,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": 0.68,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": 2.45,
+    "error": 0
+   },
+   {
+    "style": "b258Hit",
+    "angle": 3.141592653589793,
+    "error": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{"root": "active", "bypass": false, "trial": 1, "first": "현재 B312 · 서버 확인 불가 · 서버 버전 확인 실패 · 다시 시도하세요.", "events": [], "recovery": 200}
+{"root": "active", "bypass": false, "trial": 2, "first": "현재 B312 · 서버 확인 불가 · 서버 버전 확인 실패 · 다시 시도하세요.", "events": [], "recovery": 200}
+{"root": "active", "bypass": false, "trial": 3, "first": "현재 B312 · 서버 확인 불가 · 서버 버전 확인 실패 · 다시 시도하세요.", "events": [], "recovery": 200}
+{"root": "active", "bypass": true, "trial": 1, "first": "현재 B312 · 서버 확인 불가 · 서버 버전 확인 실패 · 다시 시도하세요.", "events": [], "recovery": 200}
+{"root": "active", "bypass": true, "trial": 2, "first": "현재 B312 · 서버 확인 불가 · 서버 버전 확인 실패 · 다시 시도하세요.", "events": [], "recovery": 200}
+{"root": "active", "bypass": true, "trial": 3, "first": "현재 B312 · 서버 확인 불가 · 서버 버전 확인 실패 · 다시 시도하세요.", "events": [], "recovery": 200}

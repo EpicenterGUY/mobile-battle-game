@@ -1,0 +1,8 @@
+rampart: roster, movement/jump, both aim sides, basic, SHIFT, E, Q, rendered grip and a variant
+caliber: roster, movement/jump, both aim sides, basic, SHIFT, E, Q, rendered grip and a variant
+tecton: roster, movement/jump, both aim sides, basic, SHIFT, E, Q, rendered grip and a variant
+meridian: targeted live browser regression
+updraft: targeted live browser regression
+lattice: targeted live browser regression
+Earlier 60: real Canvas standing, forward/reverse, left/right turns, ground contact and airborne basic
+FX labs B273–B294, B284–B293 pixels and controls, service worker and offline load

@@ -1,0 +1,17 @@
+split 0
+natural 0
+warm 0
+normal 0
+full 0
+legacy-upgrade 0
+damage 0
+cold 0
+packaging 0
+hot1 0
+switchback 0
+tecton 0
+hot2 0
+reaper 0
+glacier 0
+hot3 0
+caliber 0

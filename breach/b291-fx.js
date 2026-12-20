@@ -19,36 +19,10 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
  };
  ctx.save();
  try{
-  ctx.translate(f.x,f.y);ctx.rotate(f.angle||0);ctx.lineJoin=ctx.lineCap='round';
+  ctx.translate(f.x,f.y);ctx.rotate(k==='b291CoilVault'?0:f.angle||0);ctx.lineJoin=ctx.lineCap='round';
   ctx.globalAlpha*=warn||k==='b291StakeWarning'?.86:Math.pow(1-q,.53);
-  if(warn||k==='b291DeckImpact'){
-   arc(r,0,Math.PI*2,dark,5);
-   if(art.stack){
-    if(f.team!==viewerTeam)ctx.setLineDash([5,5]);
-   }else if(warn)ctx.setLineDash(f.team===viewerTeam?[7,4]:[4,5]);
-   arc(r,0,Math.PI*2,team,2.5);ctx.setLineDash([]);
-   const half=r*(.22+q*.59),foot=r*.29;
-   for(const d of [-1,1]){
-    line(d*half,foot,d*half,-foot*.5,dark,7);
-    line(d*half,foot,d*half,-foot*.5,team,3);
-    line(d*half,-foot*.5,d*(half-10),-foot,tint,2.4);
-   }
-   if(warn){
-    arc(r*.90,-Math.PI/2,-Math.PI/2+Math.PI*2*q,tint,2.7);
-    line(-13,foot,13,foot,tint,3);
-   }else{
-    poly([[-half,foot],[-half*.42,-foot*.2],[-6,-foot*1.55],[9,-foot*.32],[half*.57,-foot*.82],[half,foot]],'#a3dcb48c',tint,2);
-    line(-half,foot,half,foot,light,art.stack?4:3);
-   }
-   if(art.stack){
-    const step=Math.min(3,art.stage||0),w=16+step*5,y=r*.62;
-    for(let i=0;i<=step;i++){
-     const x=(i-step*.5)*13;
-     line(x-4,y,x+4,y,dark,7);
-     line(x-4,y,x+4,y,light,low?2.6:3.2);
-    }
-    line(-w,y+5,w,y+5,team,2);
-   }
+  if(warn||k==='b291DeckImpact'||k==='b291CoilVault'){
+   b313Survey(ctx,f,q,art,warn,team,low,line,poly,arc,viewerTeam);
   }else if(k==='b291CounterReady'||k==='b291CounterGuard'||k==='b291CounterHit'){
    const impact=k==='b291CounterHit',length=r*(impact?.7+q*.45:.85);
    const plate=[[length*.28,-12],[length*.80,-8],[length,0],[length*.80,8],[length*.28,12],[length*.46,0]];
@@ -143,8 +117,8 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
     const v=d*size*wing;
     line(size*.18,v*.55,size*.63,v,tint,2.6);
    }
-  }else if(k==='b291DuelStep'||k==='b291CoilVault'){
-   const spacing=k==='b291DuelStep'?11:14;
+  }else if(k==='b291DuelStep'){
+   const spacing=11;
    for(let i=0;i<(low?2:3);i++){
     const x=r*.28-i*spacing-r*q*.37;
     poly([[x-12,-8],[x-4,-9],[x+5,0],[x-4,9],[x-12,8],[x-4,0]],'#6a9e929c',tint,2);
@@ -152,4 +126,150 @@ function drawB291Effect(ctx,f,viewerTeam,low=false){
   }else return false;
   return true;
  }finally{ctx.restore();}
+}
+
+// Meridian. World +28 is the actual floor below each field centre.
+// Calibrated brass rails and ivory enamel stay upright at every zoom.
+function b313Survey(ctx,f,q,art,warn,team,low,line,poly,arc,viewerTeam){
+ const r=f.r,ink='#182939',brass='#edb863',ivory='#fff8ca',blue='#75d8d4';
+ const sat=t=>Math.max(0,Math.min(1,t)),out=t=>1-(1-sat(t))**3;
+ const rail=(x,y,X,Y,col=brass,w=3)=>{
+  line(x,y,X,Y,ink,w+3);line(x,y,X,Y,col,w);
+ };
+ const shoe=(x,y,d,size=1)=>{
+  const p=(u,v)=>[x+d*u*size,y+v*size];
+  poly([p(-9,-3),p(0,-9),p(8,-9),p(12,0),p(-10,0)],'#976736',ink,2);
+  line(...p(-7,-2),...p(9,-2),ivory,2.6);
+  line(...p(0,-7),...p(7,-7),brass,3);
+ };
+ if(f.style==='b291CoilVault'){
+  // Project the displacement already travelled, never a predicted landing.
+  const x=art.dx??(r*q),y=art.dy??(-r*q),d=x<0?-1:1;
+  const down=art.down,high=art.high;
+  const reach=out(q*4);
+  const h=28;
+  if(down||high){
+   const u=-d*(14+10*reach),top=down?Math.max(28,y):Math.min(y,0);
+   const end=down?top:top+16;
+   rail(u,h,u,end,team,3);
+   const step=down?10:18;
+   for(let i=1;i<=Math.abs(end-h)/step;i++){
+    const v=h+(down?1:-1)*step*i;
+    line(u,v,u-d*(i%3?6:12),v,ivory,2);
+   }
+   if(!low)line(u+d*6,h,u+d*6,end,brass,1.6);
+   // Twin trap doors separate for the drop. A single telescoping staff
+   // and a moving horizontal cursor mark the climb.
+   for(const sign of [-1,1]){
+    const a=sign*(down?11+reach*22:14-9*reach);
+    shoe(a,h,sign);
+    if(down)rail(a,h-5,a-sign*8,h-19+32*reach,brass,3);
+   }
+   rail(u-d*10,end,u+d*12,end,ivory,3);
+   if(down||Math.abs(x)>12)rail(u,end,x,y,team,2.4);
+  }else{
+   // Short hop: hinged range rule folds on the horizontal instead.
+   const start=0;
+   rail(start,h,x,h,team,3);
+   for(let i=1;i<=6;i++)
+    line(x*i/7,h,x*i/7,h-reach*(i%3?6:12),ivory,2);
+   const mid=x*.5;
+   poly([[0,h],[mid,y+12],[x,y+17],[mid,y+22]],'#64bdb366',team,1.6);
+   rail(start,h,mid,y+12,brass,3);rail(mid,y+12,x,y+17,brass,3);
+   shoe(start,h,-d);shoe(x,y+18,d);
+  }
+  return;
+ }
+ // Preserve the exact body-contact radius. Only warning marks show the
+ // entire boundary; the energy inside it has a different axis for E and Q.
+ const stack=art.stack,stage=art.stage||0,final=stage===(art.count||3)-1;
+ const progress=warn?sat(1-f.life/(stack&&stage ? .20 : f.max)):1;
+ ctx.save();
+ if(!warn)ctx.globalAlpha*=1-out((q-.08)/.55);
+ arc(r,0,2*Math.PI,ink,5);
+ if(f.team!==viewerTeam)ctx.setLineDash([6,5]);
+ arc(r,0,2*Math.PI,team,2.5);ctx.setLineDash([]);
+ ctx.restore();
+ if(!stack){
+  // Three surveying feet slide shut. On release the centre weight
+  // strikes the datum and two jointed arms unroll along the deck.
+  const seat=warn?out(q):1,spread=warn?0:out(q/.5);
+  const half=r*(.62-.32*seat+.54*spread);
+  const y=warn?-r*(.72-.36*seat):22-36*Math.sin(q*Math.PI)*(1-q);
+  const base=28;
+  rail(-half,base,half,base,team,4);
+  for(const d of [-1,1]){
+   const x=d*half;
+   rail(x,base-4,0,y,brass,3.4);
+   const m=x*(.48+.28*spread),v=y+(base-y)*(.48+.28*spread);
+   rail(m,v,x,base-4,ivory,2);
+   shoe(x,base,d);
+   const n=low?4:7;
+   for(let i=1;i<n;i++){
+    const t=i/n;
+    line(x*t,base-2,x*t,base-(i%2?7:12),ivory,2);
+   }
+   if(!warn){
+    const tip=d*r*(.54+.4*spread),crest=base-r*(.24+.26*Math.sin(q*Math.PI));
+    poly([[x*.44,base-4],[x*.83,crest],[tip,crest+11],[x,base-4]],'#77ddc185',team,2);
+    rail(x*.83,crest,tip,crest+11,ivory,2.5);
+    if(!low)line(x*.57,base-4,x*.86,crest+11,brass,2);
+   }
+  }
+  rail(0,y,0,base,team,2);
+  shoe(0,base,1,.82);
+  poly([[-10,y-9],[10,y-9],[8,y+1],[0,y+9],[-8,y+1]],'#a77138',ink,2);
+  line(-7,y-6,7,y-6,ivory,3);line(-4,y-1,4,y-1,brass,3);
+  if(warn)for(const d of [-1,1])rail(d*r*.68,-12,d*r*(.67-.54*q),-12,team,2);
+  return;
+ }
+ // Resonance: read sites in cast order, including reversals at middle floors.
+ // The thin transmission between decks is a timing indication, never a hit.
+ if(warn){
+  const from=art.from||0;
+  if(from&&progress>0){
+   const v=from*(1-progress);
+   line(0,from,0,0,ink,3.5);line(0,from,0,0,team,1.6);
+   rail(-8,v,8,v,ivory,3);
+   rail(0,v,0,v+Math.sign(from)*15,brass,3);
+  }
+  const lock=out(progress),gap=11+20*(1-lock);
+  for(const d of [-1,1]){
+   rail(d*gap,-r*.64,d*gap,26,team,2.6);
+   for(let i=0;i<5;i++){
+    const y=18-i*18;
+    line(d*gap,y,d*(gap+(i%2?6:11)),y,ivory,2);
+   }
+   shoe(d*gap,28,d);
+   const v=d*r*(.8-.64*progress);
+   rail(-gap-5,v,gap+5,v,brass,3);
+  }
+  for(let i=0;i<=stage;i++){
+   const x=(i-stage/2)*13;
+   rail(x-3,49,x+3,49,final?ivory:team,3);
+  }
+  return;
+ }
+ const flare=out(q/.28),fall=out((q-.26)/.74);
+ const span=r*(1-.88*fall),w=(final?18:11)*(1-.76*fall);
+ const core=final?ivory:'#e5fffd';
+ // Collimated flash splits into twin shutters. The last station fans
+ // out four curved traces and drains down to the brass foot.
+ for(const d of [-1,1]){
+  const x=d*w*(1.1+flare);
+  poly([[0,-span],[x,-span*.43],[d*w*.79,0],[x,span*.42],[0,span]],
+       final?'#ffcc638a':'#5ad3cc94',team,2);
+  rail(x,-span*.42,x,span*.42,brass,3);
+  if(!low)line(x,-span*.25,x-d*6,-span*.15,ivory,3);
+  const u=d*r*(.28+.59*flare);
+  rail(d*w,28,u,28,team,3);shoe(u,28,d);
+  for(const s of [-1,1]){
+   const y=s*span*.68;
+   ctx.beginPath();ctx.moveTo(0,y);ctx.quadraticCurveTo(u*.7,y*.65,u*.72,0);
+   ctx.strokeStyle=final?ivory:team;ctx.lineWidth=final?3:1.8;ctx.stroke();
+   if(final)rail(u*.70,s*7,u*.85,s*19,brass,3);
+  }
+ }
+ rail(0,-span,0,span,core,final?8:5);
+ line(0,-span,0,span,'#ffffff',2);
 }

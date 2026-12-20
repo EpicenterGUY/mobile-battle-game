@@ -1,0 +1,49 @@
+http://127.0.0.1:38359/breach/index.html?buildCheck=1797745472108 200 False
+ready [['breach-offline-v312-b312'], 'activated', None, None, 'activated']
+http://127.0.0.1:38359/breach/index.html?buildCheck=1797745474402 200 True
+ready [['breach-offline-v312-b312'], 'activated', None, None, 'activated']
+{'stage': 'old', 'build': 'B312', 'cache': 'breach-offline-v312-b312', 'entries': 44, 'cacheDiff': [], 'loaded': 23, 'loadedDiff': [], 'local': True, 'restored': True, 'expected': 'ba208425f2d956f67761c1612eeb9d4c17c1641ecf4323e3a87a1068d6e49ad9', 'actual': 'ba208425f2d956f67761c1612eeb9d4c17c1641ecf4323e3a87a1068d6e49ad9'}
+http://127.0.0.1:38359/breach/index.html?buildCheck=1797745475781 200 True
+http://127.0.0.1:38359/breach/index.html?buildCheck=1797745476000 200 True
+http://127.0.0.1:38359/breach/index.html?buildCheck=1797745477177 200 True
+ready [['breach-offline-v312-b312'], 'activated', None, None, 'activated']
+{'stage': 'first', 'build': 'B313', 'cache': 'breach-offline-v313-b313', 'entries': 44, 'cacheDiff': [], 'loaded': 23, 'loadedDiff': [], 'local': True, 'restored': True, 'expected': 'c851e839804bc668240f9a92cdca8a76493168147663c596a4ec63caff488afc', 'actual': 'c851e839804bc668240f9a92cdca8a76493168147663c596a4ec63caff488afc'}
+http://127.0.0.1:38359/breach/index.html?buildCheck=1797745483168 200 False
+ready [['breach-offline-v313-b313'], 'activated', None, None, 'activated']
+{'stage': 'reload', 'build': 'B313', 'cache': 'breach-offline-v313-b313', 'entries': 44, 'cacheDiff': [], 'loaded': 23, 'loadedDiff': [], 'local': True, 'restored': True, 'expected': 'c851e839804bc668240f9a92cdca8a76493168147663c596a4ec63caff488afc', 'actual': 'c851e839804bc668240f9a92cdca8a76493168147663c596a4ec63caff488afc'}
+ready [['breach-offline-v313-b313'], 'activated', None, None, 'activated']
+{'stage': 'offline', 'build': 'B313', 'cache': 'breach-offline-v313-b313', 'entries': 44, 'cacheDiff': [], 'loaded': 23, 'loadedDiff': [], 'local': True, 'restored': True, 'expected': 'c851e839804bc668240f9a92cdca8a76493168147663c596a4ec63caff488afc', 'actual': 'c851e839804bc668240f9a92cdca8a76493168147663c596a4ec63caff488afc'}
+http://127.0.0.1:38359/breach/index.html?buildCheck=offline net::ERR_INTERNET_DISCONNECTED
+before [False, '현재 B313 · 서버 확인 불가 · 오프라인 상태', 'http://127.0.0.1:38359/breach/?v=B313&refresh=1797745476088', 'http://127.0.0.1:38359/breach/sw.js']
+http://127.0.0.1:38359/breach/index.html?buildCheck=1797745486704 200 False
+after [True, '현재 B313 · 서버 B313 · 현재 최신 버전입니다.']
+online http://127.0.0.1:38359/breach/index.html?buildCheck=1797745486704 200 False
+ready [['breach-offline-v313-b313'], 'activated', None, None, 'activated']
+{'stage': 'offline-again', 'build': 'B313', 'cache': 'breach-offline-v313-b313', 'entries': 44, 'cacheDiff': [], 'loaded': 23, 'loadedDiff': [], 'local': True, 'restored': True, 'expected': 'c851e839804bc668240f9a92cdca8a76493168147663c596a4ec63caff488afc', 'actual': 'c851e839804bc668240f9a92cdca8a76493168147663c596a4ec63caff488afc'}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 58734)
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/workspace/fix/breach/tests/browser_quality.py", line 110, in __init__
+    SimpleHTTPRequestHandler.__init__(self, *args, directory=root, **kwargs)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------

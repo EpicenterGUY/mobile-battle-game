@@ -1,0 +1,6 @@
+viewport 1280x800: PASS
+viewport 411x960: PASS
+viewport 960x411: PASS
+viewport 768x841: PASS
+viewport 841x768: PASS
+offline release notes: PASS
