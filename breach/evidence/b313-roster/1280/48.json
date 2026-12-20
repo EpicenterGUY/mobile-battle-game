@@ -1,0 +1,29 @@
+{
+ "number": 48,
+ "width": 1280,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 3,
+   "loss": 29.3
+  },
+  "S": {
+   "ok": true,
+   "hit": 9,
+   "loss": 39.1
+  },
+  "E": {
+   "ok": true,
+   "hit": 10,
+   "loss": 38
+  },
+  "Q": {
+   "ok": true,
+   "hit": 8,
+   "loss": 64.1
+  }
+ },
+ "slug": "splinter",
+ "ko": "스플린터"
+}

@@ -1,0 +1,29 @@
+{
+ "number": 10,
+ "width": 1280,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 4,
+   "loss": 18.5
+  },
+  "S": {
+   "ok": true,
+   "hit": 38,
+   "loss": 8.4
+  },
+  "E": {
+   "ok": true,
+   "hit": 11,
+   "loss": 26.1
+  },
+  "Q": {
+   "ok": true,
+   "hit": 38,
+   "loss": 16.8
+  }
+ },
+ "slug": "mirage",
+ "ko": "미라지"
+}

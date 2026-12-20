@@ -136,7 +136,7 @@ class Scripts(HTMLParser):
             self.active = False
 
 
-def commands(profile, tmp):
+def commands(profile, tmp, engine=False):
     parser = Scripts()
     parser.feed((BREACH / "index.html").read_text(encoding="utf-8"))
     if not parser.blocks:
@@ -154,10 +154,14 @@ def commands(profile, tmp):
         out.append((name, ["node", "--check", str(p)]))
     for cmd in PROFILES[profile]:
         out.append((Path(cmd[1]).stem, [sys.executable, *cmd[1:]]))
+    if engine:
+        # The same dependency-free combat and rider fixtures as release-ready.
+        for name in ("b66h2b", "b652r-rider"):
+            out.append((name, ["node", f"breach/tests/{name}.cjs"]))
     return out
 
 
-def verify(profile, output):
+def verify(profile, output, engine=False):
     output = output.resolve()
     report = {"head": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain")),
               "index_sha256": hashlib.sha256((BREACH / "index.html").read_bytes()).hexdigest(),
@@ -168,7 +172,7 @@ def verify(profile, output):
     save()
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            steps = commands(profile, tmp)
+            steps = commands(profile, tmp, engine)
         except (OSError, RuntimeError, ValueError) as e:
             report["setup_error"] = str(e)
             save()
@@ -229,6 +233,7 @@ def main():
     show.add_argument("--budget", type=int, default=6000)
     check = sub.add_parser("verify")
     check.add_argument("--profile", choices=PROFILES, required=True)
+    check.add_argument("--engine", action="store_true", help="append two existing Node engine regressions")
     check.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     if args.action == "status":
@@ -245,7 +250,7 @@ def main():
             p.error("--budget must be 500–20000 characters")
         show_range(BREACH / args.path, args.start, args.end, args.budget)
     else:
-        return verify(args.profile, args.out)
+        return verify(args.profile, args.out, args.engine)
     return 0
 
 

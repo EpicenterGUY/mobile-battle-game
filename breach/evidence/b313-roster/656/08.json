@@ -1,0 +1,29 @@
+{
+ "number": 8,
+ "width": 656,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 5,
+   "loss": 21.7
+  },
+  "S": {
+   "ok": true,
+   "hit": 14,
+   "loss": 9.8
+  },
+  "E": {
+   "ok": true,
+   "hit": 9,
+   "loss": 30.4
+  },
+  "Q": {
+   "ok": true,
+   "hit": 14,
+   "loss": 24.8
+  }
+ },
+ "slug": "weaver",
+ "ko": "위버"
+}

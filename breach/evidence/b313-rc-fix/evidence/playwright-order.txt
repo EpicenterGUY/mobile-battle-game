@@ -1,0 +1,6 @@
+      async doUpdateOffline() {
+        for (const page of this.pages())
+          await page.delegate.updateOffline();
+        for (const sw of this.serviceWorkers())
+          await sw.updateOffline();
+      }

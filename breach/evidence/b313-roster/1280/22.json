@@ -1,0 +1,29 @@
+{
+ "number": 22,
+ "width": 1280,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 4,
+   "loss": 29.3
+  },
+  "S": {
+   "ok": true,
+   "hit": 50,
+   "loss": 34.8
+  },
+  "E": {
+   "ok": true,
+   "hit": 35,
+   "loss": 26.1
+  },
+  "Q": {
+   "ok": true,
+   "hit": 43,
+   "loss": 75
+  }
+ },
+ "slug": "barrage",
+ "ko": "배라지"
+}

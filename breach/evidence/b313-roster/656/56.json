@@ -1,0 +1,29 @@
+{
+ "number": 56,
+ "width": 656,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 2,
+   "loss": 25.7
+  },
+  "S": {
+   "ok": true,
+   "hit": null,
+   "loss": 0
+  },
+  "E": {
+   "ok": true,
+   "hit": 6,
+   "loss": 30.4
+  },
+  "Q": {
+   "ok": true,
+   "hit": null,
+   "loss": 0
+  }
+ },
+ "slug": "intercept",
+ "ko": "인터셉트"
+}

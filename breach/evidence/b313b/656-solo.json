@@ -1,0 +1,50 @@
+{
+ "weaver +1 ally": [
+  12,
+  12
+ ],
+ "weaver +1 enemy": [
+  12,
+  12
+ ],
+ "weaver -1 ally": [
+  12,
+  12
+ ],
+ "weaver -1 enemy": [
+  12,
+  12
+ ],
+ "bloom +1 ally": [
+  0,
+  0
+ ],
+ "bloom +1 enemy": [
+  0,
+  0
+ ],
+ "bloom -1 ally": [
+  0,
+  0
+ ],
+ "bloom -1 enemy": [
+  0,
+  0
+ ],
+ "mirage +1 ally": [
+  8.4,
+  8.4
+ ],
+ "mirage +1 enemy": [
+  8.4,
+  8.4
+ ],
+ "mirage -1 ally": [
+  8.4,
+  8.4
+ ],
+ "mirage -1 enemy": [
+  8.4,
+  8.4
+ ]
+}

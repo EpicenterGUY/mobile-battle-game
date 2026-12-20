@@ -1,0 +1,29 @@
+{
+ "number": 9,
+ "width": 360,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 3,
+   "loss": 23.4
+  },
+  "S": {
+   "ok": true,
+   "hit": 0,
+   "loss": 17
+  },
+  "E": {
+   "ok": true,
+   "hit": 6,
+   "loss": 29.8
+  },
+  "Q": {
+   "ok": true,
+   "hit": 0,
+   "loss": 57.5
+  }
+ },
+ "slug": "forge",
+ "ko": "포지"
+}

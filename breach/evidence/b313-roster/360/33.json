@@ -1,0 +1,29 @@
+{
+ "number": 33,
+ "width": 360,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 4,
+   "loss": 23
+  },
+  "S": {
+   "ok": true,
+   "hit": null,
+   "loss": 0
+  },
+  "E": {
+   "ok": true,
+   "hit": null,
+   "loss": 0
+  },
+  "Q": {
+   "ok": true,
+   "hit": 24,
+   "loss": 17.5
+  }
+ },
+ "slug": "lattice",
+ "ko": "래티스"
+}

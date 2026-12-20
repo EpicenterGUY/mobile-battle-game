@@ -1,0 +1,270 @@
+{
+ "ref-4": {
+  "vshake": 0.1,
+  "ishake": 0.13,
+  "shake": 0.4,
+  "rev": 2,
+  "imove": 8.14,
+  "jitter": 1.63,
+  "visible": 24,
+  "instances": 13,
+  "visibleReversals": [
+   [
+    "b258Ult",
+    [
+     [
+      2,
+      2.97
+     ]
+    ]
+   ],
+   [
+    "impact",
+    [
+     [
+      4,
+      2.21
+     ]
+    ]
+   ],
+   [
+    "ring",
+    [
+     [
+      4,
+      7.14
+     ]
+    ]
+   ]
+  ]
+ },
+ "new-4": {
+  "vshake": 0.06,
+  "ishake": 0.13,
+  "shake": 0.83,
+  "rev": 7,
+  "imove": 8.12,
+  "jitter": 1.18,
+  "visible": 33,
+  "instances": 13,
+  "visibleReversals": [
+   [
+    "impact",
+    [
+     [
+      4,
+      2.21
+     ]
+    ]
+   ],
+   [
+    "ring",
+    [
+     [
+      4,
+      6.15
+     ]
+    ]
+   ]
+  ]
+ },
+ "ref-2": {
+  "vshake": 0.02,
+  "ishake": 0.05,
+  "shake": 0.19,
+  "rev": 0,
+  "imove": 4.07,
+  "jitter": 1.03,
+  "visible": 24,
+  "instances": 13,
+  "visibleReversals": [
+   [
+    "impact",
+    [
+     [
+      9,
+      2.11
+     ]
+    ]
+   ],
+   [
+    "ring",
+    [
+     [
+      9,
+      3.7
+     ]
+    ]
+   ]
+  ]
+ },
+ "new-2": {
+  "vshake": 0.02,
+  "ishake": 0.05,
+  "shake": 0.22,
+  "rev": 1,
+  "imove": 4.03,
+  "jitter": 0.91,
+  "visible": 33,
+  "instances": 13,
+  "visibleReversals": [
+   [
+    "impact",
+    [
+     [
+      9,
+      2.11
+     ]
+    ]
+   ],
+   [
+    "ring",
+    [
+     [
+      9,
+      3.6
+     ]
+    ]
+   ]
+  ]
+ },
+ "ref-t4": {
+  "vshake": 0.09,
+  "ishake": 0.11,
+  "shake": 0.35,
+  "rev": 2,
+  "imove": 7.67,
+  "jitter": 1.5,
+  "visible": 32,
+  "instances": 16,
+  "visibleReversals": [
+   [
+    "b258Ult",
+    [
+     [
+      2,
+      2.97
+     ]
+    ]
+   ],
+   [
+    "impact",
+    [
+     [
+      4,
+      2.61
+     ]
+    ]
+   ],
+   [
+    "ring",
+    [
+     [
+      4,
+      6.42
+     ]
+    ]
+   ]
+  ]
+ },
+ "new-t4": {
+  "vshake": 0.06,
+  "ishake": 0.12,
+  "shake": 0.68,
+  "rev": 7,
+  "imove": 7.8,
+  "jitter": 1.27,
+  "visible": 42,
+  "instances": 16,
+  "visibleReversals": [
+   [
+    "impact",
+    [
+     [
+      4,
+      2.61
+     ]
+    ]
+   ],
+   [
+    "ring",
+    [
+     [
+      4,
+      6.12
+     ]
+    ]
+   ]
+  ]
+ },
+ "ref-t2": {
+  "vshake": 0.02,
+  "ishake": 0.05,
+  "shake": 0.26,
+  "rev": 1,
+  "imove": 3.83,
+  "jitter": 0.99,
+  "visible": 32,
+  "instances": 16,
+  "visibleReversals": [
+   [
+    "impact",
+    [
+     [
+      9,
+      2.7
+     ]
+    ]
+   ],
+   [
+    "ring",
+    [
+     [
+      9,
+      3.3
+     ]
+    ]
+   ]
+  ]
+ },
+ "new-t2": {
+  "vshake": 0.03,
+  "ishake": 0.06,
+  "shake": 0.26,
+  "rev": 3,
+  "imove": 3.87,
+  "jitter": 0.88,
+  "visible": 42,
+  "instances": 16,
+  "visibleReversals": [
+   [
+    "impact",
+    [
+     [
+      9,
+      2.7
+     ]
+    ]
+   ],
+   [
+    "ring",
+    [
+     [
+      9,
+      3.5
+     ]
+    ]
+   ],
+   [
+    "b258Ult",
+    [
+     [
+      31,
+      3.1
+     ]
+    ]
+   ]
+  ]
+ },
+ "note": "glacier_04uv_motion.py: browser_b312_motion_survey Q only, ticks 0..270, 1280x800, --full. ref=435b6bca, new=aa17983a runtime; t = transcend. Gate: vshake <= reference + 0.15."
+}

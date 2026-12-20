@@ -1,0 +1,29 @@
+{
+ "number": 39,
+ "width": 1280,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 21,
+   "loss": 32.5
+  },
+  "S": {
+   "ok": true,
+   "hit": 2,
+   "loss": 23.4
+  },
+  "E": {
+   "ok": true,
+   "hit": null,
+   "loss": 0
+  },
+  "Q": {
+   "ok": true,
+   "hit": null,
+   "loss": 0
+  }
+ },
+ "slug": "inertia",
+ "ko": "이너시아"
+}

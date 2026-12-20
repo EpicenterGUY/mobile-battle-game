@@ -1,0 +1,29 @@
+{
+ "number": 13,
+ "width": 656,
+ "version": "f80ceb5a74c7769fcf43f683d9350d05f0866d79245a5837e10ab73faad01410",
+ "casts": {
+  "B": {
+   "ok": true,
+   "hit": 0,
+   "loss": 25.1
+  },
+  "S": {
+   "ok": true,
+   "hit": 3,
+   "loss": 32.6
+  },
+  "E": {
+   "ok": true,
+   "hit": 5,
+   "loss": 12.1
+  },
+  "Q": {
+   "ok": true,
+   "hit": 3,
+   "loss": 53.7
+  }
+ },
+ "slug": "vantage",
+ "ko": "밴티지"
+}

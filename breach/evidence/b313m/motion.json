@@ -1,0 +1,1034 @@
+[
+ {
+  "id": 59,
+  "slug": "monolith",
+  "ko": "모노리스",
+  "casts": {
+   "B": {
+    "ok": true,
+    "visible": 8,
+    "shape": 0.249,
+    "iou": 0.459,
+    "shift": 1.87,
+    "form": 0.538,
+    "jitter": 4.32,
+    "accel": 7.96,
+    "shake": 0.41,
+    "ishake": 0.04,
+    "vshake": 0,
+    "imove": 0.64,
+    "instances": 4,
+    "itracks": [
+     {
+      "style": "b293SiegeMuzzle",
+      "track": [
+       [
+        685.3,
+        506.3
+       ],
+       [
+        685.4,
+        506.4
+       ],
+       [
+        681.8,
+        506.2
+       ],
+       [
+        678.5,
+        506.1
+       ],
+       [
+        678.5,
+        506
+       ],
+       [
+        678.5,
+        506
+       ],
+       [
+        678.5,
+        506.1
+       ],
+       [
+        678.3,
+        506
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "style": "b88Trace",
+      "track": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "style": "impact",
+      "track": [
+       [
+        788.3,
+        503.9
+       ],
+       [
+        788,
+        503.9
+       ],
+       [
+        788.5,
+        503.9
+       ],
+       [
+        789.1,
+        503.9
+       ],
+       [
+        789.5,
+        503.9
+       ],
+       [
+        789.5,
+        503.9
+       ],
+       [
+        789.8,
+        503.9
+       ],
+       [
+        789.5,
+        503.7
+       ],
+       [
+        789.8,
+        503.9
+       ],
+       [
+        790.1,
+        503.9
+       ],
+       [
+        790.8,
+        504
+       ],
+       [
+        791.2,
+        503.8
+       ],
+       [
+        791.7,
+        504
+       ],
+       [
+        791.8,
+        503.8
+       ],
+       [
+        792.4,
+        503.6
+       ],
+       [
+        792.7,
+        503.6
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "style": "b293SiegeImpact",
+      "track": [
+       [
+        760.1,
+        511.1
+       ],
+       [
+        759.7,
+        511.4
+       ],
+       [
+        759.7,
+        511.7
+       ],
+       [
+        759.6,
+        512.1
+       ],
+       [
+        759.6,
+        512.7
+       ],
+       [
+        759.8,
+        513.4
+       ],
+       [
+        759.9,
+        514
+       ],
+       [
+        760.1,
+        514.8
+       ],
+       [
+        760.4,
+        515.1
+       ],
+       [
+        761.2,
+        514.9
+       ],
+       [
+        761.9,
+        514.5
+       ],
+       [
+        762.7,
+        513.9
+       ],
+       [
+        763.5,
+        512.7
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    "track": [
+     [
+      700.2,
+      504.3
+     ],
+     [
+      733.4,
+      504.7
+     ],
+     [
+      742,
+      506.3
+     ],
+     [
+      748.9,
+      505.6
+     ],
+     [
+      750.1,
+      505.6
+     ],
+     [
+      747.4,
+      505.9
+     ],
+     [
+      747.6,
+      505
+     ],
+     [
+      752.2,
+      507.4
+     ],
+     [
+      770.6,
+      506.5
+     ],
+     [
+      769.1,
+      506.8
+     ],
+     [
+      767.9,
+      506.6
+     ],
+     [
+      769.7,
+      507.7
+     ],
+     [
+      772.7,
+      506.5
+     ],
+     [
+      779,
+      504
+     ],
+     [
+      793.5,
+      500.2
+     ],
+     [
+      795.3,
+      499.7
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "rev": 0,
+    "turn": 5.18,
+    "frames": 16,
+    "energy": [
+     5,
+     5,
+     4,
+     4,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "styles": [
+     "b293SiegeImpact",
+     "b293SiegeMuzzle",
+     "b88Trace",
+     "impact",
+     "spark"
+    ],
+    "fade": false
+   },
+   "S": {
+    "ok": true,
+    "visible": 9,
+    "shape": 0.368,
+    "iou": 0.663,
+    "shift": 1.26,
+    "form": 0.585,
+    "jitter": 3.89,
+    "accel": 10.04,
+    "shake": 1.26,
+    "ishake": 0.04,
+    "vshake": 0,
+    "imove": 1.14,
+    "instances": 3,
+    "itracks": [
+     {
+      "style": "b293SiegeMuzzle",
+      "track": [
+       [
+        685.8,
+        499.9
+       ],
+       [
+        693.3,
+        499.8
+       ],
+       [
+        693.7,
+        499.8
+       ],
+       [
+        687.2,
+        499.8
+       ],
+       [
+        679.1,
+        499.9
+       ],
+       [
+        679,
+        499.9
+       ],
+       [
+        678.9,
+        499.9
+       ],
+       [
+        678.9,
+        499.9
+       ],
+       [
+        678.8,
+        499.9
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "style": "impact",
+      "track": [
+       [
+        787.7,
+        503.5
+       ],
+       [
+        787.7,
+        503.9
+       ],
+       [
+        788.1,
+        504.5
+       ],
+       [
+        788.5,
+        504.7
+       ],
+       [
+        788.5,
+        504.7
+       ],
+       [
+        788.8,
+        504.8
+       ],
+       [
+        789.3,
+        504.4
+       ],
+       [
+        789.8,
+        503.7
+       ],
+       [
+        789.6,
+        503.8
+       ],
+       [
+        789.9,
+        503.6
+       ],
+       [
+        790,
+        503.7
+       ],
+       [
+        790.2,
+        503.1
+       ],
+       [
+        790.6,
+        503
+       ],
+       [
+        791.2,
+        502.7
+       ],
+       [
+        791.3,
+        503
+       ],
+       [
+        791.3,
+        503.1
+       ],
+       [
+        791.5,
+        503.2
+       ],
+       null,
+       null
+      ]
+     },
+     {
+      "style": "b293SiegeImpact",
+      "track": [
+       [
+        760.5,
+        499.9
+       ],
+       [
+        760.7,
+        500.5
+       ],
+       [
+        759.5,
+        501.1
+       ],
+       [
+        759.2,
+        501.4
+       ],
+       [
+        759.3,
+        501.9
+       ],
+       [
+        759.7,
+        502.4
+       ],
+       [
+        760.4,
+        503
+       ],
+       [
+        760.7,
+        503.4
+       ],
+       [
+        760.4,
+        504.6
+       ],
+       [
+        761.1,
+        504.8
+       ],
+       [
+        761.8,
+        504.4
+       ],
+       [
+        762.4,
+        504.2
+       ],
+       [
+        763.1,
+        503.3
+       ],
+       [
+        763.8,
+        502.2
+       ],
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    "track": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      685.1,
+      496
+     ],
+     [
+      730.7,
+      497.3
+     ],
+     [
+      737.7,
+      497.6
+     ],
+     [
+      748.1,
+      498.7
+     ],
+     [
+      753.2,
+      498.9
+     ],
+     [
+      761.7,
+      498.4
+     ],
+     [
+      759.4,
+      498.7
+     ],
+     [
+      759.4,
+      498.5
+     ],
+     [
+      763.4,
+      499.4
+     ],
+     [
+      773.7,
+      499.8
+     ],
+     [
+      778.6,
+      500.7
+     ],
+     [
+      776.3,
+      501
+     ],
+     [
+      780.6,
+      499.1
+     ],
+     [
+      780.6,
+      499.2
+     ],
+     [
+      776.4,
+      499.5
+     ],
+     [
+      795.5,
+      500.6
+     ],
+     [
+      787.1,
+      500
+     ],
+     [
+      784.8,
+      501.1
+     ],
+     null,
+     null
+    ],
+    "rev": 5,
+    "turn": 1.17,
+    "frames": 18,
+    "energy": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     8,
+     6,
+     5,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "styles": [
+     "b293SiegeImpact",
+     "b293SiegeMuzzle",
+     "impact",
+     "spark"
+    ],
+    "fade": false
+   },
+   "E": {
+    "ok": true,
+    "visible": 0,
+    "shape": null,
+    "iou": null,
+    "shift": null,
+    "form": null,
+    "jitter": null,
+    "accel": null,
+    "shake": null,
+    "ishake": null,
+    "vshake": null,
+    "imove": null,
+    "instances": 1,
+    "itracks": [
+     {
+      "style": "b293SiegeDeploy",
+      "track": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    "track": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "rev": 0,
+    "turn": null,
+    "frames": 0,
+    "energy": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "styles": [
+     "b293SiegeDeploy"
+    ],
+    "fade": false
+   },
+   "Q": {
+    "ok": true,
+    "visible": 3,
+    "shape": 0.416,
+    "iou": 0.607,
+    "shift": 6.67,
+    "form": 0.663,
+    "jitter": 4.59,
+    "accel": 7.13,
+    "shake": 0,
+    "ishake": 0.18,
+    "vshake": 0,
+    "imove": 2.46,
+    "instances": 5,
+    "itracks": [
+     {
+      "style": "b124kUlt",
+      "track": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "style": "b293SiegeMuzzle",
+      "track": [
+       [
+        699.7,
+        499.4
+       ],
+       [
+        707.6,
+        499.2
+       ],
+       [
+        713.6,
+        499.2
+       ],
+       [
+        715.6,
+        499.2
+       ],
+       [
+        714.8,
+        499.3
+       ]
+      ]
+     },
+     {
+      "style": "rail",
+      "track": [
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "style": "impact",
+      "track": [
+       [
+        787.9,
+        503.9
+       ],
+       [
+        788,
+        503.7
+       ],
+       [
+        788.2,
+        503.9
+       ],
+       [
+        788.4,
+        504.2
+       ]
+      ]
+     }
+    ],
+    "track": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      698.1,
+      495.8
+     ],
+     [
+      730.7,
+      496.8
+     ],
+     [
+      758.6,
+      496.6
+     ],
+     [
+      777.8,
+      496.1
+     ],
+     [
+      804.8,
+      496.6
+     ]
+    ],
+    "rev": 0,
+    "turn": 1.32,
+    "frames": 5,
+    "energy": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11,
+     26,
+     25
+    ],
+    "styles": [
+     "b124kUlt",
+     "b293SiegeImpact",
+     "b293SiegeMuzzle",
+     "impact",
+     "rail",
+     "spark"
+    ],
+    "fade": false
+   }
+  }
+ }
+]
