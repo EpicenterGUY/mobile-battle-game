@@ -58,35 +58,6 @@ function drawB287Effect(ctx,f,ownTeam,low=false){
    const half=f.arc||Math.acos(.25),step=a.step||0;
    boundary(half);
    const cuts=step===2?[[-.95,.18,.83],[.10,1.02,1]]:step===1?[[-.31,1.06,1]]:[[-1.06,.30,1]];
-   // Owner option A: the real +-75.5 deg hit fan shows as a thin, sharp afterglow that is clearly lighter than the bright
-   // main cut: a faint wedge, one hairline light-sweep across the whole fan, and a cut mark at every real contact that falls outside the main cut.
-   {
-    const lowD=low,fade=1-q;
-    ctx.save();
-    ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,-half,half);ctx.closePath();
-    const g=ctx.createRadialGradient(0,0,r*.2,0,0,r);g.addColorStop(0,'rgba(206,145,238,0)');g.addColorStop(1,enemy?'rgba(255,170,160,.075)':'rgba(206,145,238,.075)');
-    ctx.fillStyle=g;ctx.globalAlpha*=Math.max(0,1-q*3.2);ctx.fill();
-    ctx.restore();
-    if(!lowD){
-     const head=-half+2*half*Math.min(1,q/.45),tail=Math.max(-half,head-.85);
-     if(head>-half&&q<.9){ctx.save();ctx.globalAlpha*=Math.min(1,fade*1.6);arc(r,tail,head,'#2a1735',3.2);arc(r,tail,head,'#f6e4ff',1.3);ctx.restore();}
-    }
-    const span=[Math.min(...cuts.map(c=>c[0]))-.12,Math.max(...cuts.map(c=>c[1]))+.12];
-    for(const h of f.hits||[]){
-     if(h.a>=span[0]&&h.a<=span[1])continue;
-     const x=Math.cos(h.a)*Math.min(h.d,r),y=Math.sin(h.a)*Math.min(h.d,r),t=h.a+Math.PI/2,L=15+4*(1-q);
-     ctx.save();ctx.globalAlpha*=Math.max(.35,1-q*.9);ctx.translate(x,y);
-     if(q<.22){ctx.globalAlpha*=1;arc(7+q*30,0,tau,'rgba(255,245,255,.55)',1.6);}
-     // one blade-sharp sliver (long, tapered) and a short parallel follow-up cut: reads as a cut, not as a cancel mark
-     const sliver=(len,w,dx,dy,rot)=>{
-      ctx.save();ctx.translate(dx,dy);ctx.rotate(rot);ctx.beginPath();ctx.moveTo(-len,0);ctx.quadraticCurveTo(0,-w,len,0);ctx.quadraticCurveTo(0,w*.3,-len,0);ctx.closePath();
-      ctx.fillStyle='#fff4ff';ctx.strokeStyle='#2a1735';ctx.lineWidth=2.2;ctx.stroke();ctx.fill();ctx.restore();
-     };
-     sliver(L,4.4,0,0,t-.42);sliver(L*.55,3,Math.cos(t+.5)*4,Math.sin(t+.5)*4,t-.42);
-     if(!low)for(const sgn of [-1,1])line(0,0,Math.cos(t+sgn*.9)*7,Math.sin(t+sgn*.9)*7,'#edc3ff',1.2);
-     ctx.restore();
-    }
-   }
    for(const [lo,hi,scale] of cuts){
     const reach=z*scale;
     arc(reach,lo,hi,'#522c67',step===2?15:11);

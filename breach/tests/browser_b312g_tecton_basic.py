@@ -39,7 +39,7 @@ PROBE = PROBE.replace(OLD, """frame.rings=total;frame.full=full;
     out.frames.push(frame);""")
 
 
-def run(root, width, low, hero=HERO, ticks=TICKS, probe=PROBE):
+def run(root, width, low):
     size = {1280: 800, 360: 840, 656: 728}[width]
     mobile = width != 1280
     out = {}
@@ -55,8 +55,8 @@ def run(root, width, low, hero=HERO, ticks=TICKS, probe=PROBE):
             page.evaluate(OBSERVE)
             page.evaluate('window.qaManualFrames=true; Math.random=()=>.37')
             for side in (1, -1):
-                out[side] = page.evaluate(probe, dict(prepare=PREPARE, id=hero, cast='B', side=side, low=low,
-                                                      ticks=list(ticks), attribute=False, dist=70))
+                out[side] = page.evaluate(PROBE, dict(prepare=PREPARE, id=HERO, cast='B', side=side, low=low,
+                                                      ticks=list(TICKS), attribute=False, dist=70))
             assert not errors, errors
     return out
 
@@ -93,37 +93,29 @@ def main():
     parser.add_argument('--before-label', default='public B311 0ed0da2')
     parser.add_argument('--after-label', default='candidate')
     parser.add_argument('--shrink', type=float, default=.6)
-    parser.add_argument('--banneret', action='store_true', help='B313 hammer contact and body parity')
     args = parser.parse_args()
-    name, prefix = 'Tecton', 'b312g-tecton'
-    hero, ticks, probe = HERO, TICKS, PROBE
-    if args.banneret:
-        name, prefix, hero = 'Banneret', 'b313-banneret', 54
-        ticks = (8, 14, 18, 20, 21, 22, 23, 24, 25, 26, 28, 30, 34, 40, 48, 56)
-        probe = PROBE.replace('b256Basic', 'b292BannerHammer').replace(
-            'face:a.face', "tip:fx.find(f=>f.style==='b292BannerHammer')?.b313Tip,face:a.face")
     args.out.mkdir(parents=True, exist_ok=True)
     low = args.width != 1280 or args.low
     tag = f"{args.width}{'-low' if low else ''}{args.tag}"
-    before, after = (run(root, args.width, low, hero, ticks, probe) for root in (args.reference, args.root))
+    before, after = run(args.reference, args.width, low), run(args.root, args.width, low)
     report = {}
     for side in (1, -1):
         b, a = before[side], after[side]
-        n = len(ticks)
+        n = len(TICKS)
         for v, view in enumerate(('ally', 'enemy')):
             bf, af = b['frames'][v * n:(v + 1) * n], a['frames'][v * n:(v + 1) * n]
             bb, ab = [load(f['body']).convert('RGB') for f in bf], [load(f['body']).convert('RGB') for f in af]
             diff = [ImageChops.difference(x, y).getbbox() is not None for x, y in zip(bb, ab)]
             report[f'side{side:+d}-{view}'] = {
-                'body_differs_at_ticks': [t for t, dd in zip(ticks, diff) if dd],
+                'body_differs_at_ticks': [t for t, dd in zip(TICKS, diff) if dd],
                 'before_state': [f['state'] for f in bf], 'after_state': [f['state'] for f in af],
                 'damage': [b['enemy_ally'], a['enemy_ally']] if view == 'ally' else [b['enemy_enemy'], a['enemy_enemy']]}
             tbf, taf = tiles(bf), tiles(af)
             tw, th = tbf[0].size
-            rows = ((len(ticks) + COLS - 1) // COLS)
+            rows = ((len(TICKS) + COLS - 1) // COLS)
             height = 18 + 3 * (14 + rows * (th + 4) + 6)
             img = Image.new('RGB', (4 + COLS * (tw + 4), height), '#10161f')
-            ImageDraw.Draw(img).text((4, 3), f"{name} basic @{tag} side {side:+d} {view} view; ticks are 1/120 s after the first press",
+            ImageDraw.Draw(img).text((4, 3), f"Tecton basic @{tag} side {side:+d} {view} view; ticks are 1/120 s after the first press",
                                      fill='#ffd27a')
             y = 18
             y = block(img, y, f'BEFORE ({args.before_label})', tbf, '#ffb27a')
@@ -131,22 +123,11 @@ def main():
             y = block(img, y, 'BODY ONLY, FX removed (candidate)', [x.convert('RGB') for x in ab], '#b8e6a0')
             if args.shrink != 1:
                 img = img.resize((int(img.width * args.shrink), int(img.height * args.shrink)), Image.LANCZOS)
-            img.save(args.out / f"{prefix}-basic-{tag}-side{side:+d}-{view}.jpg", quality=80)
-        print('BANNERET-B' if args.banneret else 'TECTON-B', tag, 'side', side, 'body differs at', report[f'side{side:+d}-ally']['body_differs_at_ticks'],
+            img.save(args.out / f"b312g-tecton-basic-{tag}-side{side:+d}-{view}.jpg", quality=80)
+        print('TECTON-B', tag, 'side', side, 'body differs at', report[f'side{side:+d}-ally']['body_differs_at_ticks'],
               'damage', report[f'side{side:+d}-ally']['damage'], flush=True)
-    (args.out / f'{prefix}-basic-{tag}.json').write_text(json.dumps(report, ensure_ascii=False, indent=1))
+    (args.out / f'b312g-tecton-basic-{tag}.json').write_text(json.dumps(report, ensure_ascii=False, indent=1))
     for key, r in report.items():
-        if args.banneret:
-            assert not r['body_differs_at_ticks'], key
-            for before_state, after_state in zip(r['before_state'], r['after_state']):
-                assert {k: v for k, v in after_state.items() if k != 'tip'} == {k: v for k, v in before_state.items() if k != 'tip'}, key
-            states = r['after_state']
-            contact = next(t for t, s in zip(ticks, states) if s['cue'])
-            damage = next(t for t, s in zip(ticks, states) if s['dmg'] > 0)
-            assert contact == damage == 23, (key, contact, damage)
-            tip = states[ticks.index(contact)]['tip']
-            assert tip['x'] > 0 and tip['ux'] > 0, (key, tip)
-            assert all(s.get('tip') == tip for s in states if s['cue']), key
         assert r['damage'][0] == r['damage'][1], ('damage changed', key, r['damage'])
 
 

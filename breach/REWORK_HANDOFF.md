@@ -1,37 +1,4 @@
 # METAMORPH : BREACH — 회귀 검수 인수인계
-
-[Dot C-FX 04R 검수 요청](evidence/cfx-glacier/refine/README.md) · cdfe2beb 글레이셔 제작 A 유지, 재검수·진행 및 최종 승인 대기. [C-RETURN 01](evidence/c-return-walk/01/README.md)은 실제 보행 진단 단계다. 02 구현 및 C-FX 05는 시작하지 않았다.
-
-### 직전 글레이셔 제출
-
-[38 글레이셔 1c994bde](evidence/cfx-glacier/README.md) · 제작 A, 독립 검수·실전 재미·사용자 진행 및 최종 승인 대기. 리퍼 ca1850a9는 독립 A+ 및 진행 승인. 다음 캐릭터는 대기한다. 공통 보행은 [C-RETURN 첫 과제](evidence/c-return-walk/README.md)로 등록했다.
-
-### 이전 리퍼 후보 제출
-
-[19 리퍼 재검수 · ca1850a9](evidence/cfx-reaper/refine/README.md) · 직전 a1f8058a 독립 이미지 6종 평가 A 후보. 낫 끝과 외부 참격 연결, 지면 감쇠, 월식 교차 절단과 모바일 가독성을 보완했다. 현 후보 제작 A, 독립 재검수·실전 재미·사용자 진행 및 최종 승인 대기. B290 발 간격의 동시 실행 실패는 이전 게임에서 재현되어 미해결로 유지한다.
-
-### 이전 리퍼 검수
-
-[19 리퍼 C-FX 03 · 게임 a1f8058a](evidence/cfx-reaper/README.md) · 제작 A 후보. 손과 무기 자세는 유지하고 날 끝 잔상, 갈고리 회수, 역베기와 월식의 예고·마무리를 보완했다. 독립 육안·실전 재미·소유자 승인 대기. 승인 전 글레이셔 보류.
-
-35 캘리버 10d9ddb3은 이후 정지 화면과 연속 프레임 독립 검수에서 A+ 후보로 진행 승인됐다. 높은 조준 견착·반동 밀착은 C-RETURN, 총구·상태 겹침은 공통 UI 검수에 남긴다. 최종 S 미승인.
-
-### 직전 검수 이력
-
-[35 캘리버 C-FX 02 재검수 · 게임 10d9ddb3](evidence/cfx-caliber/q-review/README.md) · 직전 cfa4e47b 독립 정지 화면 A 후보. 열린 Q의 분출과 반동, 밀폐 Q의 표적 가독성, 약실 시간·압력 표시를 보완했다. 소유자 전용 후보에 즉시 연습과 이전 대상 선택을 추가했다. 높은 조준의 밀착감·표시 겹침, 실제 Fold7 검수와 최종 승인 대기. 리퍼 미착수.
-
-36 텍톤 65b9fd93은 독립 정지 화면 A+ 후보, C-FX 진행 승인. 캐릭터 전체 S 승인은 보류한다. 높은 조준 Q 접점은 E1, 적군 판정선 모바일 가독성과 후방 상태 밀집은 공통 UI 검수 대기.
-
-[35 캘리버 C-FX 02 · 게임 cfa4e47b](evidence/cfx-caliber/README.md) · 열린 Q의 실제 산개와 밀폐 Q의 적중 후 분사를 구분했다. 제작 A 후보, 독립 검수·사용자 승인 대기.
-
-[텍톤 가독성 비교 · 게임 `65b9fd93`](evidence/cfx-tecton/readability/README.md) · 네 공격과 텍톤 전용 경계·상태·피해 표시 보완. 높은 조준 Q는 E1 대기. 제작 A 후보, 사용자 승인 대기.
-
-[C-FX 01 텍톤 재검수](evidence/cfx-tecton/instant/README.md) · 게임 `89b7e701`. 낮은 자세 Q 접점과 E 강판 보완. 높게 든 해머의 즉시 접점은 미해결. A 후보, 사용자 승인 전 다음 영웅 보류.
-
-[리코셰 검수](evidence/b313o/README.md) 게임 d868c6f6 · 증거 1e8e7fb9. 모노리스는 기존 A+ 유지, 리코셰는 제작 S 후보·독립 미검증. 두 인물 검토 대기, 포지·타이틀 진행 금지. 변질 70인 280종 후보 감사와 초월 70인 예비 분류 완료. 초월 심층 감사 66/70, 벡터·콜로서스·블룸·브레이크노트가 남았다. 구현 실적으로 집계하지 않는다.
-
-B313의 [리퍼](evidence/b313f/README.md)와 [텟센](evidence/b313g/README.md)은 FX S 후보다. [메리디언 31](evidence/b313h/README.md)도 `985cd14a`에서 FX S 후보로 기록했다. [글레이셔 38](evidence/b313i/README.md)은 `96e45f50`에서 FX C → S 후보, 설계 A 유지형이다. [밴티지 13](evidence/b313j/README.md)은 `d8588460`에서 FX C → S 후보, 설계 A 유지형이다. [캘리버 35](B313_REVIEW_8.md)는 제작 측 S 후보, 독립 재검수 A+, 설계 B다. 추가 제작은 보류했다. [모노리스 60](evidence/b313m/README.md)의 거치·접촉·반동과 반전 복귀를 후보 게임 `3461db58005e6d3255558c6d13bccbdaafe23811`에 반영했다. [독립 검수와 국소 보완](evidence/b313n/README.md)은 게임 `da9a58a3e287f44b9c91386cac18374f12eec9cd`와 증거 `9b913867`에 기록했다. 제작 측 S 후보 유지, 독립 FX A → A+, 설계 B. 발판·예고·탄체, 자기 안정도와 장전 표시, 접힌 팔을 보완했다. 필수 27/27 및 게임 CI 두 건 성공. Cloud CONNECT 403 미해결. 모노리스 FX 잠정 마감. 수직 팔 겹침·다중 발사 귀속·벽 관통 후 충격 강약·실기기 판독은 후속 검수에 남긴다. 최종 S 승인 전이며 리코셰 29만 진행한다. 포지는 보류한다. [채팅 설계 인계](HERO_QUALITY_STANDARD.md) 70인 초월 감사·70인 280개 변질 후보와 초월 심층 감사 66인은 원문 대조 전이다. [B305 모로우 우선순위](evidence/b313j/b305.md)는 기준판 재현, 별도 대기열이다. 실기기·사용자 승인 미완료. [70인 현황](B313_ROSTER_FX_AUDIT.md)과 [재개 카드](AI_RESUME.md)를 우선한다. B312 공개 유지.
-
 최신 main의 breach/index.html, manual.html, sw.js와 함께 읽는다. 대화 기억만으로 완료 여부를 추정하지 않는다.
 
 개발 원칙, 캐릭터별 12개 체크리스트, 브라우저 검증 및 GitHub 반영 절차는 [AGENTS.md](./AGENTS.md)를 따른다.

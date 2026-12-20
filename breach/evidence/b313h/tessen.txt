@@ -1,4 +1,0 @@
-Tessen EM 1 28
-Tessen EM -1 28
-Tessen QOM 1 32
-Tessen QOM -1 32

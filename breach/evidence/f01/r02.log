@@ -1,7 +1,0 @@
-reaper DA rev max 3.3248 -> 3.3248 | returns>=8 0 -> 0 | fwd knee95 6.259 -> 6.259 | unsup>2 3 -> 3 | land 3 -> 3
-reaper AD rev max 6.3529 -> 6.3529 | returns>=8 0 -> 0 | fwd knee95 3.298 -> 3.298 | unsup>2 3 -> 3 | land 4 -> 4
-caliber DA rev max 4.1656 -> 4.1656 | returns>=8 0 -> 0 | fwd knee95 3.286 -> 3.286 | unsup>2 0 -> 0 | land 0 -> 0
-caliber AD rev max 4.0648 -> 4.0648 | returns>=8 0 -> 0 | fwd knee95 1.432 -> 1.432 | unsup>2 0 -> 0 | land 0 -> 0
-tecton DA rev max 8.6206 -> 8.6206 | returns>=8 0 -> 0 | fwd knee95 3.308 -> 3.308 | unsup>2 1 -> 1 | land 3 -> 3
-tecton AD rev max 6.9817 -> 6.9817 | returns>=8 0 -> 0 | fwd knee95 3.272 -> 3.272 | unsup>2 2 -> 2 | land 3 -> 3
-combat identical: True

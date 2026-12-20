@@ -72,20 +72,13 @@ PROBE = """({prepare,id,side,low,allyS1,strips})=>{
   const hands=[arms.rear,arms.front];
   const elbows=hands.map((h,j)=>{if(!h)return null;const p=painted.find(q=>q.support===(j===1)&&Math.hypot(q.x-h.x,q.y-h.y)<.01);if(!p)return null;const s=shoulders[j];return {x:p.ex,y:p.ey,upper:Math.hypot(p.ex-s.x,p.ey-s.y),lower:Math.hypot(p.ex-h.x,p.ey-h.y),reach:Math.hypot(h.x-s.x,h.y-s.y)};});
   const grip=(name,h)=>rig.def&&rig.def[name]&&h?Math.hypot(rig.point(...rig.def[name]).x-h.x,rig.point(...rig.def[name]).y-h.y):null;
-  // C3: a bow's draw hand follows the nock along the bow axis, not the fixed rear grip; measure bow hands against
-  // the bow grip (point 19) and the live nock (rig.bowNock) instead of def.rear/def.front.
-  const bowGrip=rig.b205Bow?[arms.rear?Math.hypot(rig.point(rig.bowNock).x-arms.rear.x,rig.point(rig.bowNock).y-arms.rear.y):null,arms.front?Math.hypot(rig.point(19).x-arms.front.x,rig.point(19).y-arms.front.y):null]:null;
   const finite=[...hands.flatMap(h=>h?[h.x,h.y]:[]),...elbows.flatMap(e=>e?[e.x,e.y,e.upper,e.lower]:[])].every(Number.isFinite);
   rc.joints={sh:shoulders,hands:hands.map(h=>h&&{x:h.x,y:h.y}),elbows:elbows.map(e=>e&&{x:e.x,y:e.y})};
   return {sh:shoulders,free:!!arms.free,hands:hands.map(h=>h?{x:h.x,y:h.y}:null),elbows,finite,painted:painted.length,
-   grip:bowGrip||(arms.free||a.reload>0?[null,null]:[grip('rear',hands[0]),grip('front',hands[1])])};
+   grip:arms.free||a.reload>0?[null,null]:[grip('rear',hands[0]),grip('front',hands[1])]};
  };
  const track=(name,a)=>{const z={ticks:0,missing:[0,0],painted0:0,elbowStep:[0,0],elbowStepAt:[null,null],handAtPeak:[0,0],over6:[0,0],pop:[0,0],popAt:[null,null],flip:[0,0],flipAt:[null,null],upper:[1e9,0],lower:[1e9,0],grip:0,nonFinite:0,noArms:0,last:null,peak:null};out.phases[name]=z;let want=null;
   return t=>{const s=sample(a);z.ticks++;if(!s){z.noArms++;return;}if(s.noArms){z.noArms++;return;}if(!s.finite)z.nonFinite++;if(!s.painted)z.painted0++;
-   const st=()=>({attack:+(a.attack||0).toFixed(3),cast:a.castTime>0?a.castKind:-1,castQ:a.castTime>0&&a.castDur>0?+(1-a.castTime/a.castDur).toFixed(3):null,reload:+(a.reload||0).toFixed(3),ground:!!a.ground,vx:Math.round(a.vx||0),face:a.face,knock:+(a.knock||0).toFixed(3)});
-   // C3: record when and in what state the shortest segment happens, and a per-tick joint trace inside strip windows.
-   s.elbows.forEach((e,j)=>{if(!e)return;const m=Math.min(e.upper,e.lower);if(!z.minSeg||m<z.minSeg.seg)z.minSeg={seg:+m.toFixed(2),t,arm:j,upper:+e.upper.toFixed(2),lower:+e.lower.toFixed(2),sh:[+s.sh[j].x.toFixed(2),+s.sh[j].y.toFixed(2)],el:[+e.x.toFixed(2),+e.y.toFixed(2)],hand:[+s.hands[j].x.toFixed(2),+s.hands[j].y.toFixed(2)],state:st()};});
-   {const win=strips&&strips[name];if(win&&t>=win[0]&&t<=win[1])(out.trace=out.trace||[]).push({phase:name,t,state:st(),arms:s.elbows.map((e,j)=>e&&{sh:[+s.sh[j].x.toFixed(2),+s.sh[j].y.toFixed(2)],el:[+e.x.toFixed(2),+e.y.toFixed(2)],hand:[+s.hands[j].x.toFixed(2),+s.hands[j].y.toFixed(2)],upper:+e.upper.toFixed(2),lower:+e.lower.toFixed(2)})});}
    s.elbows.forEach((e,j)=>{if(!e){if(s.hands[j]&&s.painted)z.missing[j]++;return;}z.upper[0]=Math.min(z.upper[0],e.upper);z.upper[1]=Math.max(z.upper[1],e.upper);z.lower[0]=Math.min(z.lower[0],e.lower);z.lower[1]=Math.max(z.lower[1],e.lower);
     const p=z.last?.elbows?.[j],ph=z.last?.hands?.[j],h=s.hands[j],sh=s.sh[j],psh=z.last?.sh?.[j];
     if(p&&ph&&h){const d=Math.hypot(e.x-p.x,e.y-p.y),hd=Math.hypot(h.x-ph.x,h.y-ph.y);if(d>6)z.over6[j]++;if(d>8&&d>2.5*hd+3){z.pop[j]++;z.popAt[j]=t;}

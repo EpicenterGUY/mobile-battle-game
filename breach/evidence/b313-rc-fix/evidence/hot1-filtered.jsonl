@@ -1,4 +1,0 @@
-{"type":"before","callId":"call@614","startTime":26019.271,"class":"BrowserContext","method":"setOffline","params":{"offline":true}}
-{"type":"before","callId":"call@630","startTime":27166.483,"class":"BrowserContext","method":"setOffline","params":{"offline":false}}
-{"type":"console","messageType":"error","text":"Failed to load resource: net::ERR_FAILED","args":[],"location":{"url":"http://127.0.0.1:PORT/breach/index.html?buildCheck=TIME","lineNumber":0,"columnNumber":0},"time":27210.853,"pageId":"page@0a253ab696b965cefb99450f7571bb82"}
-{"type":"after","callId":"call@626","endTime":35702.73,"error":{"name":"Error","message":"Timeout 8500ms exceeded while waiting for event \"response\""}}

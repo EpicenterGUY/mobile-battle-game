@@ -1,6 +1,6 @@
 'use strict';
-const BUILD='B313';
-const CACHE='breach-offline-v313-'+BUILD.toLowerCase();
+const BUILD='B312';
+const CACHE='breach-offline-v312-'+BUILD.toLowerCase();
 const SCOPE=new URL(self.registration.scope);
 const resources=['','index.html','manual.html','manifest.webmanifest','icon-192.svg','icon-512.svg','b284-fx.js','fx-lab.html','fx-b284.html','fx-b285.html','b285-fx.js','fx-b286.html','b286-fx.js','fx-b287.html','b287-fx.js','fx-b288.html','b288-fx.js','fx-b289.html','b289-fx.js','b289-switchback.js','fx-b290.html','b290-fx.js','fx-b291.html','b291-fx.js','b292-fx.js','fx-b292.html','fx-b293.html','b293-fx.js','b294-fx.js','effects/follow-art-dispatch.js','effects/team-cues.js','effects/contact-cues.js','audio/tone-scheduler.js','settings/storage.js','input/rules.js','ui/control-view.js','ui/hud-match-view.js','ui/hud-combat-view.js','ui/release-notes.js','fx-b294.html','ultimate-lab.html','ultimate-lab.js','motion-lab.html','motion-lab.js'];
 const urls=resources.map(p=>new URL(p||'./',SCOPE).href);
@@ -10,9 +10,8 @@ self.addEventListener('message',e=>{if(e.data?.type==='BREACH_SKIP_WAITING')e.wa
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('breach-offline-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const req=e.request,u=new URL(req.url);if(req.method!=='GET'||!isGame(u))return;
- // The page already fetches buildCheck with no-store. Its network may
- // recover before the worker's, so let the browser go directly to network.
- if(u.searchParams.has('buildCheck'))return;
+ // A version check must never succeed from an offline copy.
+ if(u.searchParams.has('buildCheck')){e.respondWith(fetch(req,{cache:'no-store'}));return;}
  u.search='';u.hash='';const key=u.href,game=key===urls[0]||key===urls[1];
  e.respondWith((async()=>{const c=await caches.open(CACHE);try{
   const r=await fetch(req,game?{cache:'no-store'}:{});

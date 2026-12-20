@@ -26,32 +26,17 @@ def manifest(run,head,artifacts,expected):
             "limits":"Metadata only. No archive contents, digest integrity, test coverage or approval verified."}
 
 
-def artifact_pages(output):
-    # gh 2.46 has --paginate but not --slurp. --jq emits one JSON array per page.
-    pages = [json.loads(line) for line in output.splitlines() if line.strip()]
-    if not pages or not all(isinstance(page, list) for page in pages):
-        raise ValueError("missing or malformed artifact page")
-    return [item for page in pages for item in page]
-
-
 def read_artifacts(repo,run):
-    r=subprocess.run(["gh","api","--paginate","--jq",".artifacts | @json",f"repos/{repo}/actions/runs/{run}/artifacts?per_page=100"],
+    r=subprocess.run(["gh","api","--paginate","--slurp",f"repos/{repo}/actions/runs/{run}/artifacts?per_page=100"],
                      capture_output=True,text=True,encoding="utf-8",timeout=45,check=True)
-    return artifact_pages(r.stdout)
+    pages=json.loads(r.stdout)
+    artifacts=[x for page in pages for x in page["artifacts"]]
+    return artifacts
 
 
 def self_test():
     sha="a"*40
     a={"id":2,"name":"report","expired":False,"workflow_run":{"id":1,"head_sha":sha}}
-    assert artifact_pages("[]\n"+json.dumps([a])+"\n"+json.dumps([a])) == [a,a]
-    assert artifact_pages("[]") == []
-    for invalid in ("", "null", "{}"):
-        try:
-            artifact_pages(invalid)
-        except ValueError:
-            pass
-        else:
-            raise AssertionError("invalid page accepted")
     assert manifest(1,sha,[a],["report"])["state"]=="EXPECTED_ARTIFACTS_PRESENT"
     for rows in ([],[{**a,"expired":True}],[{**a,"workflow_run":{"id":2,"head_sha":sha}}],[{**a,"workflow_run":{"id":1,"head_sha":"b"*40}}]):
         assert manifest(1,sha,rows,["report"])["missing_expected"]==["report"]

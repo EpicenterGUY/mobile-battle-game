@@ -83,10 +83,7 @@ function render(phase) {
   const scale = Math.min(2,70/r);
   ctx.translate(style==='b257Remote' ? 70 : 150,83);
   ctx.scale(scale,scale);
-  // 04U: Glacier Q runs on its real visual life (seconds); End is its last
-  // rendered 120 Hz tick, as in combat.
-  const ice=style==='b258Ult'?B322_ICE_LIFE[art.stage+'/'+art.count]:0;
-  drawB285Effect(ctx,{style,r,x:0,y:0,team,art,life:ice?Math.max(1/120,(1-phase)*ice):1-phase,max:ice||1},0,low);
+  drawB285Effect(ctx,{style,r,x:0,y:0,team,art,life:1-phase,max:1},0,low);
   ctx.restore();
  }
 }

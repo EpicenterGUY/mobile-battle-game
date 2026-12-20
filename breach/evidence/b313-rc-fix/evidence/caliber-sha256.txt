@@ -1,4 +1,0 @@
-585f0ce361a533fe2bfbc40f5c3a2cfa892ed052c6b509be170283f1bcda1d4d  caliber/aim-new.jpg
-585f0ce361a533fe2bfbc40f5c3a2cfa892ed052c6b509be170283f1bcda1d4d  caliber/aim-old.jpg
-d0fa515d740e9be2334e5914165002be3d280abaf23e63a7c642989146b22373  caliber/meter-new.png
-d0fa515d740e9be2334e5914165002be3d280abaf23e63a7c642989146b22373  caliber/meter-old.png

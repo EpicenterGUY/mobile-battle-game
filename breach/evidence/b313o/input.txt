@@ -1,4 +1,0 @@
-90 combat timelines, skill and rendered grip checks
-Live input 1280×800: 6 roster selections, basic, SHIFT, E and Q
-Live input 360×840: 6 roster selections, basic, SHIFT, E and Q
-Live input 656×728: 6 roster selections, basic, SHIFT, E and Q

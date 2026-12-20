@@ -170,32 +170,15 @@ SETS['b312d'] = [
     (20, 'E', (2, 8, 16, 26, 40, 60, 90), 200), (41, 'QLL', (8, 20, 32, 39, 42, 46, 52, 62, 80, 110), 200),
 ]
 
-# B313. 120 Hz simulation, include the attack windup and adjacent 60 Hz frames around contact.
-PROBE = PROBE.replace("out.ok=!!skill(a,k);", "if(id===63&&cast==='Qo')b75bState(a).open=true;out.ok=!!skill(a,k);")
-SETS['b313'] = [
-    (54, 'B', (12, 20, 22, 23, 24, 26, 28, 30, 34, 40, 48, 56), 90),
-    (54, 'S', _D, 100), (54, 'E', _D, 100), (54, 'Q', (2, 18, 34, 50, 70, 90, 120, 160), 100),
-    (0, 'S', (0, 4, 8, 16, 32, 345, 380, 383, 384, 388, 396, 410, 430), 100),
-    (44, 'Q', (1, 5, 10, 14, 18, 24, 40, 60, 72, 80, 90, 120), 150),
-    (7, 'Q', (1, 5, 10, 14, 18, 24, 40, 60, 72, 80, 90, 120), 150),
-    (50, 'E', (0, 2, 6, 10, 16, 22, 30, 40), 140),
-    (63, 'B', (12, 16, 18, 20, 22, 24, 28, 32, 38, 44, 50), 100),
-    (63, 'Q', (10, 26, 27, 36, 55, 71, 72, 77, 87, 102, 120, 140), 100),
-    (63, 'Qo', (10, 26, 27, 36, 55, 71, 72, 77, 87, 102, 120, 140), 100),
-    (9, 'Q', (1, 5, 10, 14, 18, 24, 40, 60, 72, 80, 90, 120), 150),
-]
-
 # Damage/state check with the target inside melee reach (the frame scene keeps it 300 px away).
 DAMAGE = """({prepare})=>{
  const setup=eval(prepare),out={};
  const place=(a,x,y=750)=>Object.assign(a,{x,px:x,y,py:y,ground:y===750,vx:0,vy:0,knock:0});
- for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200],[60,'E',220],[60,'En',90],[60,'Q',240],[60,'Qc',200],[21,'S',200],[21,'E',200],[21,'Q',200],[21,'Qn',120],[2,'S',150],[2,'E',150],[2,'Q',200],[31,'S',90],[31,'E',150],[31,'Q',200],[32,'S',200],[32,'E',150],[32,'EL',200],[32,'QL',200],[29,'S',200],[29,'E',150],[29,'EL',200],[29,'Q',200],[20,'S',200],[20,'E',150],[20,'EL',200],[20,'QL',200],[20,'Q',120],[23,'S',200],[23,'E',150],[23,'Q',200],[27,'S',200],[27,'E',150],[27,'EL',200],[27,'QL',200],[41,'S',200],[41,'EL',200],[41,'ELL',200],[41,'QLL',200],[18,'B',70],[18,'S',150],[18,'E',150],[58,'B',70],[58,'E',150],[58,'Q',150],[39,'S',150],[39,'E',150],[39,'Q',150],[19,'S',150],[19,'Q',150],[35,'B',70],[35,'S',150],[35,'E',150],[35,'Q',150],[52,'S',150],[52,'E',150],[52,'Q',150],[43,'S',150],[43,'Q',150],[40,'B',70],[40,'Q',150],[66,'B',70],[66,'E',150],[67,'B',70],[67,'E',150],
-  [54,'B',90],[54,'B',170],[54,'S',100],[54,'E',100],[54,'Q',100],[0,'S',100],[44,'Q',150],[7,'Q',150],[50,'E',140],[63,'B',100],[63,'Q',100],[63,'Qo',100],[9,'Q',150]])for(const side of [1,-1]){
+ for(const [id,cast,dist] of [[65,'B',70],[65,'S',90],[65,'E',90],[65,'Q',140],[69,'E',200],[69,'Q',200],[61,'S',200],[61,'E',90],[61,'E3',90],[62,'S',250],[62,'E',250],[62,'E0',150],[53,'S',200],[53,'E',90],[53,'Ei',50],[53,'EA',90],[53,'Q',90],[53,'Qo',150],[64,'E',90],[64,'Ef',90],[64,'Eb',100],[64,'Q',100],[64,'Qf',120],[64,'Qo',170],[57,'E',200],[57,'El',200],[60,'E',220],[60,'En',90],[60,'Q',240],[60,'Qc',200],[21,'S',200],[21,'E',200],[21,'Q',200],[21,'Qn',120],[2,'S',150],[2,'E',150],[2,'Q',200],[31,'S',90],[31,'E',150],[31,'Q',200],[32,'S',200],[32,'E',150],[32,'EL',200],[32,'QL',200],[29,'S',200],[29,'E',150],[29,'EL',200],[29,'Q',200],[20,'S',200],[20,'E',150],[20,'EL',200],[20,'QL',200],[20,'Q',120],[23,'S',200],[23,'E',150],[23,'Q',200],[27,'S',200],[27,'E',150],[27,'EL',200],[27,'QL',200],[41,'S',200],[41,'EL',200],[41,'ELL',200],[41,'QLL',200],[18,'B',70],[18,'S',150],[18,'E',150],[58,'B',70],[58,'E',150],[58,'Q',150],[39,'S',150],[39,'E',150],[39,'Q',150],[19,'S',150],[19,'Q',150],[35,'B',70],[35,'S',150],[35,'E',150],[35,'Q',150],[52,'S',150],[52,'E',150],[52,'Q',150],[43,'S',150],[43,'Q',150],[40,'B',70],[40,'Q',150],[66,'B',70],[66,'E',150],[67,'B',70],[67,'E',150]])for(const side of [1,-1]){
   elapsed=35;clearInput();setup({id:HERO[id].id,side,dist,transcend:false});platforms=[{x:0,y:750,w:W}];walls=[];
   const [a,b]=actors;a.level=5;a.ultLock=0;a.arrivalAt=-100;a.mutations=[0,0];a.cool=[0,0,0,0,0];a.ult=100;
   if(cast==='EA')a.mutations=[0,2];if(id===60&&cast==='Q')Object.assign(b75bState(a),{runes:3,lastRune:1});if(id===60&&cast==='Qc')Object.assign(b75bState(a),{runes:3,lastRune:2});place(a,W*.45);place(b,a.x+side*dist);b.dummy=true;b.protect=0;b.hp=2000;for(const x of actors)x.locomotion=makeLocomotion(x);
   const p={x:b.x,y:b.y-28},k='SEQ'.indexOf(cast[0]),orb=id===61||id===62,z=orb?b75bState(a):b132State(a),log=[];
-  if(id===63&&cast==='Qo')b75bState(a).open=true;
   if(id===65)z.n=3;if(id===69&&cast==='Q'){z.runes=['열','결','결'];z.n=3;}
   if(id===61&&cast==='E3')z.blood=3;if(id===62&&cast==='E')z.stars=[{x:b.x-40,y:b.y-28,until:elapsed+7},{x:b.x+40,y:b.y-28,until:elapsed+7}];
   a.hp=Math.round(maxHP(a)*.6);
@@ -204,10 +187,9 @@ DAMAGE = """({prepare})=>{
   a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);
   if(cast[1]==='L'){const b311Pre=(q0)=>{const q=q0;a.qaCastPoint=q;a.angle=Math.atan2(q.y-(a.y-28),q.x-a.x);syncFacing(a);skill(a,0);for(let j=0;j<40;j++){clearInput();tick(STEP);a.qaCastPoint=null;}a.cool=[0,0,0,0,0];a.ult=100;a.ultLock=0;a.actionLock=0;a.castTime=0;a.qaCastPoint=p;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);syncFacing(a);}; b311Pre(id===20&&cast[0]==='E'?{x:a.x+side*80,y:a.y-70}:p);if(cast[2]==='L')b311Pre({x:(a.x+p.x)/2,y:p.y-110});}
   const ok=cast==='B'?true:(a.qaCastPoint=p,!!skill(a,k));
-  const T=id===0?450:[54,44,7,50,63,9,21,2,31,32,29,20,23,27,41].includes(id)?240:90;for(let i=0;i<T;i++){if(cast==='B'){if(id===54||id===63){mouse.active=true;mouse.x=(p.x-camX)*scale;mouse.y=(p.y-camY)*scale;}
-    firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
+  const T=[21,2,31,32,29,20,23,27,41].includes(id)?240:90;for(let i=0;i<T;i++){if(cast==='B'){firing=i<40;a.angle=Math.atan2(p.y-(a.y-28),p.x-a.x);}tick(STEP);firing=false;a.qaCastPoint=null;
    if(i%15===14)log.push([+(2000-b.hp).toFixed(2),+b.x.toFixed(1),+(b.slow||0).toFixed(2),+(z.shield||0).toFixed(1),orb?[z.blood,z.stars.length]:z.n||0,a.b163Winds?.gravity?a.b163Winds.gravity.boost:0,+a.hp.toFixed(2)]);}
-  out[id+cast+side+(id===54&&dist===170?'miss':'')]={ok,log};}
+  out[id+cast+side]={ok,log};}
  return out;}"""
 
 
@@ -268,7 +250,7 @@ def sheet(path, title, rows, shrink):
     img.save(path, quality=72)
 
 
-PREFIX = {'b313': 'b313', 'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5', 'b310': 'b310', 'b311': 'b311', 'b312': 'b312', 'b312m': 'b312m', 'b312d': 'b312d'}
+PREFIX = {'lens': 'lens', 'stage2': 's2', 'stage3': 's3', 'stage4': 's4', 'stage5': 's5', 'b310': 'b310', 'b311': 'b311', 'b312': 'b312', 'b312m': 'b312m', 'b312d': 'b312d'}
 
 
 def main():
@@ -277,7 +259,6 @@ def main():
     parser.add_argument('--reference', type=Path, required=True, help='baseline checkout (before)')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--width', type=int, default=1280, choices=(1280, 360, 656))
-    parser.add_argument('--normal', action='store_true', help='request normal quality on mobile')
     parser.add_argument('--low', action='store_true', help='1280 only: low quality + reduced motion')
     parser.add_argument('--only', help='comma-separated runtime IDs')
     parser.add_argument('--shrink', type=float, default=.75)
@@ -295,12 +276,8 @@ def main():
                   'same' if ref[key] == cand[key] else 'CHANGED', flush=True)
         (args.out / f'{PREFIX[args.set]}-damage.json').write_text(json.dumps({'reference': ref, 'candidate': cand}, indent=1), encoding='utf-8')
         assert ref == cand, 'damage/state changed'
-        for side in (1, -1):
-            for h in (54, 63):
-                assert cand[f'{h}B{side}']['log'][-1][0] > 0, (h, side, 'basic missed')
-            assert cand[f'54B{side}miss']['log'][-1][0] == 0, (side, 'out of range hit')
         return
-    low = (args.width != 1280 and not args.normal) or args.low
+    low = args.width != 1280 or args.low
     tag = f"{args.width}{'-low' if low else ''}"
     cases, prefix = SETS[args.set], PREFIX[args.set]
     before = run(args.reference, args.width, low, ids, cases)

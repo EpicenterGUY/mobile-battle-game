@@ -19,55 +19,12 @@ function drawB292Effect(ctx,f,ownTeam,low=false){
    }
    if(fixed){line(-11,h,11,h,dark,6);line(-9,h,9,h,gold,3);}
    if(a.fraction!=null){line(-21,-h-7,21,-h-7,dark,4);line(-21,-h-7,-21+42*a.fraction,-h-7,paper,2.5);}
-  }else if(k==='b292BannerHammer'){
-   // Freeze the contact in cue space. Only the torn brass fins travel, never the range edge.
-   const p=f.b313Tip||{x:60,y:0,ux:1,uy:0},q=progress;
-   ctx.globalAlpha=Math.min(1,(1-q)/.48);
-   const lift=1-Math.pow(1-Math.min(1,q/.64),3),breakup=Math.max(0,(q-.29)/.71);
-   arc(0,0,r,-1.16,1.16,team,low?2.5:1.8);
-   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r-2,-1.16,1.16);ctx.closePath();ctx.clip();
-   ctx.translate(p.x,p.y);
-   // Impact face follows the steel cap. The split propagates into the aimed cone.
-   ctx.save();ctx.rotate(Math.atan2(p.uy,p.ux));
-   const h=15+lift*7,b=7*(1-q);
-   poly([[-3,-h],[b,-6],[b*2,0],[b,5],[-3,h],[0,3],[-5,0],[0,-5]],paper,gold,2);
-   ctx.restore();
-   // Steep aim can put the cap near the flank of the cone. Shear the plate
-   // from the cap onto the committed axis, then peel it away from the cap.
-   const skew=Math.min(1,Math.max(0,(Math.abs(p.y)-16)/24));
-   if(skew){
-    const dx=(68-p.x)*skew,dy=-p.y*skew,len=Math.hypot(dx,dy);
-    const tail=breakup*len,w=skew*(8+lift*3)*(1-breakup);
-    ctx.save();ctx.rotate(Math.atan2(dy,dx));
-    const mid=tail+(len-tail)*.58;
-    poly([[tail,0],[mid,-w],[mid-3,-w*.37],[len,0],[mid+2,w*.75],[mid,w*.3]],'#874323',gold,1.6);
-    poly([[tail,0],[mid,-w*.7],[len,0],[mid,w*.16]],paper);
-    ctx.restore();ctx.translate(dx,dy);
-   }
-   const mirror=Math.cos(f.angle||0)<0?-1:1;
-   ctx.scale(1,mirror);
-   for(const [i,tilt] of (low?[-.86,-.12,.72]:[-.86,-.12,.72,-1.27,.36]).entries()){
-    const size=[45,58,33,26,37][i],w=(i<3?7:3.5)*(1-.8*breakup);
-    const end=size*(.34+.66*lift),start=3+(end-5)*breakup;
-    ctx.save();ctx.rotate(tilt);ctx.translate(0,breakup*breakup*12);
-    const mid=start+(end-start)*.64;
-    poly([[start,0],[mid,-w],[end,-w*.56],[end-5,0],[end,3],[mid,w*.62]],'#703e21',gold,1.6);
-    poly([[start,0],[mid,-w],[end,-w*.56],[mid,0]],paper);
-    if(!low)line(mid,0,end-5,0,'#ffac43',1.7);
-    ctx.restore();
-   }
-   // Rivet heads split away on different trajectories, with a bright sheared edge.
-   for(let i=0;i<(low?3:6);i++){
-    const t=q*(1+i*.07),x=8+(i%3)*4+t*(26+i*6),y=(i%2?18:-32)*t*(1+i*.28)+t*t*25;
-    ctx.save();ctx.translate(x,y);ctx.rotate(i+t*4);
-    poly([[-4,-2],[1,-4],[5,1],[0,3]],dark,gold,1.6);line(-4,-2,1,-4,paper,2);
-    ctx.restore();
-   }
-  }else if(k==='b292BannerBlock'){
-   const s=r*(.45+.46*progress);
-   arc(0,0,s,0,Math.PI*2,dark,7);
-   arc(0,0,s,0,Math.PI*2,gold,4);
-   for(const i of [-1,1])line(-s,i*s,s*.7,i*s*.4,paper,2.5);
+  }else if(k==='b292BannerHammer'||k==='b292BannerBlock'){
+   const hammer=k==='b292BannerHammer',s=r*(hammer?.92:.45+.46*progress);
+   arc(0,0,s,hammer?-1.16:0,hammer?1.16:Math.PI*2,dark,hammer?14:7);
+   arc(0,0,s,hammer?-1.16:0,hammer?1.16:Math.PI*2,gold,hammer?8:4);
+   if(hammer)arc(0,0,r,-1.16,1.16,paper,2.5);
+   else for(const i of [-1,1])line(-s,i*s,s*.7,i*s*.4,paper,2.5);
   }else if(k==='b292BannerFault'||k==='b292BannerWarning'){
    const warn=k==='b292BannerWarning',s=warn?r:r*(.42+.58*progress);
    arc(0,0,r,0,Math.PI*2,team,warn?2:2.5);

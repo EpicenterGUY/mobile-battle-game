@@ -1,3 +1,0 @@
-Switchback HUD hides retired charge even when shared charge is populated
-Fulcrum cylinder, wall damage, slow, reload, two movements, duel guard/flank and bot
-Meridian actual deck up/down, bounded field, four-tier Q, stats and bot aiming

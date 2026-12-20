@@ -3,7 +3,7 @@
 // Shared by the combat renderer and the FX lab.
 function drawB284Effect(ctx, effect, ownTeam, low = false) {
  const {style = '', x, y, r, angle = 0, art = {}, team} = effect;
- const match = /^b(254|255|256)(Strike|Rush|Barrier|Absorb|Resolve|Link|Intercept|Ward|Ult|Charge|Ammo|Launch|Hit|Cover|Lock|Recoil|Vent|Basic|Drive|Crush|Armor|Aid|Speed|Warning)$/.exec(style);
+ const match = /^b(254|255|256)(Strike|Rush|Barrier|Absorb|Resolve|Link|Intercept|Ward|Ult|Charge|Ammo|Launch|Hit|Lock|Recoil|Vent|Basic|Drive|Crush|Armor|Aid|Speed|Warning)$/.exec(style);
  if (!match) return false;
  const [, family, kind] = match;
  const rampart = family === '254', caliber = family === '255';
@@ -94,58 +94,50 @@ function drawB284Effect(ctx, effect, ownTeam, low = false) {
    const k = a.k ?? -1, size = kind === 'Hit' ? r*(.50+.50*q) : r;
    const width = k === 2 ? 8 : k === 1 && !a.twin ? 7 : 3.5;
    if(kind==='Lock'){
-    const gap=3+14*Math.pow(Math.max(0,1-q*3),2);
+    const gap=15-8*q;
     for(const d of sides){
-     plate([[d*gap,-8],[d*(gap+9),-5],[d*(gap+9),5],[d*gap,8]],dark,color,2);
-     line(d*gap,-6,d*gap,6,light,2);
+     plate([[d*gap,-12],[d*(gap+7),-8],[d*(gap+7),8],[d*gap,12],[d*(gap-4),7],[d*(gap-4),-7]],dark,color,2.8);
+     line(d*(gap+1),-6,d*(gap+1),6,light,2);
     }
-    if(q>.3)line(-7,0,7,0,edge,3);
-   }else if(kind==='Cover'){
-    for(const d of sides){
-     const x=-size*(.6+q),y=d*size*(.22+q);
-     plate([[0,0],[x*.6,y*.35],[x,y]],'#855638',light,1.6);
-    }
+    line(-5,0,5,0,light,3.2);
    }else if(kind==='Recoil'){
-    const x=r*(.2+.8*q);
-    plate([[0,0],[x,-5],[x*.68,-2],[x,2]],'#694732',color,1.6);
-    line(x*.4,0,x*.8,0,light,2);
+    for(let i=0;i<(low?2:3);i++){
+     const x=r*(.18+.23*i+.26*q);
+     plate([[x-13,-9],[x,-3],[x-13,2],[x-6,-3]],dark,color,2.4);
+    }
    }else if(kind==='Vent'){
-    // Both branches resolve immediately, including a clipped end at cover.
-    const w=Math.min(r*.22,(a.asc?12:10)*(1-.8*q));
-    ctx.lineCap='butt';
-    plate([[0,0],[r*.17,-w],[r*.66,-w*.47],[r,0],[r*.45,w*.62],[r*.22,w*.45]],'#b95626b0',color,1.7);
-    line(0,0,r,0,light,3.6*(1-.7*q));
-    line(r,-w*.42,r,w*.42,edge,2.6);
-    if(!low)for(const d of sides){
-     const x=r*(.15+.56*q);
-     line(x,d*w*.7,x+r*.2,d*w*.38,'#fff0af',2);
+    const x=r*(.48+.52*q),w=a.asc?10:8;
+    plate([[0,-4],[x*.30,-w],[x,0],[x*.30,w],[0,4]],'#73514188',color,2.8);
+    line(1,0,x,0,light,3.1);
+    if(!low)for(const d of sides)line(x*.22,d*3,x*.61,d*w,edge,1.4);
+   }else if(a.sealed){
+    const x=kind==='Launch'?r:size*.83;
+    for(const d of sides){
+     plate([[0,d*5],[x*.21,d*12],[x*.56,d*12],[x*.72,d*5],[x*.36,d*3]],dark,color,3);
+     line(x*.24,d*9,x*.53,d*9,light,2);
     }
-   }else if(kind==='Launch'){
-    const flash=Math.max(0,1-q*1.6),z=size*(.28+.72*flash);
-    if(a.rays){
-     for(const [x,y,h] of a.rays){
-      ctx.save();ctx.translate(x,y);ctx.rotate(h);
-      const l=z*1.38;
-      plate([[0,0],[l*.47,-2.5],[l,0],[l*.38,2.5]],'#cc7534',light,1.3);
-      ctx.restore();
+    if(kind==='Launch')line(2,0,x,0,light,4);
+    else{line(-8,0,x*.73,0,light,3);line(0,-11,0,11,edge,3);}
+   }else if (kind === 'Launch') {
+    plate([[0,-width*.45],[size*.4,-width],[size,0],[size*.4,width],[0,width*.45]],dark,color);
+    line(0,0,size*.88,0,light,k === 1 ? 3.5 : 2.4);
+    if(k===2){
+     const count=a.count||3;
+     const rays=a.rays||Array.from({length:count},(_,i)=>[0,0,(i-(count-1)*.5)*.07]);
+     for(const [x0,y0,heading] of rays){
+      const length=size*(1+.72*q),ux=Math.cos(heading),uy=Math.sin(heading);
+      line(x0,y0,x0+ux*length,y0+uy*length,dark,3.8);
+      line(x0+ux*size*.25,y0+uy*size*.25,x0+ux*length,y0+uy*length,light,1.8);
      }
-    }else if(a.sealed||k===1){
-     const w=(a.sealed?14:8)+(a.charge||0);
-     for(const d of sides){
-      const y=d*w*(1-.52*q);
-      plate([[0,0],[-6,y*.7],[z*.29,y],[z*.61,y*.52],[z*.24,y*.45]],dark,color,2);
-      line(0,y*.63,z*.25,y*.82,light,2);
+     const plateX=-size*(.24+.36*q);
+     line(plateX,-width*.9,plateX,width*.9,color,2.5);
+     for(let i=0;i<count;i++){
+      const y=(i-(count-1)*.5)*5;
+      line(plateX-6,y,plateX-2,y,light,1.7);
      }
-     line(0,0,z,0,light,a.sealed?5:3);
-    }else{
-     plate([[0,0],[5,-width],[z,0],[4,width]],'#dd8540',light,1.5);
-     if(k===0)line(-3,0,z*1.4,0,light,2);
     }
-    if(!low&&!a.twin&&k!==2){
-     ctx.translate(-24-13*q,-7-35*q+28*q*q);ctx.rotate(-q*5);
-     plate([[-4,-2],[4,-2],[4,2],[-4,2]],'#986036',color,1);
-     line(-4,-2,3,-2,light,1);
-    }
+    else if (a.twin) for (const d of sides) line(size*.18,d*5,size*.75,d*4,light,1.8);
+    else if(k===1)for(const d of sides)line(-8,d*3,1,d*9,color,2.3);
    } else {
     for (const d of sides) {
      line(0,0,size*.86,d*size*.45,dark,8);

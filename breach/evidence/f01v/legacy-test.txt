@@ -1,8 +1,0 @@
-missing_effect not detected
-missing_launch not detected
-old_ON_late not detected
-hit_tick not detected
-position not detected
-empty detected empty or missing cases
-missing detected empty or missing cases
-duplicate_json not detected

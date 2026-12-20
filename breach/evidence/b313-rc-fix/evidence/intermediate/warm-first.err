@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/FIX/update.py", line 98, in <module>
-    results=[run(br,name) for name in (sys.argv[4:] or VIEWS)]
-             ^^^^^^^^^^^^
-  File "/workspace/FIX/update.py", line 83, in run
-    assert req.value.ok and not req.value.from_service_worker
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
